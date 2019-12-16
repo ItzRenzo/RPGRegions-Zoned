@@ -6,13 +6,14 @@ import java.util.UUID;
 
 public class RPGRegionsAccount {
 
-	public List<String> getDiscoveredRegions() {
-		return discoveredRegions;
-	}
-
+	private UUID uuid;
 	private List<String> discoveredRegions = new ArrayList<>();
 
-	public RPGRegionsAccount(UUID uuid) {
-		
+	public RPGRegionsAccount(UUID uuid, List<String> discoveredRegions) {
+		this.discoveredRegions = discoveredRegions;
+	}
+
+	public List<String> getDiscoveredRegions() {
+		return discoveredRegions;
 	}
 }

@@ -5,10 +5,14 @@ import net.islandearth.languagy.language.LanguagyImplementation;
 import net.islandearth.languagy.language.LanguagyPluginHook;
 import net.islandearth.languagy.language.Translator;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
+import net.islandearth.rpgregions.listener.ConnectionListener;
+import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -88,6 +92,12 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("sql.pass", "pass");
 		config.options().copyDefaults(true);
 		saveConfig();
+	}
+
+	private void registerListeners() {
+		PluginManager pm = Bukkit.getPluginManager();
+		pm.registerEvents(new ConnectionListener(this), this);
+		pm.registerEvents(new RegionListener(), this);
 	}
 
 	public static RPGRegionsAPI getAPI() {

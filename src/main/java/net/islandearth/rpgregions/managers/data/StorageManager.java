@@ -1,9 +1,20 @@
 package net.islandearth.rpgregions.managers.data;
 
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
-import org.bukkit.entity.Player;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentMap;
 
 public interface StorageManager {
 
-	RPGRegionsAccount getAccount(Player player);
+	CompletableFuture<RPGRegionsAccount> getAccount(UUID uuid);
+
+	ConcurrentMap<UUID, RPGRegionsAccount> getCachedAccounts();
+
+	void removeCachedAccount(UUID uuid);
+
+	default String getDatabaseUuid(UUID uuid) {
+		return uuid.toString().replace("-", "");
+	}
 }
