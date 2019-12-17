@@ -1,4 +1,7 @@
-apply plugin: 'java'
+plugins {
+    id 'com.github.johnrengelman.shadow' version '4.0.4'
+    id 'java'
+}
 
 group = pluginGroup
 version = pluginVersion
@@ -16,11 +19,6 @@ repositories {
     maven {
         name = 'sonatype'
         url = 'https://oss.sonatype.org/content/groups/public/'
-    }
-
-    maven {
-        name = 'redprotect-repo'
-        url = 'https://raw.githubusercontent.com/FabioZumbi12/RedProtect/mvn-repo/'
     }
 
     maven { url = "https://repo.aikar.co/content/groups/aikar/" }
@@ -41,9 +39,12 @@ dependencies {
     implementation 'mysql:mysql-connector-java:5.1.33'
     implementation 'org.apache.commons:commons-lang3:3.6'
     compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.2-SNAPSHOT'
-    compileOnly 'br.net.fabiozumbi12.RedProtect:RedProtect-Core:7.6.5'
-    compileOnly 'br.net.fabiozumbi12.RedProtect:RedProtect-Spigot:7.6.5'
     compileOnly name: 'languagy-1.2.5'
+}
+
+shadowJar {
+    relocate 'co.aikar.commands', 'net.islandearth.rpgmap.libs.acf'
+    relocate 'co.aikar.idb', 'net.islandearth.rpgmap.libs.idb'
 }
 
 import org.apache.tools.ant.filters.ReplaceTokens
