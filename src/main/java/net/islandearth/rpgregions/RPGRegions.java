@@ -87,7 +87,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("storage", "file");
 		config.addDefault("sql.host", "localhost");
 		config.addDefault("sql.port", 3306);
-		config.addDefault("sql.db", "RPGMap");
+		config.addDefault("sql.db", "RPGRegions");
 		config.addDefault("sql.user", "user");
 		config.addDefault("sql.pass", "pass");
 		config.options().copyDefaults(true);

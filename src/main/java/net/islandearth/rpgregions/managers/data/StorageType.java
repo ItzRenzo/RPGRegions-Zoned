@@ -1,7 +1,10 @@
 package net.islandearth.rpgregions.managers.data;
 
+import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.sql.SqlStorage;
 import net.islandearth.rpgregions.managers.data.yml.YamlStorage;
+import org.bukkit.Bukkit;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Optional;
@@ -17,11 +20,15 @@ public enum StorageType {
 	}
 
 	public Optional<StorageManager> get() {
+		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
+		plugin.getLogger().info("Loading StorageManager implementation...");
 		StorageManager generatedClazz = null;
 		try {
 			generatedClazz = clazz.getConstructor().newInstance();
+			plugin.getLogger().info("Loaded StorageManager implementation " + clazz.getName() + ".");
 		} catch (InstantiationException | InvocationTargetException | NoSuchMethodException | IllegalAccessException e) {
-			e.printStackTrace();
+			plugin.getLogger().severe("Unable to load StorageManager (" + clazz.getName() + ")! Plugin will disable.");
+			Bukkit.getPluginManager().disablePlugin(plugin);
 		}
 
 		return Optional.ofNullable(generatedClazz);
