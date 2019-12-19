@@ -24,6 +24,16 @@ public class YamlStorage implements StorageManager {
 
 	private ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
 
+	public YamlStorage() {
+		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
+		File dataFile = new File(plugin.getDataFolder() + "/accounts/");
+		if (!dataFile.exists()) {
+			if (!dataFile.mkdirs()) {
+				plugin.getLogger().warning("Could not create " + plugin.getDataFolder() + "/accounts/ folder!");
+			}
+		}
+	}
+
 	@Override
 	public CompletableFuture<RPGRegionsAccount> getAccount(UUID uuid) {
 		CompletableFuture<RPGRegionsAccount> future = new CompletableFuture<>();
