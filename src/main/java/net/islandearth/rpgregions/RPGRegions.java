@@ -6,7 +6,7 @@ import net.islandearth.languagy.language.LanguagyPluginHook;
 import net.islandearth.languagy.language.Translator;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.listener.ConnectionListener;
-import net.islandearth.rpgregions.listener.RegionListener;
+import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -97,7 +97,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	private void registerListeners() {
 		PluginManager pm = Bukkit.getPluginManager();
 		pm.registerEvents(new ConnectionListener(this), this);
-		pm.registerEvents(new RegionListener(), this);
+		pm.registerEvents(new MoveListener(), this);
 	}
 
 	public static RPGRegionsAPI getAPI() {
