@@ -39,7 +39,7 @@ dependencies {
     implementation 'mysql:mysql-connector-java:5.1.33'
     implementation 'org.apache.commons:commons-lang3:3.6'
     compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.2-SNAPSHOT'
-    compileOnly name: 'languagy-1.2.5'
+    compileOnly name: 'languagy-1.2.6'
 }
 
 shadowJar {

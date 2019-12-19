@@ -43,7 +43,7 @@ public class SqlStorage implements StorageManager {
 		if (cachedAccounts.containsKey(uuid)) {
 			future.complete(cachedAccounts.get(uuid));
 		} else {
-			DB.getResultsAsync("SELECT region FROM Discoveries WHERE uuid = ?", getDatabaseUuid(uuid)).whenComplete((results, error) -> {
+			DB.getResultsAsync("SELECT region FROM Discoveries WHERE uuid = ?", getDatabaseUuid(uuid).toString()).whenComplete((results, error) -> {
 				List<Discovery> regions = new ArrayList<>();
 				for (DbRow row : results) {
 					regions.add(new WorldDiscovery(Date.valueOf(row.getString("time")), row.getString("region")));
@@ -75,7 +75,7 @@ public class SqlStorage implements StorageManager {
 		for (Discovery region : account.getDiscoveredRegions()) {
 			if (!current.contains(region)) {
 				try {
-					DB.executeInsert("INSERT INTO Discoveries (uuid, region, time) VALUES (?, ?, ?)", uuid, region.getRegion(), region.getDate().toString());
+					DB.executeInsert("INSERT INTO Discoveries (uuid, region, time) VALUES (?, ?, ?)", getDatabaseUuid(uuid).toString(), region.getRegion(), region.getDate().toString());
 				} catch (SQLException e) {
 					e.printStackTrace();
 				}
