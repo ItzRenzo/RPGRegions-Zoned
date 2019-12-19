@@ -1,5 +1,7 @@
 package net.islandearth.rpgregions.managers.data.account;
 
+import net.islandearth.rpgregions.managers.data.region.Discovery;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -7,13 +9,13 @@ import java.util.UUID;
 public class RPGRegionsAccount {
 
 	private UUID uuid;
-	private List<String> discoveredRegions = new ArrayList<>();
+	private List<Discovery> discoveredRegions = new ArrayList<>();
 
-	public RPGRegionsAccount(UUID uuid, List<String> discoveredRegions) {
+	public RPGRegionsAccount(UUID uuid, List<Discovery> discoveredRegions) {
 		this.discoveredRegions = discoveredRegions;
 	}
 
-	public List<String> getDiscoveredRegions() {
+	public List<Discovery> getDiscoveredRegions() {
 		return discoveredRegions;
 	}
 }
