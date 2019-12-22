@@ -1,14 +1,29 @@
 package net.islandearth.rpgregions.translation;
 
+import net.islandearth.languagy.language.Language;
 import net.islandearth.rpgregions.RPGRegions;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 public enum Translations {
-	DISCOVERED;
+	DISCOVERED("Region discovered!");
 
+	private final String defaultValue;
+	
+	Translations(String defaultValue) {
+		this.defaultValue = defaultValue;
+	}
+	
+	public String getDefaultValue() {
+		return defaultValue;
+	}
+	
 	private String getPath() {
 		return this.toString().toLowerCase();
 	}
@@ -57,5 +72,33 @@ public enum Translations {
 	public List<String> getList(Player player) {
 		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
 		return plugin.getTranslator().getTranslationListFor(player, this.getPath());
+	}
+	
+	public static void generateLang(RPGRegions plugin) {
+		File lang = new File(plugin.getDataFolder() + "/lang/");
+		if (!lang.exists()) lang.mkdirs();
+		
+		for (Language language : Language.values()) {
+			File file = new File(plugin.getDataFolder() + "/lang/" + language.getCode() + ".yml");
+			if (!file.exists()) {
+				try {
+					file.createNewFile();
+				} catch (IOException e1) {
+					e1.printStackTrace();
+				}
+			}
+			
+			FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+			config.options().copyDefaults(true);
+			for (Translations key : values()) {
+				config.addDefault(key.toString().toLowerCase(), key.getDefaultValue());
+			}
+			
+			try {
+				config.save(file);
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
 	}
 }

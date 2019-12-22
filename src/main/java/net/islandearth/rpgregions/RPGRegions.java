@@ -8,6 +8,7 @@ import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
+import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -49,33 +50,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	}
 
 	private void generateLang() {
-		File lang = new File(this.getDataFolder() + "/lang/");
-		if (!lang.exists()) lang.mkdirs();
-
-		for (Language language : Language.values()) {
-			File file = new File(getDataFolder() + "/lang/" + language.getCode() + ".yml");
-			if (!file.exists()) {
-				try {
-					file.createNewFile();
-				} catch (IOException e1) {
-					e1.printStackTrace();
-				}
-			}
-
-			FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-			config.options().copyDefaults(true);
-			config.addDefault("toggled", "&aYour map has been toggled.");
-			config.addDefault("invalid_cursor", "&cInvalid cursor type.");
-			config.addDefault("location_saved", "&aMap location saved.");
-			config.addDefault("cursor_removed", "&aThe cursor has been removed.");
-			config.addDefault("location_not_saved", "&cYour current location is not saved as a cursor.");
-
-			try {
-				config.save(file);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
+		Translations.generateLang(this);
 	}
 
 	private void createConfig() {
