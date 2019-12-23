@@ -1,6 +1,6 @@
-package net.islandearth.rpgregions.managers.integrations;
+package net.islandearth.rpgregions.api.integrations;
 
-import net.islandearth.rpgregions.managers.integrations.worldguard.WorldGuardIntegration;
+import net.islandearth.rpgregions.api.integrations.worldguard.WorldGuardIntegration;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Optional;

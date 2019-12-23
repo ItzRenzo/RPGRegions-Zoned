@@ -1,23 +1,19 @@
 package net.islandearth.rpgregions;
 
-import net.islandearth.languagy.language.Language;
 import net.islandearth.languagy.language.LanguagyImplementation;
 import net.islandearth.languagy.language.LanguagyPluginHook;
 import net.islandearth.languagy.language.Translator;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
+import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import java.io.File;
-import java.io.IOException;
 
 public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, LanguagyPluginHook {
 
@@ -72,7 +68,8 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	private void registerListeners() {
 		PluginManager pm = Bukkit.getPluginManager();
 		pm.registerEvents(new ConnectionListener(this), this);
-		pm.registerEvents(new MoveListener(), this);
+		pm.registerEvents(new RegionListener(this), this);
+		pm.registerEvents(new MoveListener(this), this);
 	}
 
 	public static RPGRegionsAPI getAPI() {

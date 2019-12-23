@@ -18,4 +18,8 @@ public class RPGRegionsAccount {
 	public List<Discovery> getDiscoveredRegions() {
 		return discoveredRegions;
 	}
+
+	public void addDiscovery(Discovery discovery) {
+		discoveredRegions.add(discovery);
+	}
 }

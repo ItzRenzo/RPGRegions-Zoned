@@ -1,10 +1,10 @@
 package net.islandearth.rpgregions.managers;
 
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.integrations.IntegrationManager;
+import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.managers.data.StorageManager;
 import net.islandearth.rpgregions.managers.data.StorageType;
-import net.islandearth.rpgregions.managers.integrations.IntegrationManager;
-import net.islandearth.rpgregions.managers.integrations.IntegrationType;
 
 public class RPGRegionsManagers {
 
