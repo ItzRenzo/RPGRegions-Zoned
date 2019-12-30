@@ -1,5 +1,8 @@
 package net.islandearth.rpgregions;
 
+import co.aikar.idb.DB;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import net.islandearth.languagy.language.LanguagyImplementation;
 import net.islandearth.languagy.language.LanguagyPluginHook;
 import net.islandearth.languagy.language.Translator;
@@ -8,6 +11,7 @@ import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
+import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -16,8 +20,11 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, LanguagyPluginHook {
+import java.util.HashMap;
+import java.util.Map;
 
+public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, LanguagyPluginHook {
+	
 	private RPGRegionsManagers managers;
 	private static RPGRegions plugin;
 
@@ -38,7 +45,13 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	@Override
 	public void onDisable() {
-		// Plugin shutdown logic
+		// Save all player data (quit event not called for shutdown)
+		Bukkit.getOnlinePlayers().forEach(player -> {
+			this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+		});
+		
+		// Close database connection
+		DB.close();
 	}
 
 	@Override
@@ -85,5 +98,9 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	@Override
 	public void onLanguagyHook() {
 		translator.setDisplay(Material.MAP);
+	}
+	
+	public Gson getGson() {
+		return new GsonBuilder().setPrettyPrinting().serializeNulls().create();
 	}
 }

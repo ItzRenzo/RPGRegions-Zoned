@@ -24,7 +24,7 @@ public enum StorageType {
 		plugin.getLogger().info("Loading StorageManager implementation...");
 		StorageManager generatedClazz = null;
 		try {
-			generatedClazz = clazz.getConstructor().newInstance();
+			generatedClazz = clazz.getConstructor(RPGRegions.class).newInstance(JavaPlugin.getPlugin(RPGRegions.class));
 			plugin.getLogger().info("Loaded StorageManager implementation " + clazz.getName() + ".");
 		} catch (InstantiationException | InvocationTargetException | NoSuchMethodException | IllegalAccessException e) {
 			plugin.getLogger().severe("Unable to load StorageManager (" + clazz.getName() + ")! Plugin will disable.");
