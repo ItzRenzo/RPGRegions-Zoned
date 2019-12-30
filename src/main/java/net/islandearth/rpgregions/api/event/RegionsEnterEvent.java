@@ -19,10 +19,12 @@ public class RegionsEnterEvent extends Event {
 		this.regions = regions;
 	}
 
+	@NotNull
 	public Player getPlayer() {
 		return player;
 	}
 
+	@NotNull
 	public Set<ProtectedRegion> getRegions() {
 		return regions;
 	}

@@ -12,7 +12,7 @@ public class RPGRegionsManagers {
 	private IntegrationManager integrationManager;
 
 	public RPGRegionsManagers(RPGRegions plugin) {
-		StorageType.valueOf(plugin.getConfig().getString("storage").toUpperCase())
+		StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
 				.get()
 				.ifPresent(storageManager1 -> storageManager = storageManager1);
 		if (storageManager == null) throw new IllegalStateException("Could not find StorageManager!");

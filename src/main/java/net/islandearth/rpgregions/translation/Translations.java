@@ -12,7 +12,8 @@ import java.io.IOException;
 import java.util.List;
 
 public enum Translations {
-	DISCOVERED("Region discovered!");
+	DISCOVERED_TITLE("&d%0 discovered!"),
+	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!");
 
 	private final String defaultValue;
 	
@@ -67,6 +68,17 @@ public enum Translations {
 	public String get(Player player) {
 		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
 		return plugin.getTranslator().getTranslationFor(player, this.getPath());
+	}
+	
+	public String get(Player player, String... values) {
+		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
+		String message = plugin.getTranslator().getTranslationFor(player, this.getPath());
+		for (int i = 0; i < 10; i++) {
+			if (values.length > i) message = message.replaceAll("%" + i, values[i]);
+			else break;
+		}
+		
+		return message;
 	}
 
 	public List<String> getList(Player player) {

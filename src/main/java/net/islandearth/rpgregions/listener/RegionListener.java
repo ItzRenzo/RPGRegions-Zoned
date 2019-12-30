@@ -6,7 +6,9 @@ import net.islandearth.rpgregions.api.event.RegionDiscoverEvent;
 import net.islandearth.rpgregions.api.event.RegionsEnterEvent;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
+import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -41,7 +43,7 @@ public class RegionListener implements Listener {
 
 				if (!has) {
 					account.addDiscovery(new WorldDiscovery(Date.from(Instant.now()), region));
-					Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, ree.getRegions()));
+					Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region));
 				}
 			}
 		});
@@ -49,5 +51,21 @@ public class RegionListener implements Listener {
 
 	@EventHandler
 	public void onDiscover(RegionDiscoverEvent rde) {
+		Player player = rde.getPlayer();
+		String region = rde.getRegion();
+		player.sendTitle(
+				Translations.DISCOVERED_TITLE.get(player, region),
+				Translations.DISCOVERED_SUBTITLE.get(player, region),
+				plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein"),
+				plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay"),
+				plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout")
+		);
+		
+		player.playSound(
+				player.getLocation(),
+				Sound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")),
+				1,
+				plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
+		);
 	}
 }

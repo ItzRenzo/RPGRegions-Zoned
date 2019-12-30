@@ -12,19 +12,21 @@ public class RegionDiscoverEvent extends Event {
 
 	private static final HandlerList HANDLER_LIST = new HandlerList();
 	private final Player player;
-	private final Set<ProtectedRegion> regions;
+	private final String region;
 	
-	public RegionDiscoverEvent(Player player, Set<ProtectedRegion> regions) {
+	public RegionDiscoverEvent(Player player, String region) {
 		this.player = player;
-		this.regions = regions;
+		this.region = region;
 	}
 	
+	@NotNull
 	public Player getPlayer() {
 		return player;
 	}
 
-	public Set<ProtectedRegion> getRegion() {
-		return regions;
+	@NotNull
+	public String getRegion() {
+		return region;
 	}
 
 	@NotNull
