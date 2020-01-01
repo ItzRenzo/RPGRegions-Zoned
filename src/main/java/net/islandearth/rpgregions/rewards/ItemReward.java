@@ -7,15 +7,19 @@ public class ItemReward extends DiscoveryReward {
 	
 	private final ItemStack item;
 	
-	ItemReward(String region, ItemStack item) {
-		super(region);
+	public ItemReward(ItemStack item) {
 		this.item = item;
 	}
 	
 	@Override
-	void award(Player player) {
+	public void award(Player player) {
 		player.getInventory().addItem(item).forEach((pos, item) -> {
 			player.getLocation().getWorld().dropItemNaturally(player.getLocation(), item);
 		});
+	}
+
+	@Override
+	public String getName() {
+		return "Item";
 	}
 }

@@ -6,13 +6,17 @@ public class ExperienceReward extends DiscoveryReward {
 	
 	private final int xp;
 	
-	ExperienceReward(String region, int xp) {
-		super(region);
+	public ExperienceReward(int xp) {
 		this.xp = xp;
 	}
 	
 	@Override
-	void award(Player player) {
+	public void award(Player player) {
 		player.giveExp(xp);
+	}
+
+	@Override
+	public String getName() {
+		return "Experience";
 	}
 }

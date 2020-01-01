@@ -7,10 +7,14 @@ import net.islandearth.languagy.language.LanguagyImplementation;
 import net.islandearth.languagy.language.LanguagyPluginHook;
 import net.islandearth.languagy.language.Translator;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
+import net.islandearth.rpgregions.gson.InterfaceAdapter;
 import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
+import net.islandearth.rpgregions.rewards.DiscoveryReward;
+import net.islandearth.rpgregions.rewards.ExperienceReward;
+import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -122,6 +126,10 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	}
 
 	public Gson getGson() {
-		return new GsonBuilder().setPrettyPrinting().serializeNulls().create();
+		return new GsonBuilder()
+				.registerTypeAdapter(DiscoveryReward.class, new InterfaceAdapter<ItemReward>())
+				.registerTypeAdapter(DiscoveryReward.class, new InterfaceAdapter<ExperienceReward>())
+				.setPrettyPrinting()
+				.serializeNulls().create();
 	}
 }

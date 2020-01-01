@@ -4,15 +4,7 @@ import org.bukkit.entity.Player;
 
 public abstract class DiscoveryReward {
 	
-	private final String region;
-	
-	DiscoveryReward(String region) {
-		this.region = region;
-	}
-	
-	public String getRegion() {
-		return region;
-	}
-	
-	abstract void award(Player player);
+	public abstract void award(Player player);
+
+	public abstract String getName();
 }
