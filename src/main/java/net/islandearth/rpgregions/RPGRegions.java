@@ -11,7 +11,6 @@ import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
-import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -20,8 +19,9 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, LanguagyPluginHook {
 	
@@ -49,6 +49,20 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		Bukkit.getOnlinePlayers().forEach(player -> {
 			this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
 		});
+
+		// Save all region configs
+		managers.getRegionsCache().getConfiguredRegions().forEach((id, region) -> {
+			File file = new File(this.getDataFolder() + "/regions/" + id + ".json");
+			if (!file.exists()) {
+				try {
+					file.createNewFile();
+					Gson gson = this.getGson();
+					gson.toJson(region, new FileWriter(file));
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+			}
+		});
 		
 		// Close database connection
 		DB.close();
@@ -68,7 +82,14 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		String header;
 		String eol = System.getProperty("line.separator");
 		header = "This is the config for RPGRegions." + eol;
+		header += "------ Useful information ------" + eol;
+		header += "Documentation can be found at (TBA)" + eol;
+		header += "Sounds can be found at https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html" + eol;
+		header += "------ Support ------" + eol;
+		header += "Found a bug? Create an issue at https://gitlab.com/SamB440/rpgregions-2/issues" + eol;
+		header += "Need help? Join our discord at https://discord.gg/fh62mxU" + eol;
 		config.options().header(header);
+		config.addDefault("settings.integration.name", "WorldGuard");
 		config.addDefault("settings.storage.mode", "file");
 		config.addDefault("settings.sql.host", "localhost");
 		config.addDefault("settings.sql.port", 3306);
@@ -99,7 +120,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	public void onLanguagyHook() {
 		translator.setDisplay(Material.MAP);
 	}
-	
+
 	public Gson getGson() {
 		return new GsonBuilder().setPrettyPrinting().serializeNulls().create();
 	}

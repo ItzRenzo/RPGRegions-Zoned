@@ -2,7 +2,6 @@ name: RPGRegions
 version: @version@
 main: net.islandearth.rpgregions.RPGRegions
 api-version: 1.13
-load: STARTUP
 depend: [Languagy]
 softdepend: [WorldGuard, RedProtect]
 authors: [SamB440]

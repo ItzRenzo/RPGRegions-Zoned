@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.listener;
 
-import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.event.RegionDiscoverEvent;
 import net.islandearth.rpgregions.api.event.RegionsEnterEvent;
@@ -34,8 +33,8 @@ public class RegionListener implements Listener {
 			for (Discovery discovery : account.getDiscoveredRegions()) {
 				String region = discovery.getRegion();
 				boolean has = false;
-				for (ProtectedRegion protectedRegion : ree.getRegions()) {
-					if (protectedRegion.getId().equals(region)) {
+				for (String protectedRegion : ree.getRegions()) {
+					if (protectedRegion.equals(region)) {
 						has = true;
 						break;
 					}
@@ -67,5 +66,7 @@ public class RegionListener implements Listener {
 				1,
 				plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
 		);
+
+		//TODO give rewards
 	}
 }

@@ -7,8 +7,6 @@ import net.islandearth.rpgregions.managers.data.StorageManager;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.intellij.lang.annotations.Language;
 
 import java.sql.Date;
 import java.sql.SQLException;
@@ -27,11 +25,10 @@ public class SqlStorage implements StorageManager {
 
 	private ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
 
-	public SqlStorage() {
-		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
-		DatabaseOptions options = DatabaseOptions.builder().mysql(plugin.getConfig().getString("sql.user"),
-				plugin.getConfig().getString("sql.pass"),
-				plugin.getConfig().getString("sql.db"),
+	public SqlStorage(RPGRegions plugin) {
+		DatabaseOptions options = DatabaseOptions.builder().mysql(plugin.getConfig().getString("settings.sql.user"),
+				plugin.getConfig().getString("settings.sql.pass"),
+				plugin.getConfig().getString("settings.sql.db"),
 				plugin.getConfig().getString("sql.host") + ":" + plugin.getConfig().getString("sql.port")).build();
 		Database db = PooledDatabaseOptions.builder().options(options).createHikariDatabase();
 		DB.setGlobalDatabase(db);

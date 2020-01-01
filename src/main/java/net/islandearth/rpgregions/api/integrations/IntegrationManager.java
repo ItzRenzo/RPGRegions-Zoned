@@ -8,4 +8,5 @@ public interface IntegrationManager {
 	boolean isInRegion(Location location);
 
 	void handleMove(PlayerMoveEvent pme);
+
 }

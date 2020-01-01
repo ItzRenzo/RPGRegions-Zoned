@@ -28,6 +28,7 @@ public enum StorageType {
 			plugin.getLogger().info("Loaded StorageManager implementation " + clazz.getName() + ".");
 		} catch (InstantiationException | InvocationTargetException | NoSuchMethodException | IllegalAccessException e) {
 			plugin.getLogger().severe("Unable to load StorageManager (" + clazz.getName() + ")! Plugin will disable.");
+			e.printStackTrace();
 			Bukkit.getPluginManager().disablePlugin(plugin);
 		}
 
