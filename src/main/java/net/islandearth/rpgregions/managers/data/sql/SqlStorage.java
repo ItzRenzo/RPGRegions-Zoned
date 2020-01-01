@@ -29,7 +29,7 @@ public class SqlStorage implements StorageManager {
 		DatabaseOptions options = DatabaseOptions.builder().mysql(plugin.getConfig().getString("settings.sql.user"),
 				plugin.getConfig().getString("settings.sql.pass"),
 				plugin.getConfig().getString("settings.sql.db"),
-				plugin.getConfig().getString("sql.host") + ":" + plugin.getConfig().getString("sql.port")).build();
+				plugin.getConfig().getString("settings.sql.host") + ":" + plugin.getConfig().getString("settings.sql.port")).build();
 		Database db = PooledDatabaseOptions.builder().options(options).createHikariDatabase();
 		DB.setGlobalDatabase(db);
 		try {

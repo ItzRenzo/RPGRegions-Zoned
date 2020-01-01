@@ -47,7 +47,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	public void onDisable() {
 		// Save all player data (quit event not called for shutdown)
 		Bukkit.getOnlinePlayers().forEach(player -> {
-			this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+			if (plugin.getManagers().getStorageManager().getCachedAccounts().containsKey(player.getUniqueId())) this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
 		});
 
 		// Save all region configs

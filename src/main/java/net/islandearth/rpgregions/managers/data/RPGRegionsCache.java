@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.managers.data;
 
-import com.google.common.collect.ImmutableMap;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.jetbrains.annotations.Nullable;
@@ -31,6 +30,6 @@ public class RPGRegionsCache {
 	}
 
 	public Map<String, ConfiguredRegion> getConfiguredRegions() {
-		return ImmutableMap.copyOf(configuredRegions);
+		return configuredRegions;
 	}
 }
