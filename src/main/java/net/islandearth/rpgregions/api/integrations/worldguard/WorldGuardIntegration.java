@@ -39,12 +39,7 @@ public class WorldGuardIntegration implements IntegrationManager {
 		int x = pme.getTo().getBlockX();
 		int y = pme.getTo().getBlockY();
 		int z = pme.getTo().getBlockZ();
-		int oldX = pme.getFrom().getBlockX();
-		int oldY = pme.getFrom().getBlockY();
-		int oldZ = pme.getFrom().getBlockZ();
-		Set<ProtectedRegion> prevRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
 		Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
-		if (prevRegions.equals(regions)) return;
 
 		List<String> stringRegions = new ArrayList<>();
 		regions.forEach(region -> stringRegions.add(region.getId()));

@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.managers;
 
-import com.google.gson.Gson;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
@@ -13,8 +12,8 @@ import net.islandearth.rpgregions.rewards.ExperienceReward;
 
 import java.io.File;
 import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,23 +43,20 @@ public class RPGRegionsManagers {
 		rewards.add(new ExperienceReward(10));
 		ConfiguredRegion configuredRegion = new ConfiguredRegion("docks-1", rewards);
 		regionsCache.addConfiguredRegion(configuredRegion);
-		File file1 = new File(plugin.getDataFolder() + "/regions/" + "docks-1" + ".json");
-		if (!file1.exists()) {
-			try {
-				file1.createNewFile();
-				Gson gson = plugin.getGson();
-				gson.toJson(configuredRegion, new FileWriter(file1));
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
+		try {
+			configuredRegion.save(plugin);
+		} catch (IOException e) {
+			e.printStackTrace();
 		}
 
 		for (File file : folder.listFiles()) {
 			// Exclude non-json files
 			if (file.getName().endsWith(".json")) {
 				try {
-					ConfiguredRegion region = plugin.getGson().fromJson(new FileReader(file), ConfiguredRegion.class);
+					Reader reader = new FileReader(file);
+					ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
 					regionsCache.addConfiguredRegion(region);
+					reader.close();
 				} catch (Exception e) {
 					plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
 					e.printStackTrace();

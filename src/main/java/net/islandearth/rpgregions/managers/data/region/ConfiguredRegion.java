@@ -1,11 +1,13 @@
 package net.islandearth.rpgregions.managers.data.region;
 
+import com.google.gson.Gson;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Writer;
 import java.util.List;
 
 public class ConfiguredRegion {
@@ -35,7 +37,11 @@ public class ConfiguredRegion {
 	}
 
 	public void save(RPGRegions plugin) throws IOException {
-		File file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".yml");
-		plugin.getGson().toJson(this, new FileWriter(file));
+		File file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
+		Writer writer = new FileWriter(file);
+		Gson gson = plugin.getGson();
+		gson.toJson(this, writer);
+		writer.flush();
+		writer.close();
 	}
 }

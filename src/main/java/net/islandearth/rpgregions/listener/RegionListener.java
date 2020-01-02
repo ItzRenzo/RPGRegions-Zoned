@@ -30,11 +30,10 @@ public class RegionListener implements Listener {
 	public void onEnter(RegionsEnterEvent ree) {
 		Player player = ree.getPlayer();
 		plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
-			for (Discovery discovery : account.getDiscoveredRegions()) {
-				String region = discovery.getRegion();
+			for (String region : ree.getRegions()) {
 				boolean has = false;
-				for (String protectedRegion : ree.getRegions()) {
-					if (protectedRegion.equals(region)) {
+				for (Discovery discoveredRegion : account.getDiscoveredRegions()) {
+					if (discoveredRegion.getRegion().equals(region)) {
 						has = true;
 						break;
 					}
