@@ -3,6 +3,7 @@ package net.islandearth.rpgregions.listener;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.event.RegionDiscoverEvent;
 import net.islandearth.rpgregions.api.event.RegionsEnterEvent;
+import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 import net.islandearth.rpgregions.translation.Translations;
@@ -51,21 +52,24 @@ public class RegionListener implements Listener {
 	public void onDiscover(RegionDiscoverEvent rde) {
 		Player player = rde.getPlayer();
 		String region = rde.getRegion();
-		player.sendTitle(
-				Translations.DISCOVERED_TITLE.get(player, region),
-				Translations.DISCOVERED_SUBTITLE.get(player, region),
-				plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein"),
-				plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay"),
-				plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout")
-		);
-		
-		player.playSound(
-				player.getLocation(),
-				Sound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")),
-				1,
-				plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
-		);
+		if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
+			player.sendTitle(
+					Translations.DISCOVERED_TITLE.get(player, region),
+					Translations.DISCOVERED_SUBTITLE.get(player, region),
+					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein"),
+					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay"),
+					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout")
+			);
 
-		//TODO give rewards
+			player.playSound(
+					player.getLocation(),
+					Sound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")),
+					1,
+					plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
+			);
+
+			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
+			configuredRegion.getRewards().forEach(reward -> reward.award(player));
+		}
 	}
 }
