@@ -26,11 +26,7 @@ public class YamlStorage implements StorageManager {
 
 	public YamlStorage(RPGRegions plugin) {
 		File dataFile = new File(plugin.getDataFolder() + "/accounts/");
-		if (!dataFile.exists()) {
-			if (!dataFile.mkdirs()) {
-				plugin.getLogger().warning("Could not create " + plugin.getDataFolder() + "/accounts/ folder!");
-			}
-		}
+		dataFile.mkdirs();
 	}
 
 	@Override

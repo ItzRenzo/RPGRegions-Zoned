@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions;
 
+import co.aikar.commands.PaperCommandManager;
 import co.aikar.idb.DB;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -7,6 +8,7 @@ import net.islandearth.languagy.language.LanguagyImplementation;
 import net.islandearth.languagy.language.LanguagyPluginHook;
 import net.islandearth.languagy.language.Translator;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
+import net.islandearth.rpgregions.commands.RPGRegionsCommand;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
@@ -42,6 +44,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		this.generateLang();
 		this.managers = new RPGRegionsManagers(this);
 		this.registerListeners();
+		this.registerCommands();
 	}
 
 	@Override
@@ -106,6 +109,11 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		pm.registerEvents(new ConnectionListener(this), this);
 		pm.registerEvents(new RegionListener(this), this);
 		pm.registerEvents(new MoveListener(this), this);
+	}
+
+	private void registerCommands() {
+		PaperCommandManager manager = new PaperCommandManager(this);
+		manager.registerCommand(new RPGRegionsCommand(this));
 	}
 
 	public static RPGRegionsAPI getAPI() {

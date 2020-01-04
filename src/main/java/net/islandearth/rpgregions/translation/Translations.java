@@ -88,18 +88,16 @@ public enum Translations {
 	
 	public static void generateLang(RPGRegions plugin) {
 		File lang = new File(plugin.getDataFolder() + "/lang/");
-		if (!lang.exists()) lang.mkdirs();
+		lang.mkdirs();
 		
 		for (Language language : Language.values()) {
 			File file = new File(plugin.getDataFolder() + "/lang/" + language.getCode() + ".yml");
-			if (!file.exists()) {
-				try {
-					file.createNewFile();
-				} catch (IOException e1) {
-					e1.printStackTrace();
-				}
+			try {
+				file.createNewFile();
+			} catch (IOException e) {
+				e.printStackTrace();
 			}
-			
+
 			FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 			config.options().copyDefaults(true);
 			for (Translations key : values()) {

@@ -42,4 +42,18 @@ public class RPGRegionsCommand extends BaseCommand {
 				break;
 		}
 	}
+
+	@Subcommand("edit")
+	public void onEdit(Player player, String[] args) {
+		switch (args.length) {
+			case 1: {
+				//TODO gui
+				break;
+			}
+
+			default:
+				player.sendMessage(ChatColor.RED + "Usage: /rpgregions edit <region>");
+				break;
+		}
+	}
 }

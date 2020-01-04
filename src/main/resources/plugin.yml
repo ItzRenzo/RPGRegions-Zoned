@@ -1,9 +1,13 @@
 name: RPGRegions
 version: @version@
 main: net.islandearth.rpgregions.RPGRegions
-api-version: 1.13
+api-version: '1.13'
 depend: [Languagy]
-softdepend: [WorldGuard, RedProtect]
+softdepend: [WorldGuard]
 authors: [SamB440]
 description: Discoverable regions
 website: https://www.islandearth.net
+commands:
+  rpgregions:
+    usage: /rpgregions
+    description: Base RPGRegions command

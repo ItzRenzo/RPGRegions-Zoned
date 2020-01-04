@@ -5,8 +5,17 @@ import org.bukkit.event.player.PlayerMoveEvent;
 
 public interface IntegrationManager {
 
+	/**
+	 * Checks if the specified location is within a region.
+	 * @param location location to check
+	 * @return true if location is within a region, false otherwise
+	 */
 	boolean isInRegion(Location location);
 
+	/**
+	 * Handles a move event to perform related region checks.
+	 * @param pme PlayerMoveEvent
+	 */
 	void handleMove(PlayerMoveEvent pme);
 
 }
