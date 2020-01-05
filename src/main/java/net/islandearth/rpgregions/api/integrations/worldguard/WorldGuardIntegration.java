@@ -9,7 +9,6 @@ import net.islandearth.rpgregions.api.event.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 
@@ -47,11 +46,11 @@ public class WorldGuardIntegration implements IntegrationManager {
 	}
 
 	private Set<ProtectedRegion> getProtectedRegions(Location location) {
-		Set<ProtectedRegion> regions = WorldGuard.getInstance().getPlatform().getRegionContainer().get(BukkitAdapter.adapt(location.getWorld())).getApplicableRegions(BlockVector3.at(location.getX(), location.getY(), location.getZ())).getRegions();
-		return regions;
-	}
-
-	private Set<ProtectedRegion> getProtectedRegions(World world) {
-		return getProtectedRegions(world.getSpawnLocation());
+		return WorldGuard.getInstance()
+				.getPlatform()
+				.getRegionContainer()
+				.get(BukkitAdapter.adapt(location.getWorld()))
+				.getApplicableRegions(BlockVector3.at(location.getX(), location.getY(), location.getZ()))
+				.getRegions();
 	}
 }

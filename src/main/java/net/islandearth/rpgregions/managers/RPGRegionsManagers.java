@@ -41,7 +41,7 @@ public class RPGRegionsManagers {
 
 		List<DiscoveryReward> rewards = new ArrayList<>();
 		rewards.add(new ExperienceReward(10));
-		ConfiguredRegion configuredRegion = new ConfiguredRegion("docks-1", rewards);
+		ConfiguredRegion configuredRegion = new ConfiguredRegion("docks-1", "Docks", rewards);
 		regionsCache.addConfiguredRegion(configuredRegion);
 		try {
 			configuredRegion.save(plugin);

@@ -45,6 +45,7 @@ dependencies {
 shadowJar {
     relocate 'co.aikar.commands', 'net.islandearth.rpgmap.libs.acf'
     relocate 'co.aikar.idb', 'net.islandearth.rpgmap.libs.idb'
+    relocate 'com.github.stefvanschie.inventoryframework', 'net.islandearth.inventoryframework'
 }
 
 javadoc {
