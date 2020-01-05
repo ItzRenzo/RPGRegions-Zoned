@@ -53,6 +53,7 @@ javadoc {
     exclude 'net/islandearth/rpgregions/listener/**'
     exclude 'net/islandearth/rpgregions/gson/**'
     exclude 'net/islandearth/rpgregions/commands/**'
+    exclude 'net/islandearth/rpgregions/utils/**'
 }
 
 import org.apache.tools.ant.filters.ReplaceTokens

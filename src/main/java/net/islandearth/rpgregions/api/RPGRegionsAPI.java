@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.api;
 
+import net.islandearth.languagy.language.Translator;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 
 public interface RPGRegionsAPI {
@@ -9,4 +10,10 @@ public interface RPGRegionsAPI {
 	 * @return class handling managers
 	 */
 	RPGRegionsManagers getManagers();
+
+	/**
+	 * Gets the translator provided by Languagy
+	 * @return Translator
+	 */
+	Translator getTranslator();
 }

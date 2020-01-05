@@ -5,7 +5,6 @@ import net.islandearth.rpgregions.RPGRegions;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
@@ -30,14 +29,12 @@ public enum Translations {
 	}
 
 	public void send(Player player) {
-		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
-		String message = plugin.getTranslator().getTranslationFor(player, this.getPath());
+		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
 		player.sendMessage(message);
 	}
 
 	public void send(Player player, String... values) {
-		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
-		String message = plugin.getTranslator().getTranslationFor(player, this.getPath());
+		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
 		for (int i = 0; i < 10; i++) {
 			if (values.length > i) message = message.replaceAll("%" + i, values[i]);
 			else break;
@@ -47,14 +44,12 @@ public enum Translations {
 	}
 
 	public void sendList(Player player) {
-		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
-		List<String> message = plugin.getTranslator().getTranslationListFor(player, this.getPath());
+		List<String> message = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
 		message.forEach(player::sendMessage);
 	}
 
 	public void sendList(Player player, String... values) {
-		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
-		List<String> messages = plugin.getTranslator().getTranslationListFor(player, this.getPath());
+		List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
 		messages.forEach(message -> {
 			for (int i = 0; i < 10; i++) {
 				if (values.length > i) message = message.replaceAll("%" + i, values[i]);
@@ -66,13 +61,11 @@ public enum Translations {
 	}
 
 	public String get(Player player) {
-		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
-		return plugin.getTranslator().getTranslationFor(player, this.getPath());
+		return RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
 	}
 	
 	public String get(Player player, String... values) {
-		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
-		String message = plugin.getTranslator().getTranslationFor(player, this.getPath());
+		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
 		for (int i = 0; i < 10; i++) {
 			if (values.length > i) message = message.replaceAll("%" + i, values[i]);
 			else break;
@@ -82,8 +75,7 @@ public enum Translations {
 	}
 
 	public List<String> getList(Player player) {
-		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
-		return plugin.getTranslator().getTranslationListFor(player, this.getPath());
+		return RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
 	}
 	
 	public static void generateLang(RPGRegions plugin) {
