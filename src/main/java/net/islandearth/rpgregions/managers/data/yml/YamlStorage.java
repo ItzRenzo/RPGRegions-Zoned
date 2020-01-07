@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.managers.data.yml;
 
-import com.google.common.collect.ImmutableMap;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.StorageManager;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
@@ -8,14 +7,10 @@ import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
-import java.sql.Date;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -24,7 +19,10 @@ public class YamlStorage implements StorageManager {
 
 	private ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
 
+	private final RPGRegions plugin;
+
 	public YamlStorage(RPGRegions plugin) {
+		this.plugin = plugin;
 		File dataFile = new File(plugin.getDataFolder() + "/accounts/");
 		dataFile.mkdirs();
 	}
@@ -35,14 +33,14 @@ public class YamlStorage implements StorageManager {
 		if (cachedAccounts.containsKey(uuid)) {
 			future.complete(cachedAccounts.get(uuid));
 		} else {
-			File file = new File(JavaPlugin.getPlugin(RPGRegions.class).getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
+			File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
 			FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-			List<Discovery> regions = new ArrayList<>();
+			Map<String, Discovery> regions = new HashMap<>();
 			for (String results : config.getStringList("Discoveries")) {
 				String[] data = results.split(";");
-				Date time = Date.valueOf(data[0]);
+				String time = data[0];
 				String region = data[1];
-				regions.add(new WorldDiscovery(time, region));
+				regions.put(region, new WorldDiscovery(time, region));
 			}
 
 			RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
@@ -54,26 +52,26 @@ public class YamlStorage implements StorageManager {
 
 	@Override
 	public ConcurrentMap<UUID, RPGRegionsAccount> getCachedAccounts() {
-		return (ConcurrentMap<UUID, RPGRegionsAccount>) ImmutableMap.copyOf(cachedAccounts);
+		return cachedAccounts;
 	}
 
 	@Override
 	public void removeCachedAccount(UUID uuid) {
 		RPGRegionsAccount account = cachedAccounts.get(uuid);
-		File file = new File(JavaPlugin.getPlugin(RPGRegions.class).getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
+		File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
 		FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 		List<Discovery> current = new ArrayList<>();
 		for (String results : config.getStringList("Discoveries")) {
 			String[] data = results.split(";");
-			Date time = Date.valueOf(data[0]);
+			String time = data[0];
 			String region = data[1];
 			current.add(new WorldDiscovery(time, region));
 		}
 
 		List<String> newData = config.getStringList("Discoveries");
-		for (Discovery region : account.getDiscoveredRegions()) {
+		for (Discovery region : account.getDiscoveredRegions().values()) {
 			if (!current.contains(region)) {
-				newData.add(region.getDate().toString() + ";" + region.getRegion());
+				newData.add(region.getDate() + ";" + region.getRegion());
 			}
 		}
 

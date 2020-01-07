@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.commands;
 
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.CommandAlias;
+import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Subcommand;
 import com.github.stefvanschie.inventoryframework.Gui;
@@ -16,6 +17,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +43,7 @@ public class RPGRegionsCommand extends BaseCommand {
 	}
 
 	@Subcommand("add")
+	@CommandPermission("rpgregions.add")
 	public void onAdd(CommandSender sender, String[] args) {
 		if (args.length == 1) {
 			String region = args[0];
@@ -56,6 +59,7 @@ public class RPGRegionsCommand extends BaseCommand {
 	}
 
 	@Subcommand("remove")
+	@CommandPermission("rpgregions.remove")
 	public void onRemove(CommandSender sender, String[] args) {
 		if (args.length == 1) {
 			String region = args[0];
@@ -73,6 +77,7 @@ public class RPGRegionsCommand extends BaseCommand {
 	}
 
 	@Subcommand("edit")
+	@CommandPermission("rpgregions.edit")
 	public void onEdit(Player player, String[] args) {
 		if (args.length == 1) {//TODO gui
 			String region = args[0];
@@ -92,7 +97,8 @@ public class RPGRegionsCommand extends BaseCommand {
 		}
 	}
 
-	@Subcommand("list")
+	@Subcommand("list|discoveries")
+	@CommandPermission("rpgregions.list")
 	public void onList(Player player) {
 		Gui gui = new Gui(plugin, 6, "Regions");
 		PaginatedPane pane = new PaginatedPane(0, 0, 9, 5);
@@ -136,16 +142,27 @@ public class RPGRegionsCommand extends BaseCommand {
 		gui.addPane(back);
 		gui.addPane(forward);
 
-		List<GuiItem> items = new ArrayList<>();
-		for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
-			items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
-					.withName(ChatColor.WHITE + configuredRegion.getCustomName())
-					.build(),
-					event -> event.setCancelled(true)));
-		}
+		plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
+			List<GuiItem> items = new ArrayList<>();
+			for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
+				ChatColor colour = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
+						? ChatColor.GREEN
+						: ChatColor.RED;
+				String lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
+						? ChatColor.GRAY + "Discovered on: "
+							+ account.getDiscoveredRegions().get(configuredRegion.getId()).getDate()
+						: "";
+				items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
+						.withName(colour + configuredRegion.getCustomName())
+						.withLore(lore)
+						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
+						.build(),
+						event -> event.setCancelled(true)));
+			}
 
-		pane.populateWithGuiItems(items);
-		gui.addPane(pane);
-		gui.show(player);
+			pane.populateWithGuiItems(items);
+			gui.addPane(pane);
+			gui.show(player);
+		});
 	}
 }

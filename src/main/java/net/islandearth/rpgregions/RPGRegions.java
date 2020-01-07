@@ -16,6 +16,7 @@ import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.translation.Translations;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -39,6 +40,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	@Override
 	public void onEnable() {
+		new Metrics(this);
 		plugin = this;
 		this.createConfig();
 		this.generateLang();

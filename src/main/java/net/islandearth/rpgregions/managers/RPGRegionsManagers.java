@@ -9,6 +9,10 @@ import net.islandearth.rpgregions.managers.data.StorageType;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.rewards.ExperienceReward;
+import net.islandearth.rpgregions.rewards.ItemReward;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.inventory.ItemStack;
 
 import java.io.File;
 import java.io.FileReader;
@@ -41,7 +45,10 @@ public class RPGRegionsManagers {
 
 		List<DiscoveryReward> rewards = new ArrayList<>();
 		rewards.add(new ExperienceReward(10));
-		ConfiguredRegion configuredRegion = new ConfiguredRegion("docks-1", "Docks", rewards);
+		rewards.add(new ItemReward(new ItemStack(Material.IRON_BARS)));
+		ConfiguredRegion configuredRegion = new ConfiguredRegion("docks-1", "Docks", rewards,
+				Sound.AMBIENT_UNDERWATER_EXIT,
+				Material.WOODEN_AXE);
 		regionsCache.addConfiguredRegion(configuredRegion);
 		try {
 			configuredRegion.save(plugin);

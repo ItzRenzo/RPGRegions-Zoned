@@ -33,7 +33,7 @@ public class RegionListener implements Listener {
 		plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
 			for (String region : ree.getRegions()) {
 				boolean has = false;
-				for (Discovery discoveredRegion : account.getDiscoveredRegions()) {
+				for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
 					if (discoveredRegion.getRegion().equals(region)) {
 						has = true;
 						break;
@@ -41,7 +41,7 @@ public class RegionListener implements Listener {
 				}
 
 				if (!has) {
-					account.addDiscovery(new WorldDiscovery(Date.from(Instant.now()), region));
+					account.addDiscovery(new WorldDiscovery(Date.from(Instant.now()).toString(), region));
 					Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region));
 				}
 			}
@@ -53,6 +53,7 @@ public class RegionListener implements Listener {
 		Player player = rde.getPlayer();
 		String region = rde.getRegion();
 		if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
+			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
 			player.sendTitle(
 					Translations.DISCOVERED_TITLE.get(player, region),
 					Translations.DISCOVERED_SUBTITLE.get(player, region),
@@ -61,14 +62,22 @@ public class RegionListener implements Listener {
 					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout")
 			);
 
-			player.playSound(
-					player.getLocation(),
-					Sound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")),
-					1,
-					plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
-			);
+			if (configuredRegion.getSound() == null) {
+				player.playSound(
+						player.getLocation(),
+						Sound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")),
+						1,
+						plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
+				);
+			} else {
+				player.playSound(
+						player.getLocation(),
+						configuredRegion.getSound(),
+						1,
+						plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
+				);
+			}
 
-			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
 			configuredRegion.getRewards().forEach(reward -> reward.award(player));
 		}
 	}

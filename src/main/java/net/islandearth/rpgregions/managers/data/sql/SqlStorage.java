@@ -1,26 +1,22 @@
 package net.islandearth.rpgregions.managers.data.sql;
 
 import co.aikar.idb.*;
-import com.google.common.collect.ImmutableMap;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.StorageManager;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 
-import java.sql.Date;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 public class SqlStorage implements StorageManager {
 	
-	private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS Discoveries (uuid varchar(32) NOT NULL, region varchar(32) NOT NULL, time datetime NOT NULL, PRIMARY KEY(uuid))";
-	private static final String SELECT_REGION = "SELECT region FROM Discoveries WHERE uuid = ?";
+	private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS Discoveries (uuid varchar(32) NOT NULL, region varchar(32) NOT NULL, time varchar(64) NOT NULL, PRIMARY KEY(uuid))";
+	private static final String SELECT_REGION = "SELECT * FROM Discoveries WHERE uuid = ?";
 	private static final String INSERT_DISCOVERY = "INSERT INTO Discoveries (uuid, region, time) VALUES (?, ?, ?)";
 
 	private ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
@@ -46,9 +42,10 @@ public class SqlStorage implements StorageManager {
 			future.complete(cachedAccounts.get(uuid));
 		} else {
 			DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).thenAccept(results -> {
-				List<Discovery> regions = new ArrayList<>();
+				Map<String, Discovery> regions = new HashMap<>();
 				for (DbRow row : results) {
-					regions.add(new WorldDiscovery(Date.valueOf(row.getString("time")), row.getString("region")));
+					String region = row.getString("region");
+					regions.put(region, new WorldDiscovery(row.getString("time"), region));
 				}
 
 				RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
@@ -61,28 +58,28 @@ public class SqlStorage implements StorageManager {
 
 	@Override
 	public ConcurrentMap<UUID, RPGRegionsAccount> getCachedAccounts() {
-		return (ConcurrentMap<UUID, RPGRegionsAccount>) ImmutableMap.copyOf(cachedAccounts);
+		return cachedAccounts;
 	}
 
 	@Override
 	public void removeCachedAccount(UUID uuid) {
 		RPGRegionsAccount account = cachedAccounts.get(uuid);
-		List<Discovery> current = new ArrayList<>();
 		DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).thenAccept(results -> {
+			List<String> current = new ArrayList<>();
 			for (DbRow row : results) {
-				current.add(new WorldDiscovery(Date.valueOf(row.getString("time")), row.getString("region")));
+				current.add(row.getString("region"));
 			}
-		});
 
-		for (Discovery region : account.getDiscoveredRegions()) {
-			if (!current.contains(region)) {
-				try {
-					DB.executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), region.getRegion(), region.getDate().toString());
-				} catch (SQLException e) {
-					e.printStackTrace();
+			for (Discovery region : account.getDiscoveredRegions().values()) {
+				if (!current.contains(region.getRegion())) {
+					try {
+						DB.executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), region.getRegion(), region.getDate());
+					} catch (SQLException e) {
+						e.printStackTrace();
+					}
 				}
 			}
-		}
-		cachedAccounts.remove(uuid);
+			cachedAccounts.remove(uuid);
+		});
 	}
 }
