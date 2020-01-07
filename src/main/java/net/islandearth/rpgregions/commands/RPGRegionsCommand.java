@@ -6,7 +6,6 @@ import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Subcommand;
 import com.github.stefvanschie.inventoryframework.Gui;
 import com.github.stefvanschie.inventoryframework.GuiItem;
-import com.github.stefvanschie.inventoryframework.pane.OutlinePane;
 import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import net.islandearth.rpgregions.RPGRegions;
@@ -17,9 +16,9 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @CommandAlias("rpgregions")
 public class RPGRegionsCommand extends BaseCommand {
@@ -77,7 +76,7 @@ public class RPGRegionsCommand extends BaseCommand {
 	public void onEdit(Player player, String[] args) {
 		if (args.length == 1) {//TODO gui
 			String region = args[0];
-			Gui gui = new Gui(plugin, 1, "Editing: " + region);
+			/*Gui gui = new Gui(plugin, 1, "Editing: " + region);
 			OutlinePane pane = new OutlinePane(0, 0, 9, 1);
 			GuiItem item = new GuiItem(new ItemStackBuilder(Material.BARRIER)
 					.withName(ChatColor.RED + "Close")
@@ -86,7 +85,8 @@ public class RPGRegionsCommand extends BaseCommand {
 					e -> player.closeInventory());
 			pane.insertItem(item, 8);
 			gui.addPane(pane);
-			player.openInventory(gui.getInventory());
+			player.openInventory(gui.getInventory());*/
+			player.sendMessage(ChatColor.RED + "Not ready yet! Coming in a future update.");
 		} else {
 			player.sendMessage(ChatColor.RED + "Usage: /rpgregions edit <region>");
 		}
@@ -94,12 +94,17 @@ public class RPGRegionsCommand extends BaseCommand {
 
 	@Subcommand("list")
 	public void onList(Player player) {
-		Gui gui = new Gui(plugin, 5, "Regions");
+		Gui gui = new Gui(plugin, 6, "Regions");
 		PaginatedPane pane = new PaginatedPane(0, 0, 9, 5);
-		StaticPane back = new StaticPane(2, 5, 1, 1);
-		StaticPane forward = new StaticPane(6, 5, 1, 1);
+		StaticPane back = new StaticPane(0, 5, 1, 1);
+		StaticPane forward = new StaticPane(8, 5, 1, 1);
 
-		back.addItem(new GuiItem(new ItemStack(Material.ARROW), event -> {
+		back.addItem(new GuiItem(new ItemStackBuilder(Material.ARROW)
+				.withName(ChatColor.RED + "Previous Page")
+				.build(), event -> {
+			event.setCancelled(true);
+			if (pane.getPages() == 1) return;
+
 			pane.setPage(pane.getPage() - 1);
 
 			if (pane.getPage() == 0) {
@@ -112,7 +117,12 @@ public class RPGRegionsCommand extends BaseCommand {
 
 		back.setVisible(false);
 
-		forward.addItem(new GuiItem(new ItemStack(Material.ARROW), event -> {
+		forward.addItem(new GuiItem(new ItemStackBuilder(Material.ARROW)
+				.withName(ChatColor.GREEN + "Next Page")
+				.build(), event -> {
+			event.setCancelled(true);
+			if (pane.getPages() == 1) return;
+
 			pane.setPage(pane.getPage() + 1);
 
 			if (pane.getPage() == pane.getPages() - 1) {
@@ -126,10 +136,16 @@ public class RPGRegionsCommand extends BaseCommand {
 		gui.addPane(back);
 		gui.addPane(forward);
 
+		List<GuiItem> items = new ArrayList<>();
 		for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
-
+			items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
+					.withName(ChatColor.WHITE + configuredRegion.getCustomName())
+					.build(),
+					event -> event.setCancelled(true)));
 		}
 
-		player.openInventory(gui.getInventory());
+		pane.populateWithGuiItems(items);
+		gui.addPane(pane);
+		gui.show(player);
 	}
 }
