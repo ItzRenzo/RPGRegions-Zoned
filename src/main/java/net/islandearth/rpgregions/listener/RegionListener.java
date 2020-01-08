@@ -43,7 +43,7 @@ public class RegionListener implements Listener {
 
 					if (!has) {
 						LocalDateTime date = LocalDateTime.now();
-						DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+						DateTimeFormatter format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
 
 						String formattedDate = date.format(format);
 						account.addDiscovery(new WorldDiscovery(formattedDate, region));

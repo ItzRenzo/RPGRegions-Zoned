@@ -11,6 +11,7 @@ import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
@@ -165,5 +166,19 @@ public class RPGRegionsCommand extends BaseCommand {
 			gui.addPane(pane);
 			gui.show(player);
 		});
+	}
+
+	@Subcommand("additem")
+	public void onAddItem(Player player, String[] args) {
+		if (args.length > 0) {
+			String region = args[0];
+			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
+			if (configuredRegion != null) {
+				configuredRegion.getRewards().add(new ItemReward(player.getInventory().getItemInMainHand()));
+				player.sendMessage(ChatColor.GREEN + "Item added to configuration!");
+			} else {
+				player.sendMessage(ChatColor.RED + "No region exists by that name.");
+			}
+		}
 	}
 }
