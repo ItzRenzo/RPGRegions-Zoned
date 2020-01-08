@@ -42,21 +42,19 @@ public class RPGRegionsManagers {
 		if (!folder.exists()) folder.mkdirs();
 
 		// Generate an example config
-		if (!new File(folder + "docks-1.json").exists()) {
-			List<DiscoveryReward> rewards = new ArrayList<>();
-			rewards.add(new ExperienceReward(10));
-			rewards.add(new ItemReward(new ItemStack(Material.IRON_BARS)));
-			rewards.add(new PlayerCommandReward("say I discovered a region!"));
-			rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
-			ConfiguredRegion configuredRegion = new ConfiguredRegion("docks-1", "Docks", rewards,
-					Sound.AMBIENT_UNDERWATER_EXIT,
-					Material.WOODEN_AXE);
-			regionsCache.addConfiguredRegion(configuredRegion);
-			try {
-				configuredRegion.save(plugin);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
+		List<DiscoveryReward> rewards = new ArrayList<>();
+		rewards.add(new ExperienceReward(10));
+		rewards.add(new ItemReward(new ItemStack(Material.IRON_BARS)));
+		rewards.add(new PlayerCommandReward("say I discovered a region!"));
+		rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
+		ConfiguredRegion configuredRegion = new ConfiguredRegion("exampleconfig", "ExampleConfig", rewards,
+				Sound.AMBIENT_UNDERWATER_EXIT,
+				Material.WOODEN_AXE);
+		regionsCache.addConfiguredRegion(configuredRegion);
+		try {
+			configuredRegion.save(plugin);
+		} catch (IOException e) {
+			e.printStackTrace();
 		}
 
 		for (File file : folder.listFiles()) {
