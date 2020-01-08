@@ -55,8 +55,8 @@ public class RegionListener implements Listener {
 		if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
 			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
 			player.sendTitle(
-					Translations.DISCOVERED_TITLE.get(player, region),
-					Translations.DISCOVERED_SUBTITLE.get(player, region),
+					Translations.DISCOVERED_TITLE.get(player, configuredRegion.getCustomName()),
+					Translations.DISCOVERED_SUBTITLE.get(player, configuredRegion.getCustomName()),
 					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein"),
 					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay"),
 					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout")

@@ -7,9 +7,7 @@ import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.StorageManager;
 import net.islandearth.rpgregions.managers.data.StorageType;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
-import net.islandearth.rpgregions.rewards.DiscoveryReward;
-import net.islandearth.rpgregions.rewards.ExperienceReward;
-import net.islandearth.rpgregions.rewards.ItemReward;
+import net.islandearth.rpgregions.rewards.*;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.inventory.ItemStack;
@@ -43,17 +41,22 @@ public class RPGRegionsManagers {
 		File folder = new File(plugin.getDataFolder() + "/regions/");
 		if (!folder.exists()) folder.mkdirs();
 
-		List<DiscoveryReward> rewards = new ArrayList<>();
-		rewards.add(new ExperienceReward(10));
-		rewards.add(new ItemReward(new ItemStack(Material.IRON_BARS)));
-		ConfiguredRegion configuredRegion = new ConfiguredRegion("docks-1", "Docks", rewards,
-				Sound.AMBIENT_UNDERWATER_EXIT,
-				Material.WOODEN_AXE);
-		regionsCache.addConfiguredRegion(configuredRegion);
-		try {
-			configuredRegion.save(plugin);
-		} catch (IOException e) {
-			e.printStackTrace();
+		// Generate an example config
+		if (!new File(folder + "docks-1.json").exists()) {
+			List<DiscoveryReward> rewards = new ArrayList<>();
+			rewards.add(new ExperienceReward(10));
+			rewards.add(new ItemReward(new ItemStack(Material.IRON_BARS)));
+			rewards.add(new PlayerCommandReward("say I discovered a region!"));
+			rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
+			ConfiguredRegion configuredRegion = new ConfiguredRegion("docks-1", "Docks", rewards,
+					Sound.AMBIENT_UNDERWATER_EXIT,
+					Material.WOODEN_AXE);
+			regionsCache.addConfiguredRegion(configuredRegion);
+			try {
+				configuredRegion.save(plugin);
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
 		}
 
 		for (File file : folder.listFiles()) {
