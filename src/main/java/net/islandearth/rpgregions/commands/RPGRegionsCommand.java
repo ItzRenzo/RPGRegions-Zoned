@@ -11,6 +11,7 @@ import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
 import org.bukkit.ChatColor;
@@ -149,8 +150,8 @@ public class RPGRegionsCommand extends BaseCommand {
 						? ChatColor.GREEN
 						: ChatColor.RED;
 				String lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
-						? ChatColor.GRAY + "Discovered on: "
-							+ account.getDiscoveredRegions().get(configuredRegion.getId()).getDate()
+						? Translations.DISCOVERED_ON.get(player,
+							account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
 						: "";
 				items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
 						.withName(colour + configuredRegion.getCustomName())

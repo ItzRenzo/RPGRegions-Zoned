@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentMap;
 
 public class SqlStorage implements StorageManager {
 	
-	private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS Discoveries (uuid varchar(32) NOT NULL, region varchar(32) NOT NULL, time varchar(64) NOT NULL, PRIMARY KEY(uuid))";
+	private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS Discoveries (uuid varchar(32) NOT NULL, region varchar(32) NOT NULL, time varchar(64) NOT NULL, PRIMARY KEY(uuid, region))";
 	private static final String SELECT_REGION = "SELECT * FROM Discoveries WHERE uuid = ?";
 	private static final String INSERT_DISCOVERY = "INSERT INTO Discoveries (uuid, region, time) VALUES (?, ?, ?)";
 

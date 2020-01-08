@@ -13,8 +13,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-import java.time.Instant;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class RegionListener implements Listener {
 
@@ -32,17 +32,23 @@ public class RegionListener implements Listener {
 		Player player = ree.getPlayer();
 		plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
 			for (String region : ree.getRegions()) {
-				boolean has = false;
-				for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
-					if (discoveredRegion.getRegion().equals(region)) {
-						has = true;
-						break;
+				if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
+					boolean has = false;
+					for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
+						if (discoveredRegion.getRegion().equals(region)) {
+							has = true;
+							break;
+						}
 					}
-				}
 
-				if (!has) {
-					account.addDiscovery(new WorldDiscovery(Date.from(Instant.now()).toString(), region));
-					Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region));
+					if (!has) {
+						LocalDateTime date = LocalDateTime.now();
+						DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+
+						String formattedDate = date.format(format);
+						account.addDiscovery(new WorldDiscovery(formattedDate, region));
+						Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region));
+					}
 				}
 			}
 		});

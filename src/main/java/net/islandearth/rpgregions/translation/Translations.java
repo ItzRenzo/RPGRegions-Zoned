@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.util.List;
 
 public enum Translations {
+	DISCOVERED_ON("&7Discovered on: %0"),
 	DISCOVERED_TITLE("&d%0 discovered!"),
 	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!");
 
