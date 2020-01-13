@@ -84,7 +84,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		String eol = System.getProperty("line.separator");
 		header = "This is the config for RPGRegions." + eol;
 		header += "------ Useful information ------" + eol;
-		header += "Documentation can be found at (TBA)" + eol;
+		header += "Documentation can be found at https://fortitude.islandearth.net" + eol;
 		header += "Sounds can be found at https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html" + eol;
 		header += "------ Support ------" + eol;
 		header += "Found a bug? Create an issue at https://gitlab.com/SamB440/rpgregions-2/issues" + eol;
