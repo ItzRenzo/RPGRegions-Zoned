@@ -1,0 +1,11 @@
+basepath = "src/main/resources/lang/"
+
+locales = [
+    "en-US",
+    "nb-NO",
+    "sv-SE"
+]
+
+[[paths]]
+    reference = "en-US/*.json"
+    l10n = "{locale}/*.json"
