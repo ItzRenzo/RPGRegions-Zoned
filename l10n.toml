@@ -6,6 +6,9 @@ locales = [
     "sv-SE"
 ]
 
+[[excludes]]
+    path = "*.properties"
+
 [[paths]]
-    reference = "en-US/*.json"
+    reference = "en/*.json"
     l10n = "{locale}/*.json"
