@@ -1,7 +1,6 @@
 basepath = "src/main/resources/lang/"
 
 locales = [
-    "en-US",
     "nb-NO",
     "sv-SE"
 ]
