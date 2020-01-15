@@ -1,12 +1,9 @@
 basepath = "."
 
 locales = [
-    "nb-NO",
-    "sv-SE"
+    "nb",
+    "sv"
 ]
-
-[[excludes]]
-    path = "*.properties"
 
 [[paths]]
     reference = "src/main/resources/lang/en-GB/*.json"
