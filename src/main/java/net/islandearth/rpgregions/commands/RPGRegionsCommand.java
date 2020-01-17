@@ -58,17 +58,19 @@ public class RPGRegionsCommand extends BaseCommand {
 
 	@Subcommand("add")
 	@CommandPermission("rpgregions.add")
-	public void onAdd(CommandSender sender, String[] args) {
+	public void onAdd(Player player, String[] args) {
 		if (args.length == 1) {
 			String region = args[0];
-			ConfiguredRegion configuredRegion = new ConfiguredRegion(region, region, new ArrayList<>());
+			int x = player.getLocation().getBlockX();
+			int z = player.getLocation().getBlockZ();
+			ConfiguredRegion configuredRegion = new ConfiguredRegion(region, region, new ArrayList<>(), x, z);
 			plugin.getManagers().getRegionsCache().addConfiguredRegion(configuredRegion);
-			sender.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
-			sender.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
+			player.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
+			player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
 					+ region
 					+ " to edit it!"));
 		} else {
-			sender.sendMessage(StringUtils.colour("&cUsage: /rpgregions add <region>"));
+			player.sendMessage(StringUtils.colour("&cUsage: /rpgregions add <region>"));
 		}
 	}
 
@@ -166,9 +168,13 @@ public class RPGRegionsCommand extends BaseCommand {
 						? Translations.DISCOVERED_ON.get(player,
 							account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
 						: "";
+				String lore2 = configuredRegion.isShowCoords()
+						? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ()
+						: "";
 				items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
 						.withName(colour + configuredRegion.getCustomName())
 						.withLore(lore)
+						.withLore(lore2)
 						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 						.build(),
 						event -> event.setCancelled(true)));

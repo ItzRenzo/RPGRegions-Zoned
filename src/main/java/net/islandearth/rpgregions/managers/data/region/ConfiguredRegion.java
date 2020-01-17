@@ -19,21 +19,31 @@ public class ConfiguredRegion {
 	private final List<DiscoveryReward> rewards;
 	private final Sound sound;
 	private final Material icon;
+	private final boolean showCoords;
+	private final int x;
+	private final int z;
 
-	public ConfiguredRegion(String id, String customName, List<DiscoveryReward> rewards) {
+	public ConfiguredRegion(String id, String customName, List<DiscoveryReward> rewards, int x, int z) {
 		this.id = id;
 		this.customName = customName;
 		this.rewards = rewards;
 		this.sound = Sound.UI_TOAST_CHALLENGE_COMPLETE;
 		this.icon = Material.TOTEM_OF_UNDYING;
+		this.showCoords = false;
+		this.x = x;
+		this.z = z;
 	}
 
-	public ConfiguredRegion(String id, String customName, List<DiscoveryReward> rewards, Sound sound, Material icon) {
+	public ConfiguredRegion(String id, String customName,
+							List<DiscoveryReward> rewards, Sound sound, Material icon, int x, int z) {
 		this.id = id;
 		this.customName = customName;
 		this.rewards = rewards;
 		this.sound = sound;
 		this.icon = icon;
+		this.showCoords = false;
+		this.x = x;
+		this.z = z;
 	}
 
 	public String getId() {
@@ -54,6 +64,18 @@ public class ConfiguredRegion {
 
 	public Material getIcon() {
 		return icon;
+	}
+
+	public int getX() {
+		return x;
+	}
+
+	public int getZ() {
+		return z;
+	}
+
+	public boolean isShowCoords() {
+		return showCoords;
 	}
 
 	public void save(RPGRegions plugin) throws IOException {
