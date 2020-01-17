@@ -38,7 +38,7 @@ public class RPGRegionsCommand extends BaseCommand {
 
 	@Default
 	public void onDefault(CommandSender sender, String[] args) {
-	
+
 	}
 
 	@Subcommand("about")

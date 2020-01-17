@@ -50,7 +50,6 @@ public class RPGRegionsManagers {
 		ConfiguredRegion configuredRegion = new ConfiguredRegion("exampleconfig", "ExampleConfig", rewards,
 				Sound.AMBIENT_UNDERWATER_EXIT,
 				Material.WOODEN_AXE);
-		regionsCache.addConfiguredRegion(configuredRegion);
 		try {
 			configuredRegion.save(plugin);
 		} catch (IOException e) {
@@ -63,7 +62,7 @@ public class RPGRegionsManagers {
 				try {
 					Reader reader = new FileReader(file);
 					ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
-					regionsCache.addConfiguredRegion(region);
+					if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
 					reader.close();
 				} catch (Exception e) {
 					plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
