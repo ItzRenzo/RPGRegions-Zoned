@@ -38,7 +38,16 @@ public class RPGRegionsCommand extends BaseCommand {
 
 	@Default
 	public void onDefault(CommandSender sender, String[] args) {
-
+		sender.sendMessage(ChatColor.YELLOW + "Wiki > " + plugin.getDescription().getWebsite());
+		sender.sendMessage(ChatColor.YELLOW + "Bugs > https://gitlab.com/SamB440/rpgregions-2");
+		sender.sendMessage(ChatColor.YELLOW + "Discord > https://discord.gg/fh62mxU");
+		int rewards = 0;
+		for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
+			rewards += configuredRegion.getRewards().size();
+		}
+		sender.sendMessage(ChatColor.LIGHT_PURPLE + "" +
+				plugin.getManagers().getRegionsCache().getConfiguredRegions().size()
+				+ " regions are loaded with " + rewards + " rewards.");
 	}
 
 	@Subcommand("about")
@@ -105,16 +114,16 @@ public class RPGRegionsCommand extends BaseCommand {
 	@Subcommand("list|discoveries")
 	@CommandPermission("rpgregions.list")
 	public void onList(Player player) {
-		Gui gui = new Gui(plugin, 6, "Regions");
+		Gui gui = new Gui(plugin, 6, Translations.REGIONS.get(player));
 		PaginatedPane pane = new PaginatedPane(0, 0, 9, 5);
 		StaticPane back = new StaticPane(0, 5, 1, 1);
 		StaticPane forward = new StaticPane(8, 5, 1, 1);
 
 		back.addItem(new GuiItem(new ItemStackBuilder(Material.ARROW)
-				.withName(ChatColor.RED + "Previous Page")
+				.withName(Translations.PREVIOUS_PAGE.get(player))
 				.build(), event -> {
 			event.setCancelled(true);
-			if (pane.getPages() == 1) return;
+			if (pane.getPages() == 0) return;
 
 			pane.setPage(pane.getPage() - 1);
 
@@ -129,10 +138,10 @@ public class RPGRegionsCommand extends BaseCommand {
 		back.setVisible(false);
 
 		forward.addItem(new GuiItem(new ItemStackBuilder(Material.ARROW)
-				.withName(ChatColor.GREEN + "Next Page")
+				.withName(Translations.NEXT_PAGE.get(player))
 				.build(), event -> {
 			event.setCancelled(true);
-			if (pane.getPages() == 1) return;
+			if (pane.getPages() == 0) return;
 
 			pane.setPage(pane.getPage() + 1);
 

@@ -11,6 +11,9 @@ import java.io.IOException;
 import java.util.List;
 
 public enum Translations {
+	NEXT_PAGE("&aNext Page"),
+	PREVIOUS_PAGE("&cPrevious Page"),
+	REGIONS("Regions"),
 	DISCOVERED_ON("&7Discovered on: %0"),
 	DISCOVERED_TITLE("&d%0 discovered!"),
 	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!");
