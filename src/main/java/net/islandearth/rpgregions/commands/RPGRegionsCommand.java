@@ -195,9 +195,6 @@ public class RPGRegionsCommand extends BaseCommand {
 			String region = args[0];
 			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
 			if (configuredRegion != null) {
-				System.out.println(player.getInventory().getItemInMainHand().getData());
-				System.out.println(player.getInventory().getItemInMainHand().getItemMeta());
-				System.out.println(plugin.getGson().toJson(player.getInventory().getItemInMainHand()));
 				configuredRegion.getRewards().add(new ItemReward(player.getInventory().getItemInMainHand()));
 				player.sendMessage(ChatColor.GREEN + "Item added to configuration!");
 			} else {

@@ -10,6 +10,7 @@ import net.islandearth.languagy.language.Translator;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.commands.RPGRegionsCommand;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
+import net.islandearth.rpgregions.gson.ItemStackAdapter;
 import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
@@ -21,6 +22,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -132,6 +134,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	public Gson getGson() {
 		return new GsonBuilder()
 				.registerTypeAdapter(DiscoveryReward.class, new AbstractAdapter<DiscoveryReward>(null))
+				.registerTypeHierarchyAdapter(ItemStack.class, new ItemStackAdapter())
 				.setPrettyPrinting()
 				.serializeNulls().create();
 	}
