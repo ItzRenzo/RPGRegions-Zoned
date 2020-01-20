@@ -163,14 +163,17 @@ public class RPGRegionsCommand extends BaseCommand {
 		plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
 			List<GuiItem> items = new ArrayList<>();
 			for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
-				ChatColor colour = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
+				boolean hasDiscovered = account.getDiscoveredRegions().containsKey(configuredRegion.getId());
+				if (!hasDiscovered && !player.hasPermission("rpgregions.show")) continue;
+
+				ChatColor colour = hasDiscovered
 						? ChatColor.GREEN
 						: ChatColor.RED;
 				String lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
 						? Translations.DISCOVERED_ON.get(player,
 							account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
 						: "";
-				String lore2 = configuredRegion.isShowCoords()
+				String lore2 = configuredRegion.isShowCoords() && player.hasPermission("rpgregions.showloc")
 						? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ()
 						: "";
 				items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
