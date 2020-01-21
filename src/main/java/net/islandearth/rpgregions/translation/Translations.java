@@ -8,6 +8,8 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public enum Translations {
@@ -15,19 +17,30 @@ public enum Translations {
 	PREVIOUS_PAGE("&cPrevious Page"),
 	REGIONS("Regions"),
 	DISCOVERED_ON("&7Discovered on: %0"),
-	DISCOVERED_TITLE("&d%0 discovered!"),
-	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!");
+	DISCOVERED_TITLE("&d%0 discovered!", true),
+	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!", true);
 
 	private final String defaultValue;
+	private final boolean isList;
 	
 	Translations(String defaultValue) {
 		this.defaultValue = defaultValue;
+		this.isList = false;
+	}
+
+	Translations(String defaultValue, boolean isList) {
+		this.defaultValue = defaultValue;
+		this.isList = isList;
 	}
 	
 	public String getDefaultValue() {
 		return defaultValue;
 	}
-	
+
+	public boolean isList() {
+		return isList;
+	}
+
 	private String getPath() {
 		return this.toString().toLowerCase();
 	}
@@ -39,11 +52,7 @@ public enum Translations {
 
 	public void send(Player player, String... values) {
 		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		for (int i = 0; i < 10; i++) {
-			if (values.length > i) message = message.replaceAll("%" + i, values[i]);
-			else break;
-		}
-
+		message = replaceVariables(message, values);
 		player.sendMessage(message);
 	}
 
@@ -55,11 +64,7 @@ public enum Translations {
 	public void sendList(Player player, String... values) {
 		List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
 		messages.forEach(message -> {
-			for (int i = 0; i < 10; i++) {
-				if (values.length > i) message = message.replaceAll("%" + i, values[i]);
-				else break;
-			}
-
+			message = replaceVariables(message, values);
 			player.sendMessage(message);
 		});
 	}
@@ -70,16 +75,20 @@ public enum Translations {
 	
 	public String get(Player player, String... values) {
 		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		for (int i = 0; i < 10; i++) {
-			if (values.length > i) message = message.replaceAll("%" + i, values[i]);
-			else break;
-		}
-		
+		message = replaceVariables(message, values);
 		return message;
 	}
 
 	public List<String> getList(Player player) {
 		return RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
+	}
+
+	public List<String> getList(Player player, String... values) {
+		List<String> messages = new ArrayList<>();
+		RPGRegions.getAPI().getTranslator()
+				.getTranslationListFor(player, this.getPath())
+				.forEach(message -> messages.add(replaceVariables(message, values)));
+		return messages;
 	}
 	
 	public static void generateLang(RPGRegions plugin) {
@@ -97,7 +106,8 @@ public enum Translations {
 			FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 			config.options().copyDefaults(true);
 			for (Translations key : values()) {
-				config.addDefault(key.toString().toLowerCase(), key.getDefaultValue());
+				if (!key.isList()) config.addDefault(key.toString().toLowerCase(), key.getDefaultValue());
+				else config.addDefault(key.toString().toLowerCase(), Collections.singletonList(key.getDefaultValue()));
 			}
 			
 			try {
@@ -106,5 +116,15 @@ public enum Translations {
 				e.printStackTrace();
 			}
 		}
+	}
+
+	private String replaceVariables(String message, String... values) {
+		String modifiedMessage = message;
+		for (int i = 0; i < 10; i++) {
+			if (values.length > i) modifiedMessage = modifiedMessage.replaceAll("%" + i, values[i]);
+			else break;
+		}
+
+		return modifiedMessage;
 	}
 }

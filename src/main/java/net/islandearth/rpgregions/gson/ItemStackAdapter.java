@@ -16,9 +16,9 @@ public class ItemStackAdapter implements JsonSerializer<ItemStack>, JsonDeserial
     }
 
     @Override
-    public ItemStack deserialize(JsonElement jsonElement, Type type, JsonDeserializationContext context) throws JsonParseException {
-        Map<String, Object> map = gson.fromJson(jsonElement, new TypeToken<Map<String, Object>>(){}.getType());
-        return ItemStack.deserialize(map);
+    public ItemStack deserialize(JsonElement jsonElement, Type type,
+                                 JsonDeserializationContext context) throws JsonParseException {
+        return ItemStack.deserialize(gson.fromJson(jsonElement, new TypeToken<Map<String, Object>>(){}.getType()));
     }
 
     @Override

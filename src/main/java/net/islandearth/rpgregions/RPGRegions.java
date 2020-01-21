@@ -106,6 +106,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.discoveries.discovered.title.fadeout", 20);
 		config.addDefault("settings.server.discoveries.discovered.sound.name", Sound.UI_TOAST_CHALLENGE_COMPLETE.toString());
 		config.addDefault("settings.server.discoveries.discovered.sound.pitch", 1);
+		config.addDefault("settings.server.discoveries.discovered.title.animation_speed", 20);
 		config.options().copyDefaults(true);
 		saveConfig();
 	}

@@ -7,6 +7,7 @@ import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 import net.islandearth.rpgregions.translation.Translations;
+import net.islandearth.rpgregions.utils.TitleAnimator;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -15,6 +16,7 @@ import org.bukkit.event.Listener;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 public class RegionListener implements Listener {
 
@@ -60,13 +62,13 @@ public class RegionListener implements Listener {
 		String region = rde.getRegion();
 		if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
 			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
-			player.sendTitle(
-					Translations.DISCOVERED_TITLE.get(player, configuredRegion.getCustomName()),
-					Translations.DISCOVERED_SUBTITLE.get(player, configuredRegion.getCustomName()),
-					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein"),
-					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay"),
-					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout")
-			);
+			List<String> title = Translations.DISCOVERED_TITLE.getList(player, configuredRegion.getCustomName());
+			List<String> subtitle = Translations.DISCOVERED_SUBTITLE.getList(player, configuredRegion.getCustomName());
+			new TitleAnimator(player,
+					plugin,
+					title,
+					subtitle,
+					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_speed"));
 
 			if (configuredRegion.getSound() == null) {
 				player.playSound(
