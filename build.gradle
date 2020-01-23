@@ -31,6 +31,11 @@ repositories {
     // worldguard
     maven { url "https://maven.enginehub.org/repo/" }
 
+    // PAPI
+    maven {
+        url = 'http://repo.extendedclip.com/content/repositories/placeholderapi/'
+    }
+
     // languagy
     flatDir {
         dirs 'libraries'
@@ -47,6 +52,7 @@ dependencies {
     implementation 'com.github.stefvanschie.inventoryframework:IF:0.5.17' // inventory framework
     implementation 'org.bstats:bstats-bukkit:1.5' // plugin stats
     compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.2-SNAPSHOT' // worldguard
+    compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly name: 'languagy-1.2.6' // languagy
 }
 

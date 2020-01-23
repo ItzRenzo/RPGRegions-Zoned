@@ -7,6 +7,7 @@ import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.event.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
+import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -44,7 +45,30 @@ public class WorldGuardIntegration implements IntegrationManager {
 		regions.forEach(region -> stringRegions.add(region.getId()));
 		Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions));
 	}
-
+	
+	@Override
+	public ConfiguredRegion getPrioritisedRegion(Location location) {
+		Set<ProtectedRegion> regions = WorldGuard.getInstance()
+				.getPlatform()
+				.getRegionContainer()
+				.get(BukkitAdapter.adapt(location.getWorld()))
+				.getApplicableRegions(BlockVector3.at(location.getX(), location.getY(), location.getZ()))
+				.getRegions();
+		ProtectedRegion highest = null;
+		for (ProtectedRegion region : regions) {
+			if (highest == null) {
+				highest = region;
+				continue;
+			}
+			
+			if (region.getPriority() >= highest.getPriority()) {
+				highest = region;
+			}
+		}
+		
+		return plugin.getManagers().getRegionsCache().getConfiguredRegion(highest.getId());
+	}
+	
 	private Set<ProtectedRegion> getProtectedRegions(Location location) {
 		return WorldGuard.getInstance()
 				.getPlatform()

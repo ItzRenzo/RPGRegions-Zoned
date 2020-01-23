@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.api.integrations;
 
+import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Location;
 import org.bukkit.event.player.PlayerMoveEvent;
 
@@ -17,5 +18,12 @@ public interface IntegrationManager {
 	 * @param pme PlayerMoveEvent
 	 */
 	void handleMove(PlayerMoveEvent pme);
+	
+	/**
+	 * Gets the highest priority region at given location
+	 * @param location location to check
+	 * @return highest prioritised region
+	 */
+	ConfiguredRegion getPrioritisedRegion(Location location);
 
 }
