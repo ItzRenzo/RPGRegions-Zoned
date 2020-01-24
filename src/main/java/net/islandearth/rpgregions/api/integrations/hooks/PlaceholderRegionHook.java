@@ -42,7 +42,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion {
 		if (player == null) return "";
 		
 		if (identifier.equals("region")) {
-			return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).getId();
+			return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).getCustomName();
 		}
 		
 		return null;

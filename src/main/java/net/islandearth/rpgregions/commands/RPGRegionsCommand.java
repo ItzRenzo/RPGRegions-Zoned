@@ -176,10 +176,14 @@ public class RPGRegionsCommand extends BaseCommand {
 				String lore2 = configuredRegion.isShowCoords() && player.hasPermission("rpgregions.showloc")
 						? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ()
 						: "";
+				String hint = configuredRegion.isShowHint() && player.hasPermission("rpgregions.showhint")
+						? ChatColor.translateAlternateColorCodes('&', configuredRegion.getHint())
+						: "";
 				items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
 						.withName(colour + configuredRegion.getCustomName())
 						.withLore(lore)
 						.withLore(lore2)
+						.withLore(hint)
 						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 						.build(),
 						event -> event.setCancelled(true)));

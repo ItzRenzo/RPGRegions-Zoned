@@ -22,6 +22,8 @@ public class ConfiguredRegion {
 	private final boolean showCoords;
 	private final int x;
 	private final int z;
+	private final String hint;
+	private final boolean showHint;
 
 	public ConfiguredRegion(String id, String customName, List<DiscoveryReward> rewards, int x, int z) {
 		this.id = id;
@@ -32,6 +34,8 @@ public class ConfiguredRegion {
 		this.showCoords = false;
 		this.x = x;
 		this.z = z;
+		this.hint = "";
+		this.showHint = false;
 	}
 
 	public ConfiguredRegion(String id, String customName,
@@ -44,6 +48,8 @@ public class ConfiguredRegion {
 		this.showCoords = false;
 		this.x = x;
 		this.z = z;
+		this.hint = "";
+		this.showHint = false;
 	}
 
 	public String getId() {
@@ -76,6 +82,14 @@ public class ConfiguredRegion {
 
 	public boolean isShowCoords() {
 		return showCoords;
+	}
+
+	public String getHint() {
+		return hint;
+	}
+
+	public boolean isShowHint() {
+		return showHint;
 	}
 
 	public void save(RPGRegions plugin) throws IOException {
