@@ -9,6 +9,7 @@ import com.github.stefvanschie.inventoryframework.Gui;
 import com.github.stefvanschie.inventoryframework.GuiItem;
 import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
+import io.papermc.lib.PaperLib;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.rewards.ItemReward;
@@ -17,6 +18,7 @@ import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -64,8 +66,9 @@ public class RPGRegionsCommand extends BaseCommand {
 		if (args.length == 1) {
 			String region = args[0];
 			int x = player.getLocation().getBlockX();
+			int y = player.getLocation().getBlockY();
 			int z = player.getLocation().getBlockZ();
-			ConfiguredRegion configuredRegion = new ConfiguredRegion(region, region, new ArrayList<>(), x, z);
+			ConfiguredRegion configuredRegion = new ConfiguredRegion(player.getWorld(), region, region, new ArrayList<>(), x, y, z);
 			plugin.getManagers().getRegionsCache().addConfiguredRegion(configuredRegion);
 			player.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
 			player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
@@ -172,21 +175,43 @@ public class RPGRegionsCommand extends BaseCommand {
 				String lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
 						? Translations.DISCOVERED_ON.get(player,
 							account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
-						: "";
-				String lore2 = configuredRegion.isShowCoords() && player.hasPermission("rpgregions.showloc")
+						: null;
+				String lore2 = configuredRegion.isShowCoords()
+						&& player.hasPermission("rpgregions.showloc")
 						? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ()
-						: "";
-				String hint = configuredRegion.isShowHint() && player.hasPermission("rpgregions.showhint")
+						: null;
+				String hint = configuredRegion.isShowHint()
+						&& player.hasPermission("rpgregions.showhint")
+						&& !hasDiscovered
 						? ChatColor.translateAlternateColorCodes('&', configuredRegion.getHint())
-						: "";
+						: null;
+				String teleport = configuredRegion.isTeleportable()
+						&& player.hasPermission("rpgregions.teleport")
+						&& hasDiscovered
+						? Translations.TELEPORT.get(player)
+						: null;
 				items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
 						.withName(colour + configuredRegion.getCustomName())
 						.withLore(lore)
 						.withLore(lore2)
 						.withLore(hint)
+						.withLore(" ")
+						.withLore(teleport)
 						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 						.build(),
-						event -> event.setCancelled(true)));
+						event -> {
+							if (configuredRegion.isTeleportable()
+									&& player.hasPermission("rpgregions.teleport")
+									&& hasDiscovered) {
+								int x = configuredRegion.getX();
+								int y = configuredRegion.getY();
+								int z = configuredRegion.getZ();
+								if (configuredRegion.getWorld() == null) Translations.CANNOT_TELEPORT.send(player);
+								else PaperLib.teleportAsync(player, new Location(configuredRegion.getWorld(), x, y, z));
+							}
+
+							event.setCancelled(true);
+						}));
 			}
 
 			pane.populateWithGuiItems(items);

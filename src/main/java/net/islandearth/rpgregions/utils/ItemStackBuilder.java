@@ -41,6 +41,7 @@ public class ItemStackBuilder {
     }
 
     public ItemStackBuilder withLore(String name) {
+        if (name == null) return this;
         final ItemMeta meta = ITEM_STACK.getItemMeta();
         List<String> lore = meta.getLore();
         if (lore == null) {

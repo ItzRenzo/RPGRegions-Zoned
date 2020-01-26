@@ -3,17 +3,22 @@ package net.islandearth.rpgregions.managers.data.region;
 import com.google.gson.Gson;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.World;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.List;
+import java.util.UUID;
 
 public class ConfiguredRegion {
 
+	private final UUID world;
 	private final String id;
 	private final String customName;
 	private final List<DiscoveryReward> rewards;
@@ -21,11 +26,15 @@ public class ConfiguredRegion {
 	private final Material icon;
 	private final boolean showCoords;
 	private final int x;
+	private final int y;
 	private final int z;
 	private final String hint;
 	private final boolean showHint;
+	private final boolean teleportable;
 
-	public ConfiguredRegion(String id, String customName, List<DiscoveryReward> rewards, int x, int z) {
+	public ConfiguredRegion(@Nullable World world, String id, String customName,
+							List<DiscoveryReward> rewards, int x, int y, int z) {
+		this.world = world != null ? world.getUID() : null;
 		this.id = id;
 		this.customName = customName;
 		this.rewards = rewards;
@@ -33,13 +42,16 @@ public class ConfiguredRegion {
 		this.icon = Material.TOTEM_OF_UNDYING;
 		this.showCoords = false;
 		this.x = x;
+		this.y = y;
 		this.z = z;
 		this.hint = "";
 		this.showHint = false;
+		this.teleportable = false;
 	}
 
-	public ConfiguredRegion(String id, String customName,
-							List<DiscoveryReward> rewards, Sound sound, Material icon, int x, int z) {
+	public ConfiguredRegion(@Nullable World world, String id, String customName,
+							List<DiscoveryReward> rewards, Sound sound, Material icon, int x, int y, int z) {
+		this.world = world != null ? world.getUID() : null;
 		this.id = id;
 		this.customName = customName;
 		this.rewards = rewards;
@@ -47,9 +59,11 @@ public class ConfiguredRegion {
 		this.icon = icon;
 		this.showCoords = false;
 		this.x = x;
+		this.y = y;
 		this.z = z;
 		this.hint = "";
 		this.showHint = false;
+		this.teleportable = false;
 	}
 
 	public String getId() {
@@ -76,6 +90,10 @@ public class ConfiguredRegion {
 		return x;
 	}
 
+	public int getY() {
+		return y;
+	}
+
 	public int getZ() {
 		return z;
 	}
@@ -90,6 +108,14 @@ public class ConfiguredRegion {
 
 	public boolean isShowHint() {
 		return showHint;
+	}
+
+	public boolean isTeleportable() {
+		return teleportable;
+	}
+
+	public World getWorld() {
+		return Bukkit.getWorld(world);
 	}
 
 	public void save(RPGRegions plugin) throws IOException {

@@ -51,6 +51,7 @@ dependencies {
     implementation 'org.apache.commons:commons-lang3:3.6' // apache commons (included as it has changed in versions)
     implementation 'com.github.stefvanschie.inventoryframework:IF:0.5.17' // inventory framework
     implementation 'org.bstats:bstats-bukkit:1.5' // plugin stats
+    implementation "io.papermc:paperlib:1.0.2" // paperlib - async teleport on Paper
     compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.2-SNAPSHOT' // worldguard
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly name: 'languagy-1.2.6' // languagy
@@ -61,6 +62,7 @@ shadowJar {
     relocate 'co.aikar.idb', 'net.islandearth.rpgregions.libs.idb'
     relocate 'com.github.stefvanschie.inventoryframework', 'net.islandearth.rpgregions.inventoryframework'
     relocate 'org.bstats', 'net.islandearth.rpgregions.bstats'
+    relocate 'io.papermc.lib', 'net.islandearth.rpgregions.paperlib'
 }
 
 javadoc {

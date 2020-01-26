@@ -18,7 +18,9 @@ public enum Translations {
 	REGIONS("Regions"),
 	DISCOVERED_ON("&7Discovered on: %0"),
 	DISCOVERED_TITLE("&d%0 discovered!", true),
-	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!", true);
+	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!", true),
+	TELEPORT("&aClick to teleport"),
+	CANNOT_TELEPORT("&cWe can't teleport you because that world doesn't exist!");
 
 	private final String defaultValue;
 	private final boolean isList;

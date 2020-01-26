@@ -49,9 +49,10 @@ public class RPGRegionsManagers {
 		rewards.add(new ItemReward(new ItemStack(Material.IRON_BARS)));
 		rewards.add(new PlayerCommandReward("say I discovered a region!"));
 		rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
-		ConfiguredRegion configuredRegion = new ConfiguredRegion("exampleconfig", "ExampleConfig", rewards,
+		ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards,
 				Sound.AMBIENT_UNDERWATER_EXIT,
 				Material.WOODEN_AXE,
+				0,
 				0,
 				0);
 		try {
