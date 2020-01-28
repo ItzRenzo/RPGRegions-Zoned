@@ -37,8 +37,8 @@ repositories {
     }
 
     // languagy
-    flatDir {
-        dirs 'libraries'
+    maven {
+        url = 'https://campfire.islandearth.net/maven/'
     }
 }
 
@@ -54,7 +54,7 @@ dependencies {
     implementation "io.papermc:paperlib:1.0.2" // paperlib - async teleport on Paper
     compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.2-SNAPSHOT' // worldguard
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
-    compileOnly name: 'languagy-1.2.6' // languagy
+    compileOnly 'net.islandearth:languagy:1.2.6-SNAPSHOT' // languagy
 }
 
 shadowJar {
