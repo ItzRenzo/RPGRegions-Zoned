@@ -65,6 +65,8 @@ shadowJar {
     relocate 'io.papermc.lib', 'net.islandearth.rpgregions.paperlib'
 }
 
+build.dependsOn shadowJar
+
 javadoc {
     exclude 'net/islandearth/rpgregions/translation/**'
     exclude 'net/islandearth/rpgregions/listener/**'
