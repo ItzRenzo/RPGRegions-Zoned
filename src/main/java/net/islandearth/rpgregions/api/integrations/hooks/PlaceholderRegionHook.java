@@ -2,7 +2,10 @@ package net.islandearth.rpgregions.api.integrations.hooks;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import org.bukkit.entity.Player;
+
+import java.util.concurrent.ExecutionException;
 
 public class PlaceholderRegionHook extends PlaceholderExpansion {
 	
@@ -40,11 +43,20 @@ public class PlaceholderRegionHook extends PlaceholderExpansion {
 	@Override
 	public String onPlaceholderRequest(Player player, String identifier) {
 		if (player == null) return "";
-		
-		if (identifier.equals("region")) {
-			return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).getCustomName();
+
+		switch (identifier.toLowerCase()) {
+			case "region":
+				return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).getCustomName();
+			case "discovered_count":
+				// We have to do a blocking operation :(
+				try {
+					RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
+					return String.valueOf(account.getDiscoveredRegions().size());
+				} catch (InterruptedException | ExecutionException e) {
+					e.printStackTrace();
+				}
+			default:
+				return null;
 		}
-		
-		return null;
 	}
 }

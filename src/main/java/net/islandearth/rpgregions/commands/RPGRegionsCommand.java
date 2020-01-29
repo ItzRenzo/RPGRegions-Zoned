@@ -71,9 +71,11 @@ public class RPGRegionsCommand extends BaseCommand {
 			ConfiguredRegion configuredRegion = new ConfiguredRegion(player.getWorld(), region, region, new ArrayList<>(), x, y, z);
 			plugin.getManagers().getRegionsCache().addConfiguredRegion(configuredRegion);
 			player.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
-			player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
+			//TODO add an editor <L105>
+			/*player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
 					+ region
-					+ " to edit it!"));
+					+ " to edit it!"));*/
+			player.sendMessage(StringUtils.colour("&e&oUse /rpgregions save to save this to file for editing."));
 		} else {
 			player.sendMessage(StringUtils.colour("&cUsage: /rpgregions add <region>"));
 		}
