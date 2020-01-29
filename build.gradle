@@ -6,8 +6,8 @@ plugins {
 group = pluginGroup
 version = pluginVersion
 
-sourceCompatibility = '1.8'
-targetCompatibility = '1.8'
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
 
 repositories {
     mavenCentral()
@@ -44,19 +44,9 @@ repositories {
 
 dependencies {
     testCompile group: 'junit', name: 'junit', version: '4.12'
-    
-    compileOnly 'org.spigotmc:spigot-api:1.13-R0.1-SNAPSHOT' // spigot
-    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.2-SNAPSHOT' // worldguard
-    compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
-    compileOnly 'net.islandearth:languagy:1.2.6-SNAPSHOT' // languagy
-
-    implementation 'co.aikar:acf-paper:0.5.0-SNAPSHOT' // commands
-    implementation 'co.aikar:idb-core:1.0.0-SNAPSHOT' // database
-    implementation 'com.zaxxer:HikariCP:2.4.1' // database
-    implementation 'org.apache.commons:commons-lang3:3.6' // apache commons (included as it has changed in versions)
-    implementation 'com.github.stefvanschie.inventoryframework:IF:0.5.17' // inventory framework
-    implementation 'org.bstats:bstats-bukkit:1.5' // plugin stats
-    implementation "io.papermc:paperlib:1.0.2" // paperlib - async teleport on Paper
+    compile project(':rpgregions')
+    compile project(':modern')
+    compile project(':legacy')
 }
 
 shadowJar {
@@ -67,8 +57,6 @@ shadowJar {
     relocate 'io.papermc.lib', 'net.islandearth.rpgregions.paperlib'
 }
 
-build.dependsOn shadowJar
-
 javadoc {
     exclude 'net/islandearth/rpgregions/translation/**'
     exclude 'net/islandearth/rpgregions/listener/**'
@@ -76,6 +64,8 @@ javadoc {
     exclude 'net/islandearth/rpgregions/commands/**'
     exclude 'net/islandearth/rpgregions/utils/**'
 }
+
+build.dependsOn shadowJar
 
 import org.apache.tools.ant.filters.ReplaceTokens
 
