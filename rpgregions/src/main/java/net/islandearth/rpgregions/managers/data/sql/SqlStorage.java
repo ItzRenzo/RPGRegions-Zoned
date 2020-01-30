@@ -93,6 +93,12 @@ public class SqlStorage implements StorageManager {
 	}
 	
 	@Override
+	public void deleteAccount(UUID uuid) {
+		this.clearDiscoveries(uuid);
+		cachedAccounts.remove(uuid);
+	}
+	
+	@Override
 	public void removeCachedAccount(UUID uuid) {
 		RPGRegionsAccount account = cachedAccounts.get(uuid);
 		DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).thenAccept(results -> {

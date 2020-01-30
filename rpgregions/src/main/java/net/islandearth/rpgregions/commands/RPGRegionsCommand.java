@@ -220,4 +220,19 @@ public class RPGRegionsCommand extends BaseCommand {
 				break;
 		}
 	}
+	
+	@Subcommand("delete")
+	@CommandPermission("rpgregions.delete")
+	public void onDelete(CommandSender sender, String[] args) {
+		if (args.length > 0) {
+			Player player = Bukkit.getPlayer(args[0]);
+			if (player != null) {
+				plugin.getManagers().getStorageManager().deleteAccount(player.getUniqueId());
+			} else {
+				sender.sendMessage(ChatColor.RED + "That player cannot be found.");
+			}
+		} else {
+			sender.sendMessage(ChatColor.RED + "Usage: /rpgregions delete <player>");
+		}
+	}
 }

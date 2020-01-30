@@ -36,6 +36,7 @@ public interface StorageManager {
 	 */
 	void clearDiscovery(UUID uuid, String regionId);
 	
+	void deleteAccount(UUID uuid);
 	/**
 	 * Removes an account from the storage cache and saves its data.
 	 * @param uuid player's UUID

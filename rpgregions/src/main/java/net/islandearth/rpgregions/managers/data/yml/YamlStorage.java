@@ -111,6 +111,14 @@ public class YamlStorage implements StorageManager {
 	}
 	
 	@Override
+	public void deleteAccount(UUID uuid) {
+		this.clearDiscoveries(uuid);
+		File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
+		file.delete();
+		cachedAccounts.remove(uuid);
+	}
+	
+	@Override
 	public void removeCachedAccount(UUID uuid) {
 		RPGRegionsAccount account = cachedAccounts.get(uuid);
 		File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
