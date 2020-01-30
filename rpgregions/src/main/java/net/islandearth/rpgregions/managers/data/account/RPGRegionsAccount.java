@@ -14,7 +14,7 @@ public class RPGRegionsAccount {
 		this.uuid = uuid;
 		this.discoveredRegions = discoveredRegions;
 	}
-
+	
 	public Map<String, Discovery> getDiscoveredRegions() {
 		return discoveredRegions;
 	}

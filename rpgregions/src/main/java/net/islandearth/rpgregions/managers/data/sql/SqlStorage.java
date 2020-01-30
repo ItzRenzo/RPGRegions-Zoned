@@ -18,7 +18,9 @@ public class SqlStorage implements StorageManager {
 	private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS rpgregions_discoveries (uuid varchar(32) NOT NULL, region varchar(32) NOT NULL, time varchar(64) NOT NULL, PRIMARY KEY(uuid, region))";
 	private static final String SELECT_REGION = "SELECT * FROM rpgregions_discoveries WHERE uuid = ?";
 	private static final String INSERT_DISCOVERY = "INSERT INTO rpgregions_discoveries (uuid, region, time) VALUES (?, ?, ?)";
-
+	private static final String DELETE_DISCOVERIES = "DELETE * FROM rpgregions_discoveries WHERE uuid = ?";
+	private static final String DELETE_DISCOVERY = "DELETE * FROM rpgregions_discoveries WHERE uuid = ? AND region = ?";
+	
 	private ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
 
 	private final RPGRegions plugin;
@@ -71,7 +73,25 @@ public class SqlStorage implements StorageManager {
 	public ConcurrentMap<UUID, RPGRegionsAccount> getCachedAccounts() {
 		return cachedAccounts;
 	}
-
+	
+	@Override
+	public void clearDiscoveries(UUID uuid) {
+		getAccount(uuid).thenAccept(account -> {
+			account.getDiscoveredRegions().clear();
+		});
+		
+		DB.executeUpdateAsync(DELETE_DISCOVERIES, getDatabaseUuid(uuid));
+	}
+	
+	@Override
+	public void clearDiscovery(UUID uuid, String regionId) {
+		getAccount(uuid).thenAccept(account -> {
+			account.getDiscoveredRegions().remove(regionId);
+		});
+		
+		DB.executeUpdateAsync(DELETE_DISCOVERY, getDatabaseUuid(uuid), regionId);
+	}
+	
 	@Override
 	public void removeCachedAccount(UUID uuid) {
 		RPGRegionsAccount account = cachedAccounts.get(uuid);

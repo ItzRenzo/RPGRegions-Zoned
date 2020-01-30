@@ -61,7 +61,55 @@ public class YamlStorage implements StorageManager {
 	public ConcurrentMap<UUID, RPGRegionsAccount> getCachedAccounts() {
 		return cachedAccounts;
 	}
-
+	
+	@Override
+	public void clearDiscoveries(UUID uuid) {
+		getAccount(uuid).thenAccept(account -> {
+			account.getDiscoveredRegions().clear();
+		});
+		
+		File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
+		FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+		config.set("Discoveries", null);
+		try {
+			config.save(file);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	@Override
+	public void clearDiscovery(UUID uuid, String regionId) {
+		getAccount(uuid).thenAccept(account -> {
+			account.getDiscoveredRegions().remove(regionId);
+		});
+		
+		File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
+		FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+		Map<String, Discovery> regions = new HashMap<>();
+		for (String results : config.getStringList("Discoveries")) {
+			String[] data = results.split(";");
+			String time = data[0];
+			String region = data[1];
+			regions.put(region, new WorldDiscovery(time, region));
+		}
+		
+		regions.remove(regionId);
+		
+		List<String> newData = config.getStringList("Discoveries");
+		newData.clear();
+		for (Discovery region : regions.values()) {
+			newData.add(region.getDate() + ";" + region.getRegion());
+		}
+		
+		config.set("Discoveries", newData);
+		try {
+			config.save(file);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+	
 	@Override
 	public void removeCachedAccount(UUID uuid) {
 		RPGRegionsAccount account = cachedAccounts.get(uuid);

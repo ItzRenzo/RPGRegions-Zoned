@@ -5,31 +5,21 @@ import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Subcommand;
-import com.github.stefvanschie.inventoryframework.Gui;
-import com.github.stefvanschie.inventoryframework.GuiItem;
-import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
-import com.github.stefvanschie.inventoryframework.pane.StaticPane;
-import io.papermc.lib.PaperLib;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.gui.DiscoveryGUI;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.rewards.ItemReward;
-import net.islandearth.rpgregions.translation.Translations;
-import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
-import net.islandearth.rpgregions.utils.XMaterial;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
-import java.util.List;
 
 @CommandAlias("rpgregions")
 public class RPGRegionsCommand extends BaseCommand {
@@ -123,103 +113,7 @@ public class RPGRegionsCommand extends BaseCommand {
 	@Subcommand("list|discoveries")
 	@CommandPermission("rpgregions.list")
 	public void onList(Player player) {
-		Gui gui = new Gui(plugin, 6, Translations.REGIONS.get(player));
-		PaginatedPane pane = new PaginatedPane(0, 0, 9, 5);
-		StaticPane back = new StaticPane(0, 5, 1, 1);
-		StaticPane forward = new StaticPane(8, 5, 1, 1);
-
-		back.addItem(new GuiItem(new ItemStackBuilder(XMaterial.ARROW.parseMaterial())
-				.withName(Translations.PREVIOUS_PAGE.get(player))
-				.build(), event -> {
-			event.setCancelled(true);
-			if (pane.getPages() == 0) return;
-
-			pane.setPage(pane.getPage() - 1);
-
-			if (pane.getPage() == 0) {
-				back.setVisible(false);
-			}
-
-			forward.setVisible(true);
-			gui.update();
-		}), 0, 0);
-
-		back.setVisible(false);
-
-		forward.addItem(new GuiItem(new ItemStackBuilder(XMaterial.ARROW.parseMaterial())
-				.withName(Translations.NEXT_PAGE.get(player))
-				.build(), event -> {
-			event.setCancelled(true);
-			if (pane.getPages() == 0) return;
-
-			pane.setPage(pane.getPage() + 1);
-
-			if (pane.getPage() == pane.getPages() - 1) {
-				forward.setVisible(false);
-			}
-
-			back.setVisible(true);
-			gui.update();
-		}), 0, 0);
-
-		gui.addPane(back);
-		gui.addPane(forward);
-
-		plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
-			List<GuiItem> items = new ArrayList<>();
-			for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
-				boolean hasDiscovered = account.getDiscoveredRegions().containsKey(configuredRegion.getId());
-				if (!hasDiscovered && !player.hasPermission("rpgregions.show")) continue;
-
-				ChatColor colour = hasDiscovered
-						? ChatColor.GREEN
-						: ChatColor.RED;
-				String lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
-						? Translations.DISCOVERED_ON.get(player,
-							account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
-						: null;
-				String lore2 = configuredRegion.isShowCoords()
-						&& player.hasPermission("rpgregions.showloc")
-						? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ()
-						: null;
-				String hint = configuredRegion.isShowHint()
-						&& player.hasPermission("rpgregions.showhint")
-						&& !hasDiscovered
-						? ChatColor.translateAlternateColorCodes('&', configuredRegion.getHint())
-						: null;
-				String teleport = configuredRegion.isTeleportable()
-						&& player.hasPermission("rpgregions.teleport")
-						&& hasDiscovered
-						? Translations.TELEPORT.get(player)
-						: null;
-				items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
-						.withName(colour + configuredRegion.getCustomName())
-						.withLore(lore)
-						.withLore(lore2)
-						.withLore(hint)
-						.withLore(" ")
-						.withLore(teleport)
-						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-						.build(),
-						event -> {
-							if (configuredRegion.isTeleportable()
-									&& player.hasPermission("rpgregions.teleport")
-									&& hasDiscovered) {
-								int x = configuredRegion.getX();
-								int y = configuredRegion.getY();
-								int z = configuredRegion.getZ();
-								if (configuredRegion.getWorld() == null) Translations.CANNOT_TELEPORT.send(player);
-								else PaperLib.teleportAsync(player, new Location(configuredRegion.getWorld(), x, y, z));
-							}
-
-							event.setCancelled(true);
-						}));
-			}
-
-			pane.populateWithGuiItems(items);
-			gui.addPane(pane);
-			gui.show(player);
-		});
+		new DiscoveryGUI(plugin, player).open();
 	}
 
 	@Subcommand("additem")
@@ -289,5 +183,41 @@ public class RPGRegionsCommand extends BaseCommand {
 		long endTime = System.currentTimeMillis();
 		long totalTime = endTime - startTime;
 		sender.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
+	}
+	
+	@Subcommand("reset")
+	@CommandPermission("rpgregions.reset")
+	public void onReset(CommandSender sender, String[] args) {
+		switch (args.length) {
+			case 1: {
+				Player player = Bukkit.getPlayer(args[0]);
+				if (player != null) {
+					plugin.getManagers().getStorageManager().clearDiscoveries(player.getUniqueId());
+					sender.sendMessage(ChatColor.GREEN + "Players discoveries has been cleared.");
+				} else {
+					sender.sendMessage(ChatColor.RED + "That player cannot be found.");
+				}
+				break;
+			}
+			
+			case 2: {
+				Player player = Bukkit.getPlayer(args[0]);
+				if (player != null) {
+					String regionId = args[1];
+					if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(regionId)) {
+						plugin.getManagers().getStorageManager().clearDiscovery(player.getUniqueId(), regionId);
+					} else {
+						sender.sendMessage(ChatColor.RED + "Region does not exist or is not configured.");
+					}
+				} else {
+					sender.sendMessage(ChatColor.RED + "That player cannot be found.");
+				}
+				break;
+			}
+			
+			default:
+				sender.sendMessage(ChatColor.RED + "Usage: /rpgregions reset <player> [region_id]");
+				break;
+		}
 	}
 }

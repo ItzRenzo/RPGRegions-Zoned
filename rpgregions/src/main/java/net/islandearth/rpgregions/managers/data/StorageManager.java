@@ -22,7 +22,20 @@ public interface StorageManager {
 	 * @return map of cached accounts
 	 */
 	ConcurrentMap<UUID, RPGRegionsAccount> getCachedAccounts();
-
+	
+	/**
+	 * Removes all discoveries matching a player.
+	 * @param uuid player uuid
+	 */
+	void clearDiscoveries(UUID uuid);
+	
+	/**
+	 * Removes a specific discovery matching a player.
+	 * @param uuid player uuid
+	 * @param regionId region id
+	 */
+	void clearDiscovery(UUID uuid, String regionId);
+	
 	/**
 	 * Removes an account from the storage cache and saves its data.
 	 * @param uuid player's UUID
