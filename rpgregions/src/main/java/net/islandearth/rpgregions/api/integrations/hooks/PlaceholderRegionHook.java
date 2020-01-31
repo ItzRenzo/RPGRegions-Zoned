@@ -3,6 +3,7 @@ package net.islandearth.rpgregions.api.integrations.hooks;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
+import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.entity.Player;
 
 import java.util.concurrent.ExecutionException;
@@ -46,7 +47,10 @@ public class PlaceholderRegionHook extends PlaceholderExpansion {
 
 		switch (identifier.toLowerCase()) {
 			case "region":
-				return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).getCustomName();
+				if (plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()) != null)
+					return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).getCustomName();
+				else
+					return Translations.UNKNOWN_REGION.get(player);
 			case "discovered_count":
 				// We have to do a blocking operation :(
 				try {

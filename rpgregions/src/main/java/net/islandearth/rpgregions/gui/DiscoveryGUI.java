@@ -34,7 +34,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 				.withName(Translations.PREVIOUS_PAGE.get(player))
 				.build(), event -> {
 			event.setCancelled(true);
-			if (pane.getPages() == 0) return;
+			if (pane.getPages() == 1) return;
 			
 			pane.setPage(pane.getPage() - 1);
 			
@@ -53,7 +53,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 				.withName(Translations.NEXT_PAGE.get(player))
 				.build(), event -> {
 			event.setCancelled(true);
-			if (pane.getPages() == 0) return;
+			if (pane.getPages() == 1) return;
 			
 			pane.setPage(pane.getPage() + 1);
 			

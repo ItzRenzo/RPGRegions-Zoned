@@ -108,8 +108,8 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.discoveries.discovered.sound.name", XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound().toString());
 		config.addDefault("settings.server.discoveries.discovered.sound.pitch", 1);
 		config.addDefault("settings.server.discoveries.discovered.title.animation_speed", 20);
-		config.addDefault("settings.server.gui.forward", XMaterial.ARROW.parseMaterial());
-		config.addDefault("settings.server.gui.back", XMaterial.ARROW.parseMaterial());
+		config.addDefault("settings.server.gui.forward", XMaterial.ARROW.parseMaterial().toString());
+		config.addDefault("settings.server.gui.back", XMaterial.ARROW.parseMaterial().toString());
 		config.options().copyDefaults(true);
 		saveConfig();
 	}
