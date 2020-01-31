@@ -1,34 +1,28 @@
-package net.islandearth.rpgregions.api.event;
+package net.islandearth.rpgregions.api.events;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
-
-public class RegionsEnterEvent extends Event {
+public class RegionDiscoverEvent extends Event {
 
 	private static final HandlerList HANDLER_LIST = new HandlerList();
 	private final Player player;
-	private final List<String> regions;
-
-	public RegionsEnterEvent(Player player, List<String> regions) {
+	private final String region;
+	
+	public RegionDiscoverEvent(Player player, String region) {
 		this.player = player;
-		this.regions = regions;
+		this.region = region;
 	}
 
-	@NotNull
 	public Player getPlayer() {
 		return player;
 	}
 
-	@NotNull
-	public List<String> getRegions() {
-		return regions;
+	public String getRegion() {
+		return region;
 	}
 
-	@NotNull
 	@Override
 	public HandlerList getHandlers() {
 		return HANDLER_LIST;
@@ -37,4 +31,5 @@ public class RegionsEnterEvent extends Event {
 	public static HandlerList getHandlerList() {
 		return HANDLER_LIST;
 	}
+
 }

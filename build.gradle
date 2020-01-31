@@ -47,6 +47,7 @@ dependencies {
     compile project(':rpgregions')
     compile project(':modern')
     compile project(':legacy')
+    compile project(':api')
 }
 
 shadowJar {

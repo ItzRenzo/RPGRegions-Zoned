@@ -43,4 +43,5 @@ dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.12-R0.1-SNAPSHOT' // spigot
     compileOnly 'net.islandearth:languagy:1.2.6-SNAPSHOT' // languagy
     compileOnly project(':rpgregions')
+    compileOnly project(':api')
 }

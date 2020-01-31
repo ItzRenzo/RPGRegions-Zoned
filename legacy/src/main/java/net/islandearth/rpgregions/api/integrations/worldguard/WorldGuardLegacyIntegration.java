@@ -3,7 +3,7 @@ package net.islandearth.rpgregions.api.integrations.worldguard;
 import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import net.islandearth.rpgregions.RPGRegions;
-import net.islandearth.rpgregions.api.event.RegionsEnterEvent;
+import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Bukkit;

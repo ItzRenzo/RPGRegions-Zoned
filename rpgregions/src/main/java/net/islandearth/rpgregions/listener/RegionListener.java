@@ -1,8 +1,8 @@
 package net.islandearth.rpgregions.listener;
 
 import net.islandearth.rpgregions.RPGRegions;
-import net.islandearth.rpgregions.api.event.RegionDiscoverEvent;
-import net.islandearth.rpgregions.api.event.RegionsEnterEvent;
+import net.islandearth.rpgregions.api.events.RegionDiscoverEvent;
+import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
