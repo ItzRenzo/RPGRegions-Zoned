@@ -57,7 +57,8 @@ public class WorldGuardIntegration implements IntegrationManager {
 				highest = region;
 			}
 		}
-		
+
+		if (highest == null) return null;
 		return plugin.getManagers().getRegionsCache().getConfiguredRegion(highest.getId());
 	}
 	
