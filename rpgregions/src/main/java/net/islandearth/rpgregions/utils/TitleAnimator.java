@@ -15,8 +15,8 @@ public class TitleAnimator {
 			public void run() {
 				String title = current < titles.size() ? titles.get(current) : "";
 				String subtitle = current < subtitles.size() ? subtitles.get(current) : "";
-				if (current > titles.size()
-					&& current > subtitles.size()) {
+				if (current >= titles.size()
+					&& current >= subtitles.size()) {
 					this.cancel();
 					return;
 				}
