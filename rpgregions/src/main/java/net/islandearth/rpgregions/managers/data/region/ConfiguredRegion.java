@@ -33,6 +33,7 @@ public class ConfiguredRegion {
 	private final String hint;
 	private final boolean showHint;
 	private final boolean teleportable;
+	private final boolean hidden;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, int x, int y, int z) {
@@ -49,6 +50,7 @@ public class ConfiguredRegion {
 		this.hint = "";
 		this.showHint = false;
 		this.teleportable = false;
+		this.hidden = false;
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -66,6 +68,7 @@ public class ConfiguredRegion {
 		this.hint = "";
 		this.showHint = false;
 		this.teleportable = false;
+		this.hidden = false;
 	}
 
 	public String getId() {
@@ -118,6 +121,10 @@ public class ConfiguredRegion {
 
 	public World getWorld() {
 		return Bukkit.getWorld(world);
+	}
+
+	public boolean isHidden() {
+		return hidden;
 	}
 
 	public void save(RPGRegions plugin) throws IOException {
