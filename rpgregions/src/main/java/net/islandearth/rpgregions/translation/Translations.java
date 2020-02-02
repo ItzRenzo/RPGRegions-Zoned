@@ -7,9 +7,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public enum Translations {
@@ -99,24 +97,19 @@ public enum Translations {
 		lang.mkdirs();
 		
 		for (Language language : Language.values()) {
-			File file = new File(plugin.getDataFolder() + "/lang/" + language.getCode() + ".yml");
 			try {
-				file.createNewFile();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
+				plugin.saveResource("lang/" + language.getCode(), false);
+			} catch (IllegalArgumentException ignored) { }
 
-			FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-			config.options().copyDefaults(true);
-			for (Translations key : values()) {
-				if (!key.isList()) config.addDefault(key.toString().toLowerCase(), key.getDefaultValue());
-				else config.addDefault(key.toString().toLowerCase(), Collections.singletonList(key.getDefaultValue()));
-			}
-			
-			try {
-				config.save(file);
-			} catch (IOException e) {
-				e.printStackTrace();
+			File file = new File(plugin.getDataFolder() + "/lang/" + language.getCode() + ".yml");
+			if (file.exists()) {
+				FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+				for (Translations key : values()) {
+					if (config.get(key.toString().toLowerCase()) == null) {
+						plugin.getLogger().warning("No value in translation file for key "
+								+ key.toString() + " was found. Regenerate language files?");
+					}
+				}
 			}
 		}
 	}
