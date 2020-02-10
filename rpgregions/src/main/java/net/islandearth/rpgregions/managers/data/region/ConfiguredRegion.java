@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.managers.data.region;
 
 import com.google.gson.Gson;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
@@ -34,9 +35,11 @@ public class ConfiguredRegion {
 	private final boolean showHint;
 	private final boolean teleportable;
 	private final boolean hidden;
+	private final boolean discoverable;
+	private final List<RegionEffect> effects;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
-							List<DiscoveryReward> rewards, int x, int y, int z) {
+							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
 		this.world = world != null ? world.getUID() : null;
 		this.id = id;
 		this.customName = customName;
@@ -51,10 +54,13 @@ public class ConfiguredRegion {
 		this.showHint = false;
 		this.teleportable = false;
 		this.hidden = false;
+		this.discoverable = true;
+		this.effects = effects;
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
-							List<DiscoveryReward> rewards, Sound sound, Material icon, int x, int y, int z) {
+							List<DiscoveryReward> rewards, List<RegionEffect> effects, Sound sound, Material icon,
+							int x, int y, int z) {
 		this.world = world != null ? world.getUID() : null;
 		this.id = id;
 		this.customName = customName;
@@ -69,6 +75,8 @@ public class ConfiguredRegion {
 		this.showHint = false;
 		this.teleportable = false;
 		this.hidden = false;
+		this.discoverable = true;
+		this.effects = effects;
 	}
 
 	public String getId() {
@@ -123,8 +131,16 @@ public class ConfiguredRegion {
 		return Bukkit.getWorld(world);
 	}
 
+	public boolean isDiscoverable() {
+		return discoverable;
+	}
+
 	public boolean isHidden() {
 		return hidden;
+	}
+
+	public List<RegionEffect> getEffects() {
+		return effects;
 	}
 
 	public void save(RPGRegions plugin) throws IOException {

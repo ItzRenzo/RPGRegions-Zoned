@@ -13,6 +13,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.inventory.ItemStack;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -27,7 +28,7 @@ public class RegionListener implements Listener {
 	}
 
 	/**
-	 * Handles region discoveries on enter (WG 7).
+	 * Handles region discoveries on enter.
 	 */
 	@EventHandler
 	public void onEnter(RegionsEnterEvent ree) {
@@ -43,7 +44,20 @@ public class RegionListener implements Listener {
 						}
 					}
 
-					if (!has) {
+					ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegions().get(region);
+					configuredRegion.getEffects().forEach(regionEffect -> {
+						boolean canEffect = true;
+						for (ItemStack itemStack : player.getInventory()) {
+							if (!regionEffect.shouldIgnore(itemStack)) {
+								canEffect = false;
+								break;
+							}
+						}
+
+						if (canEffect) regionEffect.effect(player);
+					});
+
+					if (!has && configuredRegion.isDiscoverable()) {
 						LocalDateTime date = LocalDateTime.now();
 						DateTimeFormatter format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
 

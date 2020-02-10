@@ -9,6 +9,7 @@ import net.islandearth.languagy.language.LanguagyPluginHook;
 import net.islandearth.languagy.language.Translator;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.commands.RPGRegionsCommand;
+import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
 import net.islandearth.rpgregions.listener.ConnectionListener;
@@ -138,6 +139,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	public Gson getGson() {
 		return new GsonBuilder()
 				.registerTypeAdapter(DiscoveryReward.class, new AbstractAdapter<DiscoveryReward>(null))
+				.registerTypeAdapter(RegionEffect.class, new AbstractAdapter<RegionEffect>(null))
 				.registerTypeHierarchyAdapter(ItemStack.class, new ItemStackAdapter())
 				.setPrettyPrinting()
 				.serializeNulls().create();
