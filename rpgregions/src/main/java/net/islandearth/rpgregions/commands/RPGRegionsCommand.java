@@ -60,7 +60,8 @@ public class RPGRegionsCommand extends BaseCommand {
 			int x = player.getLocation().getBlockX();
 			int y = player.getLocation().getBlockY();
 			int z = player.getLocation().getBlockZ();
-			ConfiguredRegion configuredRegion = new ConfiguredRegion(player.getWorld(), region, region, new ArrayList<>(), x, y, z);
+			ConfiguredRegion configuredRegion = new ConfiguredRegion(player.getWorld(), region, region, new ArrayList<>(),
+					new ArrayList<>(), x, y, z);
 			plugin.getManagers().getRegionsCache().addConfiguredRegion(configuredRegion);
 			player.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
 			//TODO add an editor <L105>
