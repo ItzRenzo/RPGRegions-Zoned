@@ -67,6 +67,7 @@ public class RPGRegionsManagers {
 		List<RegionEffect> effects = new ArrayList<>();
 		effects.add(new PotionRegionEffect(
 				new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true, true),
+				true,
 				Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
 		ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
 				XSound.AMBIENT_UNDERWATER_EXIT.parseSound(),

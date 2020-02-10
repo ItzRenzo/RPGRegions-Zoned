@@ -47,12 +47,25 @@ public class RegionListener implements Listener {
 					ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegions().get(region);
 					configuredRegion.getEffects().forEach(regionEffect -> {
 						boolean canEffect = true;
+						if (regionEffect.isWearingRequired()) {
+							for (ItemStack itemStack : player.getInventory().getArmorContents()) {
+								if (regionEffect.shouldIgnore(itemStack)) {
+									canEffect = false;
+									break;
+								}
+							}
+
+							if (canEffect) regionEffect.effect(player);
+							return;
+						}
+
 						for (ItemStack itemStack : player.getInventory()) {
 							if (regionEffect.shouldIgnore(itemStack)) {
 								canEffect = false;
 								break;
 							}
 						}
+
 						if (canEffect) regionEffect.effect(player);
 					});
 

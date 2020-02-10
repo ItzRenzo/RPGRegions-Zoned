@@ -10,8 +10,8 @@ public class PotionRegionEffect extends RegionEffect {
 
 	private final PotionEffect potionEffect;
 
-	public PotionRegionEffect(PotionEffect potionEffect, List<ItemStack> ignoreItems) {
-		super(ignoreItems);
+	public PotionRegionEffect(PotionEffect potionEffect, boolean wearingRequired, List<ItemStack> ignoreItems) {
+		super(wearingRequired, ignoreItems);
 		this.potionEffect = potionEffect;
 	}
 
@@ -26,6 +26,6 @@ public class PotionRegionEffect extends RegionEffect {
 
 	@Override
 	public String getName() {
-		return null;
+		return "PotionRegionEffect";
 	}
 }
