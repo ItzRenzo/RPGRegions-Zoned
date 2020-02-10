@@ -48,12 +48,11 @@ public class RegionListener implements Listener {
 					configuredRegion.getEffects().forEach(regionEffect -> {
 						boolean canEffect = true;
 						for (ItemStack itemStack : player.getInventory()) {
-							if (!regionEffect.shouldIgnore(itemStack)) {
+							if (regionEffect.shouldIgnore(itemStack)) {
 								canEffect = false;
 								break;
 							}
 						}
-
 						if (canEffect) regionEffect.effect(player);
 					});
 

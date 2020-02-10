@@ -12,6 +12,7 @@ import net.islandearth.rpgregions.commands.RPGRegionsCommand;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
+import net.islandearth.rpgregions.gson.PotionEffectAdapter;
 import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
@@ -26,6 +27,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.potion.PotionEffect;
 
 import java.io.IOException;
 
@@ -140,6 +142,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		return new GsonBuilder()
 				.registerTypeAdapter(DiscoveryReward.class, new AbstractAdapter<DiscoveryReward>(null))
 				.registerTypeAdapter(RegionEffect.class, new AbstractAdapter<RegionEffect>(null))
+				.registerTypeHierarchyAdapter(PotionEffect.class, new PotionEffectAdapter())
 				.registerTypeHierarchyAdapter(ItemStack.class, new ItemStackAdapter())
 				.setPrettyPrinting()
 				.serializeNulls().create();

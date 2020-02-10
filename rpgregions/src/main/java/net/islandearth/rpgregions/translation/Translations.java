@@ -98,7 +98,8 @@ public enum Translations {
 		
 		for (Language language : Language.values()) {
 			try {
-				plugin.saveResource("lang/" + language.getCode(), false);
+				plugin.saveResource("lang/" + language.getCode() + ".yml", false);
+				plugin.getLogger().info("Generated " + language.getCode() + ".yml");
 			} catch (IllegalArgumentException ignored) { }
 
 			File file = new File(plugin.getDataFolder() + "/lang/" + language.getCode() + ".yml");
