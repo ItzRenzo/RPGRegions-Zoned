@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.gui;
 
 import com.github.stefvanschie.inventoryframework.Gui;
 import com.github.stefvanschie.inventoryframework.GuiItem;
+import com.github.stefvanschie.inventoryframework.pane.OutlinePane;
 import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import io.papermc.lib.PaperLib;
@@ -25,12 +26,35 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 	public DiscoveryGUI(RPGRegions plugin, Player player) {
 		super(plugin, player);
 		this.gui = new Gui(plugin, 6, Translations.REGIONS.get(player));
-		PaginatedPane pane = new PaginatedPane(0, 0, 9, 5);
-		StaticPane back = new StaticPane(0, 5, 1, 1);
-		StaticPane forward = new StaticPane(8, 5, 1, 1);
-		
+		int backX = plugin.getConfig().getInt("settings.server.gui.back.posX");
+		int backY = plugin.getConfig().getInt("settings.server.gui.back.posY");
+		int backL = plugin.getConfig().getInt("settings.server.gui.back.length");
+		int backH = plugin.getConfig().getInt("settings.server.gui.back.height");
+		int forwardX = plugin.getConfig().getInt("settings.server.gui.back.posX");
+		int forwardY = plugin.getConfig().getInt("settings.server.gui.back.posY");
+		int forwardL = plugin.getConfig().getInt("settings.server.gui.back.length");
+		int forwardH = plugin.getConfig().getInt("settings.server.gui.back.height");
+		int exitX = plugin.getConfig().getInt("settings.server.gui.exit.posX");
+		int exitY = plugin.getConfig().getInt("settings.server.gui.exit.posY");
+		int exitL = plugin.getConfig().getInt("settings.server.gui.exit.length");
+		int exitH = plugin.getConfig().getInt("settings.server.gui.exit.height");
+		int paneX = plugin.getConfig().getInt("settings.server.gui.pane.posX");
+		int paneY = plugin.getConfig().getInt("settings.server.gui.pane.posY");
+		int paneL = plugin.getConfig().getInt("settings.server.gui.pane.length");
+		int paneH = plugin.getConfig().getInt("settings.server.gui.pane.height");
+		int oPaneX = plugin.getConfig().getInt("settings.server.gui.outlinePane.posX");
+		int oPaneY = plugin.getConfig().getInt("settings.server.gui.outlinePane.posY");
+		int oPaneL = plugin.getConfig().getInt("settings.server.gui.outlinePane.length");
+		int oPaneH = plugin.getConfig().getInt("settings.server.gui.outlinePane.height");
+		PaginatedPane pane = new PaginatedPane(paneX, paneY, paneL, paneH);
+		OutlinePane oPane = new OutlinePane(oPaneX, oPaneY, oPaneL, oPaneH);
+		StaticPane back = new StaticPane(backX, backY, backL, backH);
+		StaticPane forward = new StaticPane(forwardX, forwardY, forwardL, forwardH);
+		StaticPane exit = new StaticPane(exitX, exitY, exitL, exitH);
+
+		// Back item
 		back.addItem(new GuiItem(new ItemStackBuilder(XMaterial.valueOf(
-				plugin.getConfig().getString("settings.server.gui.back")).parseMaterial())
+				plugin.getConfig().getString("settings.server.gui.back.back")).parseMaterial())
 				.withName(Translations.PREVIOUS_PAGE.get(player))
 				.build(), event -> {
 			event.setCancelled(true);
@@ -47,9 +71,10 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 		}), 0, 0);
 		
 		back.setVisible(false);
-		
+
+		// Forward item
 		forward.addItem(new GuiItem(new ItemStackBuilder(XMaterial.valueOf(
-				plugin.getConfig().getString("settings.server.gui.back")).parseMaterial())
+				plugin.getConfig().getString("settings.server.gui.forward.forward")).parseMaterial())
 				.withName(Translations.NEXT_PAGE.get(player))
 				.build(), event -> {
 			event.setCancelled(true);
@@ -64,7 +89,31 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 			back.setVisible(true);
 			gui.update();
 		}), 0, 0);
-		
+
+		// Exit item
+		if (plugin.getConfig().getBoolean("settings.server.gui.exit.show")) {
+			exit.addItem(new GuiItem(new ItemStackBuilder(XMaterial.valueOf(
+					plugin.getConfig().getString("settings.server.gui.exit.exit")).parseMaterial())
+					.withName(Translations.EXIT.get(player))
+					.build(), event -> {
+				event.setCancelled(true);
+				gui.update();
+				player.closeInventory();
+			}), 0, 0);
+
+			gui.addPane(exit);
+		}
+
+		// Outline pane
+		if (plugin.getConfig().getBoolean("settings.server.gui.outlinePane.show")) {
+			oPane.addItem(new GuiItem(new ItemStackBuilder(XMaterial.valueOf(
+					plugin.getConfig().getString("settings.server.gui.outlinePane.outlinePane")).parseMaterial())
+					.withName(Translations.EXIT.get(player))
+					.build()));
+
+			gui.addPane(oPane);
+		}
+
 		gui.addPane(back);
 		gui.addPane(forward);
 		

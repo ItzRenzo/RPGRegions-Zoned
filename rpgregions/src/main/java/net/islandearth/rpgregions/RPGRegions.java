@@ -4,6 +4,7 @@ import co.aikar.commands.PaperCommandManager;
 import co.aikar.idb.DB;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import net.islandearth.languagy.language.Language;
 import net.islandearth.languagy.language.LanguagyImplementation;
 import net.islandearth.languagy.language.LanguagyPluginHook;
 import net.islandearth.languagy.language.Translator;
@@ -40,7 +41,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		return translator;
 	}
 
-	@LanguagyImplementation(fallbackFile = "plugins/RPGRegions/lang/en_gb.yml")
+	@LanguagyImplementation(Language.ENGLISH)
 	private Translator translator;
 
 	@Override
@@ -111,8 +112,32 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.discoveries.discovered.sound.name", XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound().toString());
 		config.addDefault("settings.server.discoveries.discovered.sound.pitch", 1);
 		config.addDefault("settings.server.discoveries.discovered.title.animation_speed", 20);
-		config.addDefault("settings.server.gui.forward", XMaterial.ARROW.parseMaterial().toString());
-		config.addDefault("settings.server.gui.back", XMaterial.ARROW.parseMaterial().toString());
+		config.addDefault("settings.server.gui.back.posX", 0);
+		config.addDefault("settings.server.gui.back.posY", 5);
+		config.addDefault("settings.server.gui.back.length", 1);
+		config.addDefault("settings.server.gui.back.height", 1);
+		config.addDefault("settings.server.gui.forward.posX", 8);
+		config.addDefault("settings.server.gui.forward.posY", 5);
+		config.addDefault("settings.server.gui.forward.length", 1);
+		config.addDefault("settings.server.gui.forward.height", 1);
+		config.addDefault("settings.server.gui.exit.posX", 4);
+		config.addDefault("settings.server.gui.exit.posY", 5);
+		config.addDefault("settings.server.gui.exit.length", 1);
+		config.addDefault("settings.server.gui.exit.height", 1);
+		config.addDefault("settings.server.gui.exit.show", true);
+		config.addDefault("settings.server.gui.pane.posX", 1);
+		config.addDefault("settings.server.gui.pane.posY", 1);
+		config.addDefault("settings.server.gui.pane.length", 9);
+		config.addDefault("settings.server.gui.pane.height", 5);
+		config.addDefault("settings.server.gui.outlinePane.posX", 0);
+		config.addDefault("settings.server.gui.outlinePane.posY", 0);
+		config.addDefault("settings.server.gui.outlinePane.length", 9);
+		config.addDefault("settings.server.gui.outlinePane.height", 5);
+		config.addDefault("settings.server.gui.outlinePane.show", true);
+		config.addDefault("settings.server.gui.forward.forward", XMaterial.ARROW.parseMaterial().toString());
+		config.addDefault("settings.server.gui.back.back", XMaterial.ARROW.parseMaterial().toString());
+		config.addDefault("settings.server.gui.exit.exit", XMaterial.BARRIER.parseMaterial().toString());
+		config.addDefault("settings.server.gui.outlinePane.outlinePane", XMaterial.LIGHT_GRAY_STAINED_GLASS_PANE.parseMaterial().toString());
 		config.options().copyDefaults(true);
 		saveConfig();
 	}

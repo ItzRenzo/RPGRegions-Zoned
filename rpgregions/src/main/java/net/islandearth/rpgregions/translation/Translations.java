@@ -19,7 +19,8 @@ public enum Translations {
 	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!", true),
 	TELEPORT("&aClick to teleport"),
 	CANNOT_TELEPORT("&cWe can't teleport you because that world doesn't exist!"),
-	UNKNOWN_REGION("Unknown Realm");
+	UNKNOWN_REGION("Unknown Realm"),
+	EXIT("&cExit");
 
 	private final String defaultValue;
 	private final boolean isList;
