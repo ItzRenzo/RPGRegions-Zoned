@@ -79,15 +79,9 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 			
 			pane.setPage(pane.getPage() - 1);
 			
-			if (pane.getPage() == 0) {
-				back.setVisible(false);
-			}
-			
 			forward.setVisible(true);
 			gui.update();
 		}), 0, 0);
-		
-		back.setVisible(false);
 
 		// Forward item
 		forward.addItem(new GuiItem(new ItemStackBuilder(XMaterial.valueOf(
@@ -99,10 +93,6 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 			if (pane.getPages() == 0) return;
 			
 			pane.setPage(pane.getPage() + 1);
-			
-			if (pane.getPage() == pane.getPages() - 1) {
-				forward.setVisible(false);
-			}
 			
 			back.setVisible(true);
 			gui.update();
