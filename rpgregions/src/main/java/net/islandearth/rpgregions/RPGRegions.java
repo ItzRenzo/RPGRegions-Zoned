@@ -137,7 +137,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.gui.forward.forward", XMaterial.ARROW.parseMaterial().toString());
 		config.addDefault("settings.server.gui.back.back", XMaterial.ARROW.parseMaterial().toString());
 		config.addDefault("settings.server.gui.exit.exit", XMaterial.BARRIER.parseMaterial().toString());
-		config.addDefault("settings.server.gui.outlinePane.outlinePane", XMaterial.LIGHT_GRAY_STAINED_GLASS_PANE.parseMaterial().toString());
+		config.addDefault("settings.server.gui.outlinePane.outlinePane", XMaterial.GRAY_STAINED_GLASS_PANE.parseMaterial().toString());
 		config.options().copyDefaults(true);
 		saveConfig();
 	}
