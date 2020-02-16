@@ -157,6 +157,7 @@ public class RPGRegionsCommand extends BaseCommand {
 			}
 		}
 
+		plugin.reloadConfig();
 		long endTime = System.currentTimeMillis();
 		long totalTime = endTime - startTime;
 		sender.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");

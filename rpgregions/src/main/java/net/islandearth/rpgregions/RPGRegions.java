@@ -31,6 +31,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 
 import java.io.IOException;
+import java.util.Arrays;
 
 public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, LanguagyPluginHook {
 	
@@ -86,6 +87,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	}
 
 	private void createConfig() {
+		// TODO move this logic to another class - it's getting too long!
 		FileConfiguration config = this.getConfig();
 		String header;
 		String eol = System.getProperty("line.separator");
@@ -127,17 +129,35 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.gui.exit.show", true);
 		config.addDefault("settings.server.gui.pane.posX", 1);
 		config.addDefault("settings.server.gui.pane.posY", 1);
-		config.addDefault("settings.server.gui.pane.length", 9);
-		config.addDefault("settings.server.gui.pane.height", 5);
+		config.addDefault("settings.server.gui.pane.length", 7);
+		config.addDefault("settings.server.gui.pane.height", 4);
 		config.addDefault("settings.server.gui.outlinePane.posX", 0);
 		config.addDefault("settings.server.gui.outlinePane.posY", 0);
 		config.addDefault("settings.server.gui.outlinePane.length", 9);
-		config.addDefault("settings.server.gui.outlinePane.height", 5);
+		config.addDefault("settings.server.gui.outlinePane.height", 6);
 		config.addDefault("settings.server.gui.outlinePane.show", true);
+		config.addDefault("settings.server.gui.outlinePane.mask", Arrays.asList(
+				"111111111",
+				"100000001",
+				"100000001",
+				"100000001",
+				"100000001",
+				"111111111"));
+		config.addDefault("settings.server.gui.innerPane.posX", 1);
+		config.addDefault("settings.server.gui.innerPane.posY", 1);
+		config.addDefault("settings.server.gui.innerPane.length", 7);
+		config.addDefault("settings.server.gui.innerPane.height", 4);
+		config.addDefault("settings.server.gui.innerPane.show", true);
+		config.addDefault("settings.server.gui.innerPane.mask", Arrays.asList(
+				"1111111",
+				"1111111",
+				"1111111",
+				"1111111"));
 		config.addDefault("settings.server.gui.forward.forward", XMaterial.ARROW.parseMaterial().toString());
 		config.addDefault("settings.server.gui.back.back", XMaterial.ARROW.parseMaterial().toString());
 		config.addDefault("settings.server.gui.exit.exit", XMaterial.BARRIER.parseMaterial().toString());
 		config.addDefault("settings.server.gui.outlinePane.outlinePane", XMaterial.GRAY_STAINED_GLASS_PANE.parseMaterial().toString());
+		config.addDefault("settings.server.gui.innerPane.innerPane", XMaterial.WHITE_STAINED_GLASS_PANE.parseMaterial().toString());
 		config.options().copyDefaults(true);
 		saveConfig();
 	}
