@@ -187,13 +187,13 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		return new GsonBuilder()
 				.registerTypeAdapter(DiscoveryReward.class, new AbstractAdapter<DiscoveryReward>(null))
 				.registerTypeAdapter(RegionEffect.class, new AbstractAdapter<RegionEffect>(null))
-				.registerTypeHierarchyAdapter(PotionEffect.class, new PotionEffectAdapter())
+				.registerTypeHierarchyAdapter(PotionEffect.class, new PotionEffectAdapter(this))
 				.registerTypeHierarchyAdapter(ItemStack.class, new ItemStackAdapter())
 				.setPrettyPrinting()
 				.serializeNulls().create();
 	}
 
-	private boolean isLegacyServer() {
+	public boolean isLegacyServer() {
 		return Bukkit.getVersion().contains("1.12")
 				|| Bukkit.getVersion().contains("1.11")
 				|| Bukkit.getVersion().contains("1.10")

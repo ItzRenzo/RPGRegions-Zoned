@@ -65,10 +65,15 @@ public class RPGRegionsManagers {
 		rewards.add(new PlayerCommandReward("say I discovered a region!"));
 		rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
 		List<RegionEffect> effects = new ArrayList<>();
-		effects.add(new PotionRegionEffect(
+		if (!plugin.isLegacyServer()) effects.add(new PotionRegionEffect(
 				new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true, true),
 				true,
 				Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
+		else effects.add(new PotionRegionEffect(
+				new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true),
+				true,
+				Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
+
 		ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
 				XSound.AMBIENT_UNDERWATER_EXIT.parseSound(),
 				XMaterial.WOODEN_AXE.parseMaterial(),
