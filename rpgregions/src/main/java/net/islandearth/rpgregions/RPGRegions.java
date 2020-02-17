@@ -111,7 +111,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.discoveries.discovered.title.fadein", 20);
 		config.addDefault("settings.server.discoveries.discovered.title.stay", 60);
 		config.addDefault("settings.server.discoveries.discovered.title.fadeout", 20);
-		config.addDefault("settings.server.discoveries.discovered.sound.name", XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound().toString());
+		config.addDefault("settings.server.discoveries.discovered.sound.name", XSound.UI_TOAST_CHALLENGE_COMPLETE.name());
 		config.addDefault("settings.server.discoveries.discovered.sound.pitch", 1);
 		config.addDefault("settings.server.discoveries.discovered.title.animation_speed", 20);
 		config.addDefault("settings.server.gui.back.posX", 0);
@@ -153,11 +153,11 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 				"1111111",
 				"1111111",
 				"1111111"));
-		config.addDefault("settings.server.gui.forward.forward", XMaterial.ARROW.parseMaterial().toString());
-		config.addDefault("settings.server.gui.back.back", XMaterial.ARROW.parseMaterial().toString());
-		config.addDefault("settings.server.gui.exit.exit", XMaterial.BARRIER.parseMaterial().toString());
-		config.addDefault("settings.server.gui.outlinePane.outlinePane", XMaterial.GRAY_STAINED_GLASS_PANE.parseMaterial().toString());
-		config.addDefault("settings.server.gui.innerPane.innerPane", XMaterial.WHITE_STAINED_GLASS_PANE.parseMaterial().toString());
+		config.addDefault("settings.server.gui.forward.forward", XMaterial.ARROW.name());
+		config.addDefault("settings.server.gui.back.back", XMaterial.ARROW.name());
+		config.addDefault("settings.server.gui.exit.exit", XMaterial.BARRIER.name());
+		config.addDefault("settings.server.gui.outlinePane.outlinePane", XMaterial.GRAY_STAINED_GLASS_PANE.name());
+		config.addDefault("settings.server.gui.innerPane.innerPane", XMaterial.WHITE_STAINED_GLASS_PANE.name());
 		config.options().copyDefaults(true);
 		saveConfig();
 	}
@@ -199,5 +199,9 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 				|| Bukkit.getVersion().contains("1.10")
 				|| Bukkit.getVersion().contains("1.9")
 				|| Bukkit.getVersion().contains("1.8");
+	}
+
+	public boolean hasHeadDatabase() {
+		return Bukkit.getPluginManager().getPlugin("HeadDatabase") != null;
 	}
 }
