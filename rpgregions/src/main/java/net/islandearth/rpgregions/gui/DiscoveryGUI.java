@@ -198,7 +198,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 						&& hasDiscovered
 						? Translations.TELEPORT.get(player)
 						: null;
-				items.add(new GuiItem(new ItemStackBuilder(configuredRegion.getIcon())
+				items.add(new GuiItem(new ItemStackBuilder(hasDiscovered ? configuredRegion.getIcon() : configuredRegion.getUndiscoveredIcon())
 						.withName(colour + configuredRegion.getCustomName())
 						.withLore(lore)
 						.withLore(lore2)

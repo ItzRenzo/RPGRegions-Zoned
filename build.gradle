@@ -58,14 +58,6 @@ shadowJar {
     relocate 'io.papermc.lib', 'net.islandearth.rpgregions.paperlib'
 }
 
-javadoc {
-    exclude 'net/islandearth/rpgregions/translation/**'
-    exclude 'net/islandearth/rpgregions/listener/**'
-    exclude 'net/islandearth/rpgregions/gson/**'
-    exclude 'net/islandearth/rpgregions/commands/**'
-    exclude 'net/islandearth/rpgregions/utils/**'
-}
-
 build.dependsOn shadowJar
 
 import org.apache.tools.ant.filters.ReplaceTokens

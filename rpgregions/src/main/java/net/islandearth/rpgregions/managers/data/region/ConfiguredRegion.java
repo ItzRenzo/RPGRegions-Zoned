@@ -27,6 +27,7 @@ public class ConfiguredRegion {
 	private final List<DiscoveryReward> rewards;
 	private final Sound sound;
 	private final Material icon;
+	private final Material undiscoveredIcon;
 	private final boolean showCoords;
 	private final int x;
 	private final int y;
@@ -46,6 +47,7 @@ public class ConfiguredRegion {
 		this.rewards = rewards;
 		this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
 		this.icon = XMaterial.TOTEM_OF_UNDYING.parseMaterial();
+		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.parseMaterial();
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -67,6 +69,7 @@ public class ConfiguredRegion {
 		this.rewards = rewards;
 		this.sound = sound;
 		this.icon = icon;
+		this.undiscoveredIcon = icon;
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -97,6 +100,10 @@ public class ConfiguredRegion {
 
 	public Material getIcon() {
 		return icon;
+	}
+
+	public Material getUndiscoveredIcon() {
+		return undiscoveredIcon;
 	}
 
 	public int getX() {
