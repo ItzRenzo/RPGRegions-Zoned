@@ -8,6 +8,7 @@ import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 
@@ -58,6 +59,14 @@ public class WorldGuardLegacyIntegration implements IntegrationManager {
 
 		if (highest == null) return null;
 		return plugin.getManagers().getRegionsCache().getConfiguredRegion(highest.getId());
+	}
+
+	@Override
+	public boolean exists(World world, String region) {
+		return WorldGuardPlugin.inst()
+				.getRegionContainer()
+				.get(world)
+				.getRegions().containsKey(region);
 	}
 
 	private Set<ProtectedRegion> getProtectedRegions(Location location) {

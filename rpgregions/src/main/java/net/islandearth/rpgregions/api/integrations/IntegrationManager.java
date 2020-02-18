@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.api.integrations;
 
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.event.player.PlayerMoveEvent;
 
 public interface IntegrationManager {
@@ -25,5 +26,7 @@ public interface IntegrationManager {
 	 * @return highest prioritised region
 	 */
 	ConfiguredRegion getPrioritisedRegion(Location location);
+
+	boolean exists(World location, String region);
 
 }

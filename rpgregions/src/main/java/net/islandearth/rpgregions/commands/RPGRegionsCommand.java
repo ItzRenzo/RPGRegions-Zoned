@@ -57,6 +57,11 @@ public class RPGRegionsCommand extends BaseCommand {
 	public void onAdd(Player player, String[] args) {
 		if (args.length == 1) {
 			String region = args[0];
+			if (!plugin.getManagers().getIntegrationManager().exists(player.getLocation().getWorld(), region)) {
+				player.sendMessage(StringUtils.colour("&cThat region does not exist in your protection plugin."));
+				return;
+			}
+
 			int x = player.getLocation().getBlockX();
 			int y = player.getLocation().getBlockY();
 			int z = player.getLocation().getBlockZ();
