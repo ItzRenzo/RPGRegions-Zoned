@@ -1,6 +1,10 @@
 package net.islandearth.rpgregions.managers.data.sql;
 
-import co.aikar.idb.*;
+import co.aikar.idb.DB;
+import co.aikar.idb.Database;
+import co.aikar.idb.DatabaseOptions;
+import co.aikar.idb.DbRow;
+import co.aikar.idb.PooledDatabaseOptions;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.StorageManager;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
@@ -8,7 +12,11 @@ import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -64,6 +72,9 @@ public class SqlStorage implements StorageManager {
 				if (totalTime >= 20) {
 					plugin.getLogger().warning("Grabbing accounts is taking a long time! (" + totalTime + "ms)");
 				}
+			}).exceptionally(t -> {
+				t.printStackTrace();
+				return null;
 			});
 		}
 		return future;
@@ -78,6 +89,9 @@ public class SqlStorage implements StorageManager {
 	public void clearDiscoveries(UUID uuid) {
 		getAccount(uuid).thenAccept(account -> {
 			account.getDiscoveredRegions().clear();
+		}).exceptionally(t -> {
+			t.printStackTrace();
+			return null;
 		});
 		
 		DB.executeUpdateAsync(DELETE_DISCOVERIES, getDatabaseUuid(uuid));
@@ -87,6 +101,9 @@ public class SqlStorage implements StorageManager {
 	public void clearDiscovery(UUID uuid, String regionId) {
 		getAccount(uuid).thenAccept(account -> {
 			account.getDiscoveredRegions().remove(regionId);
+		}).exceptionally(t -> {
+			t.printStackTrace();
+			return null;
 		});
 		
 		DB.executeUpdateAsync(DELETE_DISCOVERY, getDatabaseUuid(uuid), regionId);
@@ -117,6 +134,9 @@ public class SqlStorage implements StorageManager {
 				}
 			}
 			cachedAccounts.remove(uuid);
+		}).exceptionally(t -> {
+			t.printStackTrace();
+			return null;
 		});
 	}
 }

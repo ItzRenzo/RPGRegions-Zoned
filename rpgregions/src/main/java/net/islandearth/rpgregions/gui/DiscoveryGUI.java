@@ -176,7 +176,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 				boolean hasDiscovered = account.getDiscoveredRegions().containsKey(configuredRegion.getId());
 				if (!hasDiscovered && !player.hasPermission("rpgregions.show")) continue;
 				if (configuredRegion.isHidden()) continue;
-				
+
 				ChatColor colour = hasDiscovered
 						? ChatColor.GREEN
 						: ChatColor.RED;
@@ -200,13 +200,12 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 						: null;
 				ItemStack item = hasDiscovered
 						?
-						new ItemStackBuilder(XMaterial.matchXMaterial(
-								configuredRegion.getIcon()).parseItem(true))
+						new ItemStackBuilder(configuredRegion.getIcon())
 								.build()
 						:
-						new ItemStackBuilder(XMaterial.matchXMaterial(
-								configuredRegion.getUndiscoveredIcon()).parseItem(true))
+						new ItemStackBuilder(configuredRegion.getUndiscoveredIcon())
 								.build();
+
 				items.add(new GuiItem(new ItemStackBuilder(item)
 						.withName(colour + configuredRegion.getCustomName())
 						.withLore(lore)
@@ -233,6 +232,10 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
 			pane.populateWithGuiItems(items);
 			gui.addPane(pane);
+		}).exceptionally(error -> {
+			plugin.getLogger().warning("There was an error whilst listing regions");
+			error.printStackTrace();
+			return null;
 		});
 	}
 	

@@ -7,9 +7,9 @@ import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
@@ -26,8 +26,8 @@ public class ConfiguredRegion {
 	private final String customName;
 	private final List<DiscoveryReward> rewards;
 	private final Sound sound;
-	private final Material icon;
-	private final Material undiscoveredIcon;
+	private final XMaterial icon;
+	private final XMaterial undiscoveredIcon;
 	private final boolean showCoords;
 	private final int x;
 	private final int y;
@@ -46,8 +46,8 @@ public class ConfiguredRegion {
 		this.customName = customName;
 		this.rewards = rewards;
 		this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
-		this.icon = XMaterial.TOTEM_OF_UNDYING.parseMaterial();
-		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.parseMaterial();
+		this.icon = XMaterial.TOTEM_OF_UNDYING;
+		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING;
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -61,7 +61,7 @@ public class ConfiguredRegion {
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
-							List<DiscoveryReward> rewards, List<RegionEffect> effects, Sound sound, Material icon,
+							List<DiscoveryReward> rewards, List<RegionEffect> effects, Sound sound, XMaterial icon,
 							int x, int y, int z) {
 		this.world = world != null ? world.getUID() : null;
 		this.id = id;
@@ -98,12 +98,14 @@ public class ConfiguredRegion {
 		return sound;
 	}
 
-	public Material getIcon() {
-		return icon;
+	public ItemStack getIcon() {
+		if (icon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
+		return icon.parseItem(true);
 	}
 
-	public Material getUndiscoveredIcon() {
-		return undiscoveredIcon;
+	public ItemStack getUndiscoveredIcon() {
+		if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
+		return undiscoveredIcon.parseItem(true);
 	}
 
 	public int getX() {

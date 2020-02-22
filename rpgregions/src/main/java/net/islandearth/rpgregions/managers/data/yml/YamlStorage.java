@@ -10,7 +10,11 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -66,6 +70,9 @@ public class YamlStorage implements StorageManager {
 	public void clearDiscoveries(UUID uuid) {
 		getAccount(uuid).thenAccept(account -> {
 			account.getDiscoveredRegions().clear();
+		}).exceptionally(t -> {
+			t.printStackTrace();
+			return null;
 		});
 		
 		File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
@@ -82,6 +89,9 @@ public class YamlStorage implements StorageManager {
 	public void clearDiscovery(UUID uuid, String regionId) {
 		getAccount(uuid).thenAccept(account -> {
 			account.getDiscoveredRegions().remove(regionId);
+		}).exceptionally(t -> {
+			t.printStackTrace();
+			return null;
 		});
 		
 		File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
