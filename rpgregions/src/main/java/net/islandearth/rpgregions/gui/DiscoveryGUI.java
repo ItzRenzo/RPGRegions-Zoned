@@ -162,6 +162,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 				event.setCancelled(true);
 				gui.update();
 				player.closeInventory();
+				String command = plugin.getConfig().getString("settings.server.gui.exit.command");
+				player.performCommand(command);
 			}), 0, 0);
 
 			gui.addPane(exit);

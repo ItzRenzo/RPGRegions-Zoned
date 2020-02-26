@@ -126,6 +126,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.gui.exit.posY", 5);
 		config.addDefault("settings.server.gui.exit.length", 1);
 		config.addDefault("settings.server.gui.exit.height", 1);
+		config.addDefault("settings.server.gui.exit.command", "");
 		config.addDefault("settings.server.gui.exit.show", true);
 		config.addDefault("settings.server.gui.pane.posX", 1);
 		config.addDefault("settings.server.gui.pane.posY", 1);
