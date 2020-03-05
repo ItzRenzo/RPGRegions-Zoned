@@ -49,7 +49,7 @@ RPGRegions will always support the latest Spigot version. Currently it works wit
 *    Languagy
 *    Protection plugin (WorldGuard)
 
-ind out how to install and configure at our wiki.
+Find out how to install and configure at our wiki.
 
 ## FAQ
 1. Do you support x protection plugin?
