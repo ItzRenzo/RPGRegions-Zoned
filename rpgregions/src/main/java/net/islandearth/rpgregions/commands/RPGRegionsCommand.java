@@ -12,6 +12,7 @@ import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.utils.StringUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -242,6 +243,23 @@ public class RPGRegionsCommand extends BaseCommand {
 			}
 		} else {
 			sender.sendMessage(ChatColor.RED + "Usage: /rpgregions delete <player>");
+		}
+	}
+	
+	@Subcommand("setlocation")
+	@CommandPermission("rpgregions.setlocation")
+	public void onSetLocation(Player player, String[] args) {
+		if (args.length > 0) {
+			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(args[0]);
+			if (configuredRegion != null) {
+				Location location = player.getLocation();
+				configuredRegion.setX(location.getBlockX());
+				configuredRegion.setY(location.getBlockY());
+				configuredRegion.setZ(location.getBlockZ());
+				player.sendMessage(ChatColor.GREEN + "Location has been updated.");
+			} else {
+				player.sendMessage(StringUtils.colour("&cA region by that name is not yet configured."));
+			}
 		}
 	}
 }

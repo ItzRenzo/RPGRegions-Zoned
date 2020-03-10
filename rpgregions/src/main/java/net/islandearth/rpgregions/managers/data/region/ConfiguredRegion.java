@@ -29,9 +29,9 @@ public class ConfiguredRegion {
 	private final XMaterial icon;
 	private final XMaterial undiscoveredIcon;
 	private final boolean showCoords;
-	private final int x;
-	private final int y;
-	private final int z;
+	private int x;
+	private int y;
+	private int z;
 	private final String hint;
 	private final boolean showHint;
 	private final boolean teleportable;
@@ -119,7 +119,19 @@ public class ConfiguredRegion {
 	public int getZ() {
 		return z;
 	}
-
+	
+	public void setX(int x) {
+		this.x = x;
+	}
+	
+	public void setY(int y) {
+		this.y = y;
+	}
+	
+	public void setZ(int z) {
+		this.z = z;
+	}
+	
 	public boolean isShowCoords() {
 		return showCoords;
 	}
