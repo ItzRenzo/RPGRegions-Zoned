@@ -93,6 +93,7 @@ public class RPGRegionsManagers {
 					Reader reader = new FileReader(file);
 					ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
 					if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
+					region.getRequirements().forEach(regionRequirement -> plugin.getLogger().warning("Warning: Region " + region.getId() + " uses requirements. These are highly experimental and there may be bypasses."));
 					reader.close();
 				} catch (Exception e) {
 					plugin.getLogger().severe("Error loading region config " + file.getName() + ":");

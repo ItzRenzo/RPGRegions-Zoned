@@ -59,6 +59,8 @@ public class PlaceholderRegionHook extends PlaceholderExpansion {
 				} catch (InterruptedException | ExecutionException e) {
 					e.printStackTrace();
 				}
+			case "region_total":
+				return String.valueOf(plugin.getManagers().getRegionsCache().getConfiguredRegions().size());
 			default:
 				return null;
 		}

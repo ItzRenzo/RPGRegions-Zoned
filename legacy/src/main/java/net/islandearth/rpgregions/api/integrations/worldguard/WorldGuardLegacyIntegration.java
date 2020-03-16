@@ -6,6 +6,8 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.requirements.RegionRequirement;
+import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -38,7 +40,19 @@ public class WorldGuardLegacyIntegration implements IntegrationManager {
 		Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
 		List<String> stringRegions = new ArrayList<>();
-		regions.forEach(region -> stringRegions.add(region.getId()));
+		regions.forEach(region -> {
+			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region.getId());
+			if (configuredRegion != null) {
+				for (RegionRequirement requirement : configuredRegion.getRequirements()) {
+					if (!player.hasPermission("rpgregions.bypassentry") && !requirement.meetsRequirements(player)) {
+						requirement.getPreventType().prevent(pme);
+						Translations.CANNOT_ENTER.send(player, requirement.getText(player));
+						return;
+					}
+				}
+			}
+			stringRegions.add(region.getId());
+		});
 		Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions));
 	}
 

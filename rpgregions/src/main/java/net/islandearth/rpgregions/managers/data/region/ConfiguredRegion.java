@@ -3,6 +3,8 @@ package net.islandearth.rpgregions.managers.data.region;
 import com.google.gson.Gson;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.effects.RegionEffect;
+import net.islandearth.rpgregions.requirements.LevelRequirement;
+import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
@@ -16,6 +18,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -38,6 +41,7 @@ public class ConfiguredRegion {
 	private final boolean hidden;
 	private final boolean discoverable;
 	private final List<RegionEffect> effects;
+	private final List<RegionRequirement> requirements;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
@@ -58,6 +62,7 @@ public class ConfiguredRegion {
 		this.hidden = false;
 		this.discoverable = true;
 		this.effects = effects;
+		this.requirements = Collections.singletonList(new LevelRequirement(5));
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -80,6 +85,7 @@ public class ConfiguredRegion {
 		this.hidden = false;
 		this.discoverable = true;
 		this.effects = effects;
+		this.requirements = Collections.singletonList(new LevelRequirement(5));
 	}
 
 	public String getId() {
@@ -162,6 +168,10 @@ public class ConfiguredRegion {
 
 	public List<RegionEffect> getEffects() {
 		return effects;
+	}
+
+	public List<RegionRequirement> getRequirements() {
+		return requirements;
 	}
 
 	public void save(RPGRegions plugin) throws IOException {

@@ -18,6 +18,7 @@ import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
+import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.XMaterial;
@@ -188,6 +189,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		return new GsonBuilder()
 				.registerTypeAdapter(DiscoveryReward.class, new AbstractAdapter<DiscoveryReward>(null))
 				.registerTypeAdapter(RegionEffect.class, new AbstractAdapter<RegionEffect>(null))
+				.registerTypeAdapter(RegionRequirement.class, new AbstractAdapter<RegionRequirement>(null))
 				.registerTypeHierarchyAdapter(PotionEffect.class, new PotionEffectAdapter(this))
 				.registerTypeHierarchyAdapter(ItemStack.class, new ItemStackAdapter())
 				.setPrettyPrinting()

@@ -6,7 +6,7 @@ public abstract class DiscoveryReward {
 
 	/**
 	 * Awards this reward to the specified player
-	 * @param player
+	 * @param player player to award to
 	 */
 	public abstract void award(Player player);
 

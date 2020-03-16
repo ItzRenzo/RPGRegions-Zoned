@@ -20,7 +20,8 @@ public enum Translations {
 	TELEPORT("&aClick to teleport"),
 	CANNOT_TELEPORT("&cWe can't teleport you because that world doesn't exist!"),
 	UNKNOWN_REGION("Unknown Realm"),
-	EXIT("&cExit");
+	EXIT("&cExit"),
+	CANNOT_ENTER("&cYou require %0 to enter this area.");
 
 	private final String defaultValue;
 	private final boolean isList;
