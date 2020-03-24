@@ -44,7 +44,7 @@ public class WorldGuardIntegration implements IntegrationManager {
 		List<String> stringRegions = new ArrayList<>();
 		regions.forEach(region -> {
 			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region.getId());
-			if (configuredRegion != null) {
+			if (configuredRegion != null && configuredRegion.getRequirements() != null) {
 				for (RegionRequirement requirement : configuredRegion.getRequirements()) {
 					if (!player.hasPermission("rpgregions.bypassentry") && !requirement.meetsRequirements(player)) {
 						requirement.getPreventType().prevent(pme);

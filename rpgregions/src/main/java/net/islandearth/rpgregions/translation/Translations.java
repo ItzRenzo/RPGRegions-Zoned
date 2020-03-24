@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.translation;
 
+import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.languagy.language.Language;
 import net.islandearth.rpgregions.RPGRegions;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -12,7 +13,9 @@ import java.util.List;
 
 public enum Translations {
 	NEXT_PAGE("&aNext Page"),
+	NEXT_PAGE_LORE("&fGo to the next page", true),
 	PREVIOUS_PAGE("&cPrevious Page"),
+	PREVIOUS_PAGE_LORE("&fGo to the previous page", true),
 	REGIONS("Regions"),
 	DISCOVERED_ON("&7Discovered on: %0"),
 	DISCOVERED_TITLE("&d%0 discovered!", true),
@@ -21,6 +24,7 @@ public enum Translations {
 	CANNOT_TELEPORT("&cWe can't teleport you because that world doesn't exist!"),
 	UNKNOWN_REGION("Unknown Realm"),
 	EXIT("&cExit"),
+	EXIT_LORE("&fExit the GUI", true),
 	CANNOT_ENTER("&cYou require %0 to enter this area.");
 
 	private final String defaultValue;
@@ -50,47 +54,49 @@ public enum Translations {
 
 	public void send(Player player) {
 		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		player.sendMessage(message);
+		player.sendMessage(PlaceholderAPI.setPlaceholders(player, message));
 	}
 
 	public void send(Player player, String... values) {
 		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		message = replaceVariables(message, values);
+		message = PlaceholderAPI.setPlaceholders(player, replaceVariables(message, values));
 		player.sendMessage(message);
 	}
 
 	public void sendList(Player player) {
-		List<String> message = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
-		message.forEach(player::sendMessage);
+		List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
+		messages.forEach(message -> player.sendMessage(PlaceholderAPI.setPlaceholders(player, message)));
 	}
 
 	public void sendList(Player player, String... values) {
 		List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
 		messages.forEach(message -> {
-			message = replaceVariables(message, values);
+			message = PlaceholderAPI.setPlaceholders(player, replaceVariables(message, values));
 			player.sendMessage(message);
 		});
 	}
 
 	public String get(Player player) {
-		return RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
+		return PlaceholderAPI.setPlaceholders(player, RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath()));
 	}
 	
 	public String get(Player player, String... values) {
 		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
 		message = replaceVariables(message, values);
-		return message;
+		return PlaceholderAPI.setPlaceholders(player, message);
 	}
 
 	public List<String> getList(Player player) {
-		return RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
+		List<String> list = new ArrayList<>();
+		RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath()).forEach(text -> list.add(PlaceholderAPI.setPlaceholders(player, text)));
+		return list;
 	}
 
 	public List<String> getList(Player player, String... values) {
 		List<String> messages = new ArrayList<>();
 		RPGRegions.getAPI().getTranslator()
 				.getTranslationListFor(player, this.getPath())
-				.forEach(message -> messages.add(replaceVariables(message, values)));
+				.forEach(message -> messages.add(PlaceholderAPI.setPlaceholders(player, replaceVariables(message, values))));
 		return messages;
 	}
 	

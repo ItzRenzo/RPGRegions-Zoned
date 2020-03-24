@@ -170,6 +170,7 @@ public class ConfiguredRegion {
 		return effects;
 	}
 
+	@Nullable
 	public List<RegionRequirement> getRequirements() {
 		return requirements;
 	}

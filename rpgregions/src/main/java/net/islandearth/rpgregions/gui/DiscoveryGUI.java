@@ -99,12 +99,14 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 				?
 				new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(bm.replace("hdb-", "")))
 						.withName(Translations.PREVIOUS_PAGE.get(player))
+						.withLore(Translations.PREVIOUS_PAGE_LORE.getList(player))
 						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 						.build()
 				:
 				new ItemStackBuilder(XMaterial.matchXMaterial(
 						plugin.getConfig().getString("settings.server.gui.back.back")).get().parseItem(true))
 						.withName(Translations.PREVIOUS_PAGE.get(player))
+						.withLore(Translations.PREVIOUS_PAGE_LORE.getList(player))
 						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 						.build();
 
@@ -150,12 +152,14 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 					?
 					new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(em.replace("hdb-", "")))
 							.withName(Translations.EXIT.get(player))
+							.withLore(Translations.EXIT_LORE.getList(player))
 							.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 							.build()
 					:
 					new ItemStackBuilder(XMaterial.matchXMaterial(
 							plugin.getConfig().getString("settings.server.gui.exit.exit")).get().parseItem(true))
 							.withName(Translations.EXIT.get(player))
+							.withLore(Translations.EXIT_LORE.getList(player))
 							.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 							.build();
 			exit.addItem(new GuiItem(item, event -> {

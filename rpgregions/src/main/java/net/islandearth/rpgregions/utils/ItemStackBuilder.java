@@ -53,6 +53,20 @@ public class ItemStackBuilder {
         return this;
     }
 
+    public ItemStackBuilder withLore(List<String> name) {
+        if (name == null) return this;
+        final ItemMeta meta = ITEM_STACK.getItemMeta();
+        List<String> lore = meta.getLore();
+        if (lore == null) {
+            lore = name;
+        } else {
+            lore.addAll(name);
+        }
+        meta.setLore(lore);
+        ITEM_STACK.setItemMeta(meta);
+        return this;
+    }
+
     public ItemStackBuilder withDurability(int durability) {
         final ItemMeta meta = ITEM_STACK.getItemMeta();
         final Damageable damageable = (Damageable) meta;
