@@ -126,12 +126,14 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 				?
 				new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(fm.replace("hdb-", "")))
 						.withName(Translations.NEXT_PAGE.get(player))
+						.withLore(Translations.NEXT_PAGE_LORE.getList(player))
 						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 						.build()
 				:
 				new ItemStackBuilder(XMaterial.matchXMaterial(
 						plugin.getConfig().getString("settings.server.gui.forward.forward")).get().parseItem(true))
 						.withName(Translations.NEXT_PAGE.get(player))
+						.withLore(Translations.NEXT_PAGE_LORE.getList(player))
 						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 						.build();
 

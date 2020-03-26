@@ -11,3 +11,9 @@ cannot_teleport: "&cWe can't teleport you because that world doesn't exist!"
 unknown_region: "Unknown Realm"
 exit: "&cExit"
 cannot_enter: "&cYou require %0 to enter this area."
+previous_page_lore:
+  - "&fGo to the previous page"
+next_page_lore:
+  - "&fGo to the next page"
+exit_lore:
+  - "&fExit the GUI"

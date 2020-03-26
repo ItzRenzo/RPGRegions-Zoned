@@ -3,9 +3,11 @@ package net.islandearth.rpgregions.translation;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.languagy.language.Language;
 import net.islandearth.rpgregions.RPGRegions;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -54,41 +56,41 @@ public enum Translations {
 
 	public void send(Player player) {
 		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		player.sendMessage(PlaceholderAPI.setPlaceholders(player, message));
+		player.sendMessage(this.setPapi(player, message));
 	}
 
 	public void send(Player player, String... values) {
 		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		message = PlaceholderAPI.setPlaceholders(player, replaceVariables(message, values));
+		message = this.setPapi(player, replaceVariables(message, values));
 		player.sendMessage(message);
 	}
 
 	public void sendList(Player player) {
 		List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
-		messages.forEach(message -> player.sendMessage(PlaceholderAPI.setPlaceholders(player, message)));
+		messages.forEach(message -> player.sendMessage(this.setPapi(player, message)));
 	}
 
 	public void sendList(Player player, String... values) {
 		List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
 		messages.forEach(message -> {
-			message = PlaceholderAPI.setPlaceholders(player, replaceVariables(message, values));
+			message = this.setPapi(player, replaceVariables(message, values));
 			player.sendMessage(message);
 		});
 	}
 
 	public String get(Player player) {
-		return PlaceholderAPI.setPlaceholders(player, RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath()));
+		return this.setPapi(player, RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath()));
 	}
 	
 	public String get(Player player, String... values) {
 		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
 		message = replaceVariables(message, values);
-		return PlaceholderAPI.setPlaceholders(player, message);
+		return this.setPapi(player, message);
 	}
 
 	public List<String> getList(Player player) {
 		List<String> list = new ArrayList<>();
-		RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath()).forEach(text -> list.add(PlaceholderAPI.setPlaceholders(player, text)));
+		RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath()).forEach(text -> list.add(this.setPapi(player, text)));
 		return list;
 	}
 
@@ -96,7 +98,7 @@ public enum Translations {
 		List<String> messages = new ArrayList<>();
 		RPGRegions.getAPI().getTranslator()
 				.getTranslationListFor(player, this.getPath())
-				.forEach(message -> messages.add(PlaceholderAPI.setPlaceholders(player, replaceVariables(message, values))));
+				.forEach(message -> messages.add(this.setPapi(player, replaceVariables(message, values))));
 		return messages;
 	}
 	
@@ -123,6 +125,7 @@ public enum Translations {
 		}
 	}
 
+	@NotNull
 	private String replaceVariables(String message, String... values) {
 		String modifiedMessage = message;
 		for (int i = 0; i < 10; i++) {
@@ -131,5 +134,14 @@ public enum Translations {
 		}
 
 		return modifiedMessage;
+	}
+
+	@NotNull
+	private String setPapi(Player player, String message) {
+		if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
+			return PlaceholderAPI.setPlaceholders(player, message);
+		}
+
+		return message;
 	}
 }
