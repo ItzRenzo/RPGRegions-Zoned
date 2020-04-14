@@ -21,7 +21,9 @@ public class PotionRegionEffect extends RegionEffect {
 
 	@Override
 	public void effect(Player player) {
-		player.addPotionEffect(potionEffect);
+		if (this.isIgnorePerm() || player.hasPermission(this.getPermission())) {
+			player.addPotionEffect(potionEffect);
+		}
 	}
 
 	@Override
