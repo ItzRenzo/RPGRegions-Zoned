@@ -12,12 +12,14 @@ import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -35,13 +37,14 @@ public class ConfiguredRegion {
 	private int x;
 	private int y;
 	private int z;
-	private final String hint;
+	private final List<String> hint;
 	private final boolean showHint;
 	private final boolean teleportable;
 	private final boolean hidden;
 	private final boolean discoverable;
 	private final List<RegionEffect> effects;
 	private final List<RegionRequirement> requirements;
+	private final List<String> discoveredLore;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
@@ -56,13 +59,14 @@ public class ConfiguredRegion {
 		this.x = x;
 		this.y = y;
 		this.z = z;
-		this.hint = "";
+		this.hint = new ArrayList<>();
 		this.showHint = false;
 		this.teleportable = false;
 		this.hidden = false;
 		this.discoverable = true;
 		this.effects = effects;
 		this.requirements = Collections.singletonList(new LevelRequirement(5));
+		this.discoveredLore = new ArrayList<>();
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -79,36 +83,41 @@ public class ConfiguredRegion {
 		this.x = x;
 		this.y = y;
 		this.z = z;
-		this.hint = "";
+		this.hint = new ArrayList<>();
 		this.showHint = false;
 		this.teleportable = false;
 		this.hidden = false;
 		this.discoverable = true;
 		this.effects = effects;
 		this.requirements = Collections.singletonList(new LevelRequirement(5));
+		this.discoveredLore = new ArrayList<>();
 	}
-
+	
 	public String getId() {
 		return id;
 	}
-
+	
 	public String getCustomName() {
 		return customName;
 	}
 
+	@Nullable
 	public List<DiscoveryReward> getRewards() {
 		return rewards;
 	}
 
+	@Nullable
 	public Sound getSound() {
 		return sound;
 	}
-
+	
+	@NotNull
 	public ItemStack getIcon() {
 		if (icon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
 		return icon.parseItem(true);
 	}
 
+	@NotNull
 	public ItemStack getUndiscoveredIcon() {
 		if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
 		return undiscoveredIcon.parseItem(true);
@@ -141,8 +150,9 @@ public class ConfiguredRegion {
 	public boolean isShowCoords() {
 		return showCoords;
 	}
-
-	public String getHint() {
+	
+	@Nullable
+	public List<String> getHint() {
 		return hint;
 	}
 
@@ -153,7 +163,8 @@ public class ConfiguredRegion {
 	public boolean isTeleportable() {
 		return teleportable;
 	}
-
+	
+	@Nullable
 	public World getWorld() {
 		return Bukkit.getWorld(world);
 	}
@@ -166,6 +177,7 @@ public class ConfiguredRegion {
 		return hidden;
 	}
 
+	@Nullable
 	public List<RegionEffect> getEffects() {
 		return effects;
 	}
@@ -174,7 +186,12 @@ public class ConfiguredRegion {
 	public List<RegionRequirement> getRequirements() {
 		return requirements;
 	}
-
+	
+	@Nullable
+	public List<String> getDiscoveredLore() {
+		return discoveredLore;
+	}
+	
 	public void save(RPGRegions plugin) throws IOException {
 		File file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
 		Writer writer = new FileWriter(file);

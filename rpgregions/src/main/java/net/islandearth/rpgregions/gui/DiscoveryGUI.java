@@ -196,10 +196,14 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 						&& player.hasPermission("rpgregions.showloc")
 						? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ()
 						: null;
-				String hint = configuredRegion.isShowHint()
+				List<String> translatedHint = new ArrayList<>();
+				if (configuredRegion.getHint() != null) {
+					configuredRegion.getHint().forEach(hint -> translatedHint.add(ChatColor.translateAlternateColorCodes('&', hint)));
+				}
+				List<String> hint = configuredRegion.isShowHint()
 						&& player.hasPermission("rpgregions.showhint")
 						&& !hasDiscovered
-						? ChatColor.translateAlternateColorCodes('&', configuredRegion.getHint())
+						? translatedHint
 						: null;
 				String teleport = configuredRegion.isTeleportable()
 						&& player.hasPermission("rpgregions.teleport")
@@ -209,6 +213,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 				ItemStack item = hasDiscovered
 						?
 						new ItemStackBuilder(configuredRegion.getIcon())
+								.withLore(configuredRegion.getDiscoveredLore())
 								.build()
 						:
 						new ItemStackBuilder(configuredRegion.getUndiscoveredIcon())
