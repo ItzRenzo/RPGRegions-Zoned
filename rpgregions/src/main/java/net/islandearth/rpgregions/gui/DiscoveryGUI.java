@@ -12,6 +12,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
+import net.islandearth.rpgregions.utils.StringUtils;
 import net.islandearth.rpgregions.utils.XMaterial;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -197,8 +198,11 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 						? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ()
 						: null;
 				List<String> translatedHint = new ArrayList<>();
+				if (configuredRegion.getHints() != null) {
+					configuredRegion.getHints().forEach(hint -> translatedHint.add(StringUtils.colour(hint)));
+				}
 				if (configuredRegion.getHint() != null) {
-					configuredRegion.getHint().forEach(hint -> translatedHint.add(ChatColor.translateAlternateColorCodes('&', hint)));
+					translatedHint.add(ChatColor.translateAlternateColorCodes('&', configuredRegion.getHint()));
 				}
 				List<String> hint = configuredRegion.isShowHint()
 						&& player.hasPermission("rpgregions.showhint")
@@ -210,10 +214,15 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 						&& hasDiscovered
 						? Translations.TELEPORT.get(player)
 						: null;
+
+				List<String> translatedDiscoveredLore = new ArrayList<>();
+				if (configuredRegion.getDiscoveredLore() != null) {
+					configuredRegion.getDiscoveredLore().forEach(discoveredLore -> translatedDiscoveredLore.add(StringUtils.colour(discoveredLore)));
+				}
 				ItemStack item = hasDiscovered
 						?
 						new ItemStackBuilder(configuredRegion.getIcon())
-								.withLore(configuredRegion.getDiscoveredLore())
+								.withLore(translatedDiscoveredLore)
 								.build()
 						:
 						new ItemStackBuilder(configuredRegion.getUndiscoveredIcon())

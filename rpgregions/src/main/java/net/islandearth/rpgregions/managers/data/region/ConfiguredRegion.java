@@ -37,7 +37,8 @@ public class ConfiguredRegion {
 	private int x;
 	private int y;
 	private int z;
-	private final List<String> hint;
+	@Deprecated private String hint;
+	private final List<String> hints;
 	private final boolean showHint;
 	private final boolean teleportable;
 	private final boolean hidden;
@@ -59,7 +60,7 @@ public class ConfiguredRegion {
 		this.x = x;
 		this.y = y;
 		this.z = z;
-		this.hint = new ArrayList<>();
+		this.hints = new ArrayList<>();
 		this.showHint = false;
 		this.teleportable = false;
 		this.hidden = false;
@@ -83,7 +84,7 @@ public class ConfiguredRegion {
 		this.x = x;
 		this.y = y;
 		this.z = z;
-		this.hint = new ArrayList<>();
+		this.hints = new ArrayList<>();
 		this.showHint = false;
 		this.teleportable = false;
 		this.hidden = false;
@@ -150,10 +151,16 @@ public class ConfiguredRegion {
 	public boolean isShowCoords() {
 		return showCoords;
 	}
-	
+
+	@Deprecated
 	@Nullable
-	public List<String> getHint() {
+	public String getHint() {
 		return hint;
+	}
+
+	@Nullable
+	public List<String> getHints() {
+		return hints;
 	}
 
 	public boolean isShowHint() {
