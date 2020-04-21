@@ -46,6 +46,7 @@ public class ConfiguredRegion {
 	private final List<RegionEffect> effects;
 	private final List<RegionRequirement> requirements;
 	private final List<String> discoveredLore;
+	private final boolean alwaysShowTitles;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
@@ -68,6 +69,7 @@ public class ConfiguredRegion {
 		this.effects = effects;
 		this.requirements = Collections.singletonList(new LevelRequirement(5));
 		this.discoveredLore = new ArrayList<>();
+		this.alwaysShowTitles = false;
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -92,6 +94,7 @@ public class ConfiguredRegion {
 		this.effects = effects;
 		this.requirements = Collections.singletonList(new LevelRequirement(5));
 		this.discoveredLore = new ArrayList<>();
+		this.alwaysShowTitles = false;
 	}
 	
 	public String getId() {
@@ -198,7 +201,11 @@ public class ConfiguredRegion {
 	public List<String> getDiscoveredLore() {
 		return discoveredLore;
 	}
-	
+
+	public boolean alwaysShowTitles() {
+		return alwaysShowTitles;
+	}
+
 	public void save(RPGRegions plugin) throws IOException {
 		File file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
 		Writer writer = new FileWriter(file);

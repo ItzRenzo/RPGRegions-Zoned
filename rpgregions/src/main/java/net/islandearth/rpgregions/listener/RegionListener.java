@@ -69,6 +69,10 @@ public class RegionListener implements Listener {
 						if (canEffect) regionEffect.effect(player);
 					});
 
+					if (configuredRegion.alwaysShowTitles()) {
+						this.sendTitles(player, configuredRegion);
+					}
+
 					if (!has && configuredRegion.isDiscoverable()) {
 						LocalDateTime date = LocalDateTime.now();
 						DateTimeFormatter format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
@@ -88,13 +92,7 @@ public class RegionListener implements Listener {
 		String region = rde.getRegion();
 		if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
 			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
-			List<String> title = Translations.DISCOVERED_TITLE.getList(player, configuredRegion.getCustomName());
-			List<String> subtitle = Translations.DISCOVERED_SUBTITLE.getList(player, configuredRegion.getCustomName());
-			new TitleAnimator(player,
-					plugin,
-					title,
-					subtitle,
-					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_speed"));
+			this.sendTitles(player, configuredRegion);
 
 			if (configuredRegion.getSound() == null) {
 				player.playSound(
@@ -114,5 +112,15 @@ public class RegionListener implements Listener {
 
 			configuredRegion.getRewards().forEach(reward -> reward.award(player));
 		}
+	}
+
+	private void sendTitles(Player player, ConfiguredRegion configuredRegion) {
+		List<String> title = Translations.DISCOVERED_TITLE.getList(player, configuredRegion.getCustomName());
+		List<String> subtitle = Translations.DISCOVERED_SUBTITLE.getList(player, configuredRegion.getCustomName());
+		new TitleAnimator(player,
+				plugin,
+				title,
+				subtitle,
+				plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_speed"));
 	}
 }
