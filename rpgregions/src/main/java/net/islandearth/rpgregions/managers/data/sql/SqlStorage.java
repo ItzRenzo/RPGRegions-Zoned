@@ -87,9 +87,7 @@ public class SqlStorage implements StorageManager {
 	
 	@Override
 	public void clearDiscoveries(UUID uuid) {
-		getAccount(uuid).thenAccept(account -> {
-			account.getDiscoveredRegions().clear();
-		}).exceptionally(t -> {
+		getAccount(uuid).thenAccept(account -> account.getDiscoveredRegions().clear()).exceptionally(t -> {
 			t.printStackTrace();
 			return null;
 		});
@@ -99,9 +97,7 @@ public class SqlStorage implements StorageManager {
 	
 	@Override
 	public void clearDiscovery(UUID uuid, String regionId) {
-		getAccount(uuid).thenAccept(account -> {
-			account.getDiscoveredRegions().remove(regionId);
-		}).exceptionally(t -> {
+		getAccount(uuid).thenAccept(account -> account.getDiscoveredRegions().remove(regionId)).exceptionally(t -> {
 			t.printStackTrace();
 			return null;
 		});
