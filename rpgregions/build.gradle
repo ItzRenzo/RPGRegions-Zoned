@@ -35,7 +35,7 @@ repositories {
         url = 'http://repo.extendedclip.com/content/repositories/placeholderapi/'
     }
 
-    // languagy, repo only accessible on request
+    // languagy
     maven {
         url = 'https://campfire.islandearth.net/maven/'
     }

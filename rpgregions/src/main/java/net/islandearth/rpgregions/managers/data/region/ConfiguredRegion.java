@@ -6,11 +6,13 @@ import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.requirements.LevelRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
+import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -47,6 +49,8 @@ public class ConfiguredRegion {
 	private final List<RegionRequirement> requirements;
 	private final List<String> discoveredLore;
 	private final boolean alwaysShowTitles;
+	private List<String> title;
+	private List<String> subtitle;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
@@ -204,6 +208,34 @@ public class ConfiguredRegion {
 
 	public boolean alwaysShowTitles() {
 		return alwaysShowTitles;
+	}
+
+	/**
+	 * Gets the region title for a player. If region title is null, the translation files will be used.
+	 * @param player
+	 * @return A string list of title
+	 */
+	@NotNull
+	public List<String> getTitle(Player player) {
+		if (title == null) {
+			return Translations.DISCOVERED_TITLE.getList(player, customName);
+		}
+
+		return title;
+	}
+
+	/**
+	 * Gets the region subtitle for a player. If region subtitle is null, the translation files will be used.
+	 * @param player
+	 * @return A string list of subtitles
+	 */
+	@NotNull
+	public List<String> getSubtitle(Player player) {
+		if (subtitle == null) {
+			return Translations.DISCOVERED_SUBTITLE.getList(player, customName);
+		}
+
+		return subtitle;
 	}
 
 	public void save(RPGRegions plugin) throws IOException {

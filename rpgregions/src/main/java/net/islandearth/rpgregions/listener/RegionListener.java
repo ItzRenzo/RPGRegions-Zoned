@@ -6,7 +6,6 @@ import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
-import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.TitleAnimator;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
@@ -45,10 +44,22 @@ public class RegionListener implements Listener {
 					}
 
 					ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegions().get(region);
-					configuredRegion.getEffects().forEach(regionEffect -> {
-						boolean canEffect = true;
-						if (regionEffect.isWearingRequired()) {
-							for (ItemStack itemStack : player.getInventory().getArmorContents()) {
+					if (configuredRegion.getEffects() != null) {
+						configuredRegion.getEffects().forEach(regionEffect -> {
+							boolean canEffect = true;
+							if (regionEffect.isWearingRequired()) {
+								for (ItemStack itemStack : player.getInventory().getArmorContents()) {
+									if (regionEffect.shouldIgnore(itemStack)) {
+										canEffect = false;
+										break;
+									}
+								}
+
+								if (canEffect) regionEffect.effect(player);
+								return;
+							}
+
+							for (ItemStack itemStack : player.getInventory()) {
 								if (regionEffect.shouldIgnore(itemStack)) {
 									canEffect = false;
 									break;
@@ -56,18 +67,8 @@ public class RegionListener implements Listener {
 							}
 
 							if (canEffect) regionEffect.effect(player);
-							return;
-						}
-
-						for (ItemStack itemStack : player.getInventory()) {
-							if (regionEffect.shouldIgnore(itemStack)) {
-								canEffect = false;
-								break;
-							}
-						}
-
-						if (canEffect) regionEffect.effect(player);
-					});
+						});
+					}
 
 					if (configuredRegion.alwaysShowTitles()) {
 						this.sendTitles(player, configuredRegion);
@@ -110,13 +111,13 @@ public class RegionListener implements Listener {
 				);
 			}
 
-			configuredRegion.getRewards().forEach(reward -> reward.award(player));
+			if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> reward.award(player));
 		}
 	}
 
 	private void sendTitles(Player player, ConfiguredRegion configuredRegion) {
-		List<String> title = Translations.DISCOVERED_TITLE.getList(player, configuredRegion.getCustomName());
-		List<String> subtitle = Translations.DISCOVERED_SUBTITLE.getList(player, configuredRegion.getCustomName());
+		List<String> title = configuredRegion.getTitle(player);
+		List<String> subtitle = configuredRegion.getSubtitle(player);
 		new TitleAnimator(player,
 				plugin,
 				title,
