@@ -216,6 +216,7 @@ public class RPGRegionsCommand extends BaseCommand {
 					String regionId = args[1];
 					if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(regionId)) {
 						plugin.getManagers().getStorageManager().clearDiscovery(player.getUniqueId(), regionId);
+						sender.sendMessage(ChatColor.GREEN + "Discovery cleared.");
 					} else {
 						sender.sendMessage(ChatColor.RED + "Region does not exist or is not configured.");
 					}
