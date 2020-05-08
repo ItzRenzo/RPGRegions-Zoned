@@ -14,6 +14,7 @@ import net.islandearth.rpgregions.rewards.ConsoleCommandReward;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.rewards.ExperienceReward;
 import net.islandearth.rpgregions.rewards.ItemReward;
+import net.islandearth.rpgregions.rewards.MessageReward;
 import net.islandearth.rpgregions.rewards.PlayerCommandReward;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.XMaterial;
@@ -64,6 +65,7 @@ public class RPGRegionsManagers {
 		rewards.add(new ItemReward(new ItemStack(XMaterial.IRON_BARS.parseMaterial())));
 		rewards.add(new PlayerCommandReward("say I discovered a region!"));
 		rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
+		rewards.add(new MessageReward(Collections.singletonList("&aExample message as a reward")));
 		List<RegionEffect> effects = new ArrayList<>();
 		if (!plugin.isLegacyServer()) effects.add(new PotionRegionEffect(
 				new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true, true),
