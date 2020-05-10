@@ -11,10 +11,12 @@ public class RegionsEnterEvent extends Event {
 	private static final HandlerList HANDLER_LIST = new HandlerList();
 	private final Player player;
 	private final List<String> regions;
+	private final boolean hasChanged;
 
-	public RegionsEnterEvent(Player player, List<String> regions) {
+	public RegionsEnterEvent(Player player, List<String> regions, boolean hasChanged) {
 		this.player = player;
 		this.regions = regions;
+		this.hasChanged = hasChanged;
 	}
 
 	public Player getPlayer() {
@@ -23,6 +25,10 @@ public class RegionsEnterEvent extends Event {
 
 	public List<String> getRegions() {
 		return regions;
+	}
+
+	public boolean hasChanged() {
+		return hasChanged;
 	}
 
 	@Override

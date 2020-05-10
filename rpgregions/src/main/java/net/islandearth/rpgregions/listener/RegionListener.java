@@ -70,7 +70,7 @@ public class RegionListener implements Listener {
 						});
 					}
 
-					if (configuredRegion.alwaysShowTitles()) {
+					if (configuredRegion.alwaysShowTitles() && ree.hasChanged()) {
 						this.sendTitles(player, configuredRegion);
 					}
 

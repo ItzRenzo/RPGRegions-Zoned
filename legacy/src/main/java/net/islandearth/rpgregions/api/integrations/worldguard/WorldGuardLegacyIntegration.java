@@ -34,9 +34,13 @@ public class WorldGuardLegacyIntegration implements IntegrationManager {
 	@Override
 	public void handleMove(PlayerMoveEvent pme) {
 		Player player = pme.getPlayer();
+		int oldX = pme.getFrom().getBlockX();
+		int oldY = pme.getFrom().getBlockY();
+		int oldZ = pme.getFrom().getBlockZ();
 		int x = pme.getTo().getBlockX();
 		int y = pme.getTo().getBlockY();
 		int z = pme.getTo().getBlockZ();
+		Set<ProtectedRegion> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
 		Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
 		List<String> stringRegions = new ArrayList<>();
@@ -53,7 +57,7 @@ public class WorldGuardLegacyIntegration implements IntegrationManager {
 			}
 			stringRegions.add(region.getId());
 		});
-		Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions));
+		Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
 	}
 
 	@Override
