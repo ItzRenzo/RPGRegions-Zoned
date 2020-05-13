@@ -4,12 +4,12 @@ import net.islandearth.rpgregions.RPGRegions;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.Optional;
 
 public enum IntegrationType {
 	WORLDGUARD_LEGACY("worldguard.WorldGuardLegacyIntegration"),
-	WORLDGUARD("worldguard.WorldGuardIntegration");
+	WORLDGUARD("worldguard.WorldGuardIntegration"),
+	RESIDENCE("residence.ResidenceIntegration");
 
 	private final String path;
 
@@ -26,7 +26,7 @@ public enum IntegrationType {
 		try {
 			generatedClazz = clazz.getConstructor(RPGRegions.class).newInstance(JavaPlugin.getPlugin(RPGRegions.class));
 			plugin.getLogger().info("Loaded IntegrationManager implementation " + clazz.getName() + ".");
-		} catch (InstantiationException | InvocationTargetException | NoSuchMethodException | IllegalAccessException e) {
+		} catch (ReflectiveOperationException e) {
 			plugin.getLogger().severe("Unable to load StorageManager (" + clazz.getName() + ")! Plugin will disable.");
 			e.printStackTrace();
 			Bukkit.getPluginManager().disablePlugin(plugin);
