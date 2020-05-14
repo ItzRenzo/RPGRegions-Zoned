@@ -30,6 +30,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -100,8 +101,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		header += "Found a bug? Create an issue at https://gitlab.com/SamB440/rpgregions-2/issues" + eol;
 		header += "Need help? Join our discord at https://discord.gg/fh62mxU" + eol;
 		config.options().header(header);
-		if (!isLegacyServer()) config.addDefault("settings.integration.name", "WorldGuard");
-		else config.addDefault("settings.integration.name", "WorldGuard_Legacy");
+		config.addDefault("settings.integration.name", getIntegration());
 		config.addDefault("settings.storage.mode", "file");
 		config.addDefault("settings.sql.host", "localhost");
 		config.addDefault("settings.sql.port", 3306);
@@ -206,5 +206,15 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	public boolean hasHeadDatabase() {
 		return Bukkit.getPluginManager().getPlugin("HeadDatabase") != null;
+	}
+
+	@NotNull
+	private String getIntegration() {
+		if (Bukkit.getPluginManager().getPlugin("WorldGuard") != null) {
+			return isLegacyServer() ? "WorldGuard_Legacy" : "WorldGuard";
+		} else if (Bukkit.getPluginManager().getPlugin("Residence") != null) {
+			return "Residence";
+		}
+		return "WorldGuard";
 	}
 }
