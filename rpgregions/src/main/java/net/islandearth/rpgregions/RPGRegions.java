@@ -49,7 +49,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	@Override
 	public void onEnable() {
-		new Metrics(this);
+		new Metrics(this, 2066);
 		plugin = this;
 		this.createConfig();
 		this.generateLang();

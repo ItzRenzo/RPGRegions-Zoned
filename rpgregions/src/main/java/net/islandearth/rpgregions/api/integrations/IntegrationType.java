@@ -27,7 +27,7 @@ public enum IntegrationType {
 			generatedClazz = clazz.getConstructor(RPGRegions.class).newInstance(JavaPlugin.getPlugin(RPGRegions.class));
 			plugin.getLogger().info("Loaded IntegrationManager implementation " + clazz.getName() + ".");
 		} catch (ReflectiveOperationException e) {
-			plugin.getLogger().severe("Unable to load StorageManager (" + clazz.getName() + ")! Plugin will disable.");
+			plugin.getLogger().severe("Unable to load IntegrationManager (" + clazz.getName() + ")! Plugin will disable.");
 			e.printStackTrace();
 			Bukkit.getPluginManager().disablePlugin(plugin);
 		}
