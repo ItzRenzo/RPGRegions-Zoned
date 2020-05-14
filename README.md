@@ -47,7 +47,7 @@ RPGRegions will always support the latest Spigot version. Currently it works wit
 *    Java 8+
 *    A 1.12+ server
 *    Languagy
-*    Protection plugin (WorldGuard)
+*    Protection plugin (WorldGuard, Residence)
 
 Find out how to install and configure at our wiki.
 
@@ -59,5 +59,5 @@ RPGRegions has a few libs that are (unfortunately) large, some are within the Sp
 3. What makes it better than x discovery plugin?
 RPGRegions offers full configuration for each individual region. It is constantly up-to-date and aims to support as many region plugins as possible. Additionally, it has support for MySQL, unlike any other. See our comparison table at the bottom of the FAQ.
 4. Can I get x feature added?
-We are always looking for new features to add. Create an issue on Jira and we will get round to it. 
+We are always looking for new features to add. Create an issue on our gitlab and we will get round to it. 
 
