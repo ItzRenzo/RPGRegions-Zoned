@@ -39,6 +39,12 @@ repositories {
     maven {
         url = 'https://campfire.islandearth.net/maven/'
     }
+
+    // plan
+    maven {
+        name = 'bintray'
+        url = 'https://dl.bintray.com/rsl1122/Plan-repository'
+    }
 }
 
 dependencies {
@@ -48,6 +54,7 @@ dependencies {
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly 'net.islandearth:languagy:2.0.0-SNAPSHOT' // languagy
     compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
+    compileOnly 'com.djrapitops:Plan-api:5.1-R0.4' // plan
 
     implementation 'co.aikar:acf-paper:0.5.0-SNAPSHOT' // commands
     implementation 'co.aikar:idb-core:1.0.0-SNAPSHOT' // database

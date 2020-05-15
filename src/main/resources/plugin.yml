@@ -3,7 +3,7 @@ version: @version@
 main: net.islandearth.rpgregions.RPGRegions
 api-version: '1.13'
 depend: [Languagy]
-softdepend: [WorldGuard, PlaceholderAPI, HeadDatabase, Residence]
+softdepend: [WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention]
 authors: [SamB440]
 description: Discoverable regions
 website: https://fortitude.islandearth.net

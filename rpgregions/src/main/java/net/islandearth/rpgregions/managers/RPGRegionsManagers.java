@@ -107,6 +107,10 @@ public class RPGRegionsManagers {
 		if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
 			new PlaceholderRegionHook(plugin).register();
 		}
+
+		if (Bukkit.getPluginManager().getPlugin("Plan") != null) {
+			new PlanRegistryManager(plugin);
+		}
 	}
 
 	public StorageManager getStorageManager() {
