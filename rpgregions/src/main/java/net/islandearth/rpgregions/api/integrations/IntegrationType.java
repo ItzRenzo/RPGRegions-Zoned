@@ -10,7 +10,7 @@ public enum IntegrationType {
 	WORLDGUARD_LEGACY("worldguard.WorldGuardLegacyIntegration"),
 	WORLDGUARD("worldguard.WorldGuardIntegration"),
 	RESIDENCE("residence.ResidenceIntegration"),
-	GRIEFPREVENTION("griefprevention.GriefPrevention");
+	GRIEFPREVENTION("griefprevention.GriefPreventionIntegration");
 
 	private final String path;
 

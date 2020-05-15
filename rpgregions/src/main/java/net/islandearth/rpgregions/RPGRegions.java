@@ -214,6 +214,8 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 			return isLegacyServer() ? "WorldGuard_Legacy" : "WorldGuard";
 		} else if (Bukkit.getPluginManager().getPlugin("Residence") != null) {
 			return "Residence";
+		} else if (Bukkit.getPluginManager().getPlugin("GriefPrevention") != null) {
+			return "GriefPrevention";
 		}
 		return "WorldGuard";
 	}
