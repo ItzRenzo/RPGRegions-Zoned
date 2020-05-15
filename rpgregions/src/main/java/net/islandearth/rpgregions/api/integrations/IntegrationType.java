@@ -9,7 +9,8 @@ import java.util.Optional;
 public enum IntegrationType {
 	WORLDGUARD_LEGACY("worldguard.WorldGuardLegacyIntegration"),
 	WORLDGUARD("worldguard.WorldGuardIntegration"),
-	RESIDENCE("residence.ResidenceIntegration");
+	RESIDENCE("residence.ResidenceIntegration"),
+	GRIEFPREVENTION("griefprevention.GriefPrevention");
 
 	private final String path;
 

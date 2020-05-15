@@ -41,6 +41,7 @@ dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.13-R0.1-SNAPSHOT' // spigot
     compileOnly 'net.islandearth:languagy:2.0.0-SNAPSHOT' // languagy
     compileOnly 'net.zrips:residence:4.9.0.6' // residence
+    compileOnly 'me.ryanhamshire:griefprevention:16.13.0' // griefprevention
     compileOnly project(':api')
     compileOnly project(':rpgregions')
 }
