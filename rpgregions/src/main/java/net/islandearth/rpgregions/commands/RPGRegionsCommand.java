@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.commands;
 
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.CommandAlias;
+import co.aikar.commands.annotation.CommandCompletion;
 import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Subcommand;
@@ -32,7 +33,7 @@ public class RPGRegionsCommand extends BaseCommand {
 	}
 
 	@Default
-	public void onDefault(CommandSender sender, String[] args) {
+	public void onDefault(CommandSender sender) {
 		sender.sendMessage(ChatColor.YELLOW + "Wiki > " + plugin.getDescription().getWebsite());
 		sender.sendMessage(ChatColor.YELLOW + "Bugs > https://gitlab.com/SamB440/rpgregions-2");
 		sender.sendMessage(ChatColor.YELLOW + "Discord > https://discord.gg/fh62mxU");
@@ -55,68 +56,56 @@ public class RPGRegionsCommand extends BaseCommand {
 
 	@Subcommand("add")
 	@CommandPermission("rpgregions.add")
-	public void onAdd(Player player, String[] args) {
-		if (args.length == 1) {
-			String region = args[0];
-			if (!plugin.getManagers().getIntegrationManager().exists(player.getLocation().getWorld(), region)) {
-				player.sendMessage(StringUtils.colour("&cThat region does not exist in your protection plugin."));
-				return;
-			}
-
-			int x = player.getLocation().getBlockX();
-			int y = player.getLocation().getBlockY();
-			int z = player.getLocation().getBlockZ();
-			ConfiguredRegion configuredRegion = new ConfiguredRegion(player.getWorld(), region, region, new ArrayList<>(),
-					new ArrayList<>(), x, y, z);
-			plugin.getManagers().getRegionsCache().addConfiguredRegion(configuredRegion);
-			player.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
-			//TODO add an editor <L105>
-			/*player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
-					+ region
-					+ " to edit it!"));*/
-			player.sendMessage(StringUtils.colour("&e&oUse /rpgregions save to save this to file for editing."));
-		} else {
-			player.sendMessage(StringUtils.colour("&cUsage: /rpgregions add <region>"));
+	@CommandCompletion("@regions")
+	public void onAdd(Player player, String region) {
+		if (!plugin.getManagers().getIntegrationManager().exists(player.getLocation().getWorld(), region)) {
+			player.sendMessage(StringUtils.colour("&cThat region does not exist in your protection plugin."));
+			return;
 		}
+
+		int x = player.getLocation().getBlockX();
+		int y = player.getLocation().getBlockY();
+		int z = player.getLocation().getBlockZ();
+		ConfiguredRegion configuredRegion = new ConfiguredRegion(player.getWorld(), region, region, new ArrayList<>(),
+				new ArrayList<>(), x, y, z);
+		plugin.getManagers().getRegionsCache().addConfiguredRegion(configuredRegion);
+		player.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
+		//TODO add an editor <L105>
+		/*player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
+				+ region
+				+ " to edit it!"));*/
+		player.sendMessage(StringUtils.colour("&e&oUse /rpgregions save to save this to file for editing."));
 	}
 
 	@Subcommand("remove")
 	@CommandPermission("rpgregions.remove")
-	public void onRemove(CommandSender sender, String[] args) {
-		if (args.length == 1) {
-			String region = args[0];
-			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
-			if (configuredRegion != null) {
-				configuredRegion.delete(plugin);
-				plugin.getManagers().getRegionsCache().removeConfiguredRegion(region);
-				sender.sendMessage(StringUtils.colour("&cRemoved configured region " + region + "!"));
-			} else {
-				sender.sendMessage(StringUtils.colour("&cA region by that name is not yet configured."));
-			}
+	@CommandCompletion("@regions")
+	public void onRemove(CommandSender sender, ConfiguredRegion configuredRegion) {
+		if (configuredRegion != null) {
+			configuredRegion.delete(plugin);
+			plugin.getManagers().getRegionsCache().removeConfiguredRegion(configuredRegion.getId());
+			sender.sendMessage(StringUtils.colour("&cRemoved configured region " + configuredRegion.getId() + "!"));
 		} else {
-			sender.sendMessage(StringUtils.colour("&cUsage: /rpgregions remove <region>"));
+			sender.sendMessage(StringUtils.colour("&cA region by that name is not yet configured."));
 		}
 	}
 
 	@Subcommand("edit")
 	@CommandPermission("rpgregions.edit")
-	public void onEdit(Player player, String[] args) {
-		if (args.length == 1) {//TODO gui
-			String region = args[0];
-			/*Gui gui = new Gui(plugin, 1, "Editing: " + region);
-			OutlinePane pane = new OutlinePane(0, 0, 9, 1);
-			GuiItem item = new GuiItem(new ItemStackBuilder(Material.BARRIER)
-					.withName(ChatColor.RED + "Close")
-					.withLore(StringUtils.colour("&f&oThe edit feature is currently not available."))
-					.build(),
-					e -> player.closeInventory());
-			pane.insertItem(item, 8);
-			gui.addPane(pane);
-			player.openInventory(gui.getInventory());*/
-			player.sendMessage(ChatColor.RED + "Not ready yet! Coming in a future update.");
-		} else {
-			player.sendMessage(ChatColor.RED + "Usage: /rpgregions edit <region>");
-		}
+	@CommandCompletion("@regions")
+	public void onEdit(Player player, ConfiguredRegion configuredRegion) {
+		//TODO gui
+		/*Gui gui = new Gui(plugin, 1, "Editing: " + region);
+		OutlinePane pane = new OutlinePane(0, 0, 9, 1);
+		GuiItem item = new GuiItem(new ItemStackBuilder(Material.BARRIER)
+				.withName(ChatColor.RED + "Close")
+				.withLore(StringUtils.colour("&f&oThe edit feature is currently not available."))
+				.build(),
+				e -> player.closeInventory());
+		pane.insertItem(item, 8);
+		gui.addPane(pane);
+		player.openInventory(gui.getInventory());*/
+		player.sendMessage(ChatColor.RED + "Not ready yet! Coming in a future update.");
 	}
 
 	@Subcommand("list|discoveries")
@@ -127,22 +116,19 @@ public class RPGRegionsCommand extends BaseCommand {
 
 	@Subcommand("additem")
 	@CommandPermission("rpgregions.additem")
-	public void onAddItem(Player player, String[] args) {
-		if (args.length > 0) {
-			String region = args[0];
-			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
-			if (configuredRegion != null) {
-				configuredRegion.getRewards().add(new ItemReward(player.getInventory().getItemInMainHand()));
-				player.sendMessage(ChatColor.GREEN + "Item added to configuration!");
-			} else {
-				player.sendMessage(ChatColor.RED + "No region exists by that name.");
-			}
+	@CommandCompletion("@regions")
+	public void onAddItem(Player player, ConfiguredRegion configuredRegion) {
+		if (configuredRegion != null) {
+			configuredRegion.getRewards().add(new ItemReward(player.getInventory().getItemInMainHand()));
+			player.sendMessage(ChatColor.GREEN + "Item added to configuration!");
+		} else {
+			player.sendMessage(ChatColor.RED + "No region exists by that name.");
 		}
 	}
 
 	@Subcommand("reload")
 	@CommandPermission("rpgregions.reload")
-	public void onReload(CommandSender sender, String[] args) {
+	public void onReload(CommandSender sender) {
 		sender.sendMessage(ChatColor.GREEN + "Reloading region files...");
 		long startTime = System.currentTimeMillis();
 		File folder = new File(plugin.getDataFolder() + "/regions/");
@@ -171,7 +157,7 @@ public class RPGRegionsCommand extends BaseCommand {
 
 	@Subcommand("save")
 	@CommandPermission("rpgregions.save")
-	public void onSave(CommandSender sender, String[] args) {
+	public void onSave(CommandSender sender) {
 		sender.sendMessage(ChatColor.GREEN + "Saving data...");
 		long startTime = System.currentTimeMillis();
 
@@ -197,6 +183,7 @@ public class RPGRegionsCommand extends BaseCommand {
 	
 	@Subcommand("reset")
 	@CommandPermission("rpgregions.reset")
+	@CommandCompletion("@players @regions")
 	public void onReset(CommandSender sender, String[] args) {
 		switch (args.length) {
 			case 1: {
@@ -234,33 +221,27 @@ public class RPGRegionsCommand extends BaseCommand {
 	
 	@Subcommand("delete")
 	@CommandPermission("rpgregions.delete")
-	public void onDelete(CommandSender sender, String[] args) {
-		if (args.length > 0) {
-			Player player = Bukkit.getPlayer(args[0]);
-			if (player != null) {
-				plugin.getManagers().getStorageManager().deleteAccount(player.getUniqueId());
-			} else {
-				sender.sendMessage(ChatColor.RED + "That player cannot be found.");
-			}
+	@CommandCompletion("@players")
+	public void onDelete(CommandSender sender, Player player) {
+		if (player != null) {
+			plugin.getManagers().getStorageManager().deleteAccount(player.getUniqueId());
 		} else {
-			sender.sendMessage(ChatColor.RED + "Usage: /rpgregions delete <player>");
+			sender.sendMessage(ChatColor.RED + "That player cannot be found.");
 		}
 	}
 	
 	@Subcommand("setlocation")
 	@CommandPermission("rpgregions.setlocation")
-	public void onSetLocation(Player player, String[] args) {
-		if (args.length > 0) {
-			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(args[0]);
-			if (configuredRegion != null) {
-				Location location = player.getLocation();
-				configuredRegion.setX(location.getBlockX());
-				configuredRegion.setY(location.getBlockY());
-				configuredRegion.setZ(location.getBlockZ());
-				player.sendMessage(ChatColor.GREEN + "Location has been updated.");
-			} else {
-				player.sendMessage(StringUtils.colour("&cA region by that name is not yet configured."));
-			}
+	@CommandCompletion("@regions")
+	public void onSetLocation(Player player, ConfiguredRegion configuredRegion) {
+		if (configuredRegion != null) {
+			Location location = player.getLocation();
+			configuredRegion.setX(location.getBlockX());
+			configuredRegion.setY(location.getBlockY());
+			configuredRegion.setZ(location.getBlockZ());
+			player.sendMessage(ChatColor.GREEN + "Location has been updated.");
+		} else {
+			player.sendMessage(StringUtils.colour("&cA region by that name is not yet configured."));
 		}
 	}
 }

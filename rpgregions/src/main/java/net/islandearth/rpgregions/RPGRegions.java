@@ -1,7 +1,9 @@
 package net.islandearth.rpgregions;
 
+import co.aikar.commands.InvalidCommandArgument;
 import co.aikar.commands.PaperCommandManager;
 import co.aikar.idb.DB;
+import com.google.common.collect.ImmutableList;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.islandearth.languagy.language.Language;
@@ -18,6 +20,8 @@ import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
+import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.translation.Translations;
@@ -25,6 +29,7 @@ import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
@@ -49,13 +54,13 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	@Override
 	public void onEnable() {
-		new Metrics(this, 2066);
 		plugin = this;
 		this.createConfig();
 		this.generateLang();
 		this.managers = new RPGRegionsManagers(this);
 		this.registerListeners();
 		this.registerCommands();
+		this.registerMetrics();
 	}
 
 	@Override
@@ -173,6 +178,16 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	private void registerCommands() {
 		PaperCommandManager manager = new PaperCommandManager(this);
+		manager.getCommandCompletions().registerAsyncCompletion("regions", context -> ImmutableList.copyOf(getManagers().getRegionsCache().getConfiguredRegions().keySet()));
+		manager.getCommandContexts().registerContext(ConfiguredRegion.class, context -> {
+			String id = context.popFirstArg();
+			for (ConfiguredRegion region : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
+				if (region.getId().equals(id)) {
+					return region;
+				}
+			}
+			throw new InvalidCommandArgument("Could not find a region with that id.");
+		});
 		manager.registerCommand(new RPGRegionsCommand(this));
 	}
 
@@ -218,5 +233,20 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 			return "GriefPrevention";
 		}
 		return "WorldGuard";
+	}
+
+	private void registerMetrics() {
+		Metrics metrics = new Metrics(this, 2066);
+		metrics.addCustomChart(new Metrics.SingleLineChart("regions_discovered", () -> {
+			int discoveries = 0;
+			for (OfflinePlayer offlinePlayer : Bukkit.getOfflinePlayers()) {
+				RPGRegionsAccount account = getManagers().getStorageManager().getAccount(offlinePlayer.getUniqueId()).get();
+				discoveries = discoveries + account.getDiscoveredRegions().size();
+				getManagers().getStorageManager().removeCachedAccount(offlinePlayer.getUniqueId()); // Cleanup so we don't use memory
+			}
+			return discoveries;
+		}));
+
+		metrics.addCustomChart(new Metrics.SimplePie("storage_mode", () -> getConfig().getString("settings.integration.name", getIntegration())));
 	}
 }
