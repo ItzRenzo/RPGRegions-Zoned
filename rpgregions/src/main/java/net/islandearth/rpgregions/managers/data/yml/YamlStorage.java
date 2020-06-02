@@ -133,19 +133,10 @@ public class YamlStorage implements StorageManager {
 		RPGRegionsAccount account = cachedAccounts.get(uuid);
 		File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
 		FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-		List<Discovery> current = new ArrayList<>();
-		for (String results : config.getStringList("Discoveries")) {
-			String[] data = results.split(";");
-			String time = data[0];
-			String region = data[1];
-			current.add(new WorldDiscovery(time, region));
-		}
 
-		List<String> newData = config.getStringList("Discoveries");
+		List<String> newData = new ArrayList<>();
 		for (Discovery region : account.getDiscoveredRegions().values()) {
-			if (!current.contains(region)) {
-				newData.add(region.getDate() + ";" + region.getRegion());
-			}
+			newData.add(region.getDate() + ";" + region.getRegion());
 		}
 
 		config.set("Discoveries", newData);
