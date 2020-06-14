@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.utils;
 
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
@@ -11,6 +12,7 @@ import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,8 +26,10 @@ public class ItemStackBuilder {
         this.ITEM_STACK = new ItemStack(mat);
     }
 
-    public ItemStackBuilder(ItemStack item) {
-        this.ITEM_STACK = item;
+    public ItemStackBuilder(@Nullable ItemStack item) {
+        this.ITEM_STACK = item == null
+                ? new ItemStackBuilder(new ItemStack(Material.BARRIER)).withName(ChatColor.RED + "Item is null").build()
+                : item;
     }
 
     public ItemStackBuilder withAmount(int amount) {

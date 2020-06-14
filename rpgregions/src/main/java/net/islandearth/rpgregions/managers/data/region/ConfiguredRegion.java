@@ -120,13 +120,13 @@ public class ConfiguredRegion {
 		return sound;
 	}
 	
-	@NotNull
+	@Nullable
 	public ItemStack getIcon() {
 		if (icon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
 		return icon.parseItem(true);
 	}
 
-	@NotNull
+	@Nullable
 	public ItemStack getUndiscoveredIcon() {
 		if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
 		return undiscoveredIcon.parseItem(true);
@@ -213,7 +213,7 @@ public class ConfiguredRegion {
 
 	/**
 	 * Gets the region title for a player. If region title is null, the translation files will be used.
-	 * @param player
+	 * @param player the player
 	 * @return A string list of title
 	 */
 	@NotNull
@@ -229,7 +229,7 @@ public class ConfiguredRegion {
 
 	/**
 	 * Gets the region subtitle for a player. If region subtitle is null, the translation files will be used.
-	 * @param player
+	 * @param player the player
 	 * @return A string list of subtitles
 	 */
 	@NotNull

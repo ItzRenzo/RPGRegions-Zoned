@@ -15,6 +15,7 @@ import net.islandearth.rpgregions.commands.RPGRegionsCommand;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
+import net.islandearth.rpgregions.gson.LocationAdapter;
 import net.islandearth.rpgregions.gson.PotionEffectAdapter;
 import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
@@ -29,6 +30,7 @@ import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.ItemStack;
@@ -79,7 +81,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 				e.printStackTrace();
 			}
 		});
-		
+
 		// Close database connection
 		DB.close();
 	}
@@ -207,6 +209,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 				.registerTypeAdapter(RegionRequirement.class, new AbstractAdapter<RegionRequirement>(null))
 				.registerTypeHierarchyAdapter(PotionEffect.class, new PotionEffectAdapter(this))
 				.registerTypeHierarchyAdapter(ItemStack.class, new ItemStackAdapter())
+				.registerTypeHierarchyAdapter(Location.class, new LocationAdapter())
 				.setPrettyPrinting()
 				.serializeNulls().create();
 	}
@@ -231,6 +234,8 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 			return "Residence";
 		} else if (Bukkit.getPluginManager().getPlugin("GriefPrevention") != null) {
 			return "GriefPrevention";
+		} else if (Bukkit.getPluginManager().getPlugin("PlotSquared") != null) {
+			return "PlotSquared";
 		}
 		return "WorldGuard";
 	}
