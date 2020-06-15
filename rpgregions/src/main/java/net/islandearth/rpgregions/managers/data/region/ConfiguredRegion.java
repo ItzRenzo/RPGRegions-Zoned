@@ -52,6 +52,8 @@ public class ConfiguredRegion {
 	private final boolean alwaysShowTitles;
 	private List<String> title;
 	private List<String> subtitle;
+	private List<String> discoveredTitle;
+	private List<String> discoveredSubtitle;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
@@ -240,6 +242,38 @@ public class ConfiguredRegion {
 
 		List<String> translatedSubtitle = new ArrayList<>();
 		subtitle.forEach(sub -> translatedSubtitle.add(ChatColor.translateAlternateColorCodes('&', sub)));
+		return translatedSubtitle;
+	}
+	
+	/**
+	 * Gets the region discovered title for a player. If region title is null, the translation files will be used.
+	 * @param player the player
+	 * @return A string list of title
+	 */
+	@NotNull
+	public List<String> getDiscoveredTitle(Player player) {
+		if (title == null) {
+			return Translations.ALREADY_DISCOVERED_TITLE.getList(player, customName);
+		}
+		
+		List<String> translatedTitle = new ArrayList<>();
+		discoveredTitle.forEach(titles -> translatedTitle.add(ChatColor.translateAlternateColorCodes('&', titles)));
+		return translatedTitle;
+	}
+	
+	/**
+	 * Gets the region discovered subtitle for a player. If region subtitle is null, the translation files will be used.
+	 * @param player the player
+	 * @return A string list of subtitles
+	 */
+	@NotNull
+	public List<String> getDiscoveredSubtitle(Player player) {
+		if (discoveredSubtitle == null) {
+			return Translations.ALREADY_DISCOVERED_SUBTITLE.getList(player, customName);
+		}
+		
+		List<String> translatedSubtitle = new ArrayList<>();
+		discoveredSubtitle.forEach(sub -> translatedSubtitle.add(ChatColor.translateAlternateColorCodes('&', sub)));
 		return translatedSubtitle;
 	}
 

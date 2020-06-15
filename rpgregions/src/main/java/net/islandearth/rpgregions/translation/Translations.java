@@ -22,6 +22,8 @@ public enum Translations {
 	DISCOVERED_ON("&7Discovered on: %0"),
 	DISCOVERED_TITLE("&d%0 discovered!", true),
 	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!", true),
+	ALREADY_DISCOVERED_TITLE("&d%0 entered!", true),
+	ALREADY_DISCOVERED_SUBTITLE("&fAlready discovered!", true),
 	TELEPORT("&aClick to teleport"),
 	CANNOT_TELEPORT("&cWe can't teleport you because that world doesn't exist!"),
 	UNKNOWN_REGION("Unknown Realm"),

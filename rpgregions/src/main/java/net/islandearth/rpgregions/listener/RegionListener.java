@@ -70,8 +70,8 @@ public class RegionListener implements Listener {
 						});
 					}
 
-					if (configuredRegion.alwaysShowTitles() && ree.hasChanged()) {
-						this.sendTitles(player, configuredRegion);
+					if (configuredRegion.alwaysShowTitles() && ree.hasChanged() && has) {
+						this.sendTitles(player, configuredRegion, false);
 					}
 
 					if (!has && configuredRegion.isDiscoverable()) {
@@ -93,7 +93,7 @@ public class RegionListener implements Listener {
 		String region = rde.getRegion();
 		if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
 			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
-			this.sendTitles(player, configuredRegion);
+			this.sendTitles(player, configuredRegion, true);
 
 			if (configuredRegion.getSound() == null) {
 				player.playSound(
@@ -115,7 +115,18 @@ public class RegionListener implements Listener {
 		}
 	}
 
-	private void sendTitles(Player player, ConfiguredRegion configuredRegion) {
+	private void sendTitles(Player player, ConfiguredRegion configuredRegion, boolean discovered) {
+		if (!discovered) {
+			List<String> discoveredTitle = configuredRegion.getDiscoveredTitle(player);
+			List<String> discoveredSubtitle = configuredRegion.getDiscoveredSubtitle(player);
+			new TitleAnimator(player,
+					plugin,
+					discoveredTitle,
+					discoveredSubtitle,
+					plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_speed"));
+			return;
+		}
+		
 		List<String> title = configuredRegion.getTitle(player);
 		List<String> subtitle = configuredRegion.getSubtitle(player);
 		new TitleAnimator(player,
