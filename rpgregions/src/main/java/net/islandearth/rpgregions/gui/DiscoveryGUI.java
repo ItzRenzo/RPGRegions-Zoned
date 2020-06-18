@@ -205,7 +205,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 					translatedHint.add(ChatColor.translateAlternateColorCodes('&', configuredRegion.getHint()));
 				}
 				List<String> hint = configuredRegion.isShowHint()
-						&& player.hasPermission("rpgregions.showhint")
+						&& player.hasPermission("rpgregions.showhint." + configuredRegion.getId()) || player.hasPermission("rpgregions.showhint.*")
 						&& !hasDiscovered
 						? translatedHint
 						: null;
