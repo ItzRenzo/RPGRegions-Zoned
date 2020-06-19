@@ -16,14 +16,18 @@ import org.bukkit.inventory.ItemStack;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class RegionListener implements Listener {
 
 	private final RPGRegions plugin;
+	private final List<UUID> titleCooldown;
 
 	public RegionListener(RPGRegions plugin) {
 		this.plugin = plugin;
+		this.titleCooldown = new ArrayList<>();
 	}
 
 	/**
@@ -116,6 +120,13 @@ public class RegionListener implements Listener {
 	}
 
 	private void sendTitles(Player player, ConfiguredRegion configuredRegion, boolean discovered) {
+		if (titleCooldown.contains(player.getUniqueId())) return;
+		else {
+			titleCooldown.add(player.getUniqueId());
+			Bukkit.getScheduler().runTaskLater(plugin, () -> {
+				titleCooldown.remove(player.getUniqueId());
+			}, plugin.getConfig().getInt("settings.server.discoveries.discovered.title.cooldown"));
+		}
 		if (!discovered) {
 			List<String> discoveredTitle = configuredRegion.getDiscoveredTitle(player);
 			List<String> discoveredSubtitle = configuredRegion.getDiscoveredSubtitle(player);

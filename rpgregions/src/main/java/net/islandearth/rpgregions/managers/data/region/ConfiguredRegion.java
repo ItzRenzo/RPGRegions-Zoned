@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.managers.data.region;
 
 import com.google.gson.Gson;
+import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.requirements.LevelRequirement;
@@ -15,6 +16,7 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,8 +36,8 @@ public class ConfiguredRegion {
 	private final String customName;
 	private final List<DiscoveryReward> rewards;
 	private final Sound sound;
-	private final XMaterial icon;
-	private final XMaterial undiscoveredIcon;
+	private final String icon;
+	private final String undiscoveredIcon;
 	private final boolean showCoords;
 	private int x;
 	private int y;
@@ -62,8 +64,8 @@ public class ConfiguredRegion {
 		this.customName = customName;
 		this.rewards = rewards;
 		this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
-		this.icon = XMaterial.TOTEM_OF_UNDYING;
-		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING;
+		this.icon = XMaterial.TOTEM_OF_UNDYING.name();
+		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -87,8 +89,8 @@ public class ConfiguredRegion {
 		this.customName = customName;
 		this.rewards = rewards;
 		this.sound = sound;
-		this.icon = icon;
-		this.undiscoveredIcon = icon;
+		this.icon = icon.name();
+		this.undiscoveredIcon = icon.name();
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -125,13 +127,15 @@ public class ConfiguredRegion {
 	@Nullable
 	public ItemStack getIcon() {
 		if (icon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
-		return icon.parseItem(true);
+		if (icon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(icon.replace("hdb-", "")));
+		return XMaterial.valueOf(icon).parseItem(true);
 	}
 
 	@Nullable
 	public ItemStack getUndiscoveredIcon() {
 		if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
-		return undiscoveredIcon.parseItem(true);
+		if (undiscoveredIcon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(undiscoveredIcon.replace("hdb-", "")));
+		return XMaterial.valueOf(undiscoveredIcon).parseItem(true);
 	}
 
 	public int getX() {
