@@ -6,6 +6,10 @@ discovered_title:
   - "&d%0 discovered!"
 discovered_subtitle:
   - "&fKeep exploring to discover more!"
+already_discovered_title:
+  - "&d%0 entered!"
+already_discovered_subtitle:
+  - "&fAlready discovered!"
 teleport: "&aClick to teleport"
 cannot_teleport: "&cWe can't teleport you because that world doesn't exist!"
 unknown_region: "Unknown Realm"
