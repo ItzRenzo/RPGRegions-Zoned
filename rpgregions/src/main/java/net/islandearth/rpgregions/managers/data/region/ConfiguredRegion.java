@@ -38,6 +38,7 @@ public class ConfiguredRegion {
 	private final Sound sound;
 	private final String icon;
 	private final String undiscoveredIcon;
+	private final String iconCommand;
 	private final boolean showCoords;
 	private int x;
 	private int y;
@@ -66,6 +67,7 @@ public class ConfiguredRegion {
 		this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
 		this.icon = XMaterial.TOTEM_OF_UNDYING.name();
 		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
+		this.iconCommand = "";
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -91,6 +93,7 @@ public class ConfiguredRegion {
 		this.sound = sound;
 		this.icon = icon.name();
 		this.undiscoveredIcon = icon.name();
+		this.iconCommand = "";
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -136,6 +139,11 @@ public class ConfiguredRegion {
 		if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
 		if (undiscoveredIcon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(undiscoveredIcon.replace("hdb-", "")));
 		return XMaterial.valueOf(undiscoveredIcon).parseItem(true);
+	}
+
+	@NotNull
+	public String getIconCommand() {
+		return iconCommand == null ? "" : iconCommand;
 	}
 
 	public int getX() {

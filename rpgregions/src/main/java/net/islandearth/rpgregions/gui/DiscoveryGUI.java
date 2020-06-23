@@ -247,7 +247,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 								if (configuredRegion.getWorld() == null) Translations.CANNOT_TELEPORT.send(player);
 								else PaperLib.teleportAsync(player, new Location(configuredRegion.getWorld(), x, y, z));
 							}
-							
+
+							if (!configuredRegion.getIconCommand().isEmpty()) player.performCommand(configuredRegion.getIconCommand().replace("%region%", configuredRegion.getId()));
 							event.setCancelled(true);
 						}));
 			}
