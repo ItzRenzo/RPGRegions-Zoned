@@ -38,7 +38,7 @@ public class ConfiguredRegion {
 	private final Sound sound;
 	private final String icon;
 	private final String undiscoveredIcon;
-	private final String iconCommand;
+	private final List<String> iconCommands;
 	private final boolean showCoords;
 	private int x;
 	private int y;
@@ -67,7 +67,7 @@ public class ConfiguredRegion {
 		this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
 		this.icon = XMaterial.TOTEM_OF_UNDYING.name();
 		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
-		this.iconCommand = "";
+		this.iconCommands = new ArrayList<>();
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -93,7 +93,7 @@ public class ConfiguredRegion {
 		this.sound = sound;
 		this.icon = icon.name();
 		this.undiscoveredIcon = icon.name();
-		this.iconCommand = "";
+		this.iconCommands = new ArrayList<>();
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -142,8 +142,8 @@ public class ConfiguredRegion {
 	}
 
 	@NotNull
-	public String getIconCommand() {
-		return iconCommand == null ? "" : iconCommand;
+	public List<String> getIconCommands() {
+		return iconCommands == null ? new ArrayList<>() : iconCommands;
 	}
 
 	public int getX() {
