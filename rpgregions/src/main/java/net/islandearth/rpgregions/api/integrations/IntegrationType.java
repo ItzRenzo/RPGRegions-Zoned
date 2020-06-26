@@ -23,6 +23,12 @@ public enum IntegrationType {
 		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
 		if (plugin.getManagers() != null && plugin.getManagers().getIntegrationManager() != null) throw new UnsupportedOperationException("IntegrationManager already loaded");
 		plugin.getLogger().info("Loading IntegrationManager implementation...");
+		if (Bukkit.getPluginManager().getPlugin(path.split(".")[0]) == null) {
+			plugin.getLogger().severe("Unable to load IntegrationManager. The rquested plugin is not enabled.");
+			Bukkit.getPluginManager().disablePlugin(plugin);
+			return Optional.empty();
+		}
+		
 		Class<? extends IntegrationManager> clazz = (Class<? extends IntegrationManager>) Class
 				.forName("net.islandearth.rpgregions.api.integrations." + path);
 		IntegrationManager generatedClazz = null;
