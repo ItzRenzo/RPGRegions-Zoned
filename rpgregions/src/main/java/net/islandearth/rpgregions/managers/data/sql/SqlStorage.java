@@ -101,7 +101,7 @@ public class SqlStorage implements StorageManager {
 			t.printStackTrace();
 			return null;
 		});
-		
+
 		DB.executeUpdateAsync(DELETE_DISCOVERY, getDatabaseUuid(uuid), regionId);
 	}
 	
