@@ -8,14 +8,16 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Optional;
 
 public enum IntegrationType {
-	WORLDGUARD_LEGACY("worldguard.WorldGuardLegacyIntegration"),
-	WORLDGUARD("worldguard.WorldGuardIntegration"),
-	RESIDENCE("residence.ResidenceIntegration"),
-	GRIEFPREVENTION("griefprevention.GriefPreventionIntegration");
+	WORLDGUARD_LEGACY("WorldGuard", "worldguard.WorldGuardLegacyIntegration"),
+	WORLDGUARD("WorldGuard", "worldguard.WorldGuardIntegration"),
+	RESIDENCE("Residence", "residence.ResidenceIntegration"),
+	GRIEFPREVENTION("GriefPrevention", "griefprevention.GriefPreventionIntegration");
 
+	private final String plugin;
 	private final String path;
 
-	IntegrationType(String path) {
+	IntegrationType(String plugin, String path) {
+	    this.plugin = plugin;
 		this.path = path;
 	}
 
@@ -23,7 +25,7 @@ public enum IntegrationType {
 		RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
 		if (plugin.getManagers() != null && plugin.getManagers().getIntegrationManager() != null) throw new UnsupportedOperationException("IntegrationManager already loaded");
 		plugin.getLogger().info("Loading IntegrationManager implementation...");
-		if (Bukkit.getPluginManager().getPlugin(path.split(".")[0]) == null) {
+		if (Bukkit.getPluginManager().getPlugin(this.plugin) == null) {
 			plugin.getLogger().severe("Unable to load IntegrationManager. The rquested plugin is not enabled.");
 			Bukkit.getPluginManager().disablePlugin(plugin);
 			return Optional.empty();

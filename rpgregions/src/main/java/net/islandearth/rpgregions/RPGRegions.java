@@ -67,6 +67,10 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	@Override
 	public void onDisable() {
+		if (managers == null || managers.getRegionsCache() == null || managers.getStorageManager() == null) {
+			getLogger().warning("Unable to save data as managers were null");
+		}
+		
 		// Save all player data (quit event not called for shutdown)
 		Bukkit.getOnlinePlayers().forEach(player -> {
 			if (managers.getStorageManager().getCachedAccounts().containsKey(player.getUniqueId()))
