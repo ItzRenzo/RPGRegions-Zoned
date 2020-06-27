@@ -127,6 +127,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.discoveries.discovered.sound.pitch", 1);
 		config.addDefault("settings.server.discoveries.discovered.title.animation_speed", 20);
 		config.addDefault("settings.server.discoveries.discovered.title.cooldown", 0);
+		config.addDefault("settings.server.gui.general.rows", 6);
 		config.addDefault("settings.server.gui.back.posX", 0);
 		config.addDefault("settings.server.gui.back.posY", 5);
 		config.addDefault("settings.server.gui.back.length", 1);
