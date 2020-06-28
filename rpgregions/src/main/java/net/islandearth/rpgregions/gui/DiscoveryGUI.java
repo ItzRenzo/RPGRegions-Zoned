@@ -170,7 +170,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 				gui.update();
 				player.closeInventory();
 				String command = plugin.getConfig().getString("settings.server.gui.exit.command");
-				if (!command.isEmpty()) player.performCommand(command);
+				if (!command.isEmpty()) player.performCommand(command
+						.replace("%player%", player.getName()));
 			}), 0, 0);
 
 			gui.addPane(exit);
@@ -249,7 +250,11 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 							}
 
 							if (!configuredRegion.getIconCommands().isEmpty()) {
-								configuredRegion.getIconCommands().forEach(iconCommand -> player.performCommand(iconCommand.replace("%region%", configuredRegion.getId())));
+								configuredRegion.getIconCommands().forEach(iconCommand -> {
+									player.performCommand(iconCommand
+											.replace("%region%", configuredRegion.getId())
+									        .replace("%player%", player.getName()));
+								});
 							}
 							event.setCancelled(true);
 						}));
