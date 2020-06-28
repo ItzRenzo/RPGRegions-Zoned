@@ -37,7 +37,7 @@ repositories {
 
 dependencies {
     testCompile group: 'junit', name: 'junit', version: '4.12'
-    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.1-SNAPSHOT' // worldguard
+    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT' // worldguard
     compileOnly 'org.spigotmc:spigot-api:1.13-R0.1-SNAPSHOT' // spigot
     compileOnly 'net.islandearth:languagy:2.0.0-SNAPSHOT' // languagy
     compileOnly 'net.zrips:residence:4.9.0.6' // residence

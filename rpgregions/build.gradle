@@ -54,6 +54,8 @@ dependencies {
     testImplementation 'com.github.seeseemelk:MockBukkit-v1.15:0.3.0-SNAPSHOT'
     testImplementation 'org.reflections:reflections:0.9.12'
 
+    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT' // worldguard
+    compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.2.0-SNAPSHOT' // worldedit
     compileOnly 'org.spigotmc:spigot-api:1.13-R0.1-SNAPSHOT' // spigot
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly 'net.islandearth:languagy:2.0.0-SNAPSHOT' // languagy

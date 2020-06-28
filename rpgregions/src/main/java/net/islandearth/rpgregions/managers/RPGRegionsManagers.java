@@ -16,6 +16,7 @@ import net.islandearth.rpgregions.rewards.ExperienceReward;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.rewards.MessageReward;
 import net.islandearth.rpgregions.rewards.PlayerCommandReward;
+import net.islandearth.rpgregions.tasks.RegenerationTask;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
@@ -103,7 +104,12 @@ public class RPGRegionsManagers {
 				}
 			}
 		}
-		
+
+		for (ConfiguredRegion configuredRegion1 : getRegionsCache().getConfiguredRegions().values()) {
+			if (configuredRegion1.getRegenerateInterval() < 5000) plugin.getLogger().warning("Region " + configuredRegion1.getId() + " has a very low regenerate interval! This may lag your server.");
+			if (configuredRegion1.doesRegenerate()) Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new RegenerationTask(plugin, configuredRegion1), 0L, configuredRegion1.getRegenerateInterval());
+		}
+
 		if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
 			new PlaceholderRegionHook(plugin).register();
 		}
