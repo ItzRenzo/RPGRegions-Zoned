@@ -10,18 +10,21 @@ import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.StorageManager;
 import net.islandearth.rpgregions.managers.data.StorageType;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.managers.regeneration.RegenerationManager;
+import net.islandearth.rpgregions.regenerate.Regenerate;
+import net.islandearth.rpgregions.regenerate.entity.RegeneratingEntity;
 import net.islandearth.rpgregions.rewards.ConsoleCommandReward;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.rewards.ExperienceReward;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.rewards.MessageReward;
 import net.islandearth.rpgregions.rewards.PlayerCommandReward;
-import net.islandearth.rpgregions.tasks.RegenerationTask;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -31,6 +34,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
@@ -40,6 +44,7 @@ public class RPGRegionsManagers {
 	private StorageManager storageManager;
 	private IntegrationManager integrationManager;
 	private RPGRegionsCache regionsCache;
+	private RegenerationManager regenerationManager;
 
 	public RPGRegionsManagers(RPGRegions plugin) {
 		StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
@@ -83,6 +88,12 @@ public class RPGRegionsManagers {
 				0,
 				0,
 				0);
+		configuredRegion.setRegenerate(new Regenerate(5000,
+				false,
+				Collections.singletonList(
+						new RegeneratingEntity(EntityType.SHULKER, Arrays.asList(
+								Material.PURPUR_BLOCK,
+								Material.PURPUR_PILLAR), 5, 30))));
 		try {
 			configuredRegion.save(plugin);
 		} catch (IOException e) {
@@ -105,10 +116,7 @@ public class RPGRegionsManagers {
 			}
 		}
 
-		for (ConfiguredRegion configuredRegion1 : getRegionsCache().getConfiguredRegions().values()) {
-			if (configuredRegion1.getRegenerateInterval() < 5000) plugin.getLogger().warning("Region " + configuredRegion1.getId() + " has a very low regenerate interval! This may lag your server.");
-			if (configuredRegion1.doesRegenerate()) Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new RegenerationTask(plugin, configuredRegion1), 0L, configuredRegion1.getRegenerateInterval());
-		}
+		this.regenerationManager = new RegenerationManager(plugin);
 
 		if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
 			new PlaceholderRegionHook(plugin).register();
@@ -129,5 +137,9 @@ public class RPGRegionsManagers {
 	
 	public RPGRegionsCache getRegionsCache() {
 		return regionsCache;
+	}
+
+	public RegenerationManager getRegenerationManager() {
+		return regenerationManager;
 	}
 }

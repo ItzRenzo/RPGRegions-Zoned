@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.effects.RegionEffect;
+import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.requirements.LevelRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
@@ -57,8 +58,7 @@ public class ConfiguredRegion {
 	private List<String> subtitle;
 	private List<String> discoveredTitle;
 	private List<String> discoveredSubtitle;
-	private final boolean regenerate;
-	private final long regenerateInterval;
+	private Regenerate regenerate;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
@@ -83,8 +83,6 @@ public class ConfiguredRegion {
 		this.requirements = Collections.singletonList(new LevelRequirement(5));
 		this.discoveredLore = new ArrayList<>();
 		this.alwaysShowTitles = false;
-		this.regenerate = false;
-		this.regenerateInterval = 1;
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -111,8 +109,6 @@ public class ConfiguredRegion {
 		this.requirements = Collections.singletonList(new LevelRequirement(5));
 		this.discoveredLore = new ArrayList<>();
 		this.alwaysShowTitles = false;
-		this.regenerate = false;
-		this.regenerateInterval = 1;
 	}
 	
 	public String getId() {
@@ -295,12 +291,13 @@ public class ConfiguredRegion {
 		return translatedSubtitle;
 	}
 
-	public boolean doesRegenerate() {
+	@Nullable
+	public Regenerate getRegenerate() {
 		return regenerate;
 	}
 
-	public long getRegenerateInterval() {
-		return regenerateInterval;
+	public void setRegenerate(@NotNull Regenerate regenerate) {
+		this.regenerate = regenerate;
 	}
 
 	public void save(RPGRegions plugin) throws IOException {

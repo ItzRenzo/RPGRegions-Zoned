@@ -1,0 +1,90 @@
+package net.islandearth.rpgregions.utils;
+
+import com.sk89q.worldedit.EditSession;
+import com.sk89q.worldedit.WorldEdit;
+import com.sk89q.worldedit.bukkit.BukkitAdapter;
+import com.sk89q.worldedit.regions.CuboidRegion;
+import com.sk89q.worldedit.world.World;
+import com.sk89q.worldguard.WorldGuard;
+import com.sk89q.worldguard.protection.regions.ProtectedRegion;
+import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.integrations.IntegrationType;
+import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.regenerate.Regenerate;
+import net.islandearth.rpgregions.regenerate.entity.RegeneratingEntity;
+import org.bukkit.Location;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Entity;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class RegenUtils {
+
+    public static boolean regenerate(ConfiguredRegion region) {
+        Regenerate regenerate = region.getRegenerate();
+        if (regenerate != null) {
+            RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
+            IntegrationType integrationType = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase());
+            if (integrationType == IntegrationType.WORLDGUARD) {
+                ProtectedRegion protectedRegion = WorldGuard.getInstance().getPlatform().getRegionContainer().get(BukkitAdapter.adapt(region.getWorld())).getRegion(region.getId());
+                Location min = new Location(region.getWorld(), protectedRegion.getMinimumPoint().getBlockX(), protectedRegion.getMinimumPoint().getBlockY(), protectedRegion.getMinimumPoint().getBlockZ());
+                Location max = new Location(region.getWorld(), protectedRegion.getMaximumPoint().getBlockX(), protectedRegion.getMaximumPoint().getBlockY(), protectedRegion.getMaximumPoint().getBlockZ());
+                if (!regenerate.isLoadChunks() && !region.getWorld().isChunkLoaded(min.getBlockX() >> 4, min.getBlockZ() >> 4)
+                        && !region.getWorld().isChunkLoaded(max.getBlockX() >> 4, max.getBlockZ() >> 4)) {
+                    return false;
+                }
+
+                World world = BukkitAdapter.adapt(region.getWorld());
+                EditSession session = WorldEdit.getInstance().getEditSessionFactory().getEditSession(world, Integer.MAX_VALUE);
+
+                boolean result = world.regenerate(new CuboidRegion(world, protectedRegion.getMinimumPoint(), protectedRegion.getMaximumPoint()), session);
+                if (!result) {
+                    plugin.getLogger().severe("Could not regenerate region " + region.getId() + "!");
+                    return false;
+                }
+                session.flushSession();
+
+                generateRandomEntities(protectedRegion, region);
+                return true;
+            } else {
+                plugin.getLogger().warning("Regeneration only supports WorldGuard. Set regenerate to null in " + region.getId() + ".json to disable this message.");
+                return false;
+            }
+        }
+        return false;
+    }
+
+    private static void generateRandomEntities(ProtectedRegion region, ConfiguredRegion configuredRegion) {
+        Random random = ThreadLocalRandom.current();
+        Location min = new Location(configuredRegion.getWorld(), region.getMinimumPoint().getBlockX(), region.getMinimumPoint().getBlockY(), region.getMinimumPoint().getBlockZ());
+        Location max = new Location(configuredRegion.getWorld(), region.getMaximumPoint().getBlockX(), region.getMaximumPoint().getBlockY(), region.getMaximumPoint().getBlockZ());
+        Regenerate regenerate = configuredRegion.getRegenerate();
+        if (regenerate == null) return;
+
+        for (int x = min.getBlockX(); x <= max.getBlockX(); x++) {
+            for (int y = min.getBlockY(); y <= max.getBlockY(); y++) {
+                for (int z = min.getBlockZ(); z <= max.getBlockZ(); z++) {
+                    for (RegeneratingEntity regeneratingEntity : regenerate.getRegeneratingEntities()) {
+                        Block block = configuredRegion.getWorld().getBlockAt(x, y, z);
+                        Block blockUnder = configuredRegion.getWorld().getBlockAt(x, y - 1, z);
+                        if (!block.getType().toString().contains("AIR") && blockUnder.getType().toString().contains("PURPUR")) {
+                            int entityCount = 0;
+                            for (Entity entity : block.getChunk().getEntities()) {
+                                if (entity.getType() == regeneratingEntity.getEntityType()) entityCount++;
+                            }
+
+                            if (entityCount < regeneratingEntity.getMaxPerChunk()) {
+                                if (random.nextInt(regeneratingEntity.getRarity() - 1) == 1) {
+                                    configuredRegion.getWorld().spawnEntity(block.getLocation(), regeneratingEntity.getEntityType());
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

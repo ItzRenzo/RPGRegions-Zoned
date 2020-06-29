@@ -10,6 +10,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.gui.DiscoveryGUI;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.rewards.ItemReward;
+import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.StringUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -151,6 +152,7 @@ public class RPGRegionsCommand extends BaseCommand {
 		}
 
 		plugin.reloadConfig();
+		plugin.getManagers().getRegenerationManager().reload(plugin);
 		long endTime = System.currentTimeMillis();
 		long totalTime = endTime - startTime;
 		sender.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
@@ -245,5 +247,20 @@ public class RPGRegionsCommand extends BaseCommand {
 		} else {
 			player.sendMessage(StringUtils.colour("&cA region by that name is not yet configured."));
 		}
+	}
+
+	@Subcommand("regenerate|regen")
+	@CommandPermission("rpgregions.regenerate")
+	@CommandCompletion("@regions")
+	public void onRegenerate(CommandSender sender, ConfiguredRegion configuredRegion) {
+		sender.sendMessage(ChatColor.GREEN + "Regenerating region...");
+		long startTime = System.currentTimeMillis();
+		boolean done = RegenUtils.regenerate(configuredRegion);
+		if (!done) {
+			sender.sendMessage(ChatColor.RED + "Unable to regenerate region. Check console for details.");
+		}
+		long endTime = System.currentTimeMillis();
+		long totalTime = endTime - startTime;
+		sender.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
 	}
 }
