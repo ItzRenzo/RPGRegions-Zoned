@@ -44,7 +44,6 @@ public class ConfiguredRegion {
 	private int x;
 	private int y;
 	private int z;
-	@Deprecated private String hint;
 	private final List<String> hints;
 	private final boolean showHint;
 	private final boolean teleportable;
@@ -174,12 +173,6 @@ public class ConfiguredRegion {
 	
 	public boolean isShowCoords() {
 		return showCoords;
-	}
-
-	@Deprecated
-	@Nullable
-	public String getHint() {
-		return hint;
 	}
 
 	@Nullable
