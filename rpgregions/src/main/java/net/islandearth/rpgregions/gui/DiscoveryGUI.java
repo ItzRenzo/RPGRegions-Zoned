@@ -9,6 +9,7 @@ import com.github.stefvanschie.inventoryframework.pane.util.Mask;
 import io.papermc.lib.PaperLib;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
@@ -237,6 +238,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
 						.build(),
 						event -> {
+							event.setCancelled(true);
 							if (configuredRegion.isTeleportable()
 									&& player.hasPermission("rpgregions.teleport")
 									&& hasDiscovered) {
@@ -251,10 +253,22 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 								configuredRegion.getIconCommands().forEach(iconCommand -> {
 									player.performCommand(iconCommand
 											.replace("%region%", configuredRegion.getId())
-									        .replace("%player%", player.getName()));
+											.replace("%player%", player.getName()));
 								});
 							}
-							event.setCancelled(true);
+
+							if (!configuredRegion.getIconCommand().isEmpty()) {
+								configuredRegion.getIconCommand().forEach(iconCommand -> {
+									if (iconCommand.getClickType() != IconCommand.CommandClickType.DISCOVERED && hasDiscovered
+										|| iconCommand.getClickType() != IconCommand.CommandClickType.UNDISCOVERED && !hasDiscovered) {
+										return;
+									}
+
+									player.performCommand(iconCommand.getCommand()
+											.replace("%region%", configuredRegion.getId())
+											.replace("%player%", player.getName()));
+								});
+							}
 						}));
 			}
 

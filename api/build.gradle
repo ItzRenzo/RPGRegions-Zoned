@@ -33,5 +33,5 @@ dependencies {
     testCompile group: 'junit', name: 'junit', version: '4.12'
     compileOnly 'org.spigotmc:spigot-api:1.12-R0.1-SNAPSHOT' // spigot
     compileOnly 'com.github.MilkBowl:VaultAPI:1.7' // vault
-    implementation 'io.papermc:paperlib:1.0.2' // paperlib - async teleport on Paper
+    implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
 }

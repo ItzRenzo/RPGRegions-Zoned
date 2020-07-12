@@ -3,6 +3,7 @@ package net.islandearth.rpgregions.managers.data.region;
 import com.google.gson.Gson;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.requirements.LevelRequirement;
@@ -39,7 +40,8 @@ public class ConfiguredRegion {
 	private final Sound sound;
 	private final String icon;
 	private final String undiscoveredIcon;
-	private final List<String> iconCommands;
+	@Deprecated private final List<String> iconCommands;
+	private final List<IconCommand> iconCommand;
 	private final boolean showCoords;
 	private int x;
 	private int y;
@@ -69,6 +71,7 @@ public class ConfiguredRegion {
 		this.icon = XMaterial.TOTEM_OF_UNDYING.name();
 		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
 		this.iconCommands = new ArrayList<>();
+		this.iconCommand = new ArrayList<>();
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -95,6 +98,7 @@ public class ConfiguredRegion {
 		this.icon = icon.name();
 		this.undiscoveredIcon = icon.name();
 		this.iconCommands = new ArrayList<>();
+		this.iconCommand = new ArrayList<>();
 		this.showCoords = false;
 		this.x = x;
 		this.y = y;
@@ -143,8 +147,14 @@ public class ConfiguredRegion {
 	}
 
 	@NotNull
+	@Deprecated
 	public List<String> getIconCommands() {
 		return iconCommands == null ? new ArrayList<>() : iconCommands;
+	}
+
+	@NotNull
+	public List<IconCommand> getIconCommand() {
+		return iconCommand == null ? new ArrayList<>() : iconCommand;
 	}
 
 	public int getX() {

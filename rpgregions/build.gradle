@@ -10,6 +10,7 @@ targetCompatibility = 1.8
 
 repositories {
     mavenCentral()
+    mavenLocal()
     maven {
         name = 'papermc-repo'
         url = 'https://papermc.io/repo/repository/maven-public/'
@@ -54,21 +55,25 @@ dependencies {
     testImplementation 'com.github.seeseemelk:MockBukkit-v1.15:0.3.0-SNAPSHOT'
     testImplementation 'org.reflections:reflections:0.9.12'
 
-    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT' // worldguard
-    compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.2.0-SNAPSHOT' // worldedit
-    compileOnly 'org.spigotmc:spigot-api:1.13-R0.1-SNAPSHOT' // spigot
-    compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
-    compileOnly 'net.islandearth:languagy:2.0.0-SNAPSHOT' // languagy
-    compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
-    compileOnly 'com.djrapitops:Plan-api:5.1-R0.4' // plan
-
     implementation 'co.aikar:acf-paper:0.5.0-SNAPSHOT' // commands
     implementation 'co.aikar:idb-core:1.0.0-SNAPSHOT' // database
     implementation 'com.zaxxer:HikariCP:2.4.1' // database
     implementation 'org.apache.commons:commons-lang3:3.6' // apache commons (included as it has changed in versions)
     implementation 'com.github.stefvanschie.inventoryframework:IF:0.5.19' // inventory framework
     implementation 'org.bstats:bstats-bukkit:1.7' // plugin stats
-    implementation "io.papermc:paperlib:1.0.2" // paperlib - async teleport on Paper
+    implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
+
+    compileOnly ('com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT') {
+        exclude group: 'com.destroystokyo.paper'
+    }
+    compileOnly ('com.sk89q.worldedit:worldedit-bukkit:7.2.0-SNAPSHOT') {
+        exclude group: 'org.bukkit'
+    }
+    compileOnly 'org.spigotmc:spigot-api:1.13-R0.1-SNAPSHOT' // spigot
+    compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
+    compileOnly 'net.islandearth:languagy:2.0.0-SNAPSHOT' // languagy
+    compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
+    compileOnly 'com.djrapitops:Plan-api:5.1-R0.4' // plan
 
     compileOnly project(':api')
 }
