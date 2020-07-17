@@ -21,3 +21,4 @@ next_page_lore:
   - "&fGo to the next page"
 exit_lore:
   - "&fExit the GUI"
+cooldown: "&cThat is currently on cooldown."

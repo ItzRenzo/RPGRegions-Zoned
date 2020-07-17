@@ -29,7 +29,8 @@ public enum Translations {
 	UNKNOWN_REGION("Unknown Realm"),
 	EXIT("&cExit"),
 	EXIT_LORE("&fExit the GUI", true),
-	CANNOT_ENTER("&cYou require %0 to enter this area.");
+	CANNOT_ENTER("&cYou require %0 to enter this area."),
+	COOLDOWN("&cThat is currently on cooldown.");
 
 	private final String defaultValue;
 	private final boolean isList;

@@ -10,11 +10,13 @@ import io.papermc.lib.PaperLib;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.command.IconCommand;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
 import net.islandearth.rpgregions.utils.XMaterial;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -242,11 +244,22 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 							if (configuredRegion.isTeleportable()
 									&& player.hasPermission("rpgregions.teleport")
 									&& hasDiscovered) {
-								int x = configuredRegion.getX();
-								int y = configuredRegion.getY();
-								int z = configuredRegion.getZ();
-								if (configuredRegion.getWorld() == null) Translations.CANNOT_TELEPORT.send(player);
-								else PaperLib.teleportAsync(player, new Location(configuredRegion.getWorld(), x, y, z));
+								if (!account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT)) {
+									int x = configuredRegion.getX();
+									int y = configuredRegion.getY();
+									int z = configuredRegion.getZ();
+									if (configuredRegion.getWorld() == null) {
+										Translations.CANNOT_TELEPORT.send(player);
+									} else {
+										PaperLib.teleportAsync(player, new Location(configuredRegion.getWorld(), x, y, z));
+										if (configuredRegion.getTeleportCooldown() != 0) {
+											account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.TELEPORT);
+											Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT), configuredRegion.getTeleportCooldown());
+										}
+									}
+								} else {
+									Translations.COOLDOWN.send(player);
+								}
 							}
 
 							if (!configuredRegion.getIconCommands().isEmpty()) {
@@ -263,10 +276,20 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 										|| iconCommand.getClickType() != IconCommand.CommandClickType.UNDISCOVERED && !hasDiscovered) {
 										return;
 									}
-
+									
+									if (account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.ICON_COMMAND)) {
+										Translations.COOLDOWN.send(player);
+										return;
+									}
+									
 									player.performCommand(iconCommand.getCommand()
 											.replace("%region%", configuredRegion.getId())
 											.replace("%player%", player.getName()));
+									
+									if (iconCommand.getCooldown() != 0) {
+										account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);
+										Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.ICON_COMMAND), iconCommand.getCooldown());
+									}
 								});
 							}
 						}));

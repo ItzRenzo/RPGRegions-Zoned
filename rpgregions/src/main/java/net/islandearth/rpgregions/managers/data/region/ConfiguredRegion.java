@@ -60,6 +60,7 @@ public class ConfiguredRegion {
 	private List<String> discoveredTitle;
 	private List<String> discoveredSubtitle;
 	private Regenerate regenerate;
+	private final int teleportCooldown;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
@@ -85,6 +86,7 @@ public class ConfiguredRegion {
 		this.requirements = Collections.singletonList(new LevelRequirement(5));
 		this.discoveredLore = new ArrayList<>();
 		this.alwaysShowTitles = false;
+		this.teleportCooldown = 0;
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -112,6 +114,7 @@ public class ConfiguredRegion {
 		this.requirements = Collections.singletonList(new LevelRequirement(5));
 		this.discoveredLore = new ArrayList<>();
 		this.alwaysShowTitles = false;
+		this.teleportCooldown = 0;
 	}
 	
 	public String getId() {
@@ -302,7 +305,11 @@ public class ConfiguredRegion {
 	public void setRegenerate(@NotNull Regenerate regenerate) {
 		this.regenerate = regenerate;
 	}
-
+	
+	public int getTeleportCooldown() {
+		return teleportCooldown;
+	}
+	
 	public void save(RPGRegions plugin) throws IOException {
 		File file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
 		Writer writer = new FileWriter(file);
