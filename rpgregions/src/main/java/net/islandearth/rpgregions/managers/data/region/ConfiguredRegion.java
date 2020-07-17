@@ -35,7 +35,7 @@ public class ConfiguredRegion {
 
 	private final UUID world;
 	private final String id;
-	private final String customName;
+	private String customName;
 	private final List<DiscoveryReward> rewards;
 	private final Sound sound;
 	private final String icon;
@@ -43,14 +43,14 @@ public class ConfiguredRegion {
 	@Deprecated private final List<String> iconCommands;
 	private final List<IconCommand> iconCommand;
 	private final boolean showCoords;
-	private int x;
-	private int y;
-	private int z;
+	private int x; // TODO deprecate - use Location instead
+	private int y; // TODO deprecate
+	private int z; // TODO deprecate
 	private final List<String> hints;
 	private final boolean showHint;
-	private final boolean teleportable;
-	private final boolean hidden;
-	private final boolean discoverable;
+	private boolean teleportable;
+	private boolean hidden;
+	private boolean discoverable;
 	private final List<RegionEffect> effects;
 	private final List<RegionRequirement> requirements;
 	private final List<String> discoveredLore;
@@ -60,7 +60,7 @@ public class ConfiguredRegion {
 	private List<String> discoveredTitle;
 	private List<String> discoveredSubtitle;
 	private Regenerate regenerate;
-	private final int teleportCooldown;
+	private int teleportCooldown;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
 							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
@@ -123,6 +123,10 @@ public class ConfiguredRegion {
 	
 	public String getCustomName() {
 		return customName;
+	}
+
+	public void setCustomName(String customName) {
+		this.customName = customName;
 	}
 
 	@Nullable
@@ -200,7 +204,11 @@ public class ConfiguredRegion {
 	public boolean isTeleportable() {
 		return teleportable;
 	}
-	
+
+	public void setTeleportable(boolean teleportable) {
+		this.teleportable = teleportable;
+	}
+
 	@Nullable
 	public World getWorld() {
 		return Bukkit.getWorld(world);
@@ -210,8 +218,16 @@ public class ConfiguredRegion {
 		return discoverable;
 	}
 
+	public void setDiscoverable(boolean discoverable) {
+		this.discoverable = discoverable;
+	}
+
 	public boolean isHidden() {
 		return hidden;
+	}
+
+	public void setHidden(boolean hidden) {
+		this.hidden = hidden;
 	}
 
 	@Nullable
@@ -309,7 +325,11 @@ public class ConfiguredRegion {
 	public int getTeleportCooldown() {
 		return teleportCooldown;
 	}
-	
+
+	public void setTeleportCooldown(int teleportCooldown) {
+		this.teleportCooldown = teleportCooldown;
+	}
+
 	public void save(RPGRegions plugin) throws IOException {
 		File file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
 		Writer writer = new FileWriter(file);

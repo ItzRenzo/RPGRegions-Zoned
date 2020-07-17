@@ -11,6 +11,9 @@ targetCompatibility = 1.8
 repositories {
     mavenCentral()
     mavenLocal()
+
+    maven { url 'https://jitpack.io' }
+
     maven {
         name = 'papermc-repo'
         url = 'https://papermc.io/repo/repository/maven-public/'
@@ -48,6 +51,7 @@ repositories {
     }
 
     maven { url 'https://hub.spigotmc.org/nexus/content/repositories/public/' }
+
 }
 
 dependencies {
@@ -62,6 +66,7 @@ dependencies {
     implementation 'com.github.stefvanschie.inventoryframework:IF:0.5.19' // inventory framework
     implementation 'org.bstats:bstats-bukkit:1.7' // plugin stats
     implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
+    implementation 'com.github.WesJD.AnvilGUI:anvilgui:master-SNAPSHOT' // anvilgui
 
     compileOnly ('com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT') {
         exclude group: 'com.destroystokyo.paper'

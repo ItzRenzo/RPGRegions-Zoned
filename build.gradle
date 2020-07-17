@@ -40,6 +40,8 @@ repositories {
     maven {
         url = 'https://campfire.islandearth.net/maven/'
     }
+
+    maven { url 'https://jitpack.io' }
 }
 
 dependencies {
@@ -56,6 +58,7 @@ shadowJar {
     relocate 'com.github.stefvanschie.inventoryframework', 'net.islandearth.rpgregions.inventoryframework'
     relocate 'org.bstats', 'net.islandearth.rpgregions.bstats'
     relocate 'io.papermc.lib', 'net.islandearth.rpgregions.paperlib'
+    relocate 'net.wesjd', 'net.islandearth.rpgregions.anvilgui'
 }
 
 build.dependsOn shadowJar

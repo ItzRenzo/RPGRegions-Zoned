@@ -8,6 +8,7 @@ import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Subcommand;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.gui.DiscoveryGUI;
+import net.islandearth.rpgregions.gui.EditorGUI;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.utils.RegenUtils;
@@ -72,10 +73,9 @@ public class RPGRegionsCommand extends BaseCommand {
 				new ArrayList<>(), x, y, z);
 		plugin.getManagers().getRegionsCache().addConfiguredRegion(configuredRegion);
 		player.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
-		//TODO add an editor <L105>
-		/*player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
+		player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
 				+ region
-				+ " to edit it!"));*/
+				+ " to edit it!"));
 		player.sendMessage(StringUtils.colour("&e&oUse /rpgregions save to save this to file for editing."));
 	}
 
@@ -96,18 +96,8 @@ public class RPGRegionsCommand extends BaseCommand {
 	@CommandPermission("rpgregions.edit")
 	@CommandCompletion("@regions")
 	public void onEdit(Player player, ConfiguredRegion configuredRegion) {
-		//TODO gui
-		/*Gui gui = new Gui(plugin, 1, "Editing: " + region);
-		OutlinePane pane = new OutlinePane(0, 0, 9, 1);
-		GuiItem item = new GuiItem(new ItemStackBuilder(Material.BARRIER)
-				.withName(ChatColor.RED + "Close")
-				.withLore(StringUtils.colour("&f&oThe edit feature is currently not available."))
-				.build(),
-				e -> player.closeInventory());
-		pane.insertItem(item, 8);
-		gui.addPane(pane);
-		player.openInventory(gui.getInventory());*/
-		player.sendMessage(ChatColor.RED + "Not ready yet! Coming in a future update.");
+		new EditorGUI(plugin, player, configuredRegion).open();
+		player.sendMessage(ChatColor.YELLOW + "This feature is currently being worked on!");
 	}
 
 	@Subcommand("list|discoveries")
