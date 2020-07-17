@@ -4,6 +4,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.api.integrations.hooks.PlaceholderRegionHook;
+import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
@@ -94,6 +95,7 @@ public class RPGRegionsManagers {
 						new RegeneratingEntity(EntityType.SHULKER, Arrays.asList(
 								Material.PURPUR_BLOCK,
 								Material.PURPUR_PILLAR), 5, 30))));
+		configuredRegion.getIconCommand().add(new IconCommand("say", IconCommand.CommandClickType.DISCOVERED, 0));
 		try {
 			configuredRegion.save(plugin);
 		} catch (IOException e) {
