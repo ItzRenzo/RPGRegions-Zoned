@@ -14,6 +14,7 @@ import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -40,12 +41,12 @@ public class ConfiguredRegion {
 	private final Sound sound;
 	private final String icon;
 	private final String undiscoveredIcon;
-	@Deprecated private final List<String> iconCommands;
 	private final List<IconCommand> iconCommand;
 	private final boolean showCoords;
-	private int x; // TODO deprecate - use Location instead
-	private int y; // TODO deprecate
-	private int z; // TODO deprecate
+	private Location location;
+	@Deprecated private int x;
+	@Deprecated private int y;
+	@Deprecated private int z;
 	private final List<String> hints;
 	private final boolean showHint;
 	private boolean teleportable;
@@ -71,7 +72,6 @@ public class ConfiguredRegion {
 		this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
 		this.icon = XMaterial.TOTEM_OF_UNDYING.name();
 		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
-		this.iconCommands = new ArrayList<>();
 		this.iconCommand = new ArrayList<>();
 		this.showCoords = false;
 		this.x = x;
@@ -99,7 +99,6 @@ public class ConfiguredRegion {
 		this.sound = sound;
 		this.icon = icon.name();
 		this.undiscoveredIcon = icon.name();
-		this.iconCommands = new ArrayList<>();
 		this.iconCommand = new ArrayList<>();
 		this.showCoords = false;
 		this.x = x;
@@ -154,40 +153,48 @@ public class ConfiguredRegion {
 	}
 
 	@NotNull
-	@Deprecated
-	public List<String> getIconCommands() {
-		return iconCommands == null ? new ArrayList<>() : iconCommands;
-	}
-
-	@NotNull
 	public List<IconCommand> getIconCommand() {
 		return iconCommand == null ? new ArrayList<>() : iconCommand;
 	}
 
+	@Deprecated
 	public int getX() {
 		return x;
 	}
 
+	@Deprecated
 	public int getY() {
 		return y;
 	}
 
+	@Deprecated
 	public int getZ() {
 		return z;
 	}
-	
+
+	@Deprecated
 	public void setX(int x) {
 		this.x = x;
 	}
-	
+
+	@Deprecated
 	public void setY(int y) {
 		this.y = y;
 	}
-	
+
+	@Deprecated
 	public void setZ(int z) {
 		this.z = z;
 	}
-	
+
+	public Location getLocation() {
+		return location;
+	}
+
+	public void setLocation(Location location) {
+		this.location = location;
+	}
+
 	public boolean isShowCoords() {
 		return showCoords;
 	}

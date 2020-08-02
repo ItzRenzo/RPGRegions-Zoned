@@ -55,12 +55,7 @@ public class EditorGUI extends RPGRegionsGUI {
 				.plugin(plugin)
 				.open(player)), 0, 0);
 		pane.addItem(new GuiItem(SET_LOCATION_ITEM, event -> {
-			int x = player.getLocation().getBlockX();
-			int y = player.getLocation().getBlockY();
-			int z = player.getLocation().getBlockZ();
-			region.setX(x);
-			region.setY(y);
-			region.setZ(z);
+			region.setLocation(player.getLocation());
 			player.sendMessage(ChatColor.GREEN + "Region teleport location has been set.");
 			this.open();
 		}), 1, 0);

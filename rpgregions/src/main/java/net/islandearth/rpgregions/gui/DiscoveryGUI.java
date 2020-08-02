@@ -199,7 +199,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 						: null;
 				String lore2 = configuredRegion.isShowCoords()
 						&& player.hasPermission("rpgregions.showloc")
-						? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ()
+						? configuredRegion.getLocation() == null ? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ() : ChatColor.GRAY + "" + configuredRegion.getLocation().getBlockX() + ", " + configuredRegion.getLocation().getBlockZ()
 						: null;
 				List<String> translatedHint = new ArrayList<>();
 				if (configuredRegion.getHints() != null) {
@@ -251,7 +251,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 									if (configuredRegion.getWorld() == null) {
 										Translations.CANNOT_TELEPORT.send(player);
 									} else {
-										PaperLib.teleportAsync(player, new Location(configuredRegion.getWorld(), x, y, z));
+										if (configuredRegion.getLocation() == null) PaperLib.teleportAsync(player, new Location(configuredRegion.getWorld(), x, y, z));
+										else PaperLib.teleportAsync(player, configuredRegion.getLocation());
 										if (configuredRegion.getTeleportCooldown() != 0) {
 											account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.TELEPORT);
 											Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT), configuredRegion.getTeleportCooldown());
@@ -260,14 +261,6 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 								} else {
 									Translations.COOLDOWN.send(player);
 								}
-							}
-
-							if (!configuredRegion.getIconCommands().isEmpty()) {
-								configuredRegion.getIconCommands().forEach(iconCommand -> {
-									player.performCommand(iconCommand
-											.replace("%region%", configuredRegion.getId())
-											.replace("%player%", player.getName()));
-								});
 							}
 
 							if (!configuredRegion.getIconCommand().isEmpty()) {
