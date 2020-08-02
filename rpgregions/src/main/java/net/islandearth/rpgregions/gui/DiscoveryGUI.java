@@ -33,6 +33,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 	public DiscoveryGUI(RPGRegions plugin, Player player) {
 		super(plugin, player);
 		this.gui = new Gui(plugin, plugin.getConfig().getInt("settings.server.gui.general.rows"), Translations.REGIONS.get(player));
+		gui.setOnGlobalClick(click -> click.setCancelled(true));
 		// I wish there was a cleaner way to do this :(
 		int backX = plugin.getConfig().getInt("settings.server.gui.back.posX");
 		int backY = plugin.getConfig().getInt("settings.server.gui.back.posY");

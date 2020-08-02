@@ -39,7 +39,8 @@ public class EditorGUI extends RPGRegionsGUI {
 	public EditorGUI(RPGRegions plugin, Player player, ConfiguredRegion region) {
 		super(plugin, player);
 		this.gui = new Gui(plugin, 1, region.getCustomName());
-		
+		gui.setOnGlobalClick(click -> click.setCancelled(true));
+
 		StaticPane pane = new StaticPane(0, 0, 9, 1);
 		pane.addItem(new GuiItem(SET_NAME_ITEM, event -> new AnvilGUI.Builder()
 				.onComplete((responder, text) -> {
