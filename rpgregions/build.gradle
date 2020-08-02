@@ -59,6 +59,7 @@ dependencies {
     testImplementation 'com.github.seeseemelk:MockBukkit-v1.15:0.3.0-SNAPSHOT'
     testImplementation 'org.reflections:reflections:0.9.12'
 
+    implementation 'net.islandearth:languagy-api:2.0.2-SNAPSHOT' // languagy
     implementation 'co.aikar:acf-paper:0.5.0-SNAPSHOT' // commands
     implementation 'co.aikar:idb-core:1.0.0-SNAPSHOT' // database
     implementation 'com.zaxxer:HikariCP:2.4.1' // database
@@ -70,15 +71,17 @@ dependencies {
 
     compileOnly ('com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT') {
         exclude group: 'com.destroystokyo.paper'
+        exclude group: 'org.spigotmc'
     }
     compileOnly ('com.sk89q.worldedit:worldedit-bukkit:7.2.0-SNAPSHOT') {
         exclude group: 'org.bukkit'
+        exclude group: 'org.spigotmc'
     }
-    compileOnly 'org.spigotmc:spigot-api:1.13-R0.1-SNAPSHOT' // spigot
+    compileOnly 'org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT' // spigot
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
-    compileOnly 'net.islandearth:languagy:2.0.0-SNAPSHOT' // languagy
     compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
     compileOnly 'com.djrapitops:Plan-api:5.1-R0.4' // plan
+    compileOnly 'org.jetbrains:annotations:19.0.0'
 
     compileOnly project(':api')
 }

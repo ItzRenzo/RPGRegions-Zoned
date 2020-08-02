@@ -10,6 +10,7 @@ sourceCompatibility = 1.8
 targetCompatibility = 1.8
 
 repositories {
+    mavenLocal()
     mavenCentral()
     maven {
         name = 'papermc-repo'
@@ -53,6 +54,7 @@ dependencies {
 }
 
 shadowJar {
+    relocate 'net.islandearth.languagy', 'net.islandearth.rpgregions.languagy'
     relocate 'co.aikar.commands', 'net.islandearth.rpgregions.libs.acf'
     relocate 'co.aikar.idb', 'net.islandearth.rpgregions.libs.idb'
     relocate 'com.github.stefvanschie.inventoryframework', 'net.islandearth.rpgregions.inventoryframework'

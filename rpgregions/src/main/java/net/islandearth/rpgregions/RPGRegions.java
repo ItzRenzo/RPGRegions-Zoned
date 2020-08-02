@@ -6,10 +6,10 @@ import co.aikar.idb.DB;
 import com.google.common.collect.ImmutableList;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.islandearth.languagy.language.Language;
-import net.islandearth.languagy.language.LanguagyImplementation;
-import net.islandearth.languagy.language.LanguagyPluginHook;
-import net.islandearth.languagy.language.Translator;
+import net.islandearth.languagy.api.language.Language;
+import net.islandearth.languagy.api.language.LanguagyImplementation;
+import net.islandearth.languagy.api.language.LanguagyPluginHook;
+import net.islandearth.languagy.api.language.Translator;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.commands.RPGRegionsCommand;
 import net.islandearth.rpgregions.effects.RegionEffect;
@@ -62,6 +62,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		this.managers = new RPGRegionsManagers(this);
 		this.registerListeners();
 		this.registerCommands();
+		this.hook(this);
 		this.registerMetrics();
 	}
 
@@ -112,6 +113,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		header += "Found a bug? Create an issue at https://gitlab.com/SamB440/rpgregions-2/issues" + eol;
 		header += "Need help? Join our discord at https://discord.gg/fh62mxU" + eol;
 		config.options().header(header);
+		config.addDefault("settings.dev.debug", false);
 		config.addDefault("settings.integration.name", getIntegration());
 		config.addDefault("settings.storage.mode", "file");
 		config.addDefault("settings.sql.host", "localhost");
@@ -259,5 +261,10 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		}));
 
 		metrics.addCustomChart(new Metrics.SimplePie("storage_mode", () -> getConfig().getString("settings.storage.mode")));
+	}
+
+	@Override
+	public boolean debug() {
+		return this.getConfig().getBoolean("settings.dev.debug");
 	}
 }

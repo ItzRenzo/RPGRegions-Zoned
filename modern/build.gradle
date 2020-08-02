@@ -8,6 +8,7 @@ version = pluginVersion
 sourceCompatibility = 1.8
 
 repositories {
+    mavenLocal()
     mavenCentral()
     maven {
         name = 'papermc-repo'
@@ -37,9 +38,12 @@ repositories {
 
 dependencies {
     testCompile group: 'junit', name: 'junit', version: '4.12'
-    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT' // worldguard
-    compileOnly 'org.spigotmc:spigot-api:1.13-R0.1-SNAPSHOT' // spigot
-    compileOnly 'net.islandearth:languagy:2.0.0-SNAPSHOT' // languagy
+    implementation 'net.islandearth:languagy-api:2.0.2-SNAPSHOT' // languagy
+    compileOnly ('com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT') {
+        exclude group: 'com.destroystokyo.paper'
+        exclude group: 'org.spigotmc'
+    }
+    compileOnly 'org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT' // spigot
     compileOnly 'net.zrips:residence:4.9.0.6' // residence
     compileOnly 'me.ryanhamshire:griefprevention:16.13.0' // griefprevention
     compileOnly project(':api')

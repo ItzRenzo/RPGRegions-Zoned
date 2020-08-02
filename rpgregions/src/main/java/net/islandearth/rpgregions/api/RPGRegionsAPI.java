@@ -1,6 +1,6 @@
 package net.islandearth.rpgregions.api;
 
-import net.islandearth.languagy.language.Translator;
+import net.islandearth.languagy.api.language.Translator;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 
 public interface RPGRegionsAPI {

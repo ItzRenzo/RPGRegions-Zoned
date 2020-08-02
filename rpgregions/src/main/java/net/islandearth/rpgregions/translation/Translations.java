@@ -1,7 +1,7 @@
 package net.islandearth.rpgregions.translation;
 
 import me.clip.placeholderapi.PlaceholderAPI;
-import net.islandearth.languagy.language.Language;
+import net.islandearth.languagy.api.language.Language;
 import net.islandearth.rpgregions.RPGRegions;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
