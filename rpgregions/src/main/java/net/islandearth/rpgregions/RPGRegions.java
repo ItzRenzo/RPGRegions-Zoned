@@ -244,6 +244,8 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 			return "GriefPrevention";
 		} else if (Bukkit.getPluginManager().getPlugin("PlotSquared") != null) {
 			return "PlotSquared";
+		} else if (Bukkit.getPluginManager().getPlugin("UltraRegions") != null) {
+			return "UltraRegions";
 		}
 		return "WorldGuard";
 	}

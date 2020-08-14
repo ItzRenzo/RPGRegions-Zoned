@@ -11,7 +11,8 @@ public enum IntegrationType {
 	WORLDGUARD_LEGACY("WorldGuard", "worldguard.WorldGuardLegacyIntegration"),
 	WORLDGUARD("WorldGuard", "worldguard.WorldGuardIntegration"),
 	RESIDENCE("Residence", "residence.ResidenceIntegration"),
-	GRIEFPREVENTION("GriefPrevention", "griefprevention.GriefPreventionIntegration");
+	GRIEFPREVENTION("GriefPrevention", "griefprevention.GriefPreventionIntegration"),
+	ULTRAREGIONS("UltraRegions", "ultraregions.UltraRegionsIntegration");
 
 	private final String plugin;
 	private final String path;
@@ -26,7 +27,7 @@ public enum IntegrationType {
 		if (plugin.getManagers() != null && plugin.getManagers().getIntegrationManager() != null) throw new UnsupportedOperationException("IntegrationManager already loaded");
 		plugin.getLogger().info("Loading IntegrationManager implementation...");
 		if (Bukkit.getPluginManager().getPlugin(this.plugin) == null) {
-			plugin.getLogger().severe("Unable to load IntegrationManager. The rquested plugin is not enabled.");
+			plugin.getLogger().severe("Unable to load IntegrationManager. The requested plugin is not enabled.");
 			Bukkit.getPluginManager().disablePlugin(plugin);
 			return Optional.empty();
 		}
