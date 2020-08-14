@@ -85,10 +85,7 @@ public class RPGRegionsManagers {
 
 		ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
 				XSound.AMBIENT_UNDERWATER_EXIT.parseSound(),
-				XMaterial.WOODEN_AXE,
-				0,
-				0,
-				0);
+				XMaterial.WOODEN_AXE);
 		configuredRegion.setRegenerate(new Regenerate(5000,
 				false,
 				Collections.singletonList(

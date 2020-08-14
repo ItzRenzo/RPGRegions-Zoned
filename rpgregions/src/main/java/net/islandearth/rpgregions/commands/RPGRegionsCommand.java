@@ -66,11 +66,9 @@ public class RPGRegionsCommand extends BaseCommand {
 			return;
 		}
 
-		int x = player.getLocation().getBlockX();
-		int y = player.getLocation().getBlockY();
-		int z = player.getLocation().getBlockZ();
 		ConfiguredRegion configuredRegion = new ConfiguredRegion(player.getWorld(), region, region, new ArrayList<>(),
-				new ArrayList<>(), x, y, z);
+				new ArrayList<>());
+		configuredRegion.setLocation(player.getLocation());
 		plugin.getManagers().getRegionsCache().addConfiguredRegion(configuredRegion);
 		player.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
 		player.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
@@ -230,9 +228,7 @@ public class RPGRegionsCommand extends BaseCommand {
 	public void onSetLocation(Player player, ConfiguredRegion configuredRegion) {
 		if (configuredRegion != null) {
 			Location location = player.getLocation();
-			configuredRegion.setX(location.getBlockX());
-			configuredRegion.setY(location.getBlockY());
-			configuredRegion.setZ(location.getBlockZ());
+			configuredRegion.setLocation(location);
 			player.sendMessage(ChatColor.GREEN + "Location has been updated.");
 		} else {
 			player.sendMessage(StringUtils.colour("&cA region by that name is not yet configured."));

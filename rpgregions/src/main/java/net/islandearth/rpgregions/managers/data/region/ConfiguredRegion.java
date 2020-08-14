@@ -44,9 +44,6 @@ public class ConfiguredRegion {
 	private final List<IconCommand> iconCommand;
 	private final boolean showCoords;
 	private Location location;
-	@Deprecated private int x;
-	@Deprecated private int y;
-	@Deprecated private int z;
 	private final List<String> hints;
 	private final boolean showHint;
 	private boolean teleportable;
@@ -64,7 +61,7 @@ public class ConfiguredRegion {
 	private int teleportCooldown;
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
-							List<DiscoveryReward> rewards, List<RegionEffect> effects, int x, int y, int z) {
+							List<DiscoveryReward> rewards, List<RegionEffect> effects) {
 		this.world = world != null ? world.getUID() : null;
 		this.id = id;
 		this.customName = customName;
@@ -74,9 +71,6 @@ public class ConfiguredRegion {
 		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
 		this.iconCommand = new ArrayList<>();
 		this.showCoords = false;
-		this.x = x;
-		this.y = y;
-		this.z = z;
 		this.hints = new ArrayList<>();
 		this.showHint = false;
 		this.teleportable = false;
@@ -90,8 +84,7 @@ public class ConfiguredRegion {
 	}
 
 	public ConfiguredRegion(@Nullable World world, String id, String customName,
-							List<DiscoveryReward> rewards, List<RegionEffect> effects, Sound sound, XMaterial icon,
-							int x, int y, int z) {
+							List<DiscoveryReward> rewards, List<RegionEffect> effects, Sound sound, XMaterial icon) {
 		this.world = world != null ? world.getUID() : null;
 		this.id = id;
 		this.customName = customName;
@@ -101,9 +94,6 @@ public class ConfiguredRegion {
 		this.undiscoveredIcon = icon.name();
 		this.iconCommand = new ArrayList<>();
 		this.showCoords = false;
-		this.x = x;
-		this.y = y;
-		this.z = z;
 		this.hints = new ArrayList<>();
 		this.showHint = false;
 		this.teleportable = false;
@@ -155,36 +145,6 @@ public class ConfiguredRegion {
 	@NotNull
 	public List<IconCommand> getIconCommand() {
 		return iconCommand == null ? new ArrayList<>() : iconCommand;
-	}
-
-	@Deprecated
-	public int getX() {
-		return x;
-	}
-
-	@Deprecated
-	public int getY() {
-		return y;
-	}
-
-	@Deprecated
-	public int getZ() {
-		return z;
-	}
-
-	@Deprecated
-	public void setX(int x) {
-		this.x = x;
-	}
-
-	@Deprecated
-	public void setY(int y) {
-		this.y = y;
-	}
-
-	@Deprecated
-	public void setZ(int z) {
-		this.z = z;
 	}
 
 	public Location getLocation() {

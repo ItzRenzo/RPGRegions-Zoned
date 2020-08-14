@@ -18,7 +18,6 @@ import net.islandearth.rpgregions.utils.StringUtils;
 import net.islandearth.rpgregions.utils.XMaterial;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
@@ -200,7 +199,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 						: null;
 				String lore2 = configuredRegion.isShowCoords()
 						&& player.hasPermission("rpgregions.showloc")
-						? configuredRegion.getLocation() == null ? ChatColor.GRAY + "" + configuredRegion.getX() + ", " + configuredRegion.getZ() : ChatColor.GRAY + "" + configuredRegion.getLocation().getBlockX() + ", " + configuredRegion.getLocation().getBlockZ()
+						? ChatColor.GRAY + "" + configuredRegion.getLocation().getBlockX() + ", " + configuredRegion.getLocation().getBlockZ()
 						: null;
 				List<String> translatedHint = new ArrayList<>();
 				if (configuredRegion.getHints() != null) {
@@ -246,14 +245,11 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 									&& player.hasPermission("rpgregions.teleport")
 									&& hasDiscovered) {
 								if (!account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT)) {
-									int x = configuredRegion.getX();
-									int y = configuredRegion.getY();
-									int z = configuredRegion.getZ();
 									if (configuredRegion.getWorld() == null) {
 										Translations.CANNOT_TELEPORT.send(player);
 									} else {
-										if (configuredRegion.getLocation() == null) PaperLib.teleportAsync(player, new Location(configuredRegion.getWorld(), x, y, z));
-										else PaperLib.teleportAsync(player, configuredRegion.getLocation());
+										if (configuredRegion.getLocation() != null) PaperLib.teleportAsync(player, configuredRegion.getLocation());
+										else player.sendMessage(ChatColor.RED + "Unable to find teleport location.");
 										if (configuredRegion.getTeleportCooldown() != 0) {
 											account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.TELEPORT);
 											Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT), configuredRegion.getTeleportCooldown());
