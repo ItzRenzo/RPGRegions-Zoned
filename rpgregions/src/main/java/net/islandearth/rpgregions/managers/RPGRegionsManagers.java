@@ -34,11 +34,14 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
 
 public class RPGRegionsManagers {
 
@@ -99,20 +102,33 @@ public class RPGRegionsManagers {
 			e.printStackTrace();
 		}
 
-		for (File file : folder.listFiles()) {
-			// Exclude non-json files
-			if (file.getName().endsWith(".json")) {
-				try {
-					Reader reader = new FileReader(file);
-					ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
-					if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
-					if (region.getRequirements() != null) region.getRequirements().forEach(regionRequirement -> plugin.getLogger().warning("Warning: Region " + region.getId() + " uses requirements. These are highly experimental and there may be bypasses."));
-					reader.close();
-				} catch (Exception e) {
-					plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
-					e.printStackTrace();
-				}
-			}
+		try {
+			Files.walk(Paths.get(folder.getPath()))
+					.filter(Files::isRegularFile)
+					.collect(Collectors.toList())
+					.forEach(path -> {
+						File file = path.toFile();
+						if (regionsCache.getConfiguredRegions().containsKey(file.getName().replace(".json", ""))) {
+							plugin.getLogger().severe("Duplicate region files have been found for " + file.getName() + ". " +
+									"In order to protect your data, the plugin will NOT load the duplicate region config.");
+							return;
+						}
+						// Exclude non-json files
+						if (file.getName().endsWith(".json")) {
+							try {
+								Reader reader = new FileReader(file);
+								ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
+								if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
+								if (region.getRequirements() != null) region.getRequirements().forEach(regionRequirement -> plugin.getLogger().warning("Warning: Region " + region.getId() + " uses requirements. These are highly experimental and there may be bypasses."));
+								reader.close();
+							} catch (Exception e) {
+								plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
+								e.printStackTrace();
+							}
+						}
+					});
+		} catch (IOException e) {
+			e.printStackTrace();
 		}
 
 		this.regenerationManager = new RegenerationManager(plugin);

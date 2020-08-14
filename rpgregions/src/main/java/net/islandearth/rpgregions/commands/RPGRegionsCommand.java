@@ -82,7 +82,11 @@ public class RPGRegionsCommand extends BaseCommand {
 	@CommandCompletion("@regions")
 	public void onRemove(CommandSender sender, ConfiguredRegion configuredRegion) {
 		if (configuredRegion != null) {
-			configuredRegion.delete(plugin);
+			try {
+				configuredRegion.delete(plugin);
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
 			plugin.getManagers().getRegionsCache().removeConfiguredRegion(configuredRegion.getId());
 			sender.sendMessage(StringUtils.colour("&cRemoved configured region " + configuredRegion.getId() + "!"));
 		} else {

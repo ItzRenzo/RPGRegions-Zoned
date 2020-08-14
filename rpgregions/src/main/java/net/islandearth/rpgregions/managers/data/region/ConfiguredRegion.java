@@ -27,10 +27,14 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class ConfiguredRegion {
 
@@ -298,7 +302,8 @@ public class ConfiguredRegion {
 	}
 
 	public void save(RPGRegions plugin) throws IOException {
-		File file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
+		File file = this.findFile(plugin);
+		if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
 		Writer writer = new FileWriter(file);
 		Gson gson = plugin.getGson();
 		gson.toJson(this, writer);
@@ -306,8 +311,29 @@ public class ConfiguredRegion {
 		writer.close();
 	}
 
-	public void delete(RPGRegions plugin) {
-		File file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
-		file.delete();
+	public boolean delete(RPGRegions plugin) throws IOException {
+		File file = this.findFile(plugin);
+		if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
+		return file.delete();
+	}
+
+	@Nullable
+	private File findFile(RPGRegions plugin) throws IOException {
+		File folder = new File(plugin.getDataFolder() + "/regions/");
+		List<Path> valid = Files.walk(Paths.get(folder.getPath()))
+				.filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json"))
+				.collect(Collectors.toList());
+		if (valid.isEmpty()) return null;
+		if (valid.size() > 1) {
+			plugin.getLogger().severe("Duplicate region files have been found for " + this.id + ". " +
+					"In order to protect your data, the plugin will NOT save the region config.");
+			throw new IOException("Duplicate region file");
+		}
+
+		File file = null;
+		for (Path path : valid) {
+			file = path.toFile();
+		}
+		return file;
 	}
 }
