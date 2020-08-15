@@ -38,302 +38,302 @@ import java.util.stream.Collectors;
 
 public class ConfiguredRegion {
 
-	private final UUID world;
-	private final String id;
-	private String customName;
-	private final List<DiscoveryReward> rewards;
-	private final Sound sound;
-	private final String icon;
-	private final String undiscoveredIcon;
-	private final List<IconCommand> iconCommand;
-	private final boolean showCoords;
-	private Location location;
-	private final List<String> hints;
-	private final boolean showHint;
-	private boolean teleportable;
-	private boolean hidden;
-	private boolean discoverable;
-	private final List<RegionEffect> effects;
-	private final List<RegionRequirement> requirements;
-	private final List<String> discoveredLore;
-	private final boolean alwaysShowTitles;
-	private List<String> title;
-	private List<String> subtitle;
-	private List<String> discoveredTitle;
-	private List<String> discoveredSubtitle;
-	private Regenerate regenerate;
-	private int teleportCooldown;
+    private final UUID world;
+    private final String id;
+    private String customName;
+    private final List<DiscoveryReward> rewards;
+    private final Sound sound;
+    private final String icon;
+    private final String undiscoveredIcon;
+    private final List<IconCommand> iconCommand;
+    private final boolean showCoords;
+    private Location location;
+    private final List<String> hints;
+    private final boolean showHint;
+    private boolean teleportable;
+    private boolean hidden;
+    private boolean discoverable;
+    private final List<RegionEffect> effects;
+    private final List<RegionRequirement> requirements;
+    private final List<String> discoveredLore;
+    private final boolean alwaysShowTitles;
+    private List<String> title;
+    private List<String> subtitle;
+    private List<String> discoveredTitle;
+    private List<String> discoveredSubtitle;
+    private Regenerate regenerate;
+    private int teleportCooldown;
 
-	public ConfiguredRegion(@Nullable World world, String id, String customName,
-							List<DiscoveryReward> rewards, List<RegionEffect> effects) {
-		this.world = world != null ? world.getUID() : null;
-		this.id = id;
-		this.customName = customName;
-		this.rewards = rewards;
-		this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
-		this.icon = XMaterial.TOTEM_OF_UNDYING.name();
-		this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
-		this.iconCommand = new ArrayList<>();
-		this.showCoords = false;
-		this.hints = new ArrayList<>();
-		this.showHint = false;
-		this.teleportable = false;
-		this.hidden = false;
-		this.discoverable = true;
-		this.effects = effects;
-		this.requirements = Collections.singletonList(new LevelRequirement(5));
-		this.discoveredLore = new ArrayList<>();
-		this.alwaysShowTitles = false;
-		this.teleportCooldown = 0;
-	}
+    public ConfiguredRegion(@Nullable World world, String id, String customName,
+                            List<DiscoveryReward> rewards, List<RegionEffect> effects) {
+        this.world = world != null ? world.getUID() : null;
+        this.id = id;
+        this.customName = customName;
+        this.rewards = rewards;
+        this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
+        this.icon = XMaterial.TOTEM_OF_UNDYING.name();
+        this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
+        this.iconCommand = new ArrayList<>();
+        this.showCoords = false;
+        this.hints = new ArrayList<>();
+        this.showHint = false;
+        this.teleportable = false;
+        this.hidden = false;
+        this.discoverable = true;
+        this.effects = effects;
+        this.requirements = Collections.singletonList(new LevelRequirement(5));
+        this.discoveredLore = new ArrayList<>();
+        this.alwaysShowTitles = false;
+        this.teleportCooldown = 0;
+    }
 
-	public ConfiguredRegion(@Nullable World world, String id, String customName,
-							List<DiscoveryReward> rewards, List<RegionEffect> effects, Sound sound, XMaterial icon) {
-		this.world = world != null ? world.getUID() : null;
-		this.id = id;
-		this.customName = customName;
-		this.rewards = rewards;
-		this.sound = sound;
-		this.icon = icon.name();
-		this.undiscoveredIcon = icon.name();
-		this.iconCommand = new ArrayList<>();
-		this.showCoords = false;
-		this.hints = new ArrayList<>();
-		this.showHint = false;
-		this.teleportable = false;
-		this.hidden = false;
-		this.discoverable = true;
-		this.effects = effects;
-		this.requirements = Collections.singletonList(new LevelRequirement(5));
-		this.discoveredLore = new ArrayList<>();
-		this.alwaysShowTitles = false;
-		this.teleportCooldown = 0;
-	}
-	
-	public String getId() {
-		return id;
-	}
-	
-	public String getCustomName() {
-		return customName;
-	}
+    public ConfiguredRegion(@Nullable World world, String id, String customName,
+                            List<DiscoveryReward> rewards, List<RegionEffect> effects, Sound sound, XMaterial icon) {
+        this.world = world != null ? world.getUID() : null;
+        this.id = id;
+        this.customName = customName;
+        this.rewards = rewards;
+        this.sound = sound;
+        this.icon = icon.name();
+        this.undiscoveredIcon = icon.name();
+        this.iconCommand = new ArrayList<>();
+        this.showCoords = false;
+        this.hints = new ArrayList<>();
+        this.showHint = false;
+        this.teleportable = false;
+        this.hidden = false;
+        this.discoverable = true;
+        this.effects = effects;
+        this.requirements = Collections.singletonList(new LevelRequirement(5));
+        this.discoveredLore = new ArrayList<>();
+        this.alwaysShowTitles = false;
+        this.teleportCooldown = 0;
+    }
 
-	public void setCustomName(String customName) {
-		this.customName = customName;
-	}
+    public String getId() {
+        return id;
+    }
 
-	@Nullable
-	public List<DiscoveryReward> getRewards() {
-		return rewards;
-	}
+    public String getCustomName() {
+        return customName;
+    }
 
-	@Nullable
-	public Sound getSound() {
-		return sound;
-	}
-	
-	@Nullable
-	public ItemStack getIcon() {
-		if (icon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
-		if (icon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(icon.replace("hdb-", "")));
-		return XMaterial.valueOf(icon).parseItem(true);
-	}
+    public void setCustomName(String customName) {
+        this.customName = customName;
+    }
 
-	@Nullable
-	public ItemStack getUndiscoveredIcon() {
-		if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
-		if (undiscoveredIcon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(undiscoveredIcon.replace("hdb-", "")));
-		return XMaterial.valueOf(undiscoveredIcon).parseItem(true);
-	}
+    @Nullable
+    public List<DiscoveryReward> getRewards() {
+        return rewards;
+    }
 
-	@NotNull
-	public List<IconCommand> getIconCommand() {
-		return iconCommand == null ? new ArrayList<>() : iconCommand;
-	}
+    @Nullable
+    public Sound getSound() {
+        return sound;
+    }
 
-	public Location getLocation() {
-		return location;
-	}
+    @Nullable
+    public ItemStack getIcon() {
+        if (icon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
+        if (icon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(icon.replace("hdb-", "")));
+        return XMaterial.valueOf(icon).parseItem(true);
+    }
 
-	public void setLocation(Location location) {
-		this.location = location;
-	}
+    @Nullable
+    public ItemStack getUndiscoveredIcon() {
+        if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
+        if (undiscoveredIcon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(undiscoveredIcon.replace("hdb-", "")));
+        return XMaterial.valueOf(undiscoveredIcon).parseItem(true);
+    }
 
-	public boolean isShowCoords() {
-		return showCoords;
-	}
+    @NotNull
+    public List<IconCommand> getIconCommand() {
+        return iconCommand == null ? new ArrayList<>() : iconCommand;
+    }
 
-	@Nullable
-	public List<String> getHints() {
-		return hints;
-	}
+    public Location getLocation() {
+        return location;
+    }
 
-	public boolean isShowHint() {
-		return showHint;
-	}
+    public void setLocation(Location location) {
+        this.location = location;
+    }
 
-	public boolean isTeleportable() {
-		return teleportable;
-	}
+    public boolean isShowCoords() {
+        return showCoords;
+    }
 
-	public void setTeleportable(boolean teleportable) {
-		this.teleportable = teleportable;
-	}
+    @Nullable
+    public List<String> getHints() {
+        return hints;
+    }
 
-	@Nullable
-	public World getWorld() {
-		return Bukkit.getWorld(world);
-	}
+    public boolean isShowHint() {
+        return showHint;
+    }
 
-	public boolean isDiscoverable() {
-		return discoverable;
-	}
+    public boolean isTeleportable() {
+        return teleportable;
+    }
 
-	public void setDiscoverable(boolean discoverable) {
-		this.discoverable = discoverable;
-	}
+    public void setTeleportable(boolean teleportable) {
+        this.teleportable = teleportable;
+    }
 
-	public boolean isHidden() {
-		return hidden;
-	}
+    @Nullable
+    public World getWorld() {
+        return Bukkit.getWorld(world);
+    }
 
-	public void setHidden(boolean hidden) {
-		this.hidden = hidden;
-	}
+    public boolean isDiscoverable() {
+        return discoverable;
+    }
 
-	@Nullable
-	public List<RegionEffect> getEffects() {
-		return effects;
-	}
+    public void setDiscoverable(boolean discoverable) {
+        this.discoverable = discoverable;
+    }
 
-	@Nullable
-	public List<RegionRequirement> getRequirements() {
-		return requirements;
-	}
-	
-	@Nullable
-	public List<String> getDiscoveredLore() {
-		return discoveredLore;
-	}
+    public boolean isHidden() {
+        return hidden;
+    }
 
-	public boolean alwaysShowTitles() {
-		return alwaysShowTitles;
-	}
+    public void setHidden(boolean hidden) {
+        this.hidden = hidden;
+    }
 
-	/**
-	 * Gets the region title for a player. If region title is null, the translation files will be used.
-	 * @param player the player
-	 * @return A string list of title
-	 */
-	@NotNull
-	public List<String> getTitle(Player player) {
-		if (title == null) {
-			return Translations.DISCOVERED_TITLE.getList(player, customName);
-		}
+    @Nullable
+    public List<RegionEffect> getEffects() {
+        return effects;
+    }
+
+    @Nullable
+    public List<RegionRequirement> getRequirements() {
+        return requirements;
+    }
+
+    @Nullable
+    public List<String> getDiscoveredLore() {
+        return discoveredLore;
+    }
+
+    public boolean alwaysShowTitles() {
+        return alwaysShowTitles;
+    }
+
+    /**
+     * Gets the region title for a player. If region title is null, the translation files will be used.
+     * @param player the player
+     * @return A string list of title
+     */
+    @NotNull
+    public List<String> getTitle(Player player) {
+        if (title == null) {
+            return Translations.DISCOVERED_TITLE.getList(player, customName);
+        }
 
         List<String> translatedTitle = new ArrayList<>();
         title.forEach(titles -> translatedTitle.add(ChatColor.translateAlternateColorCodes('&', titles)));
-		return translatedTitle;
-	}
+        return translatedTitle;
+    }
 
-	/**
-	 * Gets the region subtitle for a player. If region subtitle is null, the translation files will be used.
-	 * @param player the player
-	 * @return A string list of subtitles
-	 */
-	@NotNull
-	public List<String> getSubtitle(Player player) {
-		if (subtitle == null) {
-			return Translations.DISCOVERED_SUBTITLE.getList(player, customName);
-		}
+    /**
+     * Gets the region subtitle for a player. If region subtitle is null, the translation files will be used.
+     * @param player the player
+     * @return A string list of subtitles
+     */
+    @NotNull
+    public List<String> getSubtitle(Player player) {
+        if (subtitle == null) {
+            return Translations.DISCOVERED_SUBTITLE.getList(player, customName);
+        }
 
-		List<String> translatedSubtitle = new ArrayList<>();
-		subtitle.forEach(sub -> translatedSubtitle.add(ChatColor.translateAlternateColorCodes('&', sub)));
-		return translatedSubtitle;
-	}
-	
-	/**
-	 * Gets the region discovered title for a player. If region title is null, the translation files will be used.
-	 * @param player the player
-	 * @return A string list of title
-	 */
-	@NotNull
-	public List<String> getDiscoveredTitle(Player player) {
-		if (title == null) {
-			return Translations.ALREADY_DISCOVERED_TITLE.getList(player, customName);
-		}
-		
-		List<String> translatedTitle = new ArrayList<>();
-		discoveredTitle.forEach(titles -> translatedTitle.add(ChatColor.translateAlternateColorCodes('&', titles)));
-		return translatedTitle;
-	}
-	
-	/**
-	 * Gets the region discovered subtitle for a player. If region subtitle is null, the translation files will be used.
-	 * @param player the player
-	 * @return A string list of subtitles
-	 */
-	@NotNull
-	public List<String> getDiscoveredSubtitle(Player player) {
-		if (discoveredSubtitle == null) {
-			return Translations.ALREADY_DISCOVERED_SUBTITLE.getList(player, customName);
-		}
-		
-		List<String> translatedSubtitle = new ArrayList<>();
-		discoveredSubtitle.forEach(sub -> translatedSubtitle.add(ChatColor.translateAlternateColorCodes('&', sub)));
-		return translatedSubtitle;
-	}
+        List<String> translatedSubtitle = new ArrayList<>();
+        subtitle.forEach(sub -> translatedSubtitle.add(ChatColor.translateAlternateColorCodes('&', sub)));
+        return translatedSubtitle;
+    }
 
-	@Nullable
-	public Regenerate getRegenerate() {
-		return regenerate;
-	}
+    /**
+     * Gets the region discovered title for a player. If region title is null, the translation files will be used.
+     * @param player the player
+     * @return A string list of title
+     */
+    @NotNull
+    public List<String> getDiscoveredTitle(Player player) {
+        if (title == null) {
+            return Translations.ALREADY_DISCOVERED_TITLE.getList(player, customName);
+        }
 
-	public void setRegenerate(@NotNull Regenerate regenerate) {
-		this.regenerate = regenerate;
-	}
-	
-	public int getTeleportCooldown() {
-		return teleportCooldown;
-	}
+        List<String> translatedTitle = new ArrayList<>();
+        discoveredTitle.forEach(titles -> translatedTitle.add(ChatColor.translateAlternateColorCodes('&', titles)));
+        return translatedTitle;
+    }
 
-	public void setTeleportCooldown(int teleportCooldown) {
-		this.teleportCooldown = teleportCooldown;
-	}
+    /**
+     * Gets the region discovered subtitle for a player. If region subtitle is null, the translation files will be used.
+     * @param player the player
+     * @return A string list of subtitles
+     */
+    @NotNull
+    public List<String> getDiscoveredSubtitle(Player player) {
+        if (discoveredSubtitle == null) {
+            return Translations.ALREADY_DISCOVERED_SUBTITLE.getList(player, customName);
+        }
 
-	public void save(RPGRegions plugin) throws IOException {
-		File file = this.findFile(plugin);
-		if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
-		Writer writer = new FileWriter(file);
-		Gson gson = plugin.getGson();
-		gson.toJson(this, writer);
-		writer.flush();
-		writer.close();
-	}
+        List<String> translatedSubtitle = new ArrayList<>();
+        discoveredSubtitle.forEach(sub -> translatedSubtitle.add(ChatColor.translateAlternateColorCodes('&', sub)));
+        return translatedSubtitle;
+    }
 
-	public boolean delete(RPGRegions plugin) throws IOException {
-		File file = this.findFile(plugin);
-		if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
-		return file.delete();
-	}
+    @Nullable
+    public Regenerate getRegenerate() {
+        return regenerate;
+    }
 
-	@Nullable
-	private File findFile(RPGRegions plugin) throws IOException {
-		File folder = new File(plugin.getDataFolder() + "/regions/");
-		List<Path> valid = Files.walk(Paths.get(folder.getPath()))
-				.filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json"))
-				.collect(Collectors.toList());
-		if (valid.isEmpty()) return null;
-		if (valid.size() > 1) {
-			plugin.getLogger().severe("Duplicate region files have been found for " + this.id + ". " +
-					"In order to protect your data, the plugin will NOT save the region config.");
-			throw new IOException("Duplicate region file");
-		}
+    public void setRegenerate(@NotNull Regenerate regenerate) {
+        this.regenerate = regenerate;
+    }
 
-		File file = null;
-		for (Path path : valid) {
-			file = path.toFile();
-		}
-		return file;
-	}
+    public int getTeleportCooldown() {
+        return teleportCooldown;
+    }
+
+    public void setTeleportCooldown(int teleportCooldown) {
+        this.teleportCooldown = teleportCooldown;
+    }
+
+    public void save(RPGRegions plugin) throws IOException {
+        File file = this.findFile(plugin);
+        if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
+        Writer writer = new FileWriter(file);
+        Gson gson = plugin.getGson();
+        gson.toJson(this, writer);
+        writer.flush();
+        writer.close();
+    }
+
+    public boolean delete(RPGRegions plugin) throws IOException {
+        File file = this.findFile(plugin);
+        if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
+        return file.delete();
+    }
+
+    @Nullable
+    private File findFile(RPGRegions plugin) throws IOException {
+        File folder = new File(plugin.getDataFolder() + "/regions/");
+        List<Path> valid = Files.walk(Paths.get(folder.getPath()))
+                .filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json"))
+                .collect(Collectors.toList());
+        if (valid.isEmpty()) return null;
+        if (valid.size() > 1) {
+            plugin.getLogger().severe("Duplicate region files have been found for " + this.id + ". " +
+                    "In order to protect your data, the plugin will NOT save the region config.");
+            throw new IOException("Duplicate region file");
+        }
+
+        File file = null;
+        for (Path path : valid) {
+            file = path.toFile();
+        }
+        return file;
+    }
 }

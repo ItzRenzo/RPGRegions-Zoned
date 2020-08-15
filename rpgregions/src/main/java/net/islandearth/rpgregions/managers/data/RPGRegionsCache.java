@@ -9,27 +9,27 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class RPGRegionsCache {
 
-	private final RPGRegions plugin;
-	private Map<String, ConfiguredRegion> configuredRegions = new ConcurrentHashMap<>();
+    private final RPGRegions plugin;
+    private Map<String, ConfiguredRegion> configuredRegions = new ConcurrentHashMap<>();
 
-	public RPGRegionsCache(RPGRegions plugin) {
-		this.plugin = plugin;
-	}
+    public RPGRegionsCache(RPGRegions plugin) {
+        this.plugin = plugin;
+    }
 
-	@Nullable
-	public ConfiguredRegion getConfiguredRegion(String id) {
-		return configuredRegions.get(id);
-	}
+    @Nullable
+    public ConfiguredRegion getConfiguredRegion(String id) {
+        return configuredRegions.get(id);
+    }
 
-	public void addConfiguredRegion(ConfiguredRegion region) {
-		configuredRegions.put(region.getId(), region);
-	}
+    public void addConfiguredRegion(ConfiguredRegion region) {
+        configuredRegions.put(region.getId(), region);
+    }
 
-	public void removeConfiguredRegion(String id) {
-		configuredRegions.remove(id);
-	}
+    public void removeConfiguredRegion(String id) {
+        configuredRegions.remove(id);
+    }
 
-	public Map<String, ConfiguredRegion> getConfiguredRegions() {
-		return configuredRegions;
-	}
+    public Map<String, ConfiguredRegion> getConfiguredRegions() {
+        return configuredRegions;
+    }
 }

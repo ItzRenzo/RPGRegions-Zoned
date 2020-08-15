@@ -9,30 +9,30 @@ import java.util.UUID;
 
 public class RPGRegionsAccount {
 
-	private UUID uuid;
-	private Map<String, Discovery> discoveredRegions;
-	private List<AccountCooldown> cooldowns;
+    private UUID uuid;
+    private Map<String, Discovery> discoveredRegions;
+    private List<AccountCooldown> cooldowns;
 
-	public RPGRegionsAccount(UUID uuid, Map<String, Discovery> discoveredRegions) {
-		this.uuid = uuid;
-		this.discoveredRegions = discoveredRegions;
-		this.cooldowns = new ArrayList<>();
-	}
-	
-	public Map<String, Discovery> getDiscoveredRegions() {
-		return discoveredRegions;
-	}
+    public RPGRegionsAccount(UUID uuid, Map<String, Discovery> discoveredRegions) {
+        this.uuid = uuid;
+        this.discoveredRegions = discoveredRegions;
+        this.cooldowns = new ArrayList<>();
+    }
 
-	public void addDiscovery(Discovery discovery) {
-		discoveredRegions.put(discovery.getRegion(), discovery);
-	}
-	
-	public List<AccountCooldown> getCooldowns() {
-		return cooldowns;
-	}
-	
-	public enum AccountCooldown {
-		ICON_COMMAND,
-		TELEPORT
-	}
+    public Map<String, Discovery> getDiscoveredRegions() {
+        return discoveredRegions;
+    }
+
+    public void addDiscovery(Discovery discovery) {
+        discoveredRegions.put(discovery.getRegion(), discovery);
+    }
+
+    public List<AccountCooldown> getCooldowns() {
+        return cooldowns;
+    }
+
+    public enum AccountCooldown {
+        ICON_COMMAND,
+        TELEPORT
+    }
 }

@@ -5,15 +5,15 @@ import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 
 public interface RPGRegionsAPI {
 
-	/**
-	 * Gets the class handling managers.
-	 * @return class handling managers
-	 */
-	RPGRegionsManagers getManagers();
+    /**
+     * Gets the class handling managers.
+     * @return class handling managers
+     */
+    RPGRegionsManagers getManagers();
 
-	/**
-	 * Gets the translator provided by Languagy
-	 * @return Translator
-	 */
-	Translator getTranslator();
+    /**
+     * Gets the translator provided by Languagy
+     * @return Translator
+     */
+    Translator getTranslator();
 }

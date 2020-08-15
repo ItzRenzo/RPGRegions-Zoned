@@ -14,137 +14,137 @@ import java.util.ArrayList;
 import java.util.List;
 
 public enum Translations {
-	NEXT_PAGE("&aNext Page"),
-	NEXT_PAGE_LORE("&fGo to the next page", true),
-	PREVIOUS_PAGE("&cPrevious Page"),
-	PREVIOUS_PAGE_LORE("&fGo to the previous page", true),
-	REGIONS("Regions"),
-	DISCOVERED_ON("&7Discovered on: %0"),
-	DISCOVERED_TITLE("&d%0 discovered!", true),
-	DISCOVERED_SUBTITLE("&fKeep exploring to discover more!", true),
-	ALREADY_DISCOVERED_TITLE("&d%0 entered!", true),
-	ALREADY_DISCOVERED_SUBTITLE("&fAlready discovered!", true),
-	TELEPORT("&aClick to teleport"),
-	CANNOT_TELEPORT("&cWe can't teleport you because that world doesn't exist!"),
-	UNKNOWN_REGION("Unknown Realm"),
-	EXIT("&cExit"),
-	EXIT_LORE("&fExit the GUI", true),
-	CANNOT_ENTER("&cYou require %0 to enter this area."),
-	COOLDOWN("&cThat is currently on cooldown.");
+    NEXT_PAGE("&aNext Page"),
+    NEXT_PAGE_LORE("&fGo to the next page", true),
+    PREVIOUS_PAGE("&cPrevious Page"),
+    PREVIOUS_PAGE_LORE("&fGo to the previous page", true),
+    REGIONS("Regions"),
+    DISCOVERED_ON("&7Discovered on: %0"),
+    DISCOVERED_TITLE("&d%0 discovered!", true),
+    DISCOVERED_SUBTITLE("&fKeep exploring to discover more!", true),
+    ALREADY_DISCOVERED_TITLE("&d%0 entered!", true),
+    ALREADY_DISCOVERED_SUBTITLE("&fAlready discovered!", true),
+    TELEPORT("&aClick to teleport"),
+    CANNOT_TELEPORT("&cWe can't teleport you because that world doesn't exist!"),
+    UNKNOWN_REGION("Unknown Realm"),
+    EXIT("&cExit"),
+    EXIT_LORE("&fExit the GUI", true),
+    CANNOT_ENTER("&cYou require %0 to enter this area."),
+    COOLDOWN("&cThat is currently on cooldown.");
 
-	private final String defaultValue;
-	private final boolean isList;
-	
-	Translations(String defaultValue) {
-		this.defaultValue = defaultValue;
-		this.isList = false;
-	}
+    private final String defaultValue;
+    private final boolean isList;
 
-	Translations(String defaultValue, boolean isList) {
-		this.defaultValue = defaultValue;
-		this.isList = isList;
-	}
-	
-	public String getDefaultValue() {
-		return defaultValue;
-	}
+    Translations(String defaultValue) {
+        this.defaultValue = defaultValue;
+        this.isList = false;
+    }
 
-	public boolean isList() {
-		return isList;
-	}
+    Translations(String defaultValue, boolean isList) {
+        this.defaultValue = defaultValue;
+        this.isList = isList;
+    }
 
-	private String getPath() {
-		return this.toString().toLowerCase();
-	}
+    public String getDefaultValue() {
+        return defaultValue;
+    }
 
-	public void send(Player player) {
-		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		player.sendMessage(this.setPapi(player, message));
-	}
+    public boolean isList() {
+        return isList;
+    }
 
-	public void send(Player player, String... values) {
-		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		message = this.setPapi(player, replaceVariables(message, values));
-		player.sendMessage(message);
-	}
+    private String getPath() {
+        return this.toString().toLowerCase();
+    }
 
-	public void sendList(Player player) {
-		List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
-		messages.forEach(message -> player.sendMessage(this.setPapi(player, message)));
-	}
+    public void send(Player player) {
+        String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
+        player.sendMessage(this.setPapi(player, message));
+    }
 
-	public void sendList(Player player, String... values) {
-		List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
-		messages.forEach(message -> {
-			message = this.setPapi(player, replaceVariables(message, values));
-			player.sendMessage(message);
-		});
-	}
+    public void send(Player player, String... values) {
+        String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
+        message = this.setPapi(player, replaceVariables(message, values));
+        player.sendMessage(message);
+    }
 
-	public String get(Player player) {
-		return this.setPapi(player, RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath()));
-	}
-	
-	public String get(Player player, String... values) {
-		String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-		message = replaceVariables(message, values);
-		return this.setPapi(player, message);
-	}
+    public void sendList(Player player) {
+        List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
+        messages.forEach(message -> player.sendMessage(this.setPapi(player, message)));
+    }
 
-	public List<String> getList(Player player) {
-		List<String> list = new ArrayList<>();
-		RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath()).forEach(text -> list.add(this.setPapi(player, text)));
-		return list;
-	}
+    public void sendList(Player player, String... values) {
+        List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
+        messages.forEach(message -> {
+            message = this.setPapi(player, replaceVariables(message, values));
+            player.sendMessage(message);
+        });
+    }
 
-	public List<String> getList(Player player, String... values) {
-		List<String> messages = new ArrayList<>();
-		RPGRegions.getAPI().getTranslator()
-				.getTranslationListFor(player, this.getPath())
-				.forEach(message -> messages.add(this.setPapi(player, replaceVariables(message, values))));
-		return messages;
-	}
-	
-	public static void generateLang(RPGRegions plugin) {
-		File lang = new File(plugin.getDataFolder() + "/lang/");
-		lang.mkdirs();
-		
-		for (Language language : Language.values()) {
-			try {
-				plugin.saveResource("lang/" + language.getCode() + ".yml", false);
-				plugin.getLogger().info("Generated " + language.getCode() + ".yml");
-			} catch (IllegalArgumentException ignored) { }
+    public String get(Player player) {
+        return this.setPapi(player, RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath()));
+    }
 
-			File file = new File(plugin.getDataFolder() + "/lang/" + language.getCode() + ".yml");
-			if (file.exists()) {
-				FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-				for (Translations key : values()) {
-					if (config.get(key.toString().toLowerCase()) == null) {
-						plugin.getLogger().warning("No value in translation file for key "
-								+ key.toString() + " was found. Regenerate language files?");
-					}
-				}
-			}
-		}
-	}
+    public String get(Player player, String... values) {
+        String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
+        message = replaceVariables(message, values);
+        return this.setPapi(player, message);
+    }
 
-	@NotNull
-	private String replaceVariables(String message, String... values) {
-		String modifiedMessage = message;
-		for (int i = 0; i < 10; i++) {
-			if (values.length > i) modifiedMessage = modifiedMessage.replaceAll("%" + i, values[i]);
-			else break;
-		}
+    public List<String> getList(Player player) {
+        List<String> list = new ArrayList<>();
+        RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath()).forEach(text -> list.add(this.setPapi(player, text)));
+        return list;
+    }
 
-		return modifiedMessage;
-	}
+    public List<String> getList(Player player, String... values) {
+        List<String> messages = new ArrayList<>();
+        RPGRegions.getAPI().getTranslator()
+                .getTranslationListFor(player, this.getPath())
+                .forEach(message -> messages.add(this.setPapi(player, replaceVariables(message, values))));
+        return messages;
+    }
 
-	@NotNull
-	private String setPapi(Player player, String message) {
-		if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
-			return PlaceholderAPI.setPlaceholders(player, message);
-		}
+    public static void generateLang(RPGRegions plugin) {
+        File lang = new File(plugin.getDataFolder() + "/lang/");
+        lang.mkdirs();
 
-		return message;
-	}
+        for (Language language : Language.values()) {
+            try {
+                plugin.saveResource("lang/" + language.getCode() + ".yml", false);
+                plugin.getLogger().info("Generated " + language.getCode() + ".yml");
+            } catch (IllegalArgumentException ignored) { }
+
+            File file = new File(plugin.getDataFolder() + "/lang/" + language.getCode() + ".yml");
+            if (file.exists()) {
+                FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+                for (Translations key : values()) {
+                    if (config.get(key.toString().toLowerCase()) == null) {
+                        plugin.getLogger().warning("No value in translation file for key "
+                                + key.toString() + " was found. Regenerate language files?");
+                    }
+                }
+            }
+        }
+    }
+
+    @NotNull
+    private String replaceVariables(String message, String... values) {
+        String modifiedMessage = message;
+        for (int i = 0; i < 10; i++) {
+            if (values.length > i) modifiedMessage = modifiedMessage.replaceAll("%" + i, values[i]);
+            else break;
+        }
+
+        return modifiedMessage;
+    }
+
+    @NotNull
+    private String setPapi(Player player, String message) {
+        if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            return PlaceholderAPI.setPlaceholders(player, message);
+        }
+
+        return message;
+    }
 }

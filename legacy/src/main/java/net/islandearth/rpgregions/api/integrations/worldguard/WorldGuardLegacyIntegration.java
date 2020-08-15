@@ -20,78 +20,78 @@ import java.util.Set;
 
 public class WorldGuardLegacyIntegration implements IntegrationManager {
 
-	private final RPGRegions plugin;
+    private final RPGRegions plugin;
 
-	public WorldGuardLegacyIntegration(RPGRegions plugin) {
-		this.plugin = plugin;
-	}
+    public WorldGuardLegacyIntegration(RPGRegions plugin) {
+        this.plugin = plugin;
+    }
 
-	@Override
-	public boolean isInRegion(Location location) {
-		return this.getProtectedRegions(location).size() > 0;
-	}
+    @Override
+    public boolean isInRegion(Location location) {
+        return this.getProtectedRegions(location).size() > 0;
+    }
 
-	@Override
-	public void handleMove(PlayerMoveEvent pme) {
-		Player player = pme.getPlayer();
-		int oldX = pme.getFrom().getBlockX();
-		int oldY = pme.getFrom().getBlockY();
-		int oldZ = pme.getFrom().getBlockZ();
-		int x = pme.getTo().getBlockX();
-		int y = pme.getTo().getBlockY();
-		int z = pme.getTo().getBlockZ();
-		Set<ProtectedRegion> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
-		Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
+    @Override
+    public void handleMove(PlayerMoveEvent pme) {
+        Player player = pme.getPlayer();
+        int oldX = pme.getFrom().getBlockX();
+        int oldY = pme.getFrom().getBlockY();
+        int oldZ = pme.getFrom().getBlockZ();
+        int x = pme.getTo().getBlockX();
+        int y = pme.getTo().getBlockY();
+        int z = pme.getTo().getBlockZ();
+        Set<ProtectedRegion> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
+        Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
-		List<String> stringRegions = new ArrayList<>();
-		regions.forEach(region -> {
-			ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region.getId());
-			if (configuredRegion != null && configuredRegion.getRequirements() != null) {
-				for (RegionRequirement requirement : configuredRegion.getRequirements()) {
-					if (!player.hasPermission("rpgregions.bypassentry") && !requirement.meetsRequirements(player)) {
-						requirement.getPreventType().prevent(pme);
-						Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-						return;
-					}
-				}
-			}
-			stringRegions.add(region.getId());
-		});
-		Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
-	}
+        List<String> stringRegions = new ArrayList<>();
+        regions.forEach(region -> {
+            ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region.getId());
+            if (configuredRegion != null && configuredRegion.getRequirements() != null) {
+                for (RegionRequirement requirement : configuredRegion.getRequirements()) {
+                    if (!player.hasPermission("rpgregions.bypassentry") && !requirement.meetsRequirements(player)) {
+                        requirement.getPreventType().prevent(pme);
+                        Translations.CANNOT_ENTER.send(player, requirement.getText(player));
+                        return;
+                    }
+                }
+            }
+            stringRegions.add(region.getId());
+        });
+        Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
+    }
 
-	@Override
-	public ConfiguredRegion getPrioritisedRegion(Location location) {
-		Set<ProtectedRegion> regions = this.getProtectedRegions(location);
-		ProtectedRegion highest = null;
-		for (ProtectedRegion region : regions) {
-			if (highest == null) {
-				highest = region;
-				continue;
-			}
+    @Override
+    public ConfiguredRegion getPrioritisedRegion(Location location) {
+        Set<ProtectedRegion> regions = this.getProtectedRegions(location);
+        ProtectedRegion highest = null;
+        for (ProtectedRegion region : regions) {
+            if (highest == null) {
+                highest = region;
+                continue;
+            }
 
-			if (region.getPriority() >= highest.getPriority()) {
-				highest = region;
-			}
-		}
+            if (region.getPriority() >= highest.getPriority()) {
+                highest = region;
+            }
+        }
 
-		if (highest == null) return null;
-		return plugin.getManagers().getRegionsCache().getConfiguredRegion(highest.getId());
-	}
+        if (highest == null) return null;
+        return plugin.getManagers().getRegionsCache().getConfiguredRegion(highest.getId());
+    }
 
-	@Override
-	public boolean exists(World world, String region) {
-		return WorldGuardPlugin.inst()
-				.getRegionContainer()
-				.get(world)
-				.getRegions().containsKey(region);
-	}
+    @Override
+    public boolean exists(World world, String region) {
+        return WorldGuardPlugin.inst()
+                .getRegionContainer()
+                .get(world)
+                .getRegions().containsKey(region);
+    }
 
-	private Set<ProtectedRegion> getProtectedRegions(Location location) {
-		return WorldGuardPlugin.inst()
-				.getRegionContainer()
-				.get(location.getWorld())
-				.getApplicableRegions(location)
-				.getRegions();
-	}
+    private Set<ProtectedRegion> getProtectedRegions(Location location) {
+        return WorldGuardPlugin.inst()
+                .getRegionContainer()
+                .get(location.getWorld())
+                .getApplicableRegions(location)
+                .getRegions();
+    }
 }

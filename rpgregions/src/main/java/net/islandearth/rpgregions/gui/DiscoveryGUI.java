@@ -26,276 +26,276 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DiscoveryGUI extends RPGRegionsGUI {
-	
-	private final Gui gui;
-	
-	public DiscoveryGUI(RPGRegions plugin, Player player) {
-		super(plugin, player);
-		this.gui = new Gui(plugin, plugin.getConfig().getInt("settings.server.gui.general.rows"), Translations.REGIONS.get(player));
-		gui.setOnGlobalClick(click -> click.setCancelled(true));
-		// I wish there was a cleaner way to do this :(
-		int backX = plugin.getConfig().getInt("settings.server.gui.back.posX");
-		int backY = plugin.getConfig().getInt("settings.server.gui.back.posY");
-		int backL = plugin.getConfig().getInt("settings.server.gui.back.length");
-		int backH = plugin.getConfig().getInt("settings.server.gui.back.height");
-		int forwardX = plugin.getConfig().getInt("settings.server.gui.forward.posX");
-		int forwardY = plugin.getConfig().getInt("settings.server.gui.forward.posY");
-		int forwardL = plugin.getConfig().getInt("settings.server.gui.forward.length");
-		int forwardH = plugin.getConfig().getInt("settings.server.gui.forward.height");
-		int exitX = plugin.getConfig().getInt("settings.server.gui.exit.posX");
-		int exitY = plugin.getConfig().getInt("settings.server.gui.exit.posY");
-		int exitL = plugin.getConfig().getInt("settings.server.gui.exit.length");
-		int exitH = plugin.getConfig().getInt("settings.server.gui.exit.height");
-		int paneX = plugin.getConfig().getInt("settings.server.gui.pane.posX");
-		int paneY = plugin.getConfig().getInt("settings.server.gui.pane.posY");
-		int paneL = plugin.getConfig().getInt("settings.server.gui.pane.length");
-		int paneH = plugin.getConfig().getInt("settings.server.gui.pane.height");
-		int oPaneX = plugin.getConfig().getInt("settings.server.gui.outlinePane.posX");
-		int oPaneY = plugin.getConfig().getInt("settings.server.gui.outlinePane.posY");
-		int oPaneL = plugin.getConfig().getInt("settings.server.gui.outlinePane.length");
-		int oPaneH = plugin.getConfig().getInt("settings.server.gui.outlinePane.height");
-		int iPaneX = plugin.getConfig().getInt("settings.server.gui.innerPane.posX");
-		int iPaneY = plugin.getConfig().getInt("settings.server.gui.innerPane.posY");
-		int iPaneL = plugin.getConfig().getInt("settings.server.gui.innerPane.length");
-		int iPaneH = plugin.getConfig().getInt("settings.server.gui.innerPane.height");
-		PaginatedPane pane = new PaginatedPane(paneX, paneY, paneL, paneH);
-		OutlinePane oPane = new OutlinePane(oPaneX, oPaneY, oPaneL, oPaneH);
-		OutlinePane innerPane = new OutlinePane(iPaneX, iPaneY, iPaneL, iPaneH);
-		StaticPane back = new StaticPane(backX, backY, backL, backH);
-		StaticPane forward = new StaticPane(forwardX, forwardY, forwardL, forwardH);
-		StaticPane exit = new StaticPane(exitX, exitY, exitL, exitH);
 
-		// Inner pane
-		if (plugin.getConfig().getBoolean("settings.server.gui.innerPane.show")) {
-			innerPane.setRepeat(true);
-			List<String> mask = plugin.getConfig().getStringList("settings.server.gui.innerPane.mask");
-			innerPane.applyMask(new Mask(mask.toArray(new String[]{})));
-			innerPane.setOnClick(inventoryClickEvent -> inventoryClickEvent.setCancelled(true));
+    private final Gui gui;
 
-			innerPane.addItem(new GuiItem(new ItemStackBuilder(XMaterial.matchXMaterial(
-					plugin.getConfig().getString("settings.server.gui.innerPane.innerPane")).get().parseItem(true))
-					.withName(" ")
-					.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-					.build()));
+    public DiscoveryGUI(RPGRegions plugin, Player player) {
+        super(plugin, player);
+        this.gui = new Gui(plugin, plugin.getConfig().getInt("settings.server.gui.general.rows"), Translations.REGIONS.get(player));
+        gui.setOnGlobalClick(click -> click.setCancelled(true));
+        // I wish there was a cleaner way to do this :(
+        int backX = plugin.getConfig().getInt("settings.server.gui.back.posX");
+        int backY = plugin.getConfig().getInt("settings.server.gui.back.posY");
+        int backL = plugin.getConfig().getInt("settings.server.gui.back.length");
+        int backH = plugin.getConfig().getInt("settings.server.gui.back.height");
+        int forwardX = plugin.getConfig().getInt("settings.server.gui.forward.posX");
+        int forwardY = plugin.getConfig().getInt("settings.server.gui.forward.posY");
+        int forwardL = plugin.getConfig().getInt("settings.server.gui.forward.length");
+        int forwardH = plugin.getConfig().getInt("settings.server.gui.forward.height");
+        int exitX = plugin.getConfig().getInt("settings.server.gui.exit.posX");
+        int exitY = plugin.getConfig().getInt("settings.server.gui.exit.posY");
+        int exitL = plugin.getConfig().getInt("settings.server.gui.exit.length");
+        int exitH = plugin.getConfig().getInt("settings.server.gui.exit.height");
+        int paneX = plugin.getConfig().getInt("settings.server.gui.pane.posX");
+        int paneY = plugin.getConfig().getInt("settings.server.gui.pane.posY");
+        int paneL = plugin.getConfig().getInt("settings.server.gui.pane.length");
+        int paneH = plugin.getConfig().getInt("settings.server.gui.pane.height");
+        int oPaneX = plugin.getConfig().getInt("settings.server.gui.outlinePane.posX");
+        int oPaneY = plugin.getConfig().getInt("settings.server.gui.outlinePane.posY");
+        int oPaneL = plugin.getConfig().getInt("settings.server.gui.outlinePane.length");
+        int oPaneH = plugin.getConfig().getInt("settings.server.gui.outlinePane.height");
+        int iPaneX = plugin.getConfig().getInt("settings.server.gui.innerPane.posX");
+        int iPaneY = plugin.getConfig().getInt("settings.server.gui.innerPane.posY");
+        int iPaneL = plugin.getConfig().getInt("settings.server.gui.innerPane.length");
+        int iPaneH = plugin.getConfig().getInt("settings.server.gui.innerPane.height");
+        PaginatedPane pane = new PaginatedPane(paneX, paneY, paneL, paneH);
+        OutlinePane oPane = new OutlinePane(oPaneX, oPaneY, oPaneL, oPaneH);
+        OutlinePane innerPane = new OutlinePane(iPaneX, iPaneY, iPaneL, iPaneH);
+        StaticPane back = new StaticPane(backX, backY, backL, backH);
+        StaticPane forward = new StaticPane(forwardX, forwardY, forwardL, forwardH);
+        StaticPane exit = new StaticPane(exitX, exitY, exitL, exitH);
 
-			gui.addPane(innerPane);
-		}
+        // Inner pane
+        if (plugin.getConfig().getBoolean("settings.server.gui.innerPane.show")) {
+            innerPane.setRepeat(true);
+            List<String> mask = plugin.getConfig().getStringList("settings.server.gui.innerPane.mask");
+            innerPane.applyMask(new Mask(mask.toArray(new String[]{})));
+            innerPane.setOnClick(inventoryClickEvent -> inventoryClickEvent.setCancelled(true));
 
-		// Outline pane
-		if (plugin.getConfig().getBoolean("settings.server.gui.outlinePane.show")) {
-			oPane.setRepeat(true);
-			List<String> mask = plugin.getConfig().getStringList("settings.server.gui.outlinePane.mask");
-			oPane.applyMask(new Mask(mask.toArray(new String[]{})));
-			oPane.setOnClick(inventoryClickEvent -> inventoryClickEvent.setCancelled(true));
+            innerPane.addItem(new GuiItem(new ItemStackBuilder(XMaterial.matchXMaterial(
+                    plugin.getConfig().getString("settings.server.gui.innerPane.innerPane")).get().parseItem(true))
+                    .withName(" ")
+                    .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                    .build()));
 
-			oPane.addItem(new GuiItem(new ItemStackBuilder(XMaterial.matchXMaterial(
-					plugin.getConfig().getString("settings.server.gui.outlinePane.outlinePane")).get().parseItem(true))
-					.withName(" ")
-					.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-					.build()));
+            gui.addPane(innerPane);
+        }
 
-			gui.addPane(oPane);
-		}
+        // Outline pane
+        if (plugin.getConfig().getBoolean("settings.server.gui.outlinePane.show")) {
+            oPane.setRepeat(true);
+            List<String> mask = plugin.getConfig().getStringList("settings.server.gui.outlinePane.mask");
+            oPane.applyMask(new Mask(mask.toArray(new String[]{})));
+            oPane.setOnClick(inventoryClickEvent -> inventoryClickEvent.setCancelled(true));
 
-		// Back item
-		String bm = plugin.getConfig().getString("settings.server.gui.back.back");
-		ItemStack backItem = bm.startsWith("hdb-") && plugin.hasHeadDatabase()
-				?
-				new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(bm.replace("hdb-", "")))
-						.withName(Translations.PREVIOUS_PAGE.get(player))
-						.withLore(Translations.PREVIOUS_PAGE_LORE.getList(player))
-						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-						.build()
-				:
-				new ItemStackBuilder(XMaterial.matchXMaterial(
-						plugin.getConfig().getString("settings.server.gui.back.back")).get().parseItem(true))
-						.withName(Translations.PREVIOUS_PAGE.get(player))
-						.withLore(Translations.PREVIOUS_PAGE_LORE.getList(player))
-						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-						.build();
+            oPane.addItem(new GuiItem(new ItemStackBuilder(XMaterial.matchXMaterial(
+                    plugin.getConfig().getString("settings.server.gui.outlinePane.outlinePane")).get().parseItem(true))
+                    .withName(" ")
+                    .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                    .build()));
 
-		back.addItem(new GuiItem(backItem, event -> {
-			event.setCancelled(true);
-			if (pane.getPages() == 0 || pane.getPages() == 1) return;
-			
-			pane.setPage(pane.getPage() - 1);
-			
-			forward.setVisible(true);
-			gui.update();
-		}), 0, 0);
+            gui.addPane(oPane);
+        }
 
-		// Forward item
-		String fm = plugin.getConfig().getString("settings.server.gui.forward.forward");
-		ItemStack forwardItem = fm.startsWith("hdb-") && plugin.hasHeadDatabase()
-				?
-				new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(fm.replace("hdb-", "")))
-						.withName(Translations.NEXT_PAGE.get(player))
-						.withLore(Translations.NEXT_PAGE_LORE.getList(player))
-						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-						.build()
-				:
-				new ItemStackBuilder(XMaterial.matchXMaterial(
-						plugin.getConfig().getString("settings.server.gui.forward.forward")).get().parseItem(true))
-						.withName(Translations.NEXT_PAGE.get(player))
-						.withLore(Translations.NEXT_PAGE_LORE.getList(player))
-						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-						.build();
+        // Back item
+        String bm = plugin.getConfig().getString("settings.server.gui.back.back");
+        ItemStack backItem = bm.startsWith("hdb-") && plugin.hasHeadDatabase()
+                ?
+                new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(bm.replace("hdb-", "")))
+                        .withName(Translations.PREVIOUS_PAGE.get(player))
+                        .withLore(Translations.PREVIOUS_PAGE_LORE.getList(player))
+                        .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                        .build()
+                :
+                new ItemStackBuilder(XMaterial.matchXMaterial(
+                        plugin.getConfig().getString("settings.server.gui.back.back")).get().parseItem(true))
+                        .withName(Translations.PREVIOUS_PAGE.get(player))
+                        .withLore(Translations.PREVIOUS_PAGE_LORE.getList(player))
+                        .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                        .build();
 
-		forward.addItem(new GuiItem(forwardItem, event -> {
-			event.setCancelled(true);
-			if (pane.getPages() == 0 || pane.getPages() == 1) return;
-			
-			pane.setPage(pane.getPage() + 1);
-			
-			back.setVisible(true);
-			gui.update();
-		}), 0, 0);
+        back.addItem(new GuiItem(backItem, event -> {
+            event.setCancelled(true);
+            if (pane.getPages() == 0 || pane.getPages() == 1) return;
 
-		// Exit item
-		if (plugin.getConfig().getBoolean("settings.server.gui.exit.show")) {
-			String em = plugin.getConfig().getString("settings.server.gui.exit.exit");
-			ItemStack item = em.startsWith("hdb-") && plugin.hasHeadDatabase()
-					?
-					new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(em.replace("hdb-", "")))
-							.withName(Translations.EXIT.get(player))
-							.withLore(Translations.EXIT_LORE.getList(player))
-							.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-							.build()
-					:
-					new ItemStackBuilder(XMaterial.matchXMaterial(
-							plugin.getConfig().getString("settings.server.gui.exit.exit")).get().parseItem(true))
-							.withName(Translations.EXIT.get(player))
-							.withLore(Translations.EXIT_LORE.getList(player))
-							.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-							.build();
-			exit.addItem(new GuiItem(item, event -> {
-				event.setCancelled(true);
-				gui.update();
-				player.closeInventory();
-				String command = plugin.getConfig().getString("settings.server.gui.exit.command");
-				if (!command.isEmpty()) player.performCommand(command
-						.replace("%player%", player.getName()));
-			}), 0, 0);
+            pane.setPage(pane.getPage() - 1);
 
-			gui.addPane(exit);
-		}
+            forward.setVisible(true);
+            gui.update();
+        }), 0, 0);
 
-		gui.addPane(back);
-		gui.addPane(forward);
-		
-		plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
-			List<GuiItem> items = new ArrayList<>();
-			for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
-				boolean hasDiscovered = account.getDiscoveredRegions().containsKey(configuredRegion.getId());
-				if (!hasDiscovered && !player.hasPermission("rpgregions.show")) continue;
-				if (configuredRegion.isHidden()) continue;
+        // Forward item
+        String fm = plugin.getConfig().getString("settings.server.gui.forward.forward");
+        ItemStack forwardItem = fm.startsWith("hdb-") && plugin.hasHeadDatabase()
+                ?
+                new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(fm.replace("hdb-", "")))
+                        .withName(Translations.NEXT_PAGE.get(player))
+                        .withLore(Translations.NEXT_PAGE_LORE.getList(player))
+                        .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                        .build()
+                :
+                new ItemStackBuilder(XMaterial.matchXMaterial(
+                        plugin.getConfig().getString("settings.server.gui.forward.forward")).get().parseItem(true))
+                        .withName(Translations.NEXT_PAGE.get(player))
+                        .withLore(Translations.NEXT_PAGE_LORE.getList(player))
+                        .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                        .build();
 
-				ChatColor colour = hasDiscovered
-						? ChatColor.GREEN
-						: ChatColor.RED;
-				String lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
-						? Translations.DISCOVERED_ON.get(player,
-						account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
-						: null;
-				String lore2 = configuredRegion.isShowCoords()
-						&& player.hasPermission("rpgregions.showloc")
-						? ChatColor.GRAY + "" + configuredRegion.getLocation().getBlockX() + ", " + configuredRegion.getLocation().getBlockZ()
-						: null;
-				List<String> translatedHint = new ArrayList<>();
-				if (configuredRegion.getHints() != null) {
-					configuredRegion.getHints().forEach(hint -> translatedHint.add(StringUtils.colour(hint)));
-				}
+        forward.addItem(new GuiItem(forwardItem, event -> {
+            event.setCancelled(true);
+            if (pane.getPages() == 0 || pane.getPages() == 1) return;
 
-				List<String> hint = configuredRegion.isShowHint()
-						&& player.hasPermission("rpgregions.showhint." + configuredRegion.getId()) || player.hasPermission("rpgregions.showhint.*")
-						&& !hasDiscovered
-						? translatedHint
-						: null;
-				String teleport = configuredRegion.isTeleportable()
-						&& player.hasPermission("rpgregions.teleport")
-						&& hasDiscovered
-						? Translations.TELEPORT.get(player)
-						: null;
+            pane.setPage(pane.getPage() + 1);
 
-				List<String> translatedDiscoveredLore = new ArrayList<>();
-				if (configuredRegion.getDiscoveredLore() != null) {
-					configuredRegion.getDiscoveredLore().forEach(discoveredLore -> translatedDiscoveredLore.add(StringUtils.colour(discoveredLore)));
-				}
-				ItemStack item = hasDiscovered
-						?
-						new ItemStackBuilder(configuredRegion.getIcon())
-								.withLore(translatedDiscoveredLore)
-								.build()
-						:
-						new ItemStackBuilder(configuredRegion.getUndiscoveredIcon())
-								.build();
+            back.setVisible(true);
+            gui.update();
+        }), 0, 0);
 
-				items.add(new GuiItem(new ItemStackBuilder(item)
-						.withName(colour + configuredRegion.getCustomName())
-						.withLore(lore)
-						.withLore(lore2)
-						.withLore(hint)
-						.withLore(" ")
-						.withLore(teleport)
-						.addFlags(ItemFlag.HIDE_ATTRIBUTES)
-						.build(),
-						event -> {
-							event.setCancelled(true);
-							if (configuredRegion.isTeleportable()
-									&& player.hasPermission("rpgregions.teleport")
-									&& hasDiscovered) {
-								if (!account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT)) {
-									if (configuredRegion.getWorld() == null) {
-										Translations.CANNOT_TELEPORT.send(player);
-									} else {
-										if (configuredRegion.getLocation() != null) PaperLib.teleportAsync(player, configuredRegion.getLocation());
-										else player.sendMessage(ChatColor.RED + "Unable to find teleport location.");
-										if (configuredRegion.getTeleportCooldown() != 0) {
-											account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.TELEPORT);
-											Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT), configuredRegion.getTeleportCooldown());
-										}
-									}
-								} else {
-									Translations.COOLDOWN.send(player);
-								}
-							}
+        // Exit item
+        if (plugin.getConfig().getBoolean("settings.server.gui.exit.show")) {
+            String em = plugin.getConfig().getString("settings.server.gui.exit.exit");
+            ItemStack item = em.startsWith("hdb-") && plugin.hasHeadDatabase()
+                    ?
+                    new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(em.replace("hdb-", "")))
+                            .withName(Translations.EXIT.get(player))
+                            .withLore(Translations.EXIT_LORE.getList(player))
+                            .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                            .build()
+                    :
+                    new ItemStackBuilder(XMaterial.matchXMaterial(
+                            plugin.getConfig().getString("settings.server.gui.exit.exit")).get().parseItem(true))
+                            .withName(Translations.EXIT.get(player))
+                            .withLore(Translations.EXIT_LORE.getList(player))
+                            .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                            .build();
+            exit.addItem(new GuiItem(item, event -> {
+                event.setCancelled(true);
+                gui.update();
+                player.closeInventory();
+                String command = plugin.getConfig().getString("settings.server.gui.exit.command");
+                if (!command.isEmpty()) player.performCommand(command
+                        .replace("%player%", player.getName()));
+            }), 0, 0);
 
-							if (!configuredRegion.getIconCommand().isEmpty()) {
-								configuredRegion.getIconCommand().forEach(iconCommand -> {
-									if (iconCommand.getClickType() != IconCommand.CommandClickType.DISCOVERED && hasDiscovered
-										|| iconCommand.getClickType() != IconCommand.CommandClickType.UNDISCOVERED && !hasDiscovered) {
-										return;
-									}
-									
-									if (account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.ICON_COMMAND)) {
-										Translations.COOLDOWN.send(player);
-										return;
-									}
-									
-									player.performCommand(iconCommand.getCommand()
-											.replace("%region%", configuredRegion.getId())
-											.replace("%player%", player.getName()));
-									
-									if (iconCommand.getCooldown() != 0) {
-										account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);
-										Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.ICON_COMMAND), iconCommand.getCooldown());
-									}
-								});
-							}
-						}));
-			}
+            gui.addPane(exit);
+        }
 
-			pane.populateWithGuiItems(items);
-			gui.addPane(pane);
-		}).exceptionally(error -> {
-			plugin.getLogger().warning("There was an error whilst listing regions");
-			error.printStackTrace();
-			return null;
-		});
-	}
-	
-	@Override
-	public void open() {
-		gui.show(getPlayer());
-	}
+        gui.addPane(back);
+        gui.addPane(forward);
+
+        plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
+            List<GuiItem> items = new ArrayList<>();
+            for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
+                boolean hasDiscovered = account.getDiscoveredRegions().containsKey(configuredRegion.getId());
+                if (!hasDiscovered && !player.hasPermission("rpgregions.show")) continue;
+                if (configuredRegion.isHidden()) continue;
+
+                ChatColor colour = hasDiscovered
+                        ? ChatColor.GREEN
+                        : ChatColor.RED;
+                String lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
+                        ? Translations.DISCOVERED_ON.get(player,
+                        account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
+                        : null;
+                String lore2 = configuredRegion.isShowCoords()
+                        && player.hasPermission("rpgregions.showloc")
+                        ? ChatColor.GRAY + "" + configuredRegion.getLocation().getBlockX() + ", " + configuredRegion.getLocation().getBlockZ()
+                        : null;
+                List<String> translatedHint = new ArrayList<>();
+                if (configuredRegion.getHints() != null) {
+                    configuredRegion.getHints().forEach(hint -> translatedHint.add(StringUtils.colour(hint)));
+                }
+
+                List<String> hint = configuredRegion.isShowHint()
+                        && player.hasPermission("rpgregions.showhint." + configuredRegion.getId()) || player.hasPermission("rpgregions.showhint.*")
+                        && !hasDiscovered
+                        ? translatedHint
+                        : null;
+                String teleport = configuredRegion.isTeleportable()
+                        && player.hasPermission("rpgregions.teleport")
+                        && hasDiscovered
+                        ? Translations.TELEPORT.get(player)
+                        : null;
+
+                List<String> translatedDiscoveredLore = new ArrayList<>();
+                if (configuredRegion.getDiscoveredLore() != null) {
+                    configuredRegion.getDiscoveredLore().forEach(discoveredLore -> translatedDiscoveredLore.add(StringUtils.colour(discoveredLore)));
+                }
+                ItemStack item = hasDiscovered
+                        ?
+                        new ItemStackBuilder(configuredRegion.getIcon())
+                                .withLore(translatedDiscoveredLore)
+                                .build()
+                        :
+                        new ItemStackBuilder(configuredRegion.getUndiscoveredIcon())
+                                .build();
+
+                items.add(new GuiItem(new ItemStackBuilder(item)
+                        .withName(colour + configuredRegion.getCustomName())
+                        .withLore(lore)
+                        .withLore(lore2)
+                        .withLore(hint)
+                        .withLore(" ")
+                        .withLore(teleport)
+                        .addFlags(ItemFlag.HIDE_ATTRIBUTES)
+                        .build(),
+                        event -> {
+                            event.setCancelled(true);
+                            if (configuredRegion.isTeleportable()
+                                    && player.hasPermission("rpgregions.teleport")
+                                    && hasDiscovered) {
+                                if (!account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT)) {
+                                    if (configuredRegion.getWorld() == null) {
+                                        Translations.CANNOT_TELEPORT.send(player);
+                                    } else {
+                                        if (configuredRegion.getLocation() != null) PaperLib.teleportAsync(player, configuredRegion.getLocation());
+                                        else player.sendMessage(ChatColor.RED + "Unable to find teleport location.");
+                                        if (configuredRegion.getTeleportCooldown() != 0) {
+                                            account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.TELEPORT);
+                                            Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT), configuredRegion.getTeleportCooldown());
+                                        }
+                                    }
+                                } else {
+                                    Translations.COOLDOWN.send(player);
+                                }
+                            }
+
+                            if (!configuredRegion.getIconCommand().isEmpty()) {
+                                configuredRegion.getIconCommand().forEach(iconCommand -> {
+                                    if (iconCommand.getClickType() != IconCommand.CommandClickType.DISCOVERED && hasDiscovered
+                                            || iconCommand.getClickType() != IconCommand.CommandClickType.UNDISCOVERED && !hasDiscovered) {
+                                        return;
+                                    }
+
+                                    if (account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.ICON_COMMAND)) {
+                                        Translations.COOLDOWN.send(player);
+                                        return;
+                                    }
+
+                                    player.performCommand(iconCommand.getCommand()
+                                            .replace("%region%", configuredRegion.getId())
+                                            .replace("%player%", player.getName()));
+
+                                    if (iconCommand.getCooldown() != 0) {
+                                        account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);
+                                        Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.ICON_COMMAND), iconCommand.getCooldown());
+                                    }
+                                });
+                            }
+                        }));
+            }
+
+            pane.populateWithGuiItems(items);
+            gui.addPane(pane);
+        }).exceptionally(error -> {
+            plugin.getLogger().warning("There was an error whilst listing regions");
+            error.printStackTrace();
+            return null;
+        });
+    }
+
+    @Override
+    public void open() {
+        gui.show(getPlayer());
+    }
 }

@@ -45,116 +45,116 @@ import java.util.stream.Collectors;
 
 public class RPGRegionsManagers {
 
-	private StorageManager storageManager;
-	private IntegrationManager integrationManager;
-	private RPGRegionsCache regionsCache;
-	private RegenerationManager regenerationManager;
+    private StorageManager storageManager;
+    private IntegrationManager integrationManager;
+    private RPGRegionsCache regionsCache;
+    private RegenerationManager regenerationManager;
 
-	public RPGRegionsManagers(RPGRegions plugin) {
-		StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
-				.get()
-				.ifPresent(storageManager1 -> storageManager = storageManager1);
-		if (storageManager == null) throw new IllegalStateException("Could not find StorageManager!");
+    public RPGRegionsManagers(RPGRegions plugin) {
+        StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
+                .get()
+                .ifPresent(storageManager1 -> storageManager = storageManager1);
+        if (storageManager == null) throw new IllegalStateException("Could not find StorageManager!");
 
-		try {
-			IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase())
-					.get()
-					.ifPresent(integrationManager1 -> integrationManager = integrationManager1);
-		} catch (ClassNotFoundException e) {
-			plugin.getLogger().log(Level.SEVERE, "Could not find IntegrationManager!", e);
-		}
-		
-		this.regionsCache = new RPGRegionsCache(plugin);
+        try {
+            IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase())
+                    .get()
+                    .ifPresent(integrationManager1 -> integrationManager = integrationManager1);
+        } catch (ClassNotFoundException e) {
+            plugin.getLogger().log(Level.SEVERE, "Could not find IntegrationManager!", e);
+        }
 
-		File folder = new File(plugin.getDataFolder() + "/regions/");
-		if (!folder.exists()) folder.mkdirs();
+        this.regionsCache = new RPGRegionsCache(plugin);
 
-		// Generate an example config
-		List<DiscoveryReward> rewards = new ArrayList<>();
-		rewards.add(new ExperienceReward(10));
-		rewards.add(new ItemReward(new ItemStack(XMaterial.IRON_BARS.parseMaterial())));
-		rewards.add(new PlayerCommandReward("say I discovered a region!"));
-		rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
-		rewards.add(new MessageReward(Collections.singletonList("&aExample message as a reward")));
-		List<RegionEffect> effects = new ArrayList<>();
-		if (!plugin.isLegacyServer()) effects.add(new PotionRegionEffect(
-				new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true, true),
-				true,
-				Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
-		else effects.add(new PotionRegionEffect(
-				new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true),
-				true,
-				Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
+        File folder = new File(plugin.getDataFolder() + "/regions/");
+        if (!folder.exists()) folder.mkdirs();
 
-		ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
-				XSound.AMBIENT_UNDERWATER_EXIT.parseSound(),
-				XMaterial.WOODEN_AXE);
-		configuredRegion.setRegenerate(new Regenerate(5000,
-				false,
-				Collections.singletonList(
-						new RegeneratingEntity(EntityType.SHULKER, Arrays.asList(
-								Material.PURPUR_BLOCK,
-								Material.PURPUR_PILLAR), 5, 30))));
-		configuredRegion.getIconCommand().add(new IconCommand("say", IconCommand.CommandClickType.DISCOVERED, 0));
-		try {
-			configuredRegion.save(plugin);
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+        // Generate an example config
+        List<DiscoveryReward> rewards = new ArrayList<>();
+        rewards.add(new ExperienceReward(10));
+        rewards.add(new ItemReward(new ItemStack(XMaterial.IRON_BARS.parseMaterial())));
+        rewards.add(new PlayerCommandReward("say I discovered a region!"));
+        rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
+        rewards.add(new MessageReward(Collections.singletonList("&aExample message as a reward")));
+        List<RegionEffect> effects = new ArrayList<>();
+        if (!plugin.isLegacyServer()) effects.add(new PotionRegionEffect(
+                new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true, true),
+                true,
+                Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
+        else effects.add(new PotionRegionEffect(
+                new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true),
+                true,
+                Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
 
-		try {
-			Files.walk(Paths.get(folder.getPath()))
-					.filter(Files::isRegularFile)
-					.collect(Collectors.toList())
-					.forEach(path -> {
-						File file = path.toFile();
-						if (regionsCache.getConfiguredRegions().containsKey(file.getName().replace(".json", ""))) {
-							plugin.getLogger().severe("Duplicate region files have been found for " + file.getName() + ". " +
-									"In order to protect your data, the plugin will NOT load the duplicate region config.");
-							return;
-						}
-						// Exclude non-json files
-						if (file.getName().endsWith(".json")) {
-							try {
-								Reader reader = new FileReader(file);
-								ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
-								if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
-								if (region.getRequirements() != null) region.getRequirements().forEach(regionRequirement -> plugin.getLogger().warning("Warning: Region " + region.getId() + " uses requirements. These are highly experimental and there may be bypasses."));
-								reader.close();
-							} catch (Exception e) {
-								plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
-								e.printStackTrace();
-							}
-						}
-					});
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+        ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
+                XSound.AMBIENT_UNDERWATER_EXIT.parseSound(),
+                XMaterial.WOODEN_AXE);
+        configuredRegion.setRegenerate(new Regenerate(5000,
+                false,
+                Collections.singletonList(
+                        new RegeneratingEntity(EntityType.SHULKER, Arrays.asList(
+                                Material.PURPUR_BLOCK,
+                                Material.PURPUR_PILLAR), 5, 30))));
+        configuredRegion.getIconCommand().add(new IconCommand("say", IconCommand.CommandClickType.DISCOVERED, 0));
+        try {
+            configuredRegion.save(plugin);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
-		this.regenerationManager = new RegenerationManager(plugin);
+        try {
+            Files.walk(Paths.get(folder.getPath()))
+                    .filter(Files::isRegularFile)
+                    .collect(Collectors.toList())
+                    .forEach(path -> {
+                        File file = path.toFile();
+                        if (regionsCache.getConfiguredRegions().containsKey(file.getName().replace(".json", ""))) {
+                            plugin.getLogger().severe("Duplicate region files have been found for " + file.getName() + ". " +
+                                    "In order to protect your data, the plugin will NOT load the duplicate region config.");
+                            return;
+                        }
+                        // Exclude non-json files
+                        if (file.getName().endsWith(".json")) {
+                            try {
+                                Reader reader = new FileReader(file);
+                                ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
+                                if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
+                                if (region.getRequirements() != null) region.getRequirements().forEach(regionRequirement -> plugin.getLogger().warning("Warning: Region " + region.getId() + " uses requirements. These are highly experimental and there may be bypasses."));
+                                reader.close();
+                            } catch (Exception e) {
+                                plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
+                                e.printStackTrace();
+                            }
+                        }
+                    });
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
-		if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
-			new PlaceholderRegionHook(plugin).register();
-		}
+        this.regenerationManager = new RegenerationManager(plugin);
 
-		if (Bukkit.getPluginManager().getPlugin("Plan") != null) {
-			new PlanRegistryManager(plugin);
-		}
-	}
+        if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            new PlaceholderRegionHook(plugin).register();
+        }
 
-	public StorageManager getStorageManager() {
-		return storageManager;
-	}
+        if (Bukkit.getPluginManager().getPlugin("Plan") != null) {
+            new PlanRegistryManager(plugin);
+        }
+    }
 
-	public IntegrationManager getIntegrationManager() {
-		return integrationManager;
-	}
-	
-	public RPGRegionsCache getRegionsCache() {
-		return regionsCache;
-	}
+    public StorageManager getStorageManager() {
+        return storageManager;
+    }
 
-	public RegenerationManager getRegenerationManager() {
-		return regenerationManager;
-	}
+    public IntegrationManager getIntegrationManager() {
+        return integrationManager;
+    }
+
+    public RPGRegionsCache getRegionsCache() {
+        return regionsCache;
+    }
+
+    public RegenerationManager getRegenerationManager() {
+        return regenerationManager;
+    }
 }
