@@ -7,6 +7,9 @@ version = pluginVersion
 
 sourceCompatibility = 1.8
 
+// Set to false if you don't have access to the UltraRegions API jar to make the plugin compilable. The purchased plugin has support for it.
+ultraRegionsSupport = true
+
 repositories {
     mavenLocal()
     mavenCentral()
@@ -37,7 +40,7 @@ repositories {
 }
 
 compileJava {
-    if (!ultraRegionsSupport) sourceSets.main.java.exclude "**/net/islandearth/rpgregions/ultraregions/UltraRegionsIntegration.java"
+    if (!ultraRegionsSupport) sourceSets.main.java.exclude "**/net/islandearth/rpgregions/api/integrations/ultraregions/UltraRegionsIntegration.java"
 }
 
 dependencies {
