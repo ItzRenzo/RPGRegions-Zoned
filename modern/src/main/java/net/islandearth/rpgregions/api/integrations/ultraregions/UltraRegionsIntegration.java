@@ -32,7 +32,7 @@ public class UltraRegionsIntegration implements IntegrationManager {
 
     @Override
     public boolean isInRegion(Location location) {
-        return false;
+        return this.getProtectedRegions(location).size() > 0;
     }
 
     @Override
