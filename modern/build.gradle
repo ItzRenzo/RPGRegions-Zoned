@@ -7,6 +7,9 @@ version = pluginVersion
 
 sourceCompatibility = 1.8
 
+// Set to false if you don't have access to the UltraRegions API jar to make the plugin compilable. The purchased plugin has support for it.
+ultraRegions = ultraRegionsSupport
+
 repositories {
     mavenLocal()
     mavenCentral()
@@ -36,6 +39,10 @@ repositories {
     }
 }
 
+compileJava {
+    if (!ultraRegions) sourceSets.main.java.exclude "**/net/islandearth/rpgregions/api/integrations/ultraregions/UltraRegionsIntegration.java"
+}
+
 dependencies {
     testCompile group: 'junit', name: 'junit', version: '4.12'
     implementation 'net.islandearth:languagy-api:2.0.2-SNAPSHOT' // languagy
@@ -46,7 +53,7 @@ dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT' // spigot
     compileOnly 'net.zrips:residence:4.9.0.6' // residence
     compileOnly 'me.ryanhamshire:griefprevention:16.13.0' // griefprevention
-    if (ultraRegionsSupport) compileOnly 'me.techscode:ultraregions:1.2.2' // ultraregions
+    if (ultraRegions) compileOnly 'me.techscode:ultraregions:1.2.2' // ultraregions
     compileOnly project(':api')
     compileOnly project(':rpgregions')
 }
