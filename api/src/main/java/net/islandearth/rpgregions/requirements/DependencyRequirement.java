@@ -3,7 +3,7 @@ package net.islandearth.rpgregions.requirements;
 import com.google.common.collect.ImmutableList;
 import org.bukkit.entity.Player;
 
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class DependencyRequirement extends RegionRequirement {
@@ -32,7 +32,7 @@ public class DependencyRequirement extends RegionRequirement {
     @Override
     @Deprecated
     public boolean meetsRequirements(Player player) {
-        return meetsRequirements(player, Arrays.asList());
+        return meetsRequirements(player, Collections.emptyList());
     }
     
     @Override
