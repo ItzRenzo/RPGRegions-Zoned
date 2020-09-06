@@ -18,11 +18,9 @@ public class PlaceholderRequirement extends RegionRequirement {
     
     @Override
     public boolean meetsRequirements(Player player) {
-        System.out.println("a");
         try {
             int number = Integer.parseInt(equal);
             int parsedNumber = Integer.parseInt(PlaceholderAPI.setPlaceholders(player, placeholder));
-            System.out.println("INT");
             switch (integerCompareType) {
                 case GREATER_THAN:
                     if (number > parsedNumber) {
@@ -51,7 +49,6 @@ public class PlaceholderRequirement extends RegionRequirement {
                     break;
             }
         } catch (NumberFormatException e) {
-            e.printStackTrace();
             return PlaceholderAPI.setPlaceholders(player, placeholder).equals(equal);
         }
         return false;
