@@ -11,6 +11,7 @@ public class DependencyRequirement extends RegionRequirement {
     private final List<String> requiredRegions;
     
     public DependencyRequirement(List<String> requiredRegions) {
+        super();
         this.requiredRegions = requiredRegions;
     }
     

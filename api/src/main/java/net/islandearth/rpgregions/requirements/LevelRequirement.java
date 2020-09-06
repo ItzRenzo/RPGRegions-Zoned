@@ -7,6 +7,7 @@ public class LevelRequirement extends RegionRequirement {
     private final int level;
 
     public LevelRequirement(int level) {
+        super();
         this.level = level;
     }
 

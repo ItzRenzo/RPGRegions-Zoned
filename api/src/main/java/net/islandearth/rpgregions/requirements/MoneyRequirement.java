@@ -10,6 +10,7 @@ public class MoneyRequirement extends RegionRequirement {
     private final double money;
     
     public MoneyRequirement(int money) {
+        super();
         this.money = money;
     }
     

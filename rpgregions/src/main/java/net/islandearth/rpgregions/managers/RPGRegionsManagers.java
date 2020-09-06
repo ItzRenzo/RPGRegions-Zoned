@@ -14,6 +14,7 @@ import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.regeneration.RegenerationManager;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.regenerate.entity.RegeneratingEntity;
+import net.islandearth.rpgregions.requirements.PlaceholderRequirement;
 import net.islandearth.rpgregions.rewards.ConsoleCommandReward;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.rewards.ExperienceReward;
@@ -119,7 +120,17 @@ public class RPGRegionsManagers {
                                 Reader reader = new FileReader(file);
                                 ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
                                 if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
-                                if (region.getRequirements() != null) region.getRequirements().forEach(regionRequirement -> plugin.getLogger().warning("Warning: Region " + region.getId() + " uses requirements. These are highly experimental and there may be bypasses."));
+                                if (region.getRequirements() != null) {
+                                    region.getRequirements().forEach(regionRequirement -> {
+                                        if (regionRequirement instanceof PlaceholderRequirement) {
+                                            if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") == null) {
+                                                plugin.getLogger().severe("Region " + region.getId() + " has PlaceholderRequirement but PlaceholderAPI is not installed. It will not be loaded.");
+                                                regionsCache.removeConfiguredRegion(region.getId());
+                                            }
+                                        }
+                                        plugin.getLogger().warning("Warning: Region " + region.getId() + " uses requirements. These are highly experimental and there may be bypasses.");
+                                    });
+                                }
                                 reader.close();
                             } catch (Exception e) {
                                 plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
