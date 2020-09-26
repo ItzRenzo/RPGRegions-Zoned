@@ -19,6 +19,7 @@ public class RegenerationManager {
 
     public void reload(RPGRegions plugin) {
         tasks.forEach(task -> Bukkit.getScheduler().cancelTask(task));
+        tasks.clear();
         for (ConfiguredRegion configuredRegion1 : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
             if (configuredRegion1.getRegenerate() != null) {
                 Regenerate regenerate = configuredRegion1.getRegenerate();
