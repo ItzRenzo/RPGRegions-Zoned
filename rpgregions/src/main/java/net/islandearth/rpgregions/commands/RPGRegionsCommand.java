@@ -7,9 +7,11 @@ import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Subcommand;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.gui.DiscoveryGUI;
 import net.islandearth.rpgregions.gui.EditorGUI;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.StringUtils;
@@ -25,11 +27,14 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 @CommandAlias("rpgregions")
 public class RPGRegionsCommand extends BaseCommand {
 
     private final RPGRegions plugin;
+    private List<UUID> regenerateConfirm = new ArrayList<>();
 
     public RPGRegionsCommand(RPGRegions plugin) {
         this.plugin = plugin;
@@ -244,15 +249,58 @@ public class RPGRegionsCommand extends BaseCommand {
     @Subcommand("regenerate|regen")
     @CommandPermission("rpgregions.regenerate")
     @CommandCompletion("@regions")
-    public void onRegenerate(CommandSender sender, ConfiguredRegion configuredRegion) {
-        sender.sendMessage(ChatColor.GREEN + "Regenerating region...");
-        long startTime = System.currentTimeMillis();
-        boolean done = RegenUtils.regenerate(configuredRegion);
-        if (!done) {
-            sender.sendMessage(ChatColor.RED + "Unable to regenerate region. Check console for details.");
+    public void onRegenerate(Player player, ConfiguredRegion configuredRegion) {
+        IntegrationType integrationType = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase());
+        if (integrationType != IntegrationType.WORLDGUARD) {
+            player.sendMessage(ChatColor.RED + "Regeneration only supports WorldGuard integrations.");
+            return;
         }
-        long endTime = System.currentTimeMillis();
-        long totalTime = endTime - startTime;
-        sender.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
+
+        if (!regenerateConfirm.contains(player.getUniqueId())) {
+            regenerateConfirm.add(player.getUniqueId());
+            player.sendMessage(ChatColor.YELLOW + "Run /rpgregions regenerate " + configuredRegion.getId() + " again to confirm. Only use if you know what you are doing!");
+            player.sendMessage(ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.");
+        } else {
+            regenerateConfirm.remove(player.getUniqueId());
+            player.sendMessage(ChatColor.GREEN + "Regenerating region...");
+            long startTime = System.currentTimeMillis();
+            boolean done = RegenUtils.regenerate(configuredRegion);
+            if (!done) {
+                player.sendMessage(ChatColor.RED + "Unable to regenerate region. Check console for details.");
+            }
+            long endTime = System.currentTimeMillis();
+            long totalTime = endTime - startTime;
+            player.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
+        }
+    }
+
+    @Subcommand("setschematic")
+    @CommandPermission("rpgregions.setschematic")
+    @CommandCompletion("@regions @schematics @nothing")
+    public void onAddSchematic(Player player, ConfiguredRegion configuredRegion, String schematicName) {
+        IntegrationType integrationType = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase());
+        if (integrationType != IntegrationType.WORLDGUARD) {
+            player.sendMessage(ChatColor.RED + "Regeneration only supports WorldGuard integrations.");
+            return;
+        }
+
+        if (configuredRegion != null) {
+            if (!regenerateConfirm.contains(player.getUniqueId())) {
+                regenerateConfirm.add(player.getUniqueId());
+                player.sendMessage(ChatColor.YELLOW + "Run /rpgregions addschematic " + schematicName + " again to confirm. Only use if you know what you are doing!");
+                player.sendMessage(ChatColor.RED + "MAKE SURE YOU ARE STANDING WHERE YOU CREATED THE SCHEMATIC ORIGINALLY (//copy, //schematic save), OTHERWISE IT WILL NOT PASTE CORRECTLY.");
+                player.sendMessage(ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.");
+            } else {
+                regenerateConfirm.remove(player.getUniqueId());
+                Regenerate regenerate = configuredRegion.getRegenerate();
+                if (regenerate == null) regenerate = new Regenerate(Integer.MAX_VALUE, false, new ArrayList<>());
+                regenerate.setSchematicName(schematicName);
+                regenerate.setOrigin(player.getLocation());
+                configuredRegion.setRegenerate(regenerate);
+                player.sendMessage(ChatColor.GREEN + "This region has had a regenerate section added, and schematicName set to " + schematicName + " and origin set to " + player.getLocation().toString() + ".");
+                player.sendMessage(ChatColor.YELLOW + "Run /rpgregions save and " + ChatColor.BOLD + "CONFIGURE BEFORE RELOADING OR RESTARTING THE SERVER.");
+                player.sendMessage(ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.");
+            }
+        }
     }
 }

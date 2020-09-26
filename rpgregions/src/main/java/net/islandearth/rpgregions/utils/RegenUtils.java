@@ -2,8 +2,16 @@ package net.islandearth.rpgregions.utils;
 
 import com.sk89q.worldedit.EditSession;
 import com.sk89q.worldedit.WorldEdit;
+import com.sk89q.worldedit.WorldEditException;
 import com.sk89q.worldedit.bukkit.BukkitAdapter;
+import com.sk89q.worldedit.extent.clipboard.Clipboard;
+import com.sk89q.worldedit.extent.clipboard.io.ClipboardFormat;
+import com.sk89q.worldedit.extent.clipboard.io.ClipboardFormats;
+import com.sk89q.worldedit.function.operation.Operation;
+import com.sk89q.worldedit.function.operation.Operations;
+import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.CuboidRegion;
+import com.sk89q.worldedit.session.ClipboardHolder;
 import com.sk89q.worldedit.world.World;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
@@ -17,6 +25,9 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -38,6 +49,27 @@ public class RegenUtils {
 
                 World world = BukkitAdapter.adapt(region.getWorld());
                 EditSession session = WorldEdit.getInstance().getEditSessionFactory().getEditSession(world, Integer.MAX_VALUE);
+
+                try {
+                    if (regenerate.getSchematicName() != null && regenerate.getOrigin() != null) {
+                        BlockVector3 position = BlockVector3.at(regenerate.getOrigin().getX(), regenerate.getOrigin().getY(), regenerate.getOrigin().getZ());
+                        File schematic = new File("plugins/WorldEdit/schematics/" + regenerate.getSchematicName());
+                        ClipboardFormat format = ClipboardFormats.findByFile(schematic);
+                        EditSession editSession = WorldEdit.getInstance().getEditSessionFactory().getEditSession(world, -1);
+                        Clipboard clipboard = format.getReader(new FileInputStream(schematic)).read();
+                        ClipboardHolder clipboardHolder = new ClipboardHolder(clipboard);
+                        Operation operation = clipboardHolder.createPaste(editSession)
+                                .to(position)
+                                .ignoreAirBlocks(false)
+                                .build();
+                        Operations.complete(operation);
+                        editSession.flushSession();
+                        return true;
+                    }
+                } catch (IOException | WorldEditException e) {
+                    e.printStackTrace();
+                    return false;
+                }
 
                 boolean result = world.regenerate(new CuboidRegion(world, protectedRegion.getMinimumPoint(), protectedRegion.getMaximumPoint()), session);
                 if (!result) {

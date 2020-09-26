@@ -39,8 +39,11 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, LanguagyPluginHook {
 	
@@ -189,6 +192,14 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	private void registerCommands() {
 		PaperCommandManager manager = new PaperCommandManager(this);
 		manager.getCommandCompletions().registerAsyncCompletion("regions", context -> ImmutableList.copyOf(getManagers().getRegionsCache().getConfiguredRegions().keySet()));
+		manager.getCommandCompletions().registerAsyncCompletion("schematics", context -> {
+			File schematicFolder = new File("plugins/WorldEdit/schematics/");
+			List<String> files = new ArrayList<>();
+			for (File file : schematicFolder.listFiles()) {
+				files.add(file.getName());
+			}
+			return files;
+		});
 		manager.getCommandContexts().registerContext(ConfiguredRegion.class, context -> {
 			String id = context.popFirstArg();
 			for (ConfiguredRegion region : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
