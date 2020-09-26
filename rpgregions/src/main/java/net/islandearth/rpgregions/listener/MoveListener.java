@@ -15,12 +15,6 @@ public class MoveListener implements Listener {
 
     @EventHandler
     public void onMove(PlayerMoveEvent pme) {
-        int x = pme.getTo().getBlockX();
-        int z = pme.getTo().getBlockZ();
-        int oldX = pme.getFrom().getBlockX();
-        int oldZ = pme.getFrom().getBlockZ();
-        if (x == oldX && z == oldZ) return;
-
         plugin.getManagers().getIntegrationManager().handleMove(pme);
     }
 }

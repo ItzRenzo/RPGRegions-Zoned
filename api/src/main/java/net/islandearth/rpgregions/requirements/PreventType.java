@@ -1,9 +1,9 @@
 package net.islandearth.rpgregions.requirements;
 
 import io.papermc.lib.PaperLib;
+import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.bukkit.util.Vector;
 
 public enum PreventType {
     TELEPORT,
@@ -16,9 +16,9 @@ public enum PreventType {
                 PaperLib.teleportAsync(player, event.getFrom());
                 break;
             case PUSH:
-                Vector vector = event.getTo().toVector().subtract(player.getLocation().toVector()).normalize();
-                player.setVelocity(vector.multiply(0.5));
+                player.setVelocity(event.getTo().toVector().subtract(event.getFrom().toVector()).multiply(-3));
                 break;
         }
+        player.spawnParticle(Particle.BARRIER, event.getTo().getBlock().getLocation().add(0.5, 0.5, 0.5), 1);
     }
 }
