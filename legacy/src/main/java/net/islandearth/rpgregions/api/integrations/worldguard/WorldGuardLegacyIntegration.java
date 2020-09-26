@@ -94,4 +94,12 @@ public class WorldGuardLegacyIntegration implements IntegrationManager {
                 .getApplicableRegions(location)
                 .getRegions();
     }
+
+    @Override
+    public Set<String> getAllRegionNames(org.bukkit.World world) {
+        return WorldGuardPlugin.inst()
+                .getRegionContainer()
+                .get(world)
+                .getRegions().keySet();
+    }
 }

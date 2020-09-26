@@ -109,6 +109,15 @@ public class WorldGuardIntegration implements IntegrationManager {
                 .getRegions().containsKey(region);
     }
 
+    @Override
+    public Set<String> getAllRegionNames(World world) {
+        return WorldGuard.getInstance()
+                .getPlatform()
+                .getRegionContainer()
+                .get(BukkitAdapter.adapt(world))
+                .getRegions().keySet();
+    }
+
     private Set<ProtectedRegion> getProtectedRegions(Location location) {
         return WorldGuard.getInstance()
                 .getPlatform()

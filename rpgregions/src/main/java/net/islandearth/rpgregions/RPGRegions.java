@@ -192,6 +192,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	private void registerCommands() {
 		PaperCommandManager manager = new PaperCommandManager(this);
 		manager.getCommandCompletions().registerAsyncCompletion("regions", context -> ImmutableList.copyOf(getManagers().getRegionsCache().getConfiguredRegions().keySet()));
+		manager.getCommandCompletions().registerAsyncCompletion("integration-regions", context -> ImmutableList.copyOf(this.getManagers().getIntegrationManager().getAllRegionNames(context.getPlayer().getWorld())));
 		manager.getCommandCompletions().registerAsyncCompletion("schematics", context -> {
 			File schematicFolder = new File("plugins/WorldEdit/schematics/");
 			List<String> files = new ArrayList<>();

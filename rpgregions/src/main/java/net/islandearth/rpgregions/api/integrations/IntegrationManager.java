@@ -5,6 +5,8 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.event.player.PlayerMoveEvent;
 
+import java.util.Set;
+
 public interface IntegrationManager {
 
     /**
@@ -28,5 +30,7 @@ public interface IntegrationManager {
     ConfiguredRegion getPrioritisedRegion(Location location);
 
     boolean exists(World location, String region);
+
+    Set<String> getAllRegionNames(World world);
 
 }

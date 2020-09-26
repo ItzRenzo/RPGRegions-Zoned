@@ -19,7 +19,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class UltraRegionsIntegration implements IntegrationManager {
@@ -96,6 +98,16 @@ public class UltraRegionsIntegration implements IntegrationManager {
                 .filter(region1 -> !region1.getName().equals("Global") && region1.getName().equals(region))
                 .collect(Collectors.toList());
         return !regions.isEmpty();
+    }
+
+    @Override
+    public Set<String> getAllRegionNames(World world) {
+        ManagedWorld managedWorld = UltraRegions.getAPI().getWorlds().find(world);
+        Set<String> regions = new HashSet<>();
+        for (Region region : UltraRegions.getAPI().newRegionQuery(managedWorld).getRegions()) {
+            regions.add(region.getName());
+        }
+        return regions;
     }
 
     private List<Region> getProtectedRegions(Location location) {

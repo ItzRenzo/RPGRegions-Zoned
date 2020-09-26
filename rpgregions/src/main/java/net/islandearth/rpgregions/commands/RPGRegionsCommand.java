@@ -66,7 +66,7 @@ public class RPGRegionsCommand extends BaseCommand {
 
     @Subcommand("add")
     @CommandPermission("rpgregions.add")
-    @CommandCompletion("@regions")
+    @CommandCompletion("@integration-regions")
     public void onAdd(Player player, String region) {
         if (!plugin.getManagers().getIntegrationManager().exists(player.getLocation().getWorld(), region)) {
             player.sendMessage(StringUtils.colour("&cThat region does not exist in your protection plugin."));

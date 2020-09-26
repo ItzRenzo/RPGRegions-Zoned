@@ -17,6 +17,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class ResidenceIntegration implements IntegrationManager {
 
@@ -82,5 +83,10 @@ public class ResidenceIntegration implements IntegrationManager {
     public boolean exists(World location, String region) {
         ClaimedResidence res = Residence.getInstance().getResidenceManager().getByName(region);
         return res != null;
+    }
+
+    @Override
+    public Set<String> getAllRegionNames(World world) {
+        return Residence.getInstance().getResidenceManager().getResidences().keySet();
     }
 }

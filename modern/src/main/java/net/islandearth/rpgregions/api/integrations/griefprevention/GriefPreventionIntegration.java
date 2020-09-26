@@ -16,7 +16,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class GriefPreventionIntegration implements IntegrationManager {
 
@@ -82,5 +84,14 @@ public class GriefPreventionIntegration implements IntegrationManager {
     public boolean exists(World location, String region) {
         Claim claim = GriefPrevention.instance.dataStore.getClaim(Long.parseLong(region));
         return claim != null;
+    }
+
+    @Override
+    public Set<String> getAllRegionNames(World world) {
+        Set<String> claims = new HashSet<>();
+        for (Claim claim : GriefPrevention.instance.dataStore.getClaims()) {
+            claims.add("" + claim.getID());
+        }
+        return claims;
     }
 }
