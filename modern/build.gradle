@@ -50,7 +50,7 @@ dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT' // spigot
     compileOnly 'net.zrips:residence:4.9.0.6' // residence
     compileOnly 'me.ryanhamshire:griefprevention:16.13.0' // griefprevention
-    if (ultraRegionsSupport) compileOnly 'me.techscode:ultraregions:1.2.2' // ultraregions
+    if (ultraRegionsSupport) compileOnly 'me.techscode:ultraregions:1.2.6' // ultraregions
     compileOnly project(':api')
     compileOnly project(':rpgregions')
 }

@@ -21,6 +21,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -93,26 +94,34 @@ public class UltraRegionsIntegration implements IntegrationManager {
 
     @Override
     public boolean exists(World location, String region) {
-        ManagedWorld world = UltraRegions.getAPI().getWorlds().find(location);
-        List<Region> regions = UltraRegions.getAPI().newRegionQuery(world).getRegions().stream()
-                .filter(region1 -> !region1.getName().equals("Global") && region1.getName().equals(region))
-                .collect(Collectors.toList());
-        return !regions.isEmpty();
+        Optional<ManagedWorld> world = UltraRegions.getAPI().getWorlds().find(location);
+        if (world.isPresent()) {
+            List<Region> regions = UltraRegions.getAPI().newRegionQuery(world.get()).getRegions().stream()
+                    .filter(region1 -> !region1.getName().equals("Global") && region1.getName().equals(region))
+                    .collect(Collectors.toList());
+            return !regions.isEmpty();
+        }
+        return false;
     }
 
     @Override
     public Set<String> getAllRegionNames(World world) {
-        ManagedWorld managedWorld = UltraRegions.getAPI().getWorlds().find(world);
+        Optional<ManagedWorld> managedWorld = UltraRegions.getAPI().getWorlds().find(world);
         Set<String> regions = new HashSet<>();
-        for (Region region : UltraRegions.getAPI().newRegionQuery(managedWorld).getRegions()) {
-            regions.add(region.getName());
+        if (managedWorld.isPresent()) {
+            for (Region region : UltraRegions.getAPI().newRegionQuery(managedWorld.get()).getRegions()) {
+                regions.add(region.getName());
+            }
         }
         return regions;
     }
 
     private List<Region> getProtectedRegions(Location location) {
-        ManagedWorld world = UltraRegions.getAPI().getWorlds().find(location.getWorld());
-        RegionQuery query = UltraRegions.getAPI().newRegionQuery(world).location(new XYZ(location.getX(), location.getY(), location.getZ()));
-        return query.getRegions().stream().filter(region -> !region.getName().equals("Global")).collect(Collectors.toList());
+        Optional<ManagedWorld> world = UltraRegions.getAPI().getWorlds().find(location.getWorld());
+        if (world.isPresent()) {
+            RegionQuery query = UltraRegions.getAPI().newRegionQuery(world.get()).location(new XYZ(location.getX(), location.getY(), location.getZ()));
+            return query.getRegions().stream().filter(region -> !region.getName().equals("Global")).collect(Collectors.toList());
+        }
+        return new ArrayList<>();
     }
 }
