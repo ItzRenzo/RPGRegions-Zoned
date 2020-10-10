@@ -1,10 +1,12 @@
 package net.islandearth.rpgregions.commands;
 
 import co.aikar.commands.BaseCommand;
+import co.aikar.commands.CommandHelp;
 import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandCompletion;
 import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
+import co.aikar.commands.annotation.HelpCommand;
 import co.aikar.commands.annotation.Subcommand;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
@@ -54,6 +56,12 @@ public class RPGRegionsCommand extends BaseCommand {
         sender.sendMessage(ChatColor.LIGHT_PURPLE + "" +
                 plugin.getManagers().getRegionsCache().getConfiguredRegions().size()
                 + " regions are loaded with " + rewards + " rewards.");
+    }
+
+    @HelpCommand
+    @Subcommand("help")
+    public void onHelp(final CommandHelp commandHelp) {
+        commandHelp.showHelp();
     }
 
     @Subcommand("about")

@@ -43,6 +43,11 @@ repositories {
     }
 
     maven { url 'https://jitpack.io' }
+
+    // MythicMobs
+    maven {
+        url = 'https://mvn.lumine.io/repository/maven-public/'
+    }
 }
 
 dependencies {

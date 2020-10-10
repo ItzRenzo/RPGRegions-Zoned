@@ -52,6 +52,10 @@ repositories {
 
     maven { url 'https://hub.spigotmc.org/nexus/content/repositories/public/' }
 
+    // MythicMobs
+    maven {
+        url = 'https://mvn.lumine.io/repository/maven-public/'
+    }
 }
 
 dependencies {
@@ -59,8 +63,8 @@ dependencies {
     testImplementation 'com.github.seeseemelk:MockBukkit-v1.15:0.3.0-SNAPSHOT'
     testImplementation 'org.reflections:reflections:0.9.12'
 
-    implementation 'net.kyori:adventure-text-minimessage:4.0.0-SNAPSHOT' // minimessage
-    implementation 'net.kyori:adventure-platform-bukkit:4.0.0-SNAPSHOT' // minimessage
+    //implementation 'net.kyori:adventure-text-minimessage:4.0.0-SNAPSHOT'
+    //implementation 'net.kyori:adventure-platform-bukkit:4.0.0-SNAPSHOT'
     implementation 'net.islandearth:languagy-api:2.0.2-SNAPSHOT' // languagy
     implementation 'co.aikar:acf-paper:0.5.0-SNAPSHOT' // commands
     implementation 'co.aikar:idb-core:1.0.0-SNAPSHOT' // database
@@ -84,6 +88,7 @@ dependencies {
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
     compileOnly 'com.djrapitops:Plan-api:5.1-R0.4' // plan
+    compileOnly 'io.lumine.xikage:MythicMobs:4.9.1'
     compileOnly 'org.jetbrains:annotations:19.0.0'
 
     compileOnly project(':api')

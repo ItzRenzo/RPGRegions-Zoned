@@ -15,6 +15,8 @@ import com.sk89q.worldedit.session.ClipboardHolder;
 import com.sk89q.worldedit.world.World;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
+import io.lumine.xikage.mythicmobs.MythicMobs;
+import io.lumine.xikage.mythicmobs.mobs.MythicMob;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -23,6 +25,7 @@ import net.islandearth.rpgregions.regenerate.entity.RegeneratingEntity;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -101,15 +104,23 @@ public class RegenUtils {
                     for (RegeneratingEntity regeneratingEntity : regenerate.getRegeneratingEntities()) {
                         Block block = configuredRegion.getWorld().getBlockAt(x, y, z);
                         Block blockUnder = configuredRegion.getWorld().getBlockAt(x, y - 1, z);
-                        if (!block.getType().toString().contains("AIR") && blockUnder.getType().toString().contains("PURPUR")) {
+                        if (regeneratingEntity.getValidSpawnSurfaces().contains(blockUnder.getType())) {
                             int entityCount = 0;
                             for (Entity entity : block.getChunk().getEntities()) {
-                                if (entity.getType() == regeneratingEntity.getEntityType()) entityCount++;
+                                if (regeneratingEntity.isMythicEntity()
+                                        && MythicMobs.inst().getMobManager().isActiveMob(io.lumine.xikage.mythicmobs.adapters.bukkit.BukkitAdapter.adapt(entity))) entityCount++;
+                                else if (!regeneratingEntity.isMythicEntity()
+                                        && entity.getType() == EntityType.valueOf(regeneratingEntity.getEntity())) entityCount++;
                             }
 
                             if (entityCount < regeneratingEntity.getMaxPerChunk()) {
                                 if (random.nextInt(regeneratingEntity.getRarity() - 1) == 1) {
-                                    configuredRegion.getWorld().spawnEntity(block.getLocation(), regeneratingEntity.getEntityType());
+                                    if (regeneratingEntity.isMythicEntity()) {
+                                        MythicMob mythicMob = MythicMobs.inst().getMobManager().getMythicMob(regeneratingEntity.getEntity());
+                                        mythicMob.spawn(io.lumine.xikage.mythicmobs.adapters.bukkit.BukkitAdapter.adapt(block.getLocation()), 1);
+                                    } else {
+                                        configuredRegion.getWorld().spawnEntity(block.getLocation(), EntityType.valueOf(regeneratingEntity.getEntity()));
+                                    }
                                     break;
                                 }
                             }

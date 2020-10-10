@@ -3,14 +3,10 @@ package net.islandearth.rpgregions.translation;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.languagy.api.language.Language;
 import net.islandearth.rpgregions.RPGRegions;
-import net.kyori.adventure.platform.bukkit.BukkitAudiences;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
@@ -63,22 +59,25 @@ public enum Translations {
 
     public void send(Player player) {
         String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
-        Component component = MiniMessage.markdown().parse(this.setPapi(player, message));
-        BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
+        player.sendMessage(message);
+        //Component component = MiniMessage.markdown().parse(this.setPapi(player, message));
+        //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
     }
 
     public void send(Player player, String... values) {
         String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
         message = this.setPapi(player, replaceVariables(message, values));
-        Component component = MiniMessage.markdown().parse(message);
-        BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
+        player.sendMessage(message);
+        //Component component = MiniMessage.markdown().parse(message);
+        //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
     }
 
     public void sendList(Player player) {
         List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
         messages.forEach(message -> {
-            Component component = MiniMessage.markdown().parse(this.setPapi(player, message));
-            BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
+            //Component component = MiniMessage.markdown().parse(this.setPapi(player, message));
+            //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
+            player.sendMessage(message);
         });
     }
 
@@ -86,8 +85,9 @@ public enum Translations {
         List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
         messages.forEach(message -> {
             message = this.setPapi(player, replaceVariables(message, values));
-            Component component = MiniMessage.markdown().parse(message);
-            BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
+            //Component component = MiniMessage.markdown().parse(message);
+            //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
+            player.sendMessage(message);
         });
     }
 

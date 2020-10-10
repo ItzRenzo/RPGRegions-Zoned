@@ -59,6 +59,12 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	@Override
 	public void onEnable() {
+		if (translator != null) {
+			getLogger().severe("RPGRegions does not support reloading. The plugin will now disable. Please use /rpgregions reload or restart your server instead.");
+			Bukkit.getPluginManager().disablePlugin(this);
+			return;
+		}
+
 		plugin = this;
 		this.createConfig();
 		this.generateLang();
@@ -178,6 +184,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		config.addDefault("settings.server.gui.exit.exit", XMaterial.BARRIER.name());
 		config.addDefault("settings.server.gui.outlinePane.outlinePane", XMaterial.GRAY_STAINED_GLASS_PANE.name());
 		config.addDefault("settings.server.gui.innerPane.innerPane", XMaterial.WHITE_STAINED_GLASS_PANE.name());
+		config.addDefault("settings.server.worlds.forceload", false);
 		config.options().copyDefaults(true);
 		saveConfig();
 	}
@@ -191,6 +198,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 
 	private void registerCommands() {
 		PaperCommandManager manager = new PaperCommandManager(this);
+		manager.enableUnstableAPI("help");
 		manager.getCommandCompletions().registerAsyncCompletion("regions", context -> ImmutableList.copyOf(getManagers().getRegionsCache().getConfiguredRegions().keySet()));
 		manager.getCommandCompletions().registerAsyncCompletion("integration-regions", context -> ImmutableList.copyOf(this.getManagers().getIntegrationManager().getAllRegionNames(context.getPlayer().getWorld())));
 		manager.getCommandCompletions().registerAsyncCompletion("schematics", context -> {
