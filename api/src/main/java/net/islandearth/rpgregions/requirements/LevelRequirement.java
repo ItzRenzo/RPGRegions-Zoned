@@ -25,4 +25,8 @@ public class LevelRequirement extends RegionRequirement {
     public String getText(Player player) {
         return "level " + level;
     }
+
+    public int getLevel() {
+        return level;
+    }
 }

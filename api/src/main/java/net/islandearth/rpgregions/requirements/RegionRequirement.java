@@ -7,6 +7,7 @@ public abstract class RegionRequirement {
     private final PreventType preventType;
 
     public RegionRequirement() {
+        super();
         this.preventType = PreventType.TELEPORT;
     }
 
