@@ -61,7 +61,7 @@ public class PlaceholderRequirement extends RegionRequirement {
     
     @Override
     public String getText(Player player) {
-        return "placeholder " + placeholder;
+        return "Placeholder " + placeholder;
     }
     
     public String getPlaceholder() {

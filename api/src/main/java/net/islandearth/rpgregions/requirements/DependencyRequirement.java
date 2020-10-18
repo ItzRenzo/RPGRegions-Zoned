@@ -43,6 +43,6 @@ public class DependencyRequirement extends RegionRequirement {
     
     @Override
     public String getText(Player player) {
-        return "regions " + String.join(", ", requiredRegions);
+        return "Regions " + String.join(", ", requiredRegions);
     }
 }

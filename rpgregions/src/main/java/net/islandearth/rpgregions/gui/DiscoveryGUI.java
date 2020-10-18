@@ -12,6 +12,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
@@ -216,6 +217,18 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         && hasDiscovered
                         ? Translations.TELEPORT.get(player)
                         : null;
+                StringBuilder stringBuilder = new StringBuilder();
+                boolean requirements = true;
+                if (!player.hasPermission("rpgregions.bypassentry") && configuredRegion.getRequirements() != null) {
+                    for (RegionRequirement requirement : configuredRegion.getRequirements()) {
+                        if (!requirement.meetsRequirements(player)) {
+                            requirements = false;
+                            stringBuilder.append(ChatColor.RED + "\u2718 " + requirement.getText(player));
+                        } else {
+                            stringBuilder.append(ChatColor.GREEN + "\u2714 " + requirement.getText(player));
+                        }
+                    }
+                }
 
                 List<String> translatedDiscoveredLore = new ArrayList<>();
                 if (configuredRegion.getDiscoveredLore() != null) {
@@ -230,12 +243,14 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         new ItemStackBuilder(configuredRegion.getUndiscoveredIcon())
                                 .build();
 
+                boolean finalRequirements = requirements;
                 items.add(new GuiItem(new ItemStackBuilder(item)
                         .withName(colour + configuredRegion.getCustomName())
                         .withLore(lore)
                         .withLore(lore2)
                         .withLore(hint)
                         .withLore(" ")
+                        .withLore(stringBuilder.toString())
                         .withLore(teleport)
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build(),
@@ -245,7 +260,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                     && player.hasPermission("rpgregions.teleport")
                                     && hasDiscovered) {
                                 if (!account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT)) {
-                                    if (configuredRegion.getWorld() == null) {
+                                    if (configuredRegion.getWorld() == null || !finalRequirements) {
                                         Translations.CANNOT_TELEPORT.send(player);
                                     } else {
                                         if (configuredRegion.getLocation() != null) PaperLib.teleportAsync(player, configuredRegion.getLocation());

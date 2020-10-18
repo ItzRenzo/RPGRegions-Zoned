@@ -35,6 +35,6 @@ public class MoneyRequirement extends RegionRequirement {
     
     @Override
     public String getText(Player player) {
-        return "money " + money;
+        return "Money " + money;
     }
 }

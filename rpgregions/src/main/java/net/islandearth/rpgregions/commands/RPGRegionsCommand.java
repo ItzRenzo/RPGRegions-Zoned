@@ -114,7 +114,6 @@ public class RPGRegionsCommand extends BaseCommand {
     @CommandCompletion("@regions")
     public void onEdit(Player player, ConfiguredRegion configuredRegion) {
         new EditorGUI(plugin, player, configuredRegion).open();
-        player.sendMessage(ChatColor.YELLOW + "This feature is currently being worked on!");
     }
 
     @Subcommand("list|discoveries")

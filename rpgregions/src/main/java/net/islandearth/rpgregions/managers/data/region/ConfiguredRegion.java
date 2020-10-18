@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.command.IconCommand;
+import net.islandearth.rpgregions.editor.annotate.EditableField;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.requirements.LevelRequirement;
@@ -40,28 +41,37 @@ public class ConfiguredRegion {
 
     private final UUID world;
     private final String id;
+    @EditableField(material = XMaterial.NAME_TAG, name = "Set name", description = "Set the display name of the region")
     private String customName;
     private final List<DiscoveryReward> rewards;
     private final Sound sound;
     private final String icon;
     private final String undiscoveredIcon;
     private final List<IconCommand> iconCommand;
-    private final boolean showCoords;
+    @EditableField(description = "Toggle whether the coordinates of the region are shown", name = "Toggle coordinates")
+    private boolean showCoords;
+    @EditableField(material = XMaterial.ENDER_PEARL, name = "Set teleport location", description = "Set the teleport location to your current location")
     private Location location;
     private final List<String> hints;
-    private final boolean showHint;
+    @EditableField(description = "Toggle whether the hint is shown", name = "Toggle hint")
+    private boolean showHint;
+    @EditableField(description = "Toggle whether this region can be teleported to", name = "Toggle teleportable")
     private boolean teleportable;
+    @EditableField(name = "Toggle hidden", description = "Toggle whether this region is hidden")
     private boolean hidden;
+    @EditableField(name = "Toggle discoverable", description = "Toggle whether this region can be discovered")
     private boolean discoverable;
     private final List<RegionEffect> effects;
     private final List<RegionRequirement> requirements;
     private final List<String> discoveredLore;
-    private final boolean alwaysShowTitles;
+    @EditableField(description = "Toggle whether the title is always shown on entry after discovery", name = "Toggle always showing titles")
+    private boolean alwaysShowTitles;
     private List<String> title;
     private List<String> subtitle;
     private List<String> discoveredTitle;
     private List<String> discoveredSubtitle;
     private Regenerate regenerate;
+    @EditableField(material = XMaterial.NETHER_STAR, name = "Set teleport cooldown", description = "Set the cooldown for teleportation")
     private int teleportCooldown;
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
