@@ -12,6 +12,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
@@ -217,15 +218,21 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         && hasDiscovered
                         ? Translations.TELEPORT.get(player)
                         : null;
-                StringBuilder stringBuilder = new StringBuilder();
+                List<String> requirementStrings = new ArrayList<>();
                 boolean requirements = true;
                 if (!player.hasPermission("rpgregions.bypassentry") && configuredRegion.getRequirements() != null) {
                     for (RegionRequirement requirement : configuredRegion.getRequirements()) {
-                        if (!requirement.meetsRequirements(player)) {
+                        boolean meets = requirement.meetsRequirements(player);
+                        if (requirement instanceof DependencyRequirement) {
+                            DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
+                            List<String> discoveries = new ArrayList<>(account.getDiscoveredRegions().keySet());
+                            meets = dependencyRequirement.meetsRequirements(discoveries);
+                        }
+                        if (!meets) {
                             requirements = false;
-                            stringBuilder.append(ChatColor.RED + "\u2718 " + requirement.getText(player));
+                            requirementStrings.add(ChatColor.RED + "\u2718 " + requirement.getText(player));
                         } else {
-                            stringBuilder.append(ChatColor.GREEN + "\u2714 " + requirement.getText(player));
+                            requirementStrings.add(ChatColor.GREEN + "\u2714 " + requirement.getText(player));
                         }
                     }
                 }
@@ -250,7 +257,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         .withLore(lore2)
                         .withLore(hint)
                         .withLore(" ")
-                        .withLore(stringBuilder.toString())
+                        .withLore(requirementStrings)
                         .withLore(teleport)
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build(),

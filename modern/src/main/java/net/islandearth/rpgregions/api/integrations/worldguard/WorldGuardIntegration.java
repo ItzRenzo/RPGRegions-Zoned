@@ -61,7 +61,7 @@ public class WorldGuardIntegration implements IntegrationManager {
                             return null;
                         });
 
-                        if (!player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(player, discoveries)) {
+                        if (!player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(discoveries)) {
                             requirement.getPreventType().prevent(pme);
                             Translations.CANNOT_ENTER.send(player, requirement.getText(player));
                             return;

@@ -23,17 +23,14 @@ public class DependencyRequirement extends RegionRequirement {
         return ImmutableList.copyOf(requiredRegions);
     }
     
-    public boolean meetsRequirements(Player player, List<String> discoveries) {
-        for (String discovery : discoveries) {
-            if (!requiredRegions.contains(discovery)) return false;
-        }
-        return true;
+    public boolean meetsRequirements(List<String> discoveries) {
+        return discoveries.containsAll(requiredRegions);
     }
     
     @Override
     @Deprecated
     public boolean meetsRequirements(Player player) {
-        return meetsRequirements(player, Collections.emptyList());
+        return meetsRequirements(Collections.emptyList());
     }
     
     @Override
