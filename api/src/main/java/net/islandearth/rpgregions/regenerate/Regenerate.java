@@ -12,11 +12,15 @@ public class Regenerate {
     private final int regenerateInterval;
     private final boolean loadChunks;
     private final List<RegeneratingEntity> regeneratingEntities;
+    private final boolean onDiscover;
+    private final boolean onlyEntities;
 
     public Regenerate(int regenerateInterval, boolean loadChunks, List<RegeneratingEntity> regeneratingEntities) {
         this.regenerateInterval = regenerateInterval;
         this.loadChunks = loadChunks;
         this.regeneratingEntities = regeneratingEntities;
+        this.onDiscover = false;
+        this.onlyEntities = true;
     }
 
     public int getRegenerateInterval() {
@@ -45,5 +49,13 @@ public class Regenerate {
 
     public void setOrigin(Location origin) {
         this.origin = origin;
+    }
+
+    public boolean isOnDiscover() {
+        return onDiscover;
+    }
+
+    public boolean isOnlyEntities() {
+        return onlyEntities;
     }
 }

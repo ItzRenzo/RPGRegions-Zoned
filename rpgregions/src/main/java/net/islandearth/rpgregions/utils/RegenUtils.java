@@ -51,6 +51,11 @@ public class RegenUtils {
                     return false;
                 }
 
+                if (regenerate.isOnlyEntities()) {
+                    generateRandomEntities(protectedRegion, region);
+                    return true;
+                }
+
                 World world = BukkitAdapter.adapt(region.getWorld());
                 EditSession session = WorldEdit.getInstance().getEditSessionFactory().getEditSession(world, -1);
 

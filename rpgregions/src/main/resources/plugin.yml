@@ -2,7 +2,7 @@ name: RPGRegions
 version: @version@
 main: net.islandearth.rpgregions.RPGRegions
 api-version: '1.13'
-softdepend: [Languagy, UltraRegions, WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention, Vault, MythicMobs, AlonsoLevels]
+softdepend: [Hyperverse, Multiverse, Languagy, UltraRegions, WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention, Vault, MythicMobs, AlonsoLevels]
 authors: [SamB440]
 description: Discoverable regions
 website: https://fortitude.islandearth.net

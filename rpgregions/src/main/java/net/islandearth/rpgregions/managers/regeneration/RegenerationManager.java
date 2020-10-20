@@ -23,6 +23,7 @@ public class RegenerationManager {
         for (ConfiguredRegion configuredRegion1 : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
             if (configuredRegion1.getRegenerate() != null) {
                 Regenerate regenerate = configuredRegion1.getRegenerate();
+                if (regenerate.isOnDiscover()) continue;
                 if (regenerate.getRegenerateInterval() < 5000) plugin.getLogger().warning("Region " + configuredRegion1.getId() + " has a very low regenerate interval! This may lag your server.");
                 tasks.add(Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new RegenerationTask(plugin, configuredRegion1), 0L, regenerate.getRegenerateInterval()));
             }

@@ -6,6 +6,7 @@ import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
+import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.TitleAnimator;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
@@ -116,6 +117,10 @@ public class RegionListener implements Listener {
             }
 
             if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> reward.award(player));
+
+            if (configuredRegion.getRegenerate() != null) {
+                if (configuredRegion.getRegenerate().isOnDiscover()) RegenUtils.regenerate(configuredRegion);
+            }
         }
     }
 
