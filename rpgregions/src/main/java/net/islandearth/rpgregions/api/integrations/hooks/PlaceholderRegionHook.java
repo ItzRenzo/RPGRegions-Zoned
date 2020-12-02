@@ -45,6 +45,19 @@ public class PlaceholderRegionHook extends PlaceholderExpansion {
     public String onPlaceholderRequest(Player player, String identifier) {
         if (player == null) return "";
 
+        if (identifier.startsWith("discovered_region_")) {
+            // We have to do a blocking operation :(
+            try {
+                RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
+                String region = identifier.replace("discovered_region_", "");
+                boolean discovered = account.getDiscoveredRegions().containsKey(region);
+                return String.valueOf(discovered);
+            } catch (InterruptedException | ExecutionException e) {
+                e.printStackTrace();
+            }
+            return "";
+        }
+
         switch (identifier.toLowerCase()) {
             case "region":
                 if (plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()) != null)
