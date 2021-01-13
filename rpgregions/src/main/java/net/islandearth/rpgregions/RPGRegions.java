@@ -68,7 +68,14 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		plugin = this;
 		this.createConfig();
 		this.generateLang();
-		this.managers = new RPGRegionsManagers(this);
+		try {
+			this.managers = new RPGRegionsManagers(this);
+		} catch (ReflectiveOperationException | IOException e) {
+			getLogger().severe("Error starting managers: ");
+			e.printStackTrace();
+			Bukkit.getPluginManager().disablePlugin(this);
+			return;
+		}
 		this.registerListeners();
 		this.registerCommands();
 		this.hook(this);
@@ -79,22 +86,16 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 	public void onDisable() {
 		if (managers == null || managers.getRegionsCache() == null || managers.getStorageManager() == null) {
 			getLogger().warning("Unable to save data as managers were null");
-		}
-		
-		// Save all player data (quit event not called for shutdown)
-		Bukkit.getOnlinePlayers().forEach(player -> {
-			if (managers.getStorageManager().getCachedAccounts().containsKey(player.getUniqueId()))
-				this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
-		});
+		} else {
+			// Save all player data (quit event not called for shutdown)
+			Bukkit.getOnlinePlayers().forEach(player -> {
+				if (managers.getStorageManager().getCachedAccounts().containsKey(player.getUniqueId()))
+					this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+			});
 
-		// Save all region configs
-		managers.getRegionsCache().getConfiguredRegions().forEach((id, region) -> {
-			try {
-				region.save(this);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		});
+			// Save all region configs
+			managers.getRegionsCache().getConfiguredRegions().forEach((id, region) -> region.save(this));
+		}
 
 		// Close database connection
 		DB.close();
