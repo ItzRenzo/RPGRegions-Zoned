@@ -59,13 +59,13 @@ dependencies {
 }
 
 shadowJar {
-    relocate 'net.islandearth.languagy', 'net.islandearth.rpgregions.languagy'
+    relocate 'net.islandearth.languagy', 'net.islandearth.rpgregions.libs.languagy'
     relocate 'co.aikar.commands', 'net.islandearth.rpgregions.libs.acf'
     relocate 'co.aikar.idb', 'net.islandearth.rpgregions.libs.idb'
-    relocate 'com.github.stefvanschie.inventoryframework', 'net.islandearth.rpgregions.inventoryframework'
-    relocate 'org.bstats', 'net.islandearth.rpgregions.bstats'
-    relocate 'io.papermc.lib', 'net.islandearth.rpgregions.paperlib'
-    relocate 'net.wesjd', 'net.islandearth.rpgregions.anvilgui'
+    relocate 'com.github.stefvanschie.inventoryframework', 'net.islandearth.rpgregions.libs.inventoryframework'
+    relocate 'org.bstats', 'net.islandearth.rpgregions.libs.bstats'
+    relocate 'io.papermc.lib', 'net.islandearth.rpgregions.libs.paperlib'
+    relocate 'net.wesjd', 'net.islandearth.rpgregions.libsanvilgui'
 }
 
 build.dependsOn shadowJar

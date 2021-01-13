@@ -18,6 +18,8 @@ RPGRegions 2 is the successor to RPGRegions 1. The entire plugin has been recode
 RPGRegions uses gradle and builds on JDK 8. Clone the repository and run `./gradlew build` in the directory.
 
 ## Compilation errors
-You may get an error where UltraRegions cannot be resolved. To fix this, go to `gradle.properties` and `modern/build.gradle` and set `ultraRegionsSupport` to `false`.
+You may get an error where UltraRegions cannot be resolved. To fix this, go to `gradle.properties` and set `ultraRegionsSupport` to `false`.
 Note that this will disable support for UltraRegions.
+
+To enable UltraRegions support, place the `UltraRegions.jar` file into the `libraries` folder.
 
