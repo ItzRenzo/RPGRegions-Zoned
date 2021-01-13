@@ -1,4 +1,4 @@
-![rpgregions](https://fortitude.islandearth.net/rpgregions-banner.png)
+![rpgregions](https://fortitude.islandearth.net/rpgregions-main-banner.png)
 # RPGRegions 2
 
 RPGRegions 2 is the successor to RPGRegions 1. The entire plugin has been recoded and has an entirely new design. With performance in mind, it is the only discovery plugin that is up-to-date and supporting SQL.
