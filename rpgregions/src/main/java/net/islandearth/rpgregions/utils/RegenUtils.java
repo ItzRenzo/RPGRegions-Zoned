@@ -64,7 +64,7 @@ public class RegenUtils {
                         BlockVector3 position = BlockVector3.at(regenerate.getOrigin().getX(), regenerate.getOrigin().getY(), regenerate.getOrigin().getZ());
                         File schematic = new File("plugins/WorldEdit/schematics/" + regenerate.getSchematicName());
                         ClipboardFormat format = ClipboardFormats.findByFile(schematic);
-                        EditSession editSession = WorldEdit.getInstance().getEditSessionFactory().getEditSession(world, -1);
+                        EditSession editSession = WorldEdit.getInstance().newEditSessionBuilder().maxBlocks(-1).world(world).build();
                         Clipboard clipboard = format.getReader(new FileInputStream(schematic)).read();
                         ClipboardHolder clipboardHolder = new ClipboardHolder(clipboard);
                         Operation operation = clipboardHolder.createPaste(editSession)

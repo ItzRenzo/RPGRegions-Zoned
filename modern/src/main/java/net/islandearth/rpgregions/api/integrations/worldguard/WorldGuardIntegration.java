@@ -8,9 +8,6 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
-import net.islandearth.rpgregions.requirements.DependencyRequirement;
-import net.islandearth.rpgregions.requirements.RegionRequirement;
-import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -31,7 +28,7 @@ public class WorldGuardIntegration implements IntegrationManager {
 
     @Override
     public boolean isInRegion(Location location) {
-        return this.getProtectedRegions(location).size() > 0;
+        return !this.getProtectedRegions(location).isEmpty();
     }
 
     @Override
@@ -48,34 +45,7 @@ public class WorldGuardIntegration implements IntegrationManager {
 
         List<String> stringRegions = new ArrayList<>();
         regions.forEach(region -> {
-            ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region.getId());
-            if (configuredRegion != null && configuredRegion.getRequirements() != null) {
-                for (RegionRequirement requirement : configuredRegion.getRequirements()) {
-                    if (requirement instanceof DependencyRequirement) {
-                        DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
-                        List<String> discoveries = new ArrayList<>();
-                        RPGRegions.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).whenComplete((account, error) -> {
-                            discoveries.addAll(account.getDiscoveredRegions().keySet());
-                        }).exceptionally(error -> {
-                            error.printStackTrace();
-                            return null;
-                        });
-
-                        if (!player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(discoveries)) {
-                            requirement.getPreventType().prevent(pme);
-                            Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-                            return;
-                        }
-                    } else {
-                        if (!player.hasPermission("rpgregions.bypassentry") && !requirement.meetsRequirements(player)) {
-                            requirement.getPreventType().prevent(pme);
-                            Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-                            return;
-                        }
-                    }
-                }
-            }
-            stringRegions.add(region.getId());
+            if (checkRequirements(pme, region.getId())) stringRegions.add(region.getId());
         });
 
         Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));

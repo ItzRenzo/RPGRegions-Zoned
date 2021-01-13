@@ -8,9 +8,13 @@ public abstract class RPGRegionsGUI {
     private final RPGRegions plugin;
     private final Player player;
 
-    public RPGRegionsGUI(RPGRegions plugin, Player player) {
+    protected RPGRegionsGUI(RPGRegions plugin, Player player) {
         this.plugin = plugin;
         this.player = player;
+    }
+
+    public RPGRegions getPlugin() {
+        return plugin;
     }
 
     public Player getPlayer() {

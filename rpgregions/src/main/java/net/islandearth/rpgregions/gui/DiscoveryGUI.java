@@ -189,8 +189,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
             List<GuiItem> items = new ArrayList<>();
             for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
                 boolean hasDiscovered = account.getDiscoveredRegions().containsKey(configuredRegion.getId());
-                if (!hasDiscovered && !player.hasPermission("rpgregions.show")) continue;
-                if (configuredRegion.isHidden()) continue;
+                if ((!hasDiscovered && !player.hasPermission("rpgregions.show"))
+                        || configuredRegion.isHidden()) continue;
 
                 ChatColor colour = hasDiscovered
                         ? ChatColor.GREEN

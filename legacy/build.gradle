@@ -31,11 +31,6 @@ repositories {
     // worldguard
     maven { url "https://maven.enginehub.org/repo/" }
 
-    // languagy
-    maven {
-        url = 'https://campfire.islandearth.net/maven/'
-    }
-
     maven { url 'https://jitpack.io' }
 }
 

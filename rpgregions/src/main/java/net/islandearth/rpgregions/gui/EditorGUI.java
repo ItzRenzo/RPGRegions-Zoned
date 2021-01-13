@@ -25,7 +25,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -182,16 +181,12 @@ public class EditorGUI extends RPGRegionsGUI {
                 String command = plugin.getConfig().getString("settings.server.gui.exit.command");
                 if (!command.isEmpty()) player.performCommand(command
                         .replace("%player%", player.getName()));
-                try {
-                    player.sendMessage(ChatColor.GREEN + "Saving data...");
-                    long startTime = System.currentTimeMillis();
-                    region.save(plugin);
-                    long endTime = System.currentTimeMillis();
-                    long totalTime = endTime - startTime;
-                    player.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
+                player.sendMessage(ChatColor.GREEN + "Saving data...");
+                long startTime = System.currentTimeMillis();
+                region.save(plugin);
+                long endTime = System.currentTimeMillis();
+                long totalTime = endTime - startTime;
+                player.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
             }), 0, 0);
 
             gui.addPane(exit);

@@ -25,20 +25,22 @@ public class RegionListener implements Listener {
 
     private final RPGRegions plugin;
     private final List<UUID> titleCooldown;
+    private final DateTimeFormatter format;
 
     public RegionListener(RPGRegions plugin) {
         this.plugin = plugin;
         this.titleCooldown = new ArrayList<>();
+        this.format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
     }
 
     /**
      * Handles region discoveries on enter.
      */
     @EventHandler
-    public void onEnter(RegionsEnterEvent ree) {
-        Player player = ree.getPlayer();
+    public void onEnter(RegionsEnterEvent event) {
+        Player player = event.getPlayer();
         plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
-            for (String region : ree.getRegions()) {
+            for (String region : event.getRegions()) {
                 if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
                     boolean has = false;
                     for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
@@ -49,40 +51,14 @@ public class RegionListener implements Listener {
                     }
 
                     ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegions().get(region);
-                    if (configuredRegion.getEffects() != null) {
-                        configuredRegion.getEffects().forEach(regionEffect -> {
-                            boolean canEffect = true;
-                            if (regionEffect.isWearingRequired()) {
-                                for (ItemStack itemStack : player.getInventory().getArmorContents()) {
-                                    if (regionEffect.shouldIgnore(itemStack)) {
-                                        canEffect = false;
-                                        break;
-                                    }
-                                }
+                    this.checkEffects(configuredRegion, player);
 
-                                if (canEffect) regionEffect.effect(player);
-                                return;
-                            }
-
-                            for (ItemStack itemStack : player.getInventory()) {
-                                if (regionEffect.shouldIgnore(itemStack)) {
-                                    canEffect = false;
-                                    break;
-                                }
-                            }
-
-                            if (canEffect) regionEffect.effect(player);
-                        });
-                    }
-
-                    if (configuredRegion.alwaysShowTitles() && ree.hasChanged() && has) {
+                    if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has) {
                         this.sendTitles(player, configuredRegion, false);
                     }
 
                     if (!has && configuredRegion.isDiscoverable()) {
                         LocalDateTime date = LocalDateTime.now();
-                        DateTimeFormatter format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
-
                         String formattedDate = date.format(format);
                         account.addDiscovery(new WorldDiscovery(formattedDate, region));
                         Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region));
@@ -118,8 +94,9 @@ public class RegionListener implements Listener {
 
             if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> reward.award(player));
 
-            if (configuredRegion.getRegenerate() != null) {
-                if (configuredRegion.getRegenerate().isOnDiscover()) RegenUtils.regenerate(configuredRegion);
+            if (configuredRegion.getRegenerate() != null
+                    && configuredRegion.getRegenerate().isOnDiscover()) {
+                RegenUtils.regenerate(configuredRegion);
             }
         }
     }
@@ -150,5 +127,33 @@ public class RegionListener implements Listener {
                 title,
                 subtitle,
                 plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_speed"));
+    }
+
+    private void checkEffects(ConfiguredRegion configuredRegion, Player player) {
+        if (configuredRegion.getEffects() != null) {
+            configuredRegion.getEffects().forEach(regionEffect -> {
+                boolean canEffect = true;
+                if (regionEffect.isWearingRequired()) {
+                    for (ItemStack itemStack : player.getInventory().getArmorContents()) {
+                        if (regionEffect.shouldIgnore(itemStack)) {
+                            canEffect = false;
+                            break;
+                        }
+                    }
+
+                    if (canEffect) regionEffect.effect(player);
+                    return;
+                }
+
+                for (ItemStack itemStack : player.getInventory()) {
+                    if (regionEffect.shouldIgnore(itemStack)) {
+                        canEffect = false;
+                        break;
+                    }
+                }
+
+                if (canEffect) regionEffect.effect(player);
+            });
+        }
     }
 }

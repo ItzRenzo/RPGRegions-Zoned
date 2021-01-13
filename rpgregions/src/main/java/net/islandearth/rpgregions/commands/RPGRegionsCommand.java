@@ -27,7 +27,6 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.FileReader;
-import java.io.IOException;
 import java.io.Reader;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -39,7 +38,8 @@ import java.util.UUID;
 public class RPGRegionsCommand extends BaseCommand {
 
     private final RPGRegions plugin;
-    private List<UUID> regenerateConfirm = new ArrayList<>();
+    private final List<UUID> regenerateConfirm = new ArrayList<>();
+    private static final String WARNING_MESSAGE = ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.";
 
     public RPGRegionsCommand(RPGRegions plugin) {
         this.plugin = plugin;
@@ -100,11 +100,7 @@ public class RPGRegionsCommand extends BaseCommand {
     @CommandCompletion("@regions")
     public void onRemove(CommandSender sender, ConfiguredRegion configuredRegion) {
         if (configuredRegion != null) {
-            try {
-                configuredRegion.delete(plugin);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            configuredRegion.delete(plugin);
             plugin.getManagers().getRegionsCache().removeConfiguredRegion(configuredRegion.getId());
             sender.sendMessage(StringUtils.colour("&cRemoved configured region " + configuredRegion.getId() + "!"));
         } else {
@@ -180,13 +176,7 @@ public class RPGRegionsCommand extends BaseCommand {
         });
 
         // Save all region configs
-        plugin.getManagers().getRegionsCache().getConfiguredRegions().forEach((id, region) -> {
-            try {
-                region.save(plugin);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        });
+        plugin.getManagers().getRegionsCache().getConfiguredRegions().forEach((id, region) -> region.save(plugin));
 
         long endTime = System.currentTimeMillis();
         long totalTime = endTime - startTime;
@@ -198,30 +188,27 @@ public class RPGRegionsCommand extends BaseCommand {
     @CommandCompletion("@players @regions")
     public void onReset(CommandSender sender, String[] args) {
         OfflinePlayer player = Bukkit.getOfflinePlayer(args[0]);
+        if (!player.hasPlayedBefore()) {
+            sender.sendMessage(ChatColor.RED + "That player cannot be found.");
+            return;
+        }
+
         switch (args.length) {
             case 1: {
-                if (player.hasPlayedBefore()) {
-                    plugin.getManagers().getStorageManager().clearDiscoveries(player.getUniqueId());
-                    if (!player.isOnline()) plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
-                    sender.sendMessage(ChatColor.GREEN + "Players discoveries has been cleared.");
-                } else {
-                    sender.sendMessage(ChatColor.RED + "That player cannot be found.");
-                }
+                plugin.getManagers().getStorageManager().clearDiscoveries(player.getUniqueId());
+                if (!player.isOnline()) plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+                sender.sendMessage(ChatColor.GREEN + "Players discoveries has been cleared.");
                 break;
             }
 
             case 2: {
-                if (player.hasPlayedBefore()) {
-                    String regionId = args[1];
-                    if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(regionId)) {
-                        plugin.getManagers().getStorageManager().clearDiscovery(player.getUniqueId(), regionId);
-                        if (!player.isOnline()) plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
-                        sender.sendMessage(ChatColor.GREEN + "Discovery cleared.");
-                    } else {
-                        sender.sendMessage(ChatColor.RED + "Region does not exist or is not configured.");
-                    }
+                String regionId = args[1];
+                if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(regionId)) {
+                    plugin.getManagers().getStorageManager().clearDiscovery(player.getUniqueId(), regionId);
+                    if (!player.isOnline()) plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+                    sender.sendMessage(ChatColor.GREEN + "Discovery cleared.");
                 } else {
-                    sender.sendMessage(ChatColor.RED + "That player cannot be found.");
+                    sender.sendMessage(ChatColor.RED + "Region does not exist or is not configured.");
                 }
                 break;
             }
@@ -269,7 +256,7 @@ public class RPGRegionsCommand extends BaseCommand {
         if (!regenerateConfirm.contains(player.getUniqueId())) {
             regenerateConfirm.add(player.getUniqueId());
             player.sendMessage(ChatColor.YELLOW + "Run /rpgregions regenerate " + configuredRegion.getId() + " again to confirm. Only use if you know what you are doing!");
-            player.sendMessage(ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.");
+            player.sendMessage(WARNING_MESSAGE);
         } else {
             regenerateConfirm.remove(player.getUniqueId());
             player.sendMessage(ChatColor.GREEN + "Regenerating region...");
@@ -299,7 +286,7 @@ public class RPGRegionsCommand extends BaseCommand {
                 regenerateConfirm.add(player.getUniqueId());
                 player.sendMessage(ChatColor.YELLOW + "Run /rpgregions addschematic " + schematicName + " again to confirm. Only use if you know what you are doing!");
                 player.sendMessage(ChatColor.RED + "MAKE SURE YOU ARE STANDING WHERE YOU CREATED THE SCHEMATIC ORIGINALLY (//copy, //schematic save), OTHERWISE IT WILL NOT PASTE CORRECTLY.");
-                player.sendMessage(ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.");
+                player.sendMessage(WARNING_MESSAGE);
             } else {
                 regenerateConfirm.remove(player.getUniqueId());
                 Regenerate regenerate = configuredRegion.getRegenerate();
@@ -309,7 +296,7 @@ public class RPGRegionsCommand extends BaseCommand {
                 configuredRegion.setRegenerate(regenerate);
                 player.sendMessage(ChatColor.GREEN + "This region has had a regenerate section added, and schematicName set to " + schematicName + " and origin set to " + player.getLocation().toString() + ".");
                 player.sendMessage(ChatColor.YELLOW + "Run /rpgregions save and " + ChatColor.BOLD + "CONFIGURE BEFORE RELOADING OR RESTARTING THE SERVER.");
-                player.sendMessage(ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.");
+                player.sendMessage(WARNING_MESSAGE);
             }
         }
     }

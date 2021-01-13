@@ -36,6 +36,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class ConfiguredRegion {
 
@@ -49,12 +50,12 @@ public class ConfiguredRegion {
     private final String undiscoveredIcon;
     private final List<IconCommand> iconCommand;
     @EditableField(description = "Toggle whether the coordinates of the region are shown", name = "Toggle coordinates")
-    private boolean showCoords;
+    private final boolean showCoords;
     @EditableField(material = XMaterial.ENDER_PEARL, name = "Set teleport location", description = "Set the teleport location to your current location")
     private Location location;
     private final List<String> hints;
     @EditableField(description = "Toggle whether the hint is shown", name = "Toggle hint")
-    private boolean showHint;
+    private final boolean showHint;
     @EditableField(description = "Toggle whether this region can be teleported to", name = "Toggle teleportable")
     private boolean teleportable;
     @EditableField(name = "Toggle hidden", description = "Toggle whether this region is hidden")
@@ -65,7 +66,7 @@ public class ConfiguredRegion {
     private final List<RegionRequirement> requirements;
     private final List<String> discoveredLore;
     @EditableField(description = "Toggle whether the title is always shown on entry after discovery", name = "Toggle always showing titles")
-    private boolean alwaysShowTitles;
+    private final boolean alwaysShowTitles;
     private List<String> title;
     private List<String> subtitle;
     private List<String> discoveredTitle;
@@ -311,28 +312,38 @@ public class ConfiguredRegion {
         this.teleportCooldown = teleportCooldown;
     }
 
-    public void save(RPGRegions plugin) throws IOException {
-        File file = this.findFile(plugin);
-        if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
-        Writer writer = new FileWriter(file);
-        Gson gson = plugin.getGson();
-        gson.toJson(this, writer);
-        writer.flush();
-        writer.close();
+    public void save(RPGRegions plugin) {
+        try {
+            File file = this.findFile(plugin);
+            if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
+            Writer writer = new FileWriter(file);
+            Gson gson = plugin.getGson();
+            gson.toJson(this, writer);
+            writer.flush();
+            writer.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    public boolean delete(RPGRegions plugin) throws IOException {
-        File file = this.findFile(plugin);
-        if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
-        return file.delete();
+    public boolean delete(RPGRegions plugin) {
+        try {
+            File file = this.findFile(plugin);
+            if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
+            return Files.deleteIfExists(file.toPath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
     @Nullable
     private File findFile(RPGRegions plugin) throws IOException {
         File folder = new File(plugin.getDataFolder() + "/regions/");
-        List<Path> valid = Files.walk(Paths.get(folder.getPath()))
-                .filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json"))
+        Stream<Path> files = Files.walk(Paths.get(folder.getPath()));
+        List<Path> valid = files.filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json"))
                 .collect(Collectors.toList());
+        files.close();
         if (valid.isEmpty()) return null;
         if (valid.size() > 1) {
             plugin.getLogger().severe("Duplicate region files have been found for " + this.id + ". " +

@@ -6,9 +6,6 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
-import net.islandearth.rpgregions.requirements.DependencyRequirement;
-import net.islandearth.rpgregions.requirements.RegionRequirement;
-import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -42,35 +39,9 @@ public class GriefPreventionIntegration implements IntegrationManager {
         if (oldClaim == null || claim == null) return;
 
         List<String> stringClaim = new ArrayList<>();
-        ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion("" + claim.getID());
-        if (configuredRegion != null && configuredRegion.getRequirements() != null) {
-            for (RegionRequirement requirement : configuredRegion.getRequirements()) {
-                if (requirement instanceof DependencyRequirement) {
-                    DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
-                    List<String> discoveries = new ArrayList<>();
-                    RPGRegions.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).whenComplete((account, error) -> {
-                        discoveries.addAll(account.getDiscoveredRegions().keySet());
-                    }).exceptionally(error -> {
-                        error.printStackTrace();
-                        return null;
-                    });
+        if (!checkRequirements(pme, "" + claim.getID())) return;
 
-                    if (!player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(discoveries)) {
-                        requirement.getPreventType().prevent(pme);
-                        Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-                        return;
-                    }
-                } else {
-                    if (!player.hasPermission("rpgregions.bypassentry") && !requirement.meetsRequirements(player)) {
-                        requirement.getPreventType().prevent(pme);
-                        Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-                        return;
-                    }
-                }
-            }
-        }
         stringClaim.add("" + claim.getID());
-
         Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringClaim, !oldClaim.equals(claim)));
     }
 

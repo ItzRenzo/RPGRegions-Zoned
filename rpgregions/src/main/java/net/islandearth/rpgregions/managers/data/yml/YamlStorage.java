@@ -10,6 +10,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -21,7 +22,7 @@ import java.util.concurrent.ConcurrentMap;
 
 public class YamlStorage implements StorageManager {
 
-    private ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
+    private final ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
 
     private final RPGRegions plugin;
 
@@ -124,7 +125,11 @@ public class YamlStorage implements StorageManager {
     public void deleteAccount(UUID uuid) {
         this.clearDiscoveries(uuid);
         File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
-        file.delete();
+        try {
+            Files.deleteIfExists(file.toPath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         cachedAccounts.remove(uuid);
     }
 

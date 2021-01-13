@@ -74,11 +74,9 @@ public enum Translations {
 
     public void sendList(Player player) {
         List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
-        messages.forEach(message -> {
-            //Component component = MiniMessage.markdown().parse(this.setPapi(player, message));
-            //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
-            player.sendMessage(message);
-        });
+        //Component component = MiniMessage.markdown().parse(this.setPapi(player, message));
+        //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
+        messages.forEach(player::sendMessage);
     }
 
     public void sendList(Player player, String... values) {

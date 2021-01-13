@@ -1,6 +1,12 @@
 package net.islandearth.rpgregions.gson;
 
-import com.google.gson.*;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonSerializationContext;
+import com.google.gson.JsonSerializer;
 import com.google.gson.reflect.TypeToken;
 import org.bukkit.inventory.ItemStack;
 
@@ -17,7 +23,7 @@ public class ItemStackAdapter implements JsonSerializer<ItemStack>, JsonDeserial
 
     @Override
     public ItemStack deserialize(JsonElement jsonElement, Type type,
-                                 JsonDeserializationContext context) throws JsonParseException {
+                                 JsonDeserializationContext context) {
         return ItemStack.deserialize(gson.fromJson(jsonElement, new TypeToken<Map<String, Object>>(){}.getType()));
     }
 

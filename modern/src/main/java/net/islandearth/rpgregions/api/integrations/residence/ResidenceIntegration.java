@@ -6,9 +6,6 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
-import net.islandearth.rpgregions.requirements.DependencyRequirement;
-import net.islandearth.rpgregions.requirements.RegionRequirement;
-import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -41,35 +38,9 @@ public class ResidenceIntegration implements IntegrationManager {
         if (oldResidence == null || residence == null) return;
 
         List<String> stringResidence = new ArrayList<>();
-        ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(residence.getName());
-        if (configuredRegion != null && configuredRegion.getRequirements() != null) {
-            for (RegionRequirement requirement : configuredRegion.getRequirements()) {
-                if (requirement instanceof DependencyRequirement) {
-                    DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
-                    List<String> discoveries = new ArrayList<>();
-                    RPGRegions.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).whenComplete((account, error) -> {
-                        discoveries.addAll(account.getDiscoveredRegions().keySet());
-                    }).exceptionally(error -> {
-                        error.printStackTrace();
-                        return null;
-                    });
-                    
-                    if (!player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(discoveries)) {
-                        requirement.getPreventType().prevent(pme);
-                        Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-                        return;
-                    }
-                } else {
-                    if (!player.hasPermission("rpgregions.bypassentry") && !requirement.meetsRequirements(player)) {
-                        requirement.getPreventType().prevent(pme);
-                        Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-                        return;
-                    }
-                }
-            }
-        }
-        stringResidence.add(residence.getName());
+        if (!checkRequirements(pme, residence.getName())) return;
 
+        stringResidence.add(residence.getName());
         Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringResidence, !oldResidence.equals(residence)));
     }
 

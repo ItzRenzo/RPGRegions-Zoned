@@ -9,14 +9,18 @@ import java.util.UUID;
 
 public class RPGRegionsAccount {
 
-    private UUID uuid;
-    private Map<String, Discovery> discoveredRegions;
-    private List<AccountCooldown> cooldowns;
+    private final UUID uuid;
+    private final Map<String, Discovery> discoveredRegions;
+    private final List<AccountCooldown> cooldowns;
 
     public RPGRegionsAccount(UUID uuid, Map<String, Discovery> discoveredRegions) {
         this.uuid = uuid;
         this.discoveredRegions = discoveredRegions;
         this.cooldowns = new ArrayList<>();
+    }
+
+    public UUID getUuid() {
+        return uuid;
     }
 
     public Map<String, Discovery> getDiscoveredRegions() {

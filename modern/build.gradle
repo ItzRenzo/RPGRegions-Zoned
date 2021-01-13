@@ -30,12 +30,9 @@ repositories {
     // worldguard
     maven { url "https://maven.enginehub.org/repo/" }
 
-    // languagy / residence
-    maven {
-        url = 'https://campfire.islandearth.net/maven/'
-    }
-
     maven { url 'https://jitpack.io' }
+
+    flatDir { dir '../libraries' }
 }
 
 compileJava {
@@ -50,9 +47,9 @@ dependencies {
         exclude group: 'org.spigotmc'
     }
     compileOnly 'org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT' // spigot
-    compileOnly 'net.zrips:residence:4.9.0.6' // residence
-    compileOnly 'me.ryanhamshire:griefprevention:16.13.0' // griefprevention
-    if (ultraRegionsSupport) compileOnly 'me.techscode:ultraregions:1.2.6' // ultraregions
+    compileOnly name: 'Residence4.9.2.2' // residence
+    compileOnly name: 'GriefPrevention' // griefprevention
+    if (ultraRegionsSupport) compileOnly name: 'UltraRegions' // ultraregions
     compileOnly project(':api')
     compileOnly project(':rpgregions')
 }
