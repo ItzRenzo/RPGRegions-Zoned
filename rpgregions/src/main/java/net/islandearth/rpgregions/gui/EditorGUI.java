@@ -210,9 +210,9 @@ public class EditorGUI extends RPGRegionsGUI {
             if (editField.getValue() instanceof Boolean) {
                 Boolean bool = (Boolean) editField.getValue();
                 if (bool) {
-                    itemStack.setType(XMaterial.GREEN_WOOL.parseMaterial(true));
+                    itemStack.setType(XMaterial.LIME_DYE.parseMaterial(true));
                 } else {
-                    itemStack.setType(XMaterial.RED_WOOL.parseMaterial(true));
+                    itemStack.setType(XMaterial.GRAY_DYE.parseMaterial(true));
                 }
             }
 
@@ -239,7 +239,7 @@ public class EditorGUI extends RPGRegionsGUI {
                                 })
                                 .preventClose()
                                 .text(region.getCustomName())
-                                .item(new ItemStack(Material.NAME_TAG))
+                                .itemLeft(new ItemStack(Material.NAME_TAG))
                                 .title("Set display name")  // only works in 1.14+
                                 .plugin(plugin)
                                 .open(player);
