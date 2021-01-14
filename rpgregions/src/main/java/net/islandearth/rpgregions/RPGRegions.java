@@ -282,8 +282,9 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 			}
 			return discoveries;
 		}));
-
+		metrics.addCustomChart(new Metrics.SingleLineChart("regions_configured", () -> getManagers().getRegionsCache().getConfiguredRegions().size()));
 		metrics.addCustomChart(new Metrics.SimplePie("storage_mode", () -> getConfig().getString("settings.storage.mode")));
+		metrics.addCustomChart(new Metrics.SimplePie("integration_type", () -> getConfig().getString("settings.integration.name")));
 	}
 
 	@Override
