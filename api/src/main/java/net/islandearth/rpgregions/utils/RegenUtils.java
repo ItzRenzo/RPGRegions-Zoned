@@ -17,7 +17,8 @@ import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import io.lumine.xikage.mythicmobs.MythicMobs;
 import io.lumine.xikage.mythicmobs.mobs.MythicMob;
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.regenerate.Regenerate;
@@ -27,7 +28,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -40,7 +40,7 @@ public class RegenUtils {
     public static boolean regenerate(ConfiguredRegion region) {
         Regenerate regenerate = region.getRegenerate();
         if (regenerate != null) {
-            RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
+            IRPGRegionsAPI plugin = RPGRegionsAPI.getAPI();
             IntegrationType integrationType = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase());
             if (integrationType == IntegrationType.WORLDGUARD) {
                 ProtectedRegion protectedRegion = WorldGuard.getInstance().getPlatform().getRegionContainer().get(BukkitAdapter.adapt(region.getWorld())).getRegion(region.getId());

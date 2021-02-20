@@ -10,6 +10,7 @@ import net.islandearth.languagy.api.language.Language;
 import net.islandearth.languagy.api.language.LanguagyImplementation;
 import net.islandearth.languagy.api.language.LanguagyPluginHook;
 import net.islandearth.languagy.api.language.Translator;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.commands.RPGRegionsCommand;
 import net.islandearth.rpgregions.effects.RegionEffect;
@@ -45,11 +46,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, LanguagyPluginHook {
+public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, LanguagyPluginHook {
 	
 	private RPGRegionsManagers managers;
-	private static RPGRegions plugin;
 
+	@Override
 	public Translator getTranslator() {
 		return translator;
 	}
@@ -65,7 +66,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 			return;
 		}
 
-		plugin = this;
+		RPGRegionsAPI.setAPI(this);
 		this.createConfig();
 		this.generateLang();
 		try {
@@ -212,7 +213,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		});
 		manager.getCommandContexts().registerContext(ConfiguredRegion.class, context -> {
 			String id = context.popFirstArg();
-			for (ConfiguredRegion region : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
+			for (ConfiguredRegion region : managers.getRegionsCache().getConfiguredRegions().values()) {
 				if (region.getId().equals(id)) {
 					return region;
 				}
@@ -222,15 +223,12 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 		manager.registerCommand(new RPGRegionsCommand(this));
 	}
 
-	public static RPGRegionsAPI getAPI() {
-		return plugin;
-	}
-
 	@Override
 	public void onLanguagyHook() {
 		translator.setDisplay(XMaterial.MAP.parseMaterial());
 	}
 
+	@Override
 	public Gson getGson() {
 		return new GsonBuilder()
 				.registerTypeAdapter(DiscoveryReward.class, new AbstractAdapter<DiscoveryReward>(null))
@@ -251,6 +249,7 @@ public final class RPGRegions extends JavaPlugin implements RPGRegionsAPI, Langu
 				|| Bukkit.getVersion().contains("1.8");
 	}
 
+	@Override
 	public boolean hasHeadDatabase() {
 		return Bukkit.getPluginManager().getPlugin("HeadDatabase") != null;
 	}

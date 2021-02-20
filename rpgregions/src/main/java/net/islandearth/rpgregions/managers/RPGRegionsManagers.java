@@ -7,8 +7,9 @@ import net.islandearth.rpgregions.api.integrations.hooks.PlaceholderRegionHook;
 import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
+import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
+import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
-import net.islandearth.rpgregions.managers.data.StorageManager;
 import net.islandearth.rpgregions.managers.data.StorageType;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.regeneration.RegenerationManager;
@@ -45,12 +46,12 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class RPGRegionsManagers {
+public class RPGRegionsManagers implements IRPGRegionsManagers {
 
-    private StorageManager storageManager;
+    private IStorageManager storageManager;
     private IntegrationManager integrationManager;
-    private final RPGRegionsCache regionsCache;
-    private final RegenerationManager regenerationManager;
+    private final IRPGRegionsCache regionsCache;
+    private final IRegenerationManager regenerationManager;
 
     public RPGRegionsManagers(RPGRegions plugin) throws ReflectiveOperationException, IllegalStateException, IOException {
         StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
@@ -59,7 +60,7 @@ public class RPGRegionsManagers {
         if (storageManager == null) throw new IllegalStateException("Could not find StorageManager!");
 
         IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase())
-                .get()
+                .get(plugin)
                 .ifPresent(integrationManager1 -> integrationManager = integrationManager1);
 
         this.regionsCache = new RPGRegionsCache(plugin);
@@ -142,19 +143,23 @@ public class RPGRegionsManagers {
         }
     }
 
-    public StorageManager getStorageManager() {
+    @Override
+    public IStorageManager getStorageManager() {
         return storageManager;
     }
 
+    @Override
     public IntegrationManager getIntegrationManager() {
         return integrationManager;
     }
 
-    public RPGRegionsCache getRegionsCache() {
+    @Override
+    public IRPGRegionsCache getRegionsCache() {
         return regionsCache;
     }
 
-    public RegenerationManager getRegenerationManager() {
+    @Override
+    public IRegenerationManager getRegenerationManager() {
         return regenerationManager;
     }
 }

@@ -4,7 +4,7 @@ import com.sk89q.worldedit.bukkit.BukkitAdapter;
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -20,9 +20,9 @@ import java.util.Set;
 
 public class WorldGuardIntegration implements IntegrationManager {
 
-    private final RPGRegions plugin;
+    private final IRPGRegionsAPI plugin;
 
-    public WorldGuardIntegration(RPGRegions plugin) {
+    public WorldGuardIntegration(IRPGRegionsAPI plugin) {
         this.plugin = plugin;
     }
 

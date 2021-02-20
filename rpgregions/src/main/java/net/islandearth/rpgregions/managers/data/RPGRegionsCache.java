@@ -7,28 +7,32 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class RPGRegionsCache {
+public class RPGRegionsCache implements IRPGRegionsCache {
 
     private final RPGRegions plugin;
-    private Map<String, ConfiguredRegion> configuredRegions = new ConcurrentHashMap<>();
+    private final Map<String, ConfiguredRegion> configuredRegions = new ConcurrentHashMap<>();
 
     public RPGRegionsCache(RPGRegions plugin) {
         this.plugin = plugin;
     }
 
     @Nullable
+    @Override
     public ConfiguredRegion getConfiguredRegion(String id) {
         return configuredRegions.get(id);
     }
 
+    @Override
     public void addConfiguredRegion(ConfiguredRegion region) {
         configuredRegions.put(region.getId(), region);
     }
 
+    @Override
     public void removeConfiguredRegion(String id) {
         configuredRegions.remove(id);
     }
 
+    @Override
     public Map<String, ConfiguredRegion> getConfiguredRegions() {
         return configuredRegions;
     }

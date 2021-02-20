@@ -2,7 +2,7 @@ package net.islandearth.rpgregions.api.integrations.worldguard;
 
 import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -20,15 +20,15 @@ import java.util.Set;
 
 public class WorldGuardLegacyIntegration implements IntegrationManager {
 
-    private final RPGRegions plugin;
+    private final IRPGRegionsAPI plugin;
 
-    public WorldGuardLegacyIntegration(RPGRegions plugin) {
+    public WorldGuardLegacyIntegration(IRPGRegionsAPI plugin) {
         this.plugin = plugin;
     }
 
     @Override
     public boolean isInRegion(Location location) {
-        return this.getProtectedRegions(location).size() > 0;
+        return !this.getProtectedRegions(location).isEmpty();
     }
 
     @Override

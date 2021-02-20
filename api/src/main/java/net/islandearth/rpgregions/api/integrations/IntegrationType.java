@@ -1,6 +1,6 @@
 package net.islandearth.rpgregions.api.integrations;
 
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -22,13 +22,12 @@ public enum IntegrationType {
         this.path = path;
     }
 
-    public Optional<IntegrationManager> get() throws ClassNotFoundException {
-        RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
+    public Optional<IntegrationManager> get(IRPGRegionsAPI plugin) throws ClassNotFoundException {
         if (plugin.getManagers() != null && plugin.getManagers().getIntegrationManager() != null) throw new UnsupportedOperationException("IntegrationManager already loaded");
         plugin.getLogger().info("Loading IntegrationManager implementation...");
         if (Bukkit.getPluginManager().getPlugin(this.plugin) == null) {
             plugin.getLogger().severe("Unable to load IntegrationManager. The requested plugin is not enabled.");
-            Bukkit.getPluginManager().disablePlugin(plugin);
+            Bukkit.getPluginManager().disablePlugin((JavaPlugin) plugin);
             return Optional.empty();
         }
 
@@ -36,15 +35,15 @@ public enum IntegrationType {
                 .forName("net.islandearth.rpgregions.api.integrations." + path);
         IntegrationManager generatedClazz = null;
         try {
-            generatedClazz = clazz.getConstructor(RPGRegions.class).newInstance(JavaPlugin.getPlugin(RPGRegions.class));
+            generatedClazz = clazz.getConstructor(IRPGRegionsAPI.class).newInstance(plugin);
             if (generatedClazz instanceof Listener) { // Register events if applicable
-                Bukkit.getPluginManager().registerEvents((Listener) generatedClazz, plugin);
+                Bukkit.getPluginManager().registerEvents((Listener) generatedClazz, (JavaPlugin) plugin);
             }
             plugin.getLogger().info("Loaded IntegrationManager implementation " + clazz.getName() + ".");
         } catch (ReflectiveOperationException e) {
             plugin.getLogger().severe("Unable to load IntegrationManager (" + clazz.getName() + ")! Plugin will disable.");
             e.printStackTrace();
-            Bukkit.getPluginManager().disablePlugin(plugin);
+            Bukkit.getPluginManager().disablePlugin((JavaPlugin) plugin);
         }
 
         return Optional.ofNullable(generatedClazz);

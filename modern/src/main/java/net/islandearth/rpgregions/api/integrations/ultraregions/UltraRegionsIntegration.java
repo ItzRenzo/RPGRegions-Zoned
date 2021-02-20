@@ -5,7 +5,7 @@ import me.TechsCode.UltraRegions.selection.XYZ;
 import me.TechsCode.UltraRegions.storage.ManagedWorld;
 import me.TechsCode.UltraRegions.storage.Region;
 import me.TechsCode.UltraRegions.storage.RegionQuery;
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -24,9 +24,9 @@ import java.util.stream.Collectors;
 
 public class UltraRegionsIntegration implements IntegrationManager {
 
-    private final RPGRegions plugin;
+    private final IRPGRegionsAPI plugin;
 
-    public UltraRegionsIntegration(RPGRegions plugin) {
+    public UltraRegionsIntegration(IRPGRegionsAPI plugin) {
         this.plugin = plugin;
     }
 

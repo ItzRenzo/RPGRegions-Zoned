@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.managers.regeneration;
 
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.managers.IRegenerationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.tasks.RegenerationTask;
@@ -9,15 +10,18 @@ import org.bukkit.Bukkit;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RegenerationManager {
+public class RegenerationManager implements IRegenerationManager {
 
+    private final RPGRegions plugin;
     private final List<Integer> tasks;
 
     public RegenerationManager(RPGRegions plugin) {
+        this.plugin = plugin;
         this.tasks = new ArrayList<>();
     }
 
-    public void reload(RPGRegions plugin) {
+    @Override
+    public void reload() {
         tasks.forEach(task -> Bukkit.getScheduler().cancelTask(task));
         tasks.clear();
         for (ConfiguredRegion configuredRegion1 : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {

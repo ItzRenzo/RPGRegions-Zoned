@@ -1,14 +1,15 @@
 package net.islandearth.rpgregions.utils;
 
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.List;
 
 public class TitleAnimator {
 
-    public TitleAnimator(Player player, RPGRegions plugin, List<String> titles, List<String> subtitles, int speed) {
+    public TitleAnimator(Player player, IRPGRegionsAPI plugin, List<String> titles, List<String> subtitles, int speed) {
         new BukkitRunnable() {
             int current = 0;
             @Override
@@ -28,6 +29,6 @@ public class TitleAnimator {
                         plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout"));
                 current++;
             }
-        }.runTaskTimer(plugin, 0L, speed);
+        }.runTaskTimer((JavaPlugin) plugin, 0L, speed);
     }
 }

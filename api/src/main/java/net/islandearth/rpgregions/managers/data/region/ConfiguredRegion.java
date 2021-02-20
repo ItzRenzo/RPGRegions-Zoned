@@ -2,12 +2,12 @@ package net.islandearth.rpgregions.managers.data.region;
 
 import com.google.gson.Gson;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.editor.annotate.EditableField;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.regenerate.Regenerate;
-import net.islandearth.rpgregions.requirements.LevelRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.translation.Translations;
@@ -20,7 +20,6 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +31,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -45,8 +43,8 @@ public class ConfiguredRegion {
     @EditableField(material = XMaterial.NAME_TAG, name = "Set name", description = "Set the display name of the region")
     private String customName;
     private final List<DiscoveryReward> rewards;
-    private final Sound sound;
-    private final String icon;
+    private Sound sound;
+    private String icon;
     private final String undiscoveredIcon;
     private final List<IconCommand> iconCommand;
     @EditableField(description = "Toggle whether the coordinates of the region are shown", name = "Toggle coordinates")
@@ -92,7 +90,7 @@ public class ConfiguredRegion {
         this.hidden = false;
         this.discoverable = true;
         this.effects = effects;
-        this.requirements = Collections.singletonList(new LevelRequirement(5));
+        this.requirements = new ArrayList<>();
         this.discoveredLore = new ArrayList<>();
         this.alwaysShowTitles = false;
         this.teleportCooldown = 0;
@@ -100,25 +98,9 @@ public class ConfiguredRegion {
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
                             List<DiscoveryReward> rewards, List<RegionEffect> effects, Sound sound, XMaterial icon) {
-        this.world = world != null ? world.getUID() : null;
-        this.id = id;
-        this.customName = customName;
-        this.rewards = rewards;
+        this(world, id, customName, rewards, effects);
         this.sound = sound;
         this.icon = icon.name();
-        this.undiscoveredIcon = icon.name();
-        this.iconCommand = new ArrayList<>();
-        this.showCoords = false;
-        this.hints = new ArrayList<>();
-        this.showHint = false;
-        this.teleportable = false;
-        this.hidden = false;
-        this.discoverable = true;
-        this.effects = effects;
-        this.requirements = Collections.singletonList(new LevelRequirement(5));
-        this.discoveredLore = new ArrayList<>();
-        this.alwaysShowTitles = false;
-        this.teleportCooldown = 0;
     }
 
     public String getId() {
@@ -146,14 +128,14 @@ public class ConfiguredRegion {
     @Nullable
     public ItemStack getIcon() {
         if (icon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
-        if (icon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(icon.replace("hdb-", "")));
+        if (icon.startsWith("hdb-") && RPGRegionsAPI.getAPI().hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(icon.replace("hdb-", "")));
         return XMaterial.valueOf(icon).parseItem(true);
     }
 
     @Nullable
     public ItemStack getUndiscoveredIcon() {
         if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
-        if (undiscoveredIcon.startsWith("hdb-") && JavaPlugin.getPlugin(RPGRegions.class).hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(undiscoveredIcon.replace("hdb-", "")));
+        if (undiscoveredIcon.startsWith("hdb-") && RPGRegionsAPI.getAPI().hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(undiscoveredIcon.replace("hdb-", "")));
         return XMaterial.valueOf(undiscoveredIcon).parseItem(true);
     }
 
@@ -312,7 +294,7 @@ public class ConfiguredRegion {
         this.teleportCooldown = teleportCooldown;
     }
 
-    public void save(RPGRegions plugin) {
+    public void save(IRPGRegionsAPI plugin) {
         try {
             File file = this.findFile(plugin);
             if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
@@ -326,7 +308,7 @@ public class ConfiguredRegion {
         }
     }
 
-    public boolean delete(RPGRegions plugin) {
+    public boolean delete(IRPGRegionsAPI plugin) {
         try {
             File file = this.findFile(plugin);
             if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
@@ -338,7 +320,7 @@ public class ConfiguredRegion {
     }
 
     @Nullable
-    private File findFile(RPGRegions plugin) throws IOException {
+    private File findFile(IRPGRegionsAPI plugin) throws IOException {
         File folder = new File(plugin.getDataFolder() + "/regions/");
         Stream<Path> files = Files.walk(Paths.get(folder.getPath()));
         List<Path> valid = files.filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json"))

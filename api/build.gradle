@@ -33,14 +33,35 @@ repositories {
         url = 'http://repo.extendedclip.com/content/repositories/placeholderapi/'
     }
 
+    // MythicMobs
+    maven {
+        url = 'https://mvn.lumine.io/repository/maven-public/'
+    }
+
     flatDir { dir '../libraries' }
 }
 
 dependencies {
-    testCompile group: 'junit', name: 'junit', version: '4.12'
+    testCompile group: 'junit', name: 'junit', version: '4.5'
+    testImplementation 'com.github.seeseemelk:MockBukkit-v1.15:0.3.0-SNAPSHOT'
+    testImplementation 'org.reflections:reflections:0.9.12'
+
+    implementation 'com.gitlab.samb440.languagy:api:3ba744c0f1' // languagy
     compileOnly 'org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT' // spigot
     compileOnly 'com.github.MilkBowl:VaultAPI:1.7' // vault
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly name: 'AlonsoLevels_v2.0-BETA' // alonsolevels
+    compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
+    compileOnly 'org.jetbrains:annotations:19.0.0'
+    compileOnly ('com.sk89q.worldedit:worldedit-bukkit:7.2.0-SNAPSHOT') {
+        exclude group: 'com.google'
+        exclude group: 'org.bukkit'
+        exclude group: 'org.spigotmc'
+    }
+    compileOnly ('com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT') {
+        exclude group: 'com.destroystokyo.paper'
+        exclude group: 'org.spigotmc'
+    }
+    compileOnly 'io.lumine.xikage:MythicMobs:4.9.1'
     implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
 }

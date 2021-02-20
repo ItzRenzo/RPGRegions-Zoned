@@ -2,7 +2,8 @@ package net.islandearth.rpgregions.translation;
 
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.languagy.api.language.Language;
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -58,62 +59,54 @@ public enum Translations {
     }
 
     public void send(Player player) {
-        String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
+        String message = RPGRegionsAPI.getAPI().getTranslator().getTranslationFor(player, this.getPath());
         player.sendMessage(message);
-        //Component component = MiniMessage.markdown().parse(this.setPapi(player, message));
-        //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
     }
 
     public void send(Player player, String... values) {
-        String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
+        String message = RPGRegionsAPI.getAPI().getTranslator().getTranslationFor(player, this.getPath());
         message = this.setPapi(player, replaceVariables(message, values));
         player.sendMessage(message);
-        //Component component = MiniMessage.markdown().parse(message);
-        //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
     }
 
     public void sendList(Player player) {
-        List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
-        //Component component = MiniMessage.markdown().parse(this.setPapi(player, message));
-        //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
+        List<String> messages = RPGRegionsAPI.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
         messages.forEach(player::sendMessage);
     }
 
     public void sendList(Player player, String... values) {
-        List<String> messages = RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
+        List<String> messages = RPGRegionsAPI.getAPI().getTranslator().getTranslationListFor(player, this.getPath());
         messages.forEach(message -> {
             message = this.setPapi(player, replaceVariables(message, values));
-            //Component component = MiniMessage.markdown().parse(message);
-            //BukkitAudiences.create(JavaPlugin.getPlugin(RPGRegions.class)).player(player).sendMessage(component);
             player.sendMessage(message);
         });
     }
 
     public String get(Player player) {
-        return this.setPapi(player, RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath()));
+        return this.setPapi(player, RPGRegionsAPI.getAPI().getTranslator().getTranslationFor(player, this.getPath()));
     }
 
     public String get(Player player, String... values) {
-        String message = RPGRegions.getAPI().getTranslator().getTranslationFor(player, this.getPath());
+        String message = RPGRegionsAPI.getAPI().getTranslator().getTranslationFor(player, this.getPath());
         message = replaceVariables(message, values);
         return this.setPapi(player, message);
     }
 
     public List<String> getList(Player player) {
         List<String> list = new ArrayList<>();
-        RPGRegions.getAPI().getTranslator().getTranslationListFor(player, this.getPath()).forEach(text -> list.add(this.setPapi(player, text)));
+        RPGRegionsAPI.getAPI().getTranslator().getTranslationListFor(player, this.getPath()).forEach(text -> list.add(this.setPapi(player, text)));
         return list;
     }
 
     public List<String> getList(Player player, String... values) {
         List<String> messages = new ArrayList<>();
-        RPGRegions.getAPI().getTranslator()
+        RPGRegionsAPI.getAPI().getTranslator()
                 .getTranslationListFor(player, this.getPath())
                 .forEach(message -> messages.add(this.setPapi(player, replaceVariables(message, values))));
         return messages;
     }
 
-    public static void generateLang(RPGRegions plugin) {
+    public static void generateLang(IRPGRegionsAPI plugin) {
         File lang = new File(plugin.getDataFolder() + "/lang/");
         lang.mkdirs();
 

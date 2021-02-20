@@ -1,7 +1,7 @@
 package net.islandearth.rpgregions.managers.data.yml;
 
 import net.islandearth.rpgregions.RPGRegions;
-import net.islandearth.rpgregions.managers.data.StorageManager;
+import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-public class YamlStorage implements StorageManager {
+public class YamlStorage implements IStorageManager {
 
     private final ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
 

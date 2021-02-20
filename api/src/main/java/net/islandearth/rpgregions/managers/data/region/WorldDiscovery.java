@@ -2,8 +2,8 @@ package net.islandearth.rpgregions.managers.data.region;
 
 public class WorldDiscovery implements Discovery {
 
-    private String date;
-    private String region;
+    private final String date;
+    private final String region;
 
     public WorldDiscovery(String date, String region) {
         this.date = date;

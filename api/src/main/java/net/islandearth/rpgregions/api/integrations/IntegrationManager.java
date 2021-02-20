@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.api.integrations;
 
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
@@ -9,7 +10,6 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,14 +43,14 @@ public interface IntegrationManager {
 
     default boolean checkRequirements(PlayerMoveEvent event, String region) {
         Player player = event.getPlayer();
-        RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
+        IRPGRegionsAPI plugin = RPGRegionsAPI.getAPI();
         ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
         if (configuredRegion != null && configuredRegion.getRequirements() != null) {
             for (RegionRequirement requirement : configuredRegion.getRequirements()) {
                 if (requirement instanceof DependencyRequirement) {
                     DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
                     List<String> discoveries = new ArrayList<>();
-                    RPGRegions.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).whenComplete((account, error) -> {
+                    RPGRegionsAPI.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).whenComplete((account, error) -> {
                         discoveries.addAll(account.getDiscoveredRegions().keySet());
                     }).exceptionally(error -> {
                         error.printStackTrace();

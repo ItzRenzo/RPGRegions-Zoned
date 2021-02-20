@@ -2,7 +2,7 @@ package net.islandearth.rpgregions.api.integrations.residence;
 
 import com.bekvon.bukkit.residence.Residence;
 import com.bekvon.bukkit.residence.protection.ClaimedResidence;
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -18,9 +18,9 @@ import java.util.Set;
 
 public class ResidenceIntegration implements IntegrationManager {
 
-    private final RPGRegions plugin;
+    private final IRPGRegionsAPI plugin;
 
-    public ResidenceIntegration(RPGRegions plugin) {
+    public ResidenceIntegration(IRPGRegionsAPI plugin) {
         this.plugin = plugin;
     }
 

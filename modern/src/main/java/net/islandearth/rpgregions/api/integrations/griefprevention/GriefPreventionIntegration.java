@@ -2,7 +2,7 @@ package net.islandearth.rpgregions.api.integrations.griefprevention;
 
 import me.ryanhamshire.GriefPrevention.Claim;
 import me.ryanhamshire.GriefPrevention.GriefPrevention;
-import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -19,9 +19,9 @@ import java.util.Set;
 
 public class GriefPreventionIntegration implements IntegrationManager {
 
-    private final RPGRegions plugin;
+    private final IRPGRegionsAPI plugin;
 
-    public GriefPreventionIntegration(RPGRegions plugin) {
+    public GriefPreventionIntegration(IRPGRegionsAPI plugin) {
         this.plugin = plugin;
     }
 

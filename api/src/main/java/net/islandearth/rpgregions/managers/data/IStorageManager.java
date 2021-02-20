@@ -6,7 +6,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentMap;
 
-public interface StorageManager {
+public interface IStorageManager {
 
     /**
      * Gets a player's account from the storage.
