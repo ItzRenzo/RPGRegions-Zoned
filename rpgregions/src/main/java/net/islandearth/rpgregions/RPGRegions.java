@@ -132,6 +132,8 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		config.addDefault("settings.sql.db", "RPGRegions");
 		config.addDefault("settings.sql.user", "user");
 		config.addDefault("settings.sql.pass", "pass");
+		config.addDefault("settings.server.discoveries.discovered.name-colour", "GREEN");
+		config.addDefault("settings.server.discoveries.undiscovered.name-colour", "RED");
 		config.addDefault("settings.server.discoveries.date.format", "dd-MM-yyyy HH:mm:ss");
 		config.addDefault("settings.server.discoveries.discovered.title.fadein", 20);
 		config.addDefault("settings.server.discoveries.discovered.title.stay", 60);

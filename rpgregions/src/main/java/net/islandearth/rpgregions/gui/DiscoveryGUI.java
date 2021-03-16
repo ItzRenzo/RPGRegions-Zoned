@@ -193,8 +193,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         || configuredRegion.isHidden()) continue;
 
                 ChatColor colour = hasDiscovered
-                        ? ChatColor.GREEN
-                        : ChatColor.RED;
+                        ? ChatColor.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.name-colour"))
+                        : ChatColor.valueOf(plugin.getConfig().getString("settings.server.discoveries.undiscovered.name-colour"));
                 String lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
                         ? Translations.DISCOVERED_ON.get(player,
                         account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
