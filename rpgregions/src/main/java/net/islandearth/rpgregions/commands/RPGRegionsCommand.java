@@ -9,6 +9,7 @@ import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.HelpCommand;
 import co.aikar.commands.annotation.Subcommand;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.gui.DiscoveryGUI;
 import net.islandearth.rpgregions.gui.EditorGUI;
@@ -18,6 +19,7 @@ import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.StringUtils;
+import net.islandearth.rpgregions.utils.XMaterial;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -32,6 +34,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @CommandAlias("rpgregions")
@@ -39,7 +42,8 @@ public class RPGRegionsCommand extends BaseCommand {
 
     private final RPGRegions plugin;
     private final List<UUID> regenerateConfirm = new ArrayList<>();
-    private static final String WARNING_MESSAGE = ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.";
+    private static final String WARNING_MESSAGE = ChatColor.RED + "" + ChatColor.ITALIC + "" + ChatColor.BOLD
+            + "The regenerate configuration is very dangerous and can delete world sections if used wrongly.";
 
     public RPGRegionsCommand(RPGRegions plugin) {
         this.plugin = plugin;
@@ -313,6 +317,19 @@ public class RPGRegionsCommand extends BaseCommand {
             account.addDiscovery(new WorldDiscovery(formattedDate, configuredRegion.getId()));
             target.sendMessage(ChatColor.GREEN + "An administrator added a discovery to your account.");
             player.sendMessage(ChatColor.GREEN + "The player " + target.getName() + " has had the discovery added.");
+        });
+    }
+
+    @Subcommand("forceupdateicons")
+    @CommandPermission("rpgregions.forceupdate")
+    public void onForceUpdateIcons(Player player) {
+        Optional<XMaterial> defaultIcon = XMaterial.matchXMaterial(RPGRegionsAPI.getAPI().getConfig().getString("settings.server.gui.default_region_icon"));
+        defaultIcon.ifPresent(xMaterial -> {
+            plugin.getManagers().getRegionsCache().getConfiguredRegions().forEach((name, region) -> {
+                region.setUndiscoveredIcon(xMaterial);
+                region.setIcon(xMaterial);
+                player.sendMessage(ChatColor.GREEN + "Updated icons for: " + name + ".");
+            });
         });
     }
 }

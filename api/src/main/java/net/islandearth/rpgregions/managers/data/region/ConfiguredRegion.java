@@ -32,6 +32,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -45,7 +46,7 @@ public class ConfiguredRegion {
     private final List<DiscoveryReward> rewards;
     private Sound sound;
     private String icon;
-    private final String undiscoveredIcon;
+    private String undiscoveredIcon;
     private final List<IconCommand> iconCommand;
     @EditableField(description = "Toggle whether the coordinates of the region are shown", name = "Toggle coordinates")
     private final boolean showCoords;
@@ -80,8 +81,9 @@ public class ConfiguredRegion {
         this.customName = customName;
         this.rewards = rewards;
         this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
-        this.icon = XMaterial.TOTEM_OF_UNDYING.name();
-        this.undiscoveredIcon = XMaterial.TOTEM_OF_UNDYING.name();
+        Optional<XMaterial> defaultIcon = XMaterial.matchXMaterial(RPGRegionsAPI.getAPI().getConfig().getString("settings.server.gui.default_region_icon"));
+        this.icon = defaultIcon.map(Enum::name).orElseGet(XMaterial.TOTEM_OF_UNDYING::name);
+        this.undiscoveredIcon = defaultIcon.map(Enum::name).orElseGet(XMaterial.TOTEM_OF_UNDYING::name);
         this.iconCommand = new ArrayList<>();
         this.showCoords = false;
         this.hints = new ArrayList<>();
@@ -132,11 +134,19 @@ public class ConfiguredRegion {
         return XMaterial.valueOf(icon).parseItem(true);
     }
 
+    public void setIcon(@NotNull XMaterial material) {
+        this.icon = material.name();
+    }
+
     @Nullable
     public ItemStack getUndiscoveredIcon() {
         if (undiscoveredIcon == null) return new ItemStack(XMaterial.TOTEM_OF_UNDYING.parseMaterial(true));
         if (undiscoveredIcon.startsWith("hdb-") && RPGRegionsAPI.getAPI().hasHeadDatabase()) return new ItemStack(new HeadDatabaseAPI().getItemHead(undiscoveredIcon.replace("hdb-", "")));
         return XMaterial.valueOf(undiscoveredIcon).parseItem(true);
+    }
+
+    public void setUndiscoveredIcon(@NotNull XMaterial material) {
+        this.undiscoveredIcon = material.name();
     }
 
     @NotNull

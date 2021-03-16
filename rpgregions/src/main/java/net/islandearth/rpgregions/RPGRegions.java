@@ -140,6 +140,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		config.addDefault("settings.server.discoveries.discovered.sound.pitch", 1);
 		config.addDefault("settings.server.discoveries.discovered.title.animation_speed", 20);
 		config.addDefault("settings.server.discoveries.discovered.title.cooldown", 0);
+		config.addDefault("settings.server.gui.default_region_icon", XMaterial.TOTEM_OF_UNDYING.name());
 		config.addDefault("settings.server.gui.general.rows", 6);
 		config.addDefault("settings.server.gui.back.posX", 0);
 		config.addDefault("settings.server.gui.back.posY", 5);
