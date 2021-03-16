@@ -43,6 +43,7 @@ public class RegionListener implements Listener {
             for (String region : event.getRegions()) {
                 if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
                     boolean has = false;
+                    boolean prioritised = event.getPriority().equals(region);
                     for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
                         if (discoveredRegion.getRegion().equals(region)) {
                             has = true;
@@ -53,11 +54,11 @@ public class RegionListener implements Listener {
                     ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegions().get(region);
                     this.checkEffects(configuredRegion, player);
 
-                    if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has) {
+                    if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
                         this.sendTitles(player, configuredRegion, false);
                     }
 
-                    if (!has && configuredRegion.isDiscoverable()) {
+                    if (!has && configuredRegion.isDiscoverable() && prioritised) {
                         LocalDateTime date = LocalDateTime.now();
                         String formattedDate = date.format(format);
                         account.addDiscovery(new WorldDiscovery(formattedDate, region));

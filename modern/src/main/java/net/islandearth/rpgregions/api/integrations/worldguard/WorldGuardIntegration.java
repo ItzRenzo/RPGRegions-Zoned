@@ -33,6 +33,7 @@ public class WorldGuardIntegration implements IntegrationManager {
 
     @Override
     public void handleMove(PlayerMoveEvent pme) {
+        if (pme.getTo() == null) return;
         Player player = pme.getPlayer();
         int oldX = pme.getFrom().getBlockX();
         int oldY = pme.getFrom().getBlockY();
@@ -43,11 +44,14 @@ public class WorldGuardIntegration implements IntegrationManager {
         Set<ProtectedRegion> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
         Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
+        String prioritisedRegion = getPrioritisedRegion(pme.getTo()).getId();
         List<String> stringRegions = new ArrayList<>();
         regions.forEach(region -> {
-            if (checkRequirements(pme, region.getId())) stringRegions.add(region.getId());
+            if (!prioritisedRegion.equals(region.getId())
+                    && checkRequirements(pme, region.getId())) stringRegions.add(region.getId());
         });
 
+        stringRegions.add(0, getPrioritisedRegion(pme.getTo()).getId());
         Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
     }
 

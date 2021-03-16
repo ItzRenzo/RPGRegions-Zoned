@@ -14,8 +14,6 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 public class WorldGuardLegacyIntegration implements IntegrationManager {
@@ -43,7 +41,6 @@ public class WorldGuardLegacyIntegration implements IntegrationManager {
         Set<ProtectedRegion> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
         Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
-        List<String> stringRegions = new ArrayList<>();
         regions.forEach(region -> {
             ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region.getId());
             if (configuredRegion != null && configuredRegion.getRequirements() != null) {
@@ -55,9 +52,9 @@ public class WorldGuardLegacyIntegration implements IntegrationManager {
                     }
                 }
             }
-            stringRegions.add(region.getId());
         });
-        Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
+        ConfiguredRegion prioritisedRegion = getPrioritisedRegion(pme.getTo());
+        Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, prioritisedRegion.getId(), !oldRegions.equals(regions)));
     }
 
     @Override
