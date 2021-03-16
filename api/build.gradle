@@ -47,7 +47,7 @@ dependencies {
     testImplementation 'org.reflections:reflections:0.9.12'
 
     implementation 'com.gitlab.samb440.languagy:api:3ba744c0f1' // languagy
-    compileOnly 'org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT' // spigot
+    compileOnly 'org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT' // spigot
     compileOnly 'com.github.MilkBowl:VaultAPI:1.7' // vault
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly name: 'AlonsoLevels_v2.0-BETA' // alonsolevels

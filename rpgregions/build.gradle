@@ -70,7 +70,7 @@ dependencies {
     implementation 'co.aikar:idb-core:1.0.0-SNAPSHOT' // database
     implementation 'com.zaxxer:HikariCP:2.4.1' // database
     implementation 'org.apache.commons:commons-lang3:3.6' // apache commons (included as it has changed in versions)
-    implementation 'com.github.stefvanschie.inventoryframework:IF:0.5.19' // inventory framework
+    implementation 'com.github.stefvanschie.inventoryframework:IF:0.9.5' // inventory framework
     implementation 'org.bstats:bstats-bukkit:1.7' // plugin stats
     implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
     implementation 'com.github.WesJD.AnvilGUI:anvilgui:master-SNAPSHOT' // anvilgui

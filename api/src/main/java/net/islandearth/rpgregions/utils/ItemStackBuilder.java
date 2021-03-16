@@ -8,6 +8,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.BookMeta;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
@@ -39,7 +40,7 @@ public class ItemStackBuilder {
 
     public ItemStackBuilder withName(String name) {
         final ItemMeta meta = ITEM_STACK.getItemMeta();
-        meta.setDisplayName(StringUtils.colour(name));
+        meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', name));
         ITEM_STACK.setItemMeta(meta);
         return this;
     }
@@ -51,7 +52,7 @@ public class ItemStackBuilder {
         if (lore == null) {
             lore = new ArrayList<>();
         }
-        lore.add(StringUtils.colour(name));
+        lore.add(ChatColor.translateAlternateColorCodes('&', name));
         meta.setLore(lore);
         ITEM_STACK.setItemMeta(meta);
         return this;
@@ -69,6 +70,14 @@ public class ItemStackBuilder {
         meta.setLore(lore);
         ITEM_STACK.setItemMeta(meta);
         return this;
+    }
+
+    public ItemStackBuilder withLore(String... name) {
+        List<String> lines = new ArrayList<>();
+        for (String lore : name) {
+            lines.add(ChatColor.translateAlternateColorCodes('&', lore));
+        }
+        return withLore(lines);
     }
 
     public ItemStackBuilder withDurability(int durability) {
@@ -89,7 +98,7 @@ public class ItemStackBuilder {
     @SuppressWarnings("deprecation")
     public ItemStackBuilder withSkullOwner(final OfflinePlayer player) {
         Material type = ITEM_STACK.getType();
-        if (type == XMaterial.PLAYER_HEAD.parseMaterial()) {
+        if (type == Material.PLAYER_HEAD) {
             final ItemMeta meta = ITEM_STACK.getItemMeta();
             final SkullMeta skullMeta = (SkullMeta) meta;
             skullMeta.setOwner(player.getName());
@@ -103,7 +112,7 @@ public class ItemStackBuilder {
     @SuppressWarnings("deprecation")
     public ItemStackBuilder setSkullOwner(final UUID uuid) {
         Material type = ITEM_STACK.getType();
-        if (type == XMaterial.PLAYER_HEAD.parseMaterial()) {
+        if (type == Material.PLAYER_HEAD) {
             final ItemMeta meta = ITEM_STACK.getItemMeta();
             final SkullMeta skullMeta = (SkullMeta) meta;
             skullMeta.setOwner(Bukkit.getPlayer(uuid).getName());
@@ -113,12 +122,24 @@ public class ItemStackBuilder {
         }
     }
 
-	/*public ItemStackBuilder withModel(int model) {
+    public ItemStackBuilder generation(BookMeta.Generation generation) {
+        Material type = ITEM_STACK.getType();
+        if (type == Material.WRITTEN_BOOK) {
+            final ItemMeta meta = ITEM_STACK.getItemMeta();
+            final BookMeta bookMeta = (BookMeta) meta;
+            bookMeta.setGeneration(generation);
+            return this;
+        } else {
+            throw new IllegalArgumentException("generation is only applicable for written books!");
+        }
+    }
+
+    public ItemStackBuilder withModel(int model) {
         final ItemMeta meta = ITEM_STACK.getItemMeta();
-        meta.setCustomModelData(model);
+        //meta.setCustomModelData(model);
         ITEM_STACK.setItemMeta(meta);
-		return this;
-	}*/
+        return this;
+    }
 
     public ItemStackBuilder withEnchantment(Enchantment enchantment, final int level) {
         ITEM_STACK.addUnsafeEnchantment(enchantment, level);
@@ -137,7 +158,7 @@ public class ItemStackBuilder {
 
     public ItemStackBuilder clearLore() {
         final ItemMeta meta = ITEM_STACK.getItemMeta();
-        meta.setLore(new ArrayList<String>());
+        meta.setLore(new ArrayList<>());
         ITEM_STACK.setItemMeta(meta);
         return this;
     }
@@ -151,10 +172,10 @@ public class ItemStackBuilder {
 
     public ItemStackBuilder withColor(Color color) {
         Material type = ITEM_STACK.getType();
-        if (type == XMaterial.LEATHER_BOOTS.parseMaterial()
-                || type == XMaterial.LEATHER_CHESTPLATE.parseMaterial()
-                || type == XMaterial.LEATHER_HELMET.parseMaterial()
-                || type == XMaterial.LEATHER_LEGGINGS.parseMaterial()) {
+        if (type == Material.LEATHER_BOOTS
+                || type == Material.LEATHER_CHESTPLATE
+                || type == Material.LEATHER_HELMET
+                || type == Material.LEATHER_LEGGINGS) {
             LeatherArmorMeta meta = (LeatherArmorMeta) ITEM_STACK.getItemMeta();
             meta.setColor(color);
             ITEM_STACK.setItemMeta(meta);
