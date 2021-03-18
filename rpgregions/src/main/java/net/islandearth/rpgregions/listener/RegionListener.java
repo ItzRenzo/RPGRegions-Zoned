@@ -6,9 +6,12 @@ import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
+import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.TitleAnimator;
 import net.islandearth.rpgregions.utils.XSound;
+import net.md_5.bungee.api.ChatMessageType;
+import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -56,6 +59,10 @@ public class RegionListener implements Listener {
 
                     if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
                         this.sendTitles(player, configuredRegion, false);
+                    }
+
+                    if (configuredRegion.showActionbar()) {
+                        player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName())));
                     }
 
                     if (!has && configuredRegion.isDiscoverable() && prioritised) {

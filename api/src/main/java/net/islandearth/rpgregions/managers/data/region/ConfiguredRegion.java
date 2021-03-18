@@ -73,6 +73,7 @@ public class ConfiguredRegion {
     private Regenerate regenerate;
     @EditableField(material = XMaterial.NETHER_STAR, name = "Set teleport cooldown", description = "Set the cooldown for teleportation")
     private int teleportCooldown;
+    private boolean showActionbar;
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
                             List<DiscoveryReward> rewards, List<RegionEffect> effects) {
@@ -96,6 +97,7 @@ public class ConfiguredRegion {
         this.discoveredLore = new ArrayList<>();
         this.alwaysShowTitles = false;
         this.teleportCooldown = 0;
+        this.showActionbar = true;
     }
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -302,6 +304,14 @@ public class ConfiguredRegion {
 
     public void setTeleportCooldown(int teleportCooldown) {
         this.teleportCooldown = teleportCooldown;
+    }
+
+    public boolean showActionbar() {
+        return showActionbar;
+    }
+
+    public void setShowActionbar(boolean showActionbar) {
+        this.showActionbar = showActionbar;
     }
 
     public void save(IRPGRegionsAPI plugin) {
