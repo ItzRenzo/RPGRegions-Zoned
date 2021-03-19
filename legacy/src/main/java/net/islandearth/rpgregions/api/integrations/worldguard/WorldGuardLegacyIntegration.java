@@ -41,11 +41,11 @@ public class WorldGuardLegacyIntegration implements IntegrationManager {
         Set<ProtectedRegion> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
         Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
-        String prioritisedRegion = getPrioritisedRegion(pme.getTo()).getId();
+        ConfiguredRegion prioritisedRegion = getPrioritisedRegion(pme.getTo());
         if (prioritisedRegion == null) return;
         List<String> stringRegions = new ArrayList<>();
         regions.forEach(region -> {
-            if (!prioritisedRegion.equals(region.getId())
+            if (!prioritisedRegion.getId().equals(region.getId())
                     && checkRequirements(pme, region.getId())) stringRegions.add(region.getId());
         });
 
