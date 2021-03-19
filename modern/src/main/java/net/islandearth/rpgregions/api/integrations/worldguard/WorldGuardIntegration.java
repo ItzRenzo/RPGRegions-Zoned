@@ -45,6 +45,7 @@ public class WorldGuardIntegration implements IntegrationManager {
         Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
         String prioritisedRegion = getPrioritisedRegion(pme.getTo()).getId();
+        if (prioritisedRegion == null) return;
         List<String> stringRegions = new ArrayList<>();
         regions.forEach(region -> {
             if (!prioritisedRegion.equals(region.getId())
