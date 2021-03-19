@@ -1,7 +1,7 @@
 package net.islandearth.rpgregions.gui;
 
-import com.github.stefvanschie.inventoryframework.Gui;
-import com.github.stefvanschie.inventoryframework.GuiItem;
+import com.github.stefvanschie.inventoryframework.gui.GuiItem;
+import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import com.github.stefvanschie.inventoryframework.pane.OutlinePane;
 import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
@@ -31,11 +31,11 @@ import java.util.List;
 
 public class EditorGUI extends RPGRegionsGUI {
 
-    private final Gui gui;
+    private final ChestGui gui;
 
     public EditorGUI(RPGRegions plugin, Player player, ConfiguredRegion region) {
         super(plugin, player);
-        this.gui = new Gui(plugin, 6, region.getCustomName());
+        this.gui = new ChestGui(6, region.getCustomName());
         gui.setOnGlobalClick(click -> click.setCancelled(true));
 
         ClassEditor classEditor = new ClassEditor(region);

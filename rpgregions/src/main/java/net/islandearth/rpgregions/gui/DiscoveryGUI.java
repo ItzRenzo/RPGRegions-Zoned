@@ -1,7 +1,7 @@
 package net.islandearth.rpgregions.gui;
 
-import com.github.stefvanschie.inventoryframework.Gui;
-import com.github.stefvanschie.inventoryframework.GuiItem;
+import com.github.stefvanschie.inventoryframework.gui.GuiItem;
+import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import com.github.stefvanschie.inventoryframework.pane.OutlinePane;
 import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
@@ -29,11 +29,11 @@ import java.util.List;
 
 public class DiscoveryGUI extends RPGRegionsGUI {
 
-    private final Gui gui;
+    private final ChestGui gui;
 
     public DiscoveryGUI(RPGRegions plugin, Player player) {
         super(plugin, player);
-        this.gui = new Gui(plugin, plugin.getConfig().getInt("settings.server.gui.general.rows"), Translations.REGIONS.get(player));
+        this.gui = new ChestGui(plugin.getConfig().getInt("settings.server.gui.general.rows"), Translations.REGIONS.get(player));
         gui.setOnGlobalClick(click -> click.setCancelled(true));
         // I wish there was a cleaner way to do this :(
         int backX = plugin.getConfig().getInt("settings.server.gui.back.posX");
