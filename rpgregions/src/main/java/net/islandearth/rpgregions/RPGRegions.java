@@ -46,6 +46,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, LanguagyPluginHook {
 	
@@ -91,15 +92,20 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		} else {
 			// Save all player data (quit event not called for shutdown)
 			Bukkit.getOnlinePlayers().forEach(player -> {
-				if (managers.getStorageManager().getCachedAccounts().containsKey(player.getUniqueId()))
-					this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+				if (managers.getStorageManager().getCachedAccounts().containsKey(player.getUniqueId())) {
+					try {
+						this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId()).get();
+					} catch (InterruptedException | ExecutionException e) {
+						Thread.currentThread().interrupt();
+					}
+				}
 			});
 
 			// Save all region configs
 			managers.getRegionsCache().getConfiguredRegions().forEach((id, region) -> region.save(this));
 		}
 
-		// Close database connection
+		RPGRegionsAPI.setAPI(null);
 		DB.close();
 	}
 

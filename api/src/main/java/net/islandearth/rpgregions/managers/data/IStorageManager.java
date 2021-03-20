@@ -41,7 +41,7 @@ public interface IStorageManager {
      * Removes an account from the storage cache and saves its data.
      * @param uuid player's UUID
      */
-    void removeCachedAccount(UUID uuid);
+    CompletableFuture<Void> removeCachedAccount(UUID uuid);
 
     /**
      * Gets a UUID safe to use in databases.
