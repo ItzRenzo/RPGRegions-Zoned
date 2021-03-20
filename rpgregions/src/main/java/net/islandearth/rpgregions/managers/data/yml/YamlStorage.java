@@ -5,7 +5,6 @@ import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
-import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -146,13 +145,11 @@ public class YamlStorage implements IStorageManager {
         }
 
         config.set("Discoveries", newData);
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
-            try {
-                config.save(file);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        });
+        try {
+            config.save(file);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         cachedAccounts.remove(uuid);
     }
 }
