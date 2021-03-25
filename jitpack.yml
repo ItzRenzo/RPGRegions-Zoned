@@ -1,5 +1,4 @@
 jdk:
   - openjdk11
 install:
-   - cd api
-   - ./gradlew clean install
+   - ./gradlew api:clean api:install
