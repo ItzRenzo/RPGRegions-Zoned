@@ -130,7 +130,7 @@ public class RPGRegionsCommand extends BaseCommand {
     @CommandCompletion("@regions")
     public void onAddItem(Player player, ConfiguredRegion configuredRegion) {
         if (configuredRegion != null) {
-            configuredRegion.getRewards().add(new ItemReward(player.getInventory().getItemInMainHand()));
+            configuredRegion.getRewards().add(new ItemReward(plugin, player.getInventory().getItemInMainHand()));
             player.sendMessage(ChatColor.GREEN + "Item added to configuration!");
         } else {
             player.sendMessage(ChatColor.RED + "No region exists by that name.");

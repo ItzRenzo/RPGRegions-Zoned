@@ -1,18 +1,25 @@
 package net.islandearth.rpgregions.requirements;
 
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.entity.Player;
 
 public abstract class RegionRequirement {
 
+    private final IRPGRegionsAPI api;
     private final PreventType preventType;
 
-    public RegionRequirement() {
-        super();
+    public RegionRequirement(IRPGRegionsAPI api) {
+        this.api = api;
         this.preventType = PreventType.TELEPORT;
     }
 
-    public RegionRequirement(PreventType preventType) {
+    public RegionRequirement(IRPGRegionsAPI api, PreventType preventType) {
+        this.api = api;
         this.preventType = preventType;
+    }
+
+    public IRPGRegionsAPI getApi() {
+        return api;
     }
 
     /**

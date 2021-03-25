@@ -1,8 +1,10 @@
 package net.islandearth.rpgregions.effects;
 
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.List;
 
@@ -10,8 +12,13 @@ public class PotionRegionEffect extends RegionEffect {
 
 	private final PotionEffect potionEffect;
 
-	public PotionRegionEffect(PotionEffect potionEffect, boolean wearingRequired, List<ItemStack> ignoreItems) {
-		super(wearingRequired, ignoreItems);
+	public PotionRegionEffect(IRPGRegionsAPI api) {
+		super(api);
+		this.potionEffect = new PotionEffect(PotionEffectType.REGENERATION, 1, 1);
+	}
+
+	public PotionRegionEffect(IRPGRegionsAPI api, PotionEffect potionEffect, boolean wearingRequired, List<ItemStack> ignoreItems) {
+		super(api, wearingRequired, ignoreItems);
 		this.potionEffect = potionEffect;
 	}
 

@@ -1,12 +1,17 @@
 package net.islandearth.rpgregions.rewards;
 
 import com.alonsoaliaga.alonsolevels.api.AlonsoLevelsAPI;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.entity.Player;
 
 public class AlonsoLevelReward extends LevelReward {
 
-    public AlonsoLevelReward(int level) {
-        super(level);
+    public AlonsoLevelReward(IRPGRegionsAPI api) {
+        super(api);
+    }
+
+    public AlonsoLevelReward(IRPGRegionsAPI api, int level) {
+        super(api, level);
     }
 
     @Override

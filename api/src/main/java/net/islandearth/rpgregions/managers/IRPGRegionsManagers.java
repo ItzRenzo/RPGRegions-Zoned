@@ -3,6 +3,7 @@ package net.islandearth.rpgregions.managers;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.IStorageManager;
+import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
 
 public interface IRPGRegionsManagers {
 
@@ -13,4 +14,6 @@ public interface IRPGRegionsManagers {
     IRPGRegionsCache getRegionsCache();
 
     IRegenerationManager getRegenerationManager();
+
+    IRPGRegionsRegistry<?> getRegistry(Class<? extends IRPGRegionsRegistry<?>> clazz);
 }

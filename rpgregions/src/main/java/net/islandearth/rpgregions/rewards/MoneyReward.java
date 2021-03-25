@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.rewards;
 
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -9,7 +10,12 @@ public class MoneyReward extends DiscoveryReward {
 
     private final int amount;
 
-    public MoneyReward(int amount) {
+    public MoneyReward(IRPGRegionsAPI api) {
+        super(api);
+        this.amount = 20;
+    }
+    public MoneyReward(IRPGRegionsAPI api, int amount) {
+        super(api);
         this.amount = amount;
     }
 

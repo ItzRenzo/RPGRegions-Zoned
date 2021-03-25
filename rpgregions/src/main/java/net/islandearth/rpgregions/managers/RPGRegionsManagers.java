@@ -7,21 +7,26 @@ import net.islandearth.rpgregions.api.integrations.hooks.PlaceholderRegionHook;
 import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
+import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.StorageType;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.regeneration.RegenerationManager;
+import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
+import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.regenerate.entity.RegeneratingEntity;
 import net.islandearth.rpgregions.requirements.PlaceholderRequirement;
+import net.islandearth.rpgregions.requirements.RegionRequirementRegistry;
 import net.islandearth.rpgregions.rewards.ConsoleCommandReward;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.rewards.ExperienceReward;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.rewards.MessageReward;
 import net.islandearth.rpgregions.rewards.PlayerCommandReward;
+import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
@@ -31,6 +36,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.FileReader;
@@ -43,6 +49,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -52,6 +60,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     private IntegrationManager integrationManager;
     private final IRPGRegionsCache regionsCache;
     private final IRegenerationManager regenerationManager;
+    private final Map<Class<? extends RPGRegionsRegistry<?>>, RPGRegionsRegistry<?>> registry;
 
     public RPGRegionsManagers(RPGRegions plugin) throws ReflectiveOperationException, IllegalStateException, IOException {
         StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
@@ -64,23 +73,27 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                 .ifPresent(integrationManager1 -> integrationManager = integrationManager1);
 
         this.regionsCache = new RPGRegionsCache(plugin);
+        this.registry = new ConcurrentHashMap<>();
+        registry.put(RegionRequirementRegistry.class, new RegionRequirementRegistry());
+        registry.put(RegionRewardRegistry.class, new RegionRewardRegistry());
+        registry.put(RegionEffectRegistry.class, new RegionEffectRegistry());
 
         File folder = new File(plugin.getDataFolder() + "/regions/");
         if (!folder.exists()) folder.mkdirs();
 
         // Generate an example config
         List<DiscoveryReward> rewards = new ArrayList<>();
-        rewards.add(new ExperienceReward(10));
-        rewards.add(new ItemReward(new ItemStack(XMaterial.IRON_BARS.parseMaterial())));
-        rewards.add(new PlayerCommandReward("say I discovered a region!"));
-        rewards.add(new ConsoleCommandReward("say Server sees you discovered a region!"));
-        rewards.add(new MessageReward(Collections.singletonList("&aExample message as a reward")));
+        rewards.add(new ExperienceReward(plugin, 10));
+        rewards.add(new ItemReward(plugin, new ItemStack(XMaterial.IRON_BARS.parseMaterial())));
+        rewards.add(new PlayerCommandReward(plugin, "say I discovered a region!"));
+        rewards.add(new ConsoleCommandReward(plugin, "say Server sees you discovered a region!"));
+        rewards.add(new MessageReward(plugin, Collections.singletonList("&aExample message as a reward")));
         List<RegionEffect> effects = new ArrayList<>();
-        if (!plugin.isLegacyServer()) effects.add(new PotionRegionEffect(
+        if (!plugin.isLegacyServer()) effects.add(new PotionRegionEffect(plugin,
                 new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true, true),
                 true,
                 Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
-        else effects.add(new PotionRegionEffect(
+        else effects.add(new PotionRegionEffect(plugin,
                 new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true),
                 true,
                 Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
@@ -161,5 +174,15 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     @Override
     public IRegenerationManager getRegenerationManager() {
         return regenerationManager;
+    }
+
+    public Map<Class<? extends RPGRegionsRegistry<?>>, RPGRegionsRegistry<?>> getRegistry() {
+        return registry;
+    }
+
+    @Nullable
+    @Override
+    public IRPGRegionsRegistry<?> getRegistry(Class<? extends IRPGRegionsRegistry<?>> clazz) {
+        return registry.get(clazz);
     }
 }

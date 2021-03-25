@@ -1,8 +1,10 @@
 package net.islandearth.rpgregions.effects;
 
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class RegionEffect {
@@ -11,7 +13,11 @@ public abstract class RegionEffect {
 	private final List<ItemStack> ignoreItems;
 	private final boolean ignorePerm;
 
-	public RegionEffect(boolean wearingRequired, List<ItemStack> ignoreItems) {
+	public RegionEffect(IRPGRegionsAPI api) {
+		this(api, false, new ArrayList<>());
+	}
+
+	public RegionEffect(IRPGRegionsAPI api, boolean wearingRequired, List<ItemStack> ignoreItems) {
 		this.wearingRequired = wearingRequired;
 		this.ignoreItems = ignoreItems;
 		this.ignorePerm = true;

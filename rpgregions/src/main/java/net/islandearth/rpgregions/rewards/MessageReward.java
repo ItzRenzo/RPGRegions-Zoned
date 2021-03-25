@@ -1,8 +1,10 @@
 package net.islandearth.rpgregions.rewards;
 
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -12,7 +14,13 @@ public class MessageReward extends DiscoveryReward {
 
     private final List<String> messages;
 
-    public MessageReward(List<String> messages) {
+    public MessageReward(IRPGRegionsAPI api) {
+        super(api);
+        this.messages = new ArrayList<>();
+    }
+
+    public MessageReward(IRPGRegionsAPI api, List<String> messages) {
+        super(api);
         this.messages = messages;
     }
 

@@ -13,7 +13,9 @@ import net.islandearth.languagy.api.language.Translator;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.commands.RPGRegionsCommand;
+import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
+import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
 import net.islandearth.rpgregions.gson.LocationAdapter;
@@ -24,8 +26,23 @@ import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
+import net.islandearth.rpgregions.requirements.AlonsoLevelRequirement;
+import net.islandearth.rpgregions.requirements.DependencyRequirement;
+import net.islandearth.rpgregions.requirements.LevelRequirement;
+import net.islandearth.rpgregions.requirements.MoneyRequirement;
+import net.islandearth.rpgregions.requirements.PlaceholderRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
+import net.islandearth.rpgregions.requirements.RegionRequirementRegistry;
+import net.islandearth.rpgregions.rewards.AlonsoLevelReward;
+import net.islandearth.rpgregions.rewards.ConsoleCommandReward;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
+import net.islandearth.rpgregions.rewards.ExperienceReward;
+import net.islandearth.rpgregions.rewards.ItemReward;
+import net.islandearth.rpgregions.rewards.MessageReward;
+import net.islandearth.rpgregions.rewards.MoneyReward;
+import net.islandearth.rpgregions.rewards.PlayerCommandReward;
+import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
@@ -79,6 +96,9 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 			Bukkit.getPluginManager().disablePlugin(this);
 			return;
 		}
+		this.registerRewards();
+		this.registerRequirements();
+		this.registerEffects();
 		this.registerListeners();
 		this.registerCommands();
 		this.hook(this);
@@ -231,6 +251,43 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 			throw new InvalidCommandArgument("Could not find a region with that id.");
 		});
 		manager.registerCommand(new RPGRegionsCommand(this));
+	}
+
+	private void registerRewards() {
+		RPGRegionsRegistry<DiscoveryReward> registry = (RegionRewardRegistry) managers.getRegistry(RegionRewardRegistry.class);
+		if (registry == null) {
+			getLogger().warning("Unable to register rewards");
+			return;
+		}
+		registry.register(ConsoleCommandReward.class);
+		registry.register(ExperienceReward.class);
+		registry.register(ItemReward.class);
+		registry.register(MessageReward.class);
+		registry.register(MoneyReward.class);
+		registry.register(PlayerCommandReward.class);
+		registry.register(AlonsoLevelReward.class);
+	}
+
+	private void registerRequirements() {
+		RPGRegionsRegistry<RegionRequirement> registry = (RegionRequirementRegistry) managers.getRegistry(RegionRequirementRegistry.class);
+		if (registry == null) {
+			getLogger().warning("Unable to register requirements");
+			return;
+		}
+		registry.register(LevelRequirement.class);
+		registry.register(AlonsoLevelRequirement.class);
+		registry.register(MoneyRequirement.class);
+		registry.register(PlaceholderRequirement.class);
+		registry.register(DependencyRequirement.class);
+	}
+
+	private void registerEffects() {
+		RPGRegionsRegistry<RegionEffect> registry = (RegionEffectRegistry) managers.getRegistry(RegionEffectRegistry.class);
+		if (registry == null) {
+			getLogger().warning("Unable to register effects");
+			return;
+		}
+		registry.register(PotionRegionEffect.class);
 	}
 
 	@Override

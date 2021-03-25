@@ -1,12 +1,19 @@
 package net.islandearth.rpgregions.rewards;
 
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.entity.Player;
 
 public class PlayerCommandReward extends DiscoveryReward {
 
 	private final String command;
 
-	public PlayerCommandReward(String command) {
+	public PlayerCommandReward(IRPGRegionsAPI api) {
+		super(api);
+		this.command = "say example";
+	}
+
+	public PlayerCommandReward(IRPGRegionsAPI api, String command) {
+		super(api);
 		this.command = command;
 	}
 

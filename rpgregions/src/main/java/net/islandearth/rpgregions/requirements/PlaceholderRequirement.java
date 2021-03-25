@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.requirements;
 
 import me.clip.placeholderapi.PlaceholderAPI;
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.entity.Player;
 
 public class PlaceholderRequirement extends RegionRequirement {
@@ -8,9 +9,12 @@ public class PlaceholderRequirement extends RegionRequirement {
     private final CompareType integerCompareType;
     private final String placeholder;
     private final String equal;
-    
-    public PlaceholderRequirement(String placeholder, String equal) {
-        super();
+
+    public PlaceholderRequirement(IRPGRegionsAPI api) {
+        this(api, "", "");
+    }
+    public PlaceholderRequirement(IRPGRegionsAPI api, String placeholder, String equal) {
+        super(api);
         this.integerCompareType = CompareType.GREATER_THAN_OR_EQUAL_TO;
         this.placeholder = placeholder;
         this.equal = equal;

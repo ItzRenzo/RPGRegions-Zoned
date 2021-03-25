@@ -1,11 +1,18 @@
 package net.islandearth.rpgregions.rewards;
 
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+
 public abstract class LevelReward extends DiscoveryReward {
 
     private final int level;
 
-    public LevelReward(int level) {
-        super();
+    public LevelReward(IRPGRegionsAPI api) {
+        super(api);
+        this.level = 1;
+    }
+
+    public LevelReward(IRPGRegionsAPI api, int level) {
+        super(api);
         this.level = level;
     }
 
