@@ -1,11 +1,12 @@
 package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.IGuiEditable;
 import org.bukkit.entity.Player;
 
-public abstract class DiscoveryReward {
+public abstract class DiscoveryReward implements IGuiEditable {
 
-	private final IRPGRegionsAPI api;
+	private final transient IRPGRegionsAPI api;
 
 	public DiscoveryReward(IRPGRegionsAPI api) {
 		this.api = api;

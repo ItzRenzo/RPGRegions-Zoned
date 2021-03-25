@@ -1,10 +1,12 @@
 package net.islandearth.rpgregions.requirements;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.GuiEditable;
 import org.bukkit.entity.Player;
 
 public class LevelRequirement extends RegionRequirement {
 
+    @GuiEditable("Level")
     private final int level;
 
     public LevelRequirement(IRPGRegionsAPI api) {

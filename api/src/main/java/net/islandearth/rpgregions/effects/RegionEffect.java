@@ -1,13 +1,14 @@
 package net.islandearth.rpgregions.effects;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.IGuiEditable;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class RegionEffect {
+public abstract class RegionEffect implements IGuiEditable {
 	
 	private final boolean wearingRequired;
 	private final List<ItemStack> ignoreItems;

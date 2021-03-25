@@ -4,6 +4,7 @@ import com.github.stefvanschie.inventoryframework.gui.GuiItem;
 import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import com.github.stefvanschie.inventoryframework.pane.OutlinePane;
 import com.github.stefvanschie.inventoryframework.pane.PaginatedPane;
+import com.github.stefvanschie.inventoryframework.pane.Pane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import com.github.stefvanschie.inventoryframework.pane.util.Mask;
 import io.papermc.lib.PaperLib;
@@ -29,43 +30,26 @@ import java.util.List;
 
 public class DiscoveryGUI extends RPGRegionsGUI {
 
-    private final ChestGui gui;
+    private final RPGRegions plugin;
+    private final Player player;
+    private ChestGui gui;
 
     public DiscoveryGUI(RPGRegions plugin, Player player) {
         super(plugin, player);
+       this.plugin = plugin;
+       this.player = player;
+    }
+
+    @Override
+    public void render() {
         this.gui = new ChestGui(plugin.getConfig().getInt("settings.server.gui.general.rows"), Translations.REGIONS.get(player));
         gui.setOnGlobalClick(click -> click.setCancelled(true));
-        // I wish there was a cleaner way to do this :(
-        int backX = plugin.getConfig().getInt("settings.server.gui.back.posX");
-        int backY = plugin.getConfig().getInt("settings.server.gui.back.posY");
-        int backL = plugin.getConfig().getInt("settings.server.gui.back.length");
-        int backH = plugin.getConfig().getInt("settings.server.gui.back.height");
-        int forwardX = plugin.getConfig().getInt("settings.server.gui.forward.posX");
-        int forwardY = plugin.getConfig().getInt("settings.server.gui.forward.posY");
-        int forwardL = plugin.getConfig().getInt("settings.server.gui.forward.length");
-        int forwardH = plugin.getConfig().getInt("settings.server.gui.forward.height");
-        int exitX = plugin.getConfig().getInt("settings.server.gui.exit.posX");
-        int exitY = plugin.getConfig().getInt("settings.server.gui.exit.posY");
-        int exitL = plugin.getConfig().getInt("settings.server.gui.exit.length");
-        int exitH = plugin.getConfig().getInt("settings.server.gui.exit.height");
-        int paneX = plugin.getConfig().getInt("settings.server.gui.pane.posX");
-        int paneY = plugin.getConfig().getInt("settings.server.gui.pane.posY");
-        int paneL = plugin.getConfig().getInt("settings.server.gui.pane.length");
-        int paneH = plugin.getConfig().getInt("settings.server.gui.pane.height");
-        int oPaneX = plugin.getConfig().getInt("settings.server.gui.outlinePane.posX");
-        int oPaneY = plugin.getConfig().getInt("settings.server.gui.outlinePane.posY");
-        int oPaneL = plugin.getConfig().getInt("settings.server.gui.outlinePane.length");
-        int oPaneH = plugin.getConfig().getInt("settings.server.gui.outlinePane.height");
-        int iPaneX = plugin.getConfig().getInt("settings.server.gui.innerPane.posX");
-        int iPaneY = plugin.getConfig().getInt("settings.server.gui.innerPane.posY");
-        int iPaneL = plugin.getConfig().getInt("settings.server.gui.innerPane.length");
-        int iPaneH = plugin.getConfig().getInt("settings.server.gui.innerPane.height");
-        PaginatedPane pane = new PaginatedPane(paneX, paneY, paneL, paneH);
+        PaginatedPane pane = new PaginatedPane(paneX, paneY, paneL, paneH, Pane.Priority.HIGHEST);
         OutlinePane oPane = new OutlinePane(oPaneX, oPaneY, oPaneL, oPaneH);
         OutlinePane innerPane = new OutlinePane(iPaneX, iPaneY, iPaneL, iPaneH);
-        StaticPane back = new StaticPane(backX, backY, backL, backH);
-        StaticPane forward = new StaticPane(forwardX, forwardY, forwardL, forwardH);
-        StaticPane exit = new StaticPane(exitX, exitY, exitL, exitH);
+        StaticPane back = new StaticPane(backX, backY, backL, backH, Pane.Priority.HIGHEST);
+        StaticPane forward = new StaticPane(forwardX, forwardY, forwardL, forwardH, Pane.Priority.HIGHEST);
+        StaticPane exit = new StaticPane(exitX, exitY, exitL, exitH, Pane.Priority.HIGH);
 
         // Inner pane
         if (plugin.getConfig().getBoolean("settings.server.gui.innerPane.show")) {
@@ -306,7 +290,6 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                             }
                         }));
             }
-
             pane.populateWithGuiItems(items);
             gui.addPane(pane);
         }).exceptionally(error -> {
@@ -317,7 +300,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
     }
 
     @Override
-    public void open() {
-        gui.show(getPlayer());
+    public ChestGui getGui() {
+        return gui;
     }
 }

@@ -1,9 +1,11 @@
 package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.GuiEditable;
 
 public abstract class LevelReward extends DiscoveryReward {
 
+    @GuiEditable("Level")
     private final int level;
 
     public LevelReward(IRPGRegionsAPI api) {

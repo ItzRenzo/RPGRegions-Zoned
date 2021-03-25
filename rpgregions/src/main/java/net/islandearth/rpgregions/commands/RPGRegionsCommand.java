@@ -12,7 +12,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.gui.DiscoveryGUI;
-import net.islandearth.rpgregions.gui.EditorGUI;
+import net.islandearth.rpgregions.gui.RegionCreateGUI;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 import net.islandearth.rpgregions.regenerate.Regenerate;
@@ -116,7 +116,7 @@ public class RPGRegionsCommand extends BaseCommand {
     @CommandPermission("rpgregions.edit")
     @CommandCompletion("@regions")
     public void onEdit(Player player, ConfiguredRegion configuredRegion) {
-        new EditorGUI(plugin, player, configuredRegion).open();
+        new RegionCreateGUI(plugin, player, configuredRegion).open();
     }
 
     @Subcommand("list|discoveries")

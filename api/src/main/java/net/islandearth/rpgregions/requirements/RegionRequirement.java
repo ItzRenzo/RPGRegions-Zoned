@@ -1,11 +1,12 @@
 package net.islandearth.rpgregions.requirements;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.IGuiEditable;
 import org.bukkit.entity.Player;
 
-public abstract class RegionRequirement {
+public abstract class RegionRequirement implements IGuiEditable {
 
-    private final IRPGRegionsAPI api;
+    private final transient IRPGRegionsAPI api;
     private final PreventType preventType;
 
     public RegionRequirement(IRPGRegionsAPI api) {

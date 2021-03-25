@@ -29,41 +29,28 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * @deprecated It is preferable to use the new RegionCreateGUI class.
+ * This will be removed in version 1.3.6.
+ * @see net.islandearth.rpgregions.gui.RegionCreateGUI
+ */
+@Deprecated
 public class EditorGUI extends RPGRegionsGUI {
 
+    private final RPGRegions plugin;
+    private final Player player;
+    private final ConfiguredRegion region;
     private final ChestGui gui;
 
     public EditorGUI(RPGRegions plugin, Player player, ConfiguredRegion region) {
         super(plugin, player);
+        this.plugin = plugin;
+        this.player = player;
+        this.region = region;
         this.gui = new ChestGui(6, region.getCustomName());
         gui.setOnGlobalClick(click -> click.setCancelled(true));
 
         ClassEditor classEditor = new ClassEditor(region);
-        // I wish there was a cleaner way to do this :(
-        int backX = plugin.getConfig().getInt("settings.server.gui.back.posX");
-        int backY = plugin.getConfig().getInt("settings.server.gui.back.posY");
-        int backL = plugin.getConfig().getInt("settings.server.gui.back.length");
-        int backH = plugin.getConfig().getInt("settings.server.gui.back.height");
-        int forwardX = plugin.getConfig().getInt("settings.server.gui.forward.posX");
-        int forwardY = plugin.getConfig().getInt("settings.server.gui.forward.posY");
-        int forwardL = plugin.getConfig().getInt("settings.server.gui.forward.length");
-        int forwardH = plugin.getConfig().getInt("settings.server.gui.forward.height");
-        int exitX = plugin.getConfig().getInt("settings.server.gui.exit.posX");
-        int exitY = plugin.getConfig().getInt("settings.server.gui.exit.posY");
-        int exitL = plugin.getConfig().getInt("settings.server.gui.exit.length");
-        int exitH = plugin.getConfig().getInt("settings.server.gui.exit.height");
-        int paneX = plugin.getConfig().getInt("settings.server.gui.pane.posX");
-        int paneY = plugin.getConfig().getInt("settings.server.gui.pane.posY");
-        int paneL = plugin.getConfig().getInt("settings.server.gui.pane.length");
-        int paneH = plugin.getConfig().getInt("settings.server.gui.pane.height");
-        int oPaneX = plugin.getConfig().getInt("settings.server.gui.outlinePane.posX");
-        int oPaneY = plugin.getConfig().getInt("settings.server.gui.outlinePane.posY");
-        int oPaneL = plugin.getConfig().getInt("settings.server.gui.outlinePane.length");
-        int oPaneH = plugin.getConfig().getInt("settings.server.gui.outlinePane.height");
-        int iPaneX = plugin.getConfig().getInt("settings.server.gui.innerPane.posX");
-        int iPaneY = plugin.getConfig().getInt("settings.server.gui.innerPane.posY");
-        int iPaneL = plugin.getConfig().getInt("settings.server.gui.innerPane.length");
-        int iPaneH = plugin.getConfig().getInt("settings.server.gui.innerPane.height");
         PaginatedPane pane = new PaginatedPane(paneX, paneY, paneL, paneH);
         OutlinePane oPane = new OutlinePane(oPaneX, oPaneY, oPaneL, oPaneH);
         OutlinePane innerPane = new OutlinePane(iPaneX, iPaneY, iPaneL, iPaneH);
@@ -250,7 +237,12 @@ public class EditorGUI extends RPGRegionsGUI {
     }
 
     @Override
-    public void open() {
-        gui.show(getPlayer());
+    public void render() {
+
+    }
+
+    @Override
+    public ChestGui getGui() {
+        return gui;
     }
 }

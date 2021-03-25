@@ -12,8 +12,8 @@ public final class RegionRequirementRegistry extends RPGRegionsRegistry<RegionRe
     @Override
     public @Nullable RegionRequirement getNew(Class<? extends RegionRequirement> clazz, IRPGRegionsAPI plugin, Object... data) {
         try {
-            Constructor<?> constructor = clazz.getConstructor();
-            return (RegionRequirement) constructor.newInstance();
+            Constructor<?> constructor = clazz.getConstructor(IRPGRegionsAPI.class);
+            return (RegionRequirement) constructor.newInstance(plugin);
         } catch (ReflectiveOperationException e) {
             e.printStackTrace();
         }

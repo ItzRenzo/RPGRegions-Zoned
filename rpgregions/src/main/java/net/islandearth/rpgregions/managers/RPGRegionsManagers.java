@@ -8,6 +8,11 @@ import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
+import net.islandearth.rpgregions.gui.element.BooleanGuiFieldElement;
+import net.islandearth.rpgregions.gui.element.GuiFieldElementRegistry;
+import net.islandearth.rpgregions.gui.element.IGuiFieldElementRegistry;
+import net.islandearth.rpgregions.gui.element.IntegerGuiFieldElement;
+import net.islandearth.rpgregions.gui.element.ItemStackGuiFieldElement;
 import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
@@ -61,6 +66,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     private final IRPGRegionsCache regionsCache;
     private final IRegenerationManager regenerationManager;
     private final Map<Class<? extends RPGRegionsRegistry<?>>, RPGRegionsRegistry<?>> registry;
+    private final IGuiFieldElementRegistry guiFieldElementRegistry;
 
     public RPGRegionsManagers(RPGRegions plugin) throws ReflectiveOperationException, IllegalStateException, IOException {
         StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
@@ -154,6 +160,11 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         if (Bukkit.getPluginManager().getPlugin("Plan") != null) {
             new PlanRegistryManager(plugin);
         }
+
+        this.guiFieldElementRegistry = new GuiFieldElementRegistry();
+        guiFieldElementRegistry.register(new BooleanGuiFieldElement());
+        guiFieldElementRegistry.register(new IntegerGuiFieldElement());
+        guiFieldElementRegistry.register(new ItemStackGuiFieldElement());
     }
 
     @Override
@@ -174,6 +185,11 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     @Override
     public IRegenerationManager getRegenerationManager() {
         return regenerationManager;
+    }
+
+    @Override
+    public IGuiFieldElementRegistry getGuiFieldElementRegistry() {
+        return guiFieldElementRegistry;
     }
 
     public Map<Class<? extends RPGRegionsRegistry<?>>, RPGRegionsRegistry<?>> getRegistry() {

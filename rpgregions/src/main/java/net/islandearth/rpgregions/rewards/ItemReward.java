@@ -1,12 +1,14 @@
 package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.GuiEditable;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class ItemReward extends DiscoveryReward {
-	
+
+	@GuiEditable("Item")
 	private final ItemStack item;
 
 	public ItemReward(IRPGRegionsAPI api) {

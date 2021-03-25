@@ -1,13 +1,15 @@
 package net.islandearth.rpgregions.requirements;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.GuiEditable;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 
 public class MoneyRequirement extends RegionRequirement {
-    
+
+    @GuiEditable("Money")
     private final double money;
 
     public MoneyRequirement(IRPGRegionsAPI api) {

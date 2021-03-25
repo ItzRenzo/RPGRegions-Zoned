@@ -4,13 +4,14 @@ import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
 import org.bukkit.entity.Player;
 
-public final class PermissionRequirement extends QuestRequirement {
+public final class PermissionRequirement extends RegionRequirement {
 
     @GuiEditable("Permission")
-    private String permission;
+    private final String permission;
 
     public PermissionRequirement(IRPGRegionsAPI api) {
         super(api);
+        this.permission = "rpgregions.admin";
     }
 
     @Override
@@ -21,5 +22,10 @@ public final class PermissionRequirement extends QuestRequirement {
     @Override
     public String getName() {
         return "Permission";
+    }
+
+    @Override
+    public String getText(Player player) {
+        return "Permission " + permission;
     }
 }

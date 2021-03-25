@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.GuiEditable;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -8,6 +9,7 @@ import org.bukkit.plugin.RegisteredServiceProvider;
 
 public class MoneyReward extends DiscoveryReward {
 
+    @GuiEditable("Money")
     private final int amount;
 
     public MoneyReward(IRPGRegionsAPI api) {
