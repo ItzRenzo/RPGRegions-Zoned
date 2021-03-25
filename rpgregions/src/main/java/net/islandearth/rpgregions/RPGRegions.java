@@ -32,6 +32,7 @@ import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.LevelRequirement;
 import net.islandearth.rpgregions.requirements.MoneyRequirement;
 import net.islandearth.rpgregions.requirements.PlaceholderRequirement;
+import net.islandearth.rpgregions.requirements.QuestRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirementRegistry;
 import net.islandearth.rpgregions.rewards.AlonsoLevelReward;
@@ -42,6 +43,7 @@ import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.rewards.MessageReward;
 import net.islandearth.rpgregions.rewards.MoneyReward;
 import net.islandearth.rpgregions.rewards.PlayerCommandReward;
+import net.islandearth.rpgregions.rewards.QuestReward;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.XMaterial;
@@ -266,6 +268,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		registry.register(MoneyReward.class);
 		registry.register(PlayerCommandReward.class);
 		registry.register(AlonsoLevelReward.class);
+		registry.register(QuestReward.class);
 	}
 
 	private void registerRequirements() {
@@ -279,6 +282,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		registry.register(MoneyRequirement.class);
 		registry.register(PlaceholderRequirement.class);
 		registry.register(DependencyRequirement.class);
+		registry.register(QuestRequirement.class);
 	}
 
 	private void registerEffects() {

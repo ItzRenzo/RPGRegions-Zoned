@@ -88,6 +88,7 @@ dependencies {
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly 'com.github.MilkBowl:VaultAPI:1.7' // vault
     compileOnly name: 'AlonsoLevels_v2.0-BETA' // alonsolevels
+    compileOnly name: 'Quests-4.0.1' // quests
     compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
     compileOnly 'com.djrapitops:Plan-api:5.1-R0.4' // plan
     compileOnly 'io.lumine.xikage:MythicMobs:4.9.1'
