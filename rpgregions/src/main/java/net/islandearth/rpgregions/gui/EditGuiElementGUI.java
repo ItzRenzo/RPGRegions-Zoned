@@ -111,9 +111,7 @@ public class EditGuiElementGUI extends RPGRegionsGUI {
                             }
 
                             new AnvilGUI.Builder()
-                                .onClose(player -> {
-                                    open();
-                                })
+                                .onClose(player -> open())
                                 .onComplete((player, text) -> {
                                     if (ICustomGuiFeedback.class.isAssignableFrom(guiEditable.getClass())) {
                                         ICustomGuiFeedback customGuiFeedback = (ICustomGuiFeedback) guiEditable;

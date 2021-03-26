@@ -1,7 +1,9 @@
 ![rpgregions](https://fortitude.islandearth.net/rpgregions-main-banner.png)
 # RPGRegions 2
 
-RPGRegions 2 is the successor to RPGRegions 1. The entire plugin has been recoded and has an entirely new design. With performance in mind, it is the only discovery plugin that is up-to-date and supporting SQL.
+RPGRegions is the all-in-one region exploration plugin that will finally make it exciting for your players to explore. Discover high mountain ranges and the deepest dungeons. Create complex, dungeon-like areas with various dependencies, requirements, and reward them for their efforts.
+
+It is comparable to that of Skyrim discoverable places, and is highly recommended for RPG servers.
 
 # Links
 - [Spigot](https://www.spigotmc.org/resources/rpgregions-1-12-1-15.74479/)
