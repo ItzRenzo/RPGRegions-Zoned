@@ -1,4 +1,4 @@
 jdk:
   - openjdk11
 install:
-   - ./gradlew api:clean api:install
+   - gradle api:install
