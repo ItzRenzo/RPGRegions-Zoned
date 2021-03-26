@@ -44,33 +44,32 @@ public class RegionListener implements Listener {
         Player player = event.getPlayer();
         plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
             for (String region : event.getRegions()) {
-                if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(region)) {
-                    boolean has = false;
-                    boolean prioritised = event.getPriority().equals(region);
-                    for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
-                        if (discoveredRegion.getRegion().equals(region)) {
-                            has = true;
-                            break;
-                        }
+                ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
+                if (configuredRegion == null) continue;
+                boolean has = false;
+                boolean prioritised = event.getPriority().equals(region);
+                for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
+                    if (discoveredRegion.getRegion().equals(region)) {
+                        has = true;
+                        break;
                     }
+                }
 
-                    ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegions().get(region);
-                    this.checkEffects(configuredRegion, player);
+                this.checkEffects(configuredRegion, player);
 
-                    if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
-                        this.sendTitles(player, configuredRegion, false);
-                    }
+                if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
+                    this.sendTitles(player, configuredRegion, false);
+                }
 
-                    if (configuredRegion.showActionbar()) {
-                        player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName())));
-                    }
+                if (configuredRegion.showActionbar() && event.hasChanged() && prioritised) {
+                    player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName())));
+                }
 
-                    if (!has && configuredRegion.isDiscoverable() && prioritised) {
-                        LocalDateTime date = LocalDateTime.now();
-                        String formattedDate = date.format(format);
-                        account.addDiscovery(new WorldDiscovery(formattedDate, region));
-                        Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region));
-                    }
+                if (!has && configuredRegion.isDiscoverable() && prioritised) {
+                    LocalDateTime date = LocalDateTime.now();
+                    String formattedDate = date.format(format);
+                    account.addDiscovery(new WorldDiscovery(formattedDate, region));
+                    Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region));
                 }
             }
         });

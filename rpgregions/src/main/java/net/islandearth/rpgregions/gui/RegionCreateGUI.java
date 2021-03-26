@@ -189,7 +189,7 @@ public class RegionCreateGUI extends RPGRegionsGUI {
         StaticPane discoverable = new StaticPane(6, 4, 1, 1, Pane.Priority.HIGH);
         ItemStack discoverableItem = new ItemStackBuilder(Material.GREEN_BANNER)
                 .withName("&6Toggle discoverable &7- &6" + region.isDiscoverable())
-                .withLore("&7Whether this region can be discovered.", "&c&lShift-Click &7to toggle restartable.")
+                .withLore("&7Whether this region can be discovered.", "&c&lShift-Click &7to toggle discoverable.")
                 .build();
         discoverable.addItem(new GuiItem(discoverableItem, event -> {
             if (event.getClick() == ClickType.SHIFT_LEFT) {

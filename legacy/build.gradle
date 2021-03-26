@@ -44,7 +44,7 @@ dependencies {
         exclude group: 'com.destroystokyo.paper'
         exclude group: 'org.spigotmc'
     }
-    implementation 'com.gitlab.samb440.languagy:api:master-SNAPSHOT' // languagy
+    implementation 'com.gitlab.samb440:languagy:2.0.3-RELEASE' // languagy
     compileOnly 'org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT' // spigot
     compileOnly project(':rpgregions')
     compileOnly project(':api')

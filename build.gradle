@@ -38,11 +38,6 @@ repositories {
         url = 'http://repo.extendedclip.com/content/repositories/placeholderapi/'
     }
 
-    // languagy
-    maven {
-        url = 'https://campfire.islandearth.net/maven/'
-    }
-
     maven { url 'https://jitpack.io' }
 
     // MythicMobs
