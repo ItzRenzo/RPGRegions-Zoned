@@ -43,4 +43,9 @@ public class QuestRequirement extends RegionRequirement {
     public String getText(Player player) {
         return "Quest " + questId;
     }
+
+    @Override
+    public String getPluginRequirement() {
+        return "Quests";
+    }
 }

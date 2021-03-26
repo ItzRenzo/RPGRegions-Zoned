@@ -37,4 +37,8 @@ public class QuestReward extends DiscoveryReward {
     public String getName() {
         return "Quest";
     }
+
+    public String getPluginRequirement() {
+        return "Quests";
+    }
 }

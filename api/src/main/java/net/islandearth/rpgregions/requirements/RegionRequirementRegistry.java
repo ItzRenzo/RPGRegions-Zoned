@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.requirements;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.jetbrains.annotations.Nullable;
 
@@ -13,7 +14,12 @@ public final class RegionRequirementRegistry extends RPGRegionsRegistry<RegionRe
     public @Nullable RegionRequirement getNew(Class<? extends RegionRequirement> clazz, IRPGRegionsAPI plugin, Object... data) {
         try {
             Constructor<?> constructor = clazz.getConstructor(IRPGRegionsAPI.class);
-            return (RegionRequirement) constructor.newInstance(plugin);
+            RegionRequirement requirement = (RegionRequirement) constructor.newInstance(plugin);
+            if (requirement.getPluginRequirement() != null
+                    && Bukkit.getPluginManager().getPlugin(requirement.getPluginRequirement()) == null) {
+                return null;
+            }
+            return requirement;
         } catch (ReflectiveOperationException e) {
             e.printStackTrace();
         }

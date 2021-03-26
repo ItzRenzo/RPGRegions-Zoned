@@ -22,9 +22,7 @@ public abstract class DiscoveryReward implements IGuiEditable {
 	 */
 	public abstract void award(Player player);
 
-	/**
-	 * User friendly name of this reward.
-	 * @return name of reward
-	 */
-	public abstract String getName();
+	public String getPluginRequirement() {
+		return null;
+	}
 }

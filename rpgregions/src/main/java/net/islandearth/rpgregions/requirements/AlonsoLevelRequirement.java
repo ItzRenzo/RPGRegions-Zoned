@@ -18,4 +18,9 @@ public class AlonsoLevelRequirement extends LevelRequirement {
     public boolean meetsRequirements(Player player) {
         return AlonsoLevelsAPI.getLevel(player.getUniqueId()) >= this.getLevel();
     }
+
+    @Override
+    public String getPluginRequirement() {
+        return "AlonsoLevels";
+    }
 }

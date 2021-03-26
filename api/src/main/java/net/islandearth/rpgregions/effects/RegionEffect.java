@@ -70,10 +70,4 @@ public abstract class RegionEffect implements IGuiEditable {
 	public boolean isIgnorePerm() {
 		return ignorePerm;
 	}
-	
-	/**
-	 * User friendly name of this effect.
-	 * @return name of effect
-	 */
-	public abstract String getName();
 }

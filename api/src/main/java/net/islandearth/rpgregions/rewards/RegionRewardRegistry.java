@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.jetbrains.annotations.Nullable;
 
@@ -13,7 +14,12 @@ public final class RegionRewardRegistry extends RPGRegionsRegistry<DiscoveryRewa
     public @Nullable DiscoveryReward getNew(Class<? extends DiscoveryReward> clazz, IRPGRegionsAPI plugin, Object... data) {
         try {
             Constructor<?> constructor = clazz.getConstructor(IRPGRegionsAPI.class);
-            return (DiscoveryReward) constructor.newInstance(plugin);
+            DiscoveryReward reward = (DiscoveryReward) constructor.newInstance(plugin);
+            if (reward.getPluginRequirement() != null
+                    && Bukkit.getPluginManager().getPlugin(reward.getPluginRequirement()) == null) {
+                return null;
+            }
+            return reward;
         } catch (ReflectiveOperationException e) {
             e.printStackTrace();
         }

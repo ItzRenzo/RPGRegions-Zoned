@@ -34,11 +34,9 @@ public abstract class RegionRequirement implements IGuiEditable {
         return preventType;
     }
 
-    /**
-     * User friendly name of this reward.
-     * @return name of reward
-     */
-    public abstract String getName();
-
     public abstract String getText(Player player);
+
+    public String getPluginRequirement() {
+        return null;
+    }
 }

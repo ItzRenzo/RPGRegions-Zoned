@@ -18,4 +18,8 @@ public class AlonsoLevelReward extends LevelReward {
     public void award(Player player) {
         AlonsoLevelsAPI.addLevel(player.getUniqueId(), 1);
     }
+
+    public String getPluginRequirement() {
+        return "AlonsoLevels";
+    }
 }
