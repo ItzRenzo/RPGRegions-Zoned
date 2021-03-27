@@ -19,11 +19,13 @@ import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 public class EditRegionElementGUI extends RPGRegionsGUI {
 
@@ -64,30 +66,55 @@ public class EditRegionElementGUI extends RPGRegionsGUI {
         List<GuiItem> items = new ArrayList<>();
         if (registry instanceof RegionEffectRegistry) {
             for (RegionEffect effect : region.getEffects()) {
-                items.add(getDefaultGuiItem(effect, registry));
+                items.add(getDefaultGuiItem(effect, registry, clickType -> {
+                    if (clickType == ClickType.SHIFT_LEFT) {
+                        region.getEffects().remove(effect);
+                        return true;
+                    }
+                    return false;
+                }));
             }
         } else if (registry instanceof RegionRewardRegistry) {
             for (DiscoveryReward reward : region.getRewards()) {
-                items.add(getDefaultGuiItem(reward, registry));
+                items.add(getDefaultGuiItem(reward, registry, clickType -> {
+                    if (clickType == ClickType.SHIFT_LEFT) {
+                        region.getRewards().remove(reward);
+                        return true;
+                    }
+                    return false;
+                }));
             }
         } else if (registry instanceof RegionRequirementRegistry) {
             for (RegionRequirement requirement : region.getRequirements()) {
-                items.add(getDefaultGuiItem(requirement, registry));
+                items.add(getDefaultGuiItem(requirement, registry, clickType -> {
+                    if (clickType == ClickType.SHIFT_LEFT) {
+                        region.getRequirements().remove(requirement);
+                        return true;
+                    }
+                    return false;
+                }));
             }
         }
         pane.populateWithGuiItems(items);
         gui.update();
     }
 
-    public GuiItem getDefaultGuiItem(IGuiEditable guiEditable, IRPGRegionsRegistry<?> registry) {
+    public GuiItem getDefaultGuiItem(IGuiEditable guiEditable, IRPGRegionsRegistry<?> registry, Predicate<ClickType> function) {
         ItemStack item = new ItemStackBuilder(registry.getIcon())
                 .withName("&6" + guiEditable.getName())
-                .withLore("&7No additional data to display")
+                .withLore("&7No additional data to display", "&c&lShift-Click &cto remove.")
                 .build();
-        return new GuiItem(item, click -> {
+        GuiItem guiItem = new GuiItem(item);
+        guiItem.setAction(click -> {
+            if (function.test(click.getClick())) {
+                guiItem.setVisible(false);
+                gui.update();
+                return;
+            }
             new EditGuiElementGUI(plugin, player, region, guiEditable).open();
             player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 1f, 1f);
         });
+        return guiItem;
     }
 
     @Override

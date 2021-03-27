@@ -7,11 +7,10 @@ import org.bukkit.entity.Player;
 public abstract class RegionRequirement implements IGuiEditable {
 
     private final transient IRPGRegionsAPI api;
-    private final PreventType preventType;
+    private final PreventType preventType; // TODO make enums editable
 
     public RegionRequirement(IRPGRegionsAPI api) {
-        this.api = api;
-        this.preventType = PreventType.TELEPORT;
+        this(api, PreventType.TELEPORT);
     }
 
     public RegionRequirement(IRPGRegionsAPI api, PreventType preventType) {

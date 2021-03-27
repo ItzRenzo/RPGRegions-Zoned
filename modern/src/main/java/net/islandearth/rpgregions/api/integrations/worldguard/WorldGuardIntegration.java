@@ -52,8 +52,10 @@ public class WorldGuardIntegration implements IntegrationManager {
                     && checkRequirements(pme, region.getId())) stringRegions.add(region.getId());
         });
 
-        stringRegions.add(0, getPrioritisedRegion(pme.getTo()).getId());
-        Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
+        if (checkRequirements(pme, prioritisedRegion.getId())) {
+            stringRegions.add(0, prioritisedRegion.getId());
+            Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
+        }
     }
 
     @Override
