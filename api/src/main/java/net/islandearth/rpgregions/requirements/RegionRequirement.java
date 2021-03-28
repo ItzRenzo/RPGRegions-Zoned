@@ -1,13 +1,19 @@
 package net.islandearth.rpgregions.requirements;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.GuiEditable;
 import net.islandearth.rpgregions.gui.IGuiEditable;
+import net.islandearth.rpgregions.gui.element.ICustomGuiFeedback;
+import org.apache.commons.lang3.EnumUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
-public abstract class RegionRequirement implements IGuiEditable {
+public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedback {
 
     private final transient IRPGRegionsAPI api;
-    private final PreventType preventType; // TODO make enums editable
+    @GuiEditable(value = "Prevent Type", type = GuiEditable.GuiEditableType.CHAT)
+    private PreventType preventType;
 
     public RegionRequirement(IRPGRegionsAPI api) {
         this(api, PreventType.TELEPORT);
@@ -37,5 +43,25 @@ public abstract class RegionRequirement implements IGuiEditable {
 
     public String getPluginRequirement() {
         return null;
+    }
+
+    @Override
+    public boolean feedback(Player player, String input) {
+        if (EnumUtils.isValidEnum(PreventType.class, input.toUpperCase())) {
+            this.preventType = PreventType.valueOf(input.toUpperCase());
+            return true;
+        } else {
+            player.sendMessage(ChatColor.RED + "That is not a valid prevent type.");
+        }
+        return false;
+    }
+
+    @Override
+    public String info(String field) {
+        if (field.equals("preventType")) {
+            String preventTypes = StringUtils.join(PreventType.values(), ", ");
+            return "Enter one of the following: " + preventTypes;
+        }
+        return "";
     }
 }

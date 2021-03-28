@@ -84,7 +84,7 @@ public class EditGuiElementGUI extends RPGRegionsGUI {
                             element.set(player, guiEditable, field, null).thenAccept(done -> open());
                         } else {
                             if (annotation.type() == GuiEditable.GuiEditableType.CHAT) {
-                                String info = getInfoIfApplicable();
+                                String info = getInfoIfApplicable(field);
                                 if (info != null) player.sendMessage(ChatColor.GREEN + "Info provided: " + ChatColor.GRAY + info);
                                 ConversationFactory factory = new ConversationFactory(plugin)
                                         .withModality(true)
@@ -97,10 +97,13 @@ public class EditGuiElementGUI extends RPGRegionsGUI {
                                 conversation.begin();
                                 conversation.addConversationAbandonedListener(abandonedEvent -> {
                                     String input = (String) abandonedEvent.getContext().getSessionData("input");
+                                    boolean flag = false;
                                     if (ICustomGuiFeedback.class.isAssignableFrom(guiEditable.getClass())) {
                                         ICustomGuiFeedback customGuiFeedback = (ICustomGuiFeedback) guiEditable;
-                                        customGuiFeedback.feedback(player, input);
-                                    } else {
+                                        flag = customGuiFeedback.feedback(player, input);
+                                    }
+
+                                    if (!flag) {
                                         element.set(player, guiEditable, field, input);
                                     }
                                     player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 1f, 1f);
@@ -148,10 +151,10 @@ public class EditGuiElementGUI extends RPGRegionsGUI {
         gui.update();
     }
 
-    private String getInfoIfApplicable() {
+    private String getInfoIfApplicable(Field field) {
         if (ICustomGuiFeedback.class.isAssignableFrom(guiEditable.getClass())) {
             ICustomGuiFeedback customGuiFeedback = (ICustomGuiFeedback) guiEditable;
-            return customGuiFeedback.info();
+            return customGuiFeedback.info(field.getName());
         }
         return null;
     }
