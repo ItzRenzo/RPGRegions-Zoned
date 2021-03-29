@@ -31,32 +31,33 @@ public class PlaceholderRequirement extends RegionRequirement {
             int parsedNumber = Integer.parseInt(PlaceholderAPI.setPlaceholders(player, placeholder));
             switch (integerCompareType) {
                 case GREATER_THAN:
-                    if (number > parsedNumber) {
+                    if (parsedNumber > number) {
                         return true;
                     }
                     break;
                 case GREATER_THAN_OR_EQUAL_TO:
-                    if (number >= parsedNumber) {
+                    if (parsedNumber >= number) {
                         return true;
                     }
                     break;
                 case EQUAL_TO:
-                    if (number == parsedNumber) {
+                    if (parsedNumber == number) {
                         return true;
                     }
                     break;
                 case LESS_THAN:
-                    if (number < parsedNumber) {
+                    if (parsedNumber < number) {
                         return true;
                     }
                     break;
                 case LESS_THAN_OR_EQUAL_TO:
-                    if (number <= parsedNumber) {
+                    if (parsedNumber <= number) {
                         return true;
                     }
                     break;
             }
         } catch (NumberFormatException e) {
+            e.printStackTrace();
             return PlaceholderAPI.setPlaceholders(player, placeholder).equals(equal);
         }
         return false;

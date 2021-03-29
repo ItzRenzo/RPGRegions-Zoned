@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.api.integrations;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
@@ -14,6 +15,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
 
 public interface IntegrationManager {
 
@@ -50,12 +52,12 @@ public interface IntegrationManager {
                 if (requirement instanceof DependencyRequirement) {
                     DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
                     List<String> discoveries = new ArrayList<>();
-                    RPGRegionsAPI.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).whenComplete((account, error) -> {
+                    try {
+                        RPGRegionsAccount account = RPGRegionsAPI.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
                         discoveries.addAll(account.getDiscoveredRegions().keySet());
-                    }).exceptionally(error -> {
-                        error.printStackTrace();
-                        return null;
-                    });
+                    } catch (InterruptedException | ExecutionException e) {
+                        e.printStackTrace();
+                    }
 
                     if (!player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(discoveries)) {
                         requirement.getPreventType().prevent(event);
