@@ -8,6 +8,7 @@ import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.MessageUtils;
+import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -68,7 +69,7 @@ public interface IntegrationManager {
                     requirement.getPreventType().prevent(event);
                     if (requirement.getPreventMessage() != null) {
                         String requirementMessage = MessageUtils.setPapi(player, requirement.getPreventMessage());
-                        player.sendMessage(requirementMessage);
+                        player.sendMessage(ChatColor.translateAlternateColorCodes('&', requirementMessage));
                     }
                     Translations.CANNOT_ENTER.send(player, requirement.getText(player));
                     return false;
