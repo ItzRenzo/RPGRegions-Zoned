@@ -57,7 +57,6 @@ public class PlaceholderRequirement extends RegionRequirement {
                     break;
             }
         } catch (NumberFormatException e) {
-            e.printStackTrace();
             return PlaceholderAPI.setPlaceholders(player, placeholder).equals(equal);
         }
         return false;
