@@ -6,7 +6,6 @@ import net.islandearth.rpgregions.gui.IGuiEditable;
 import net.islandearth.rpgregions.gui.element.ICustomGuiFeedback;
 import org.apache.commons.lang3.EnumUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
@@ -63,8 +62,6 @@ public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedb
         if (EnumUtils.isValidEnum(PreventType.class, input.toUpperCase())) {
             this.preventType = PreventType.valueOf(input.toUpperCase());
             return true;
-        } else {
-            player.sendMessage(ChatColor.RED + "That is not a valid prevent type.");
         }
         return false;
     }

@@ -70,8 +70,7 @@ public interface IntegrationManager {
                     if (requirement.getPreventMessage() != null) {
                         String requirementMessage = MessageUtils.setPapi(player, requirement.getPreventMessage());
                         player.sendMessage(ChatColor.translateAlternateColorCodes('&', requirementMessage));
-                    }
-                    Translations.CANNOT_ENTER.send(player, requirement.getText(player));
+                    } else Translations.CANNOT_ENTER.send(player, requirement.getText(player));
                     return false;
                 }
             }
