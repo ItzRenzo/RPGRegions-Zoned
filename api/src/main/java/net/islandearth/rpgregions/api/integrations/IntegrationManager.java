@@ -7,6 +7,7 @@ import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
+import net.islandearth.rpgregions.utils.MessageUtils;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -49,6 +50,7 @@ public interface IntegrationManager {
         ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
         if (configuredRegion != null && configuredRegion.getRequirements() != null) {
             for (RegionRequirement requirement : configuredRegion.getRequirements()) {
+                boolean flag = !requirement.meetsRequirements(player) && !player.hasPermission("rpgregions.bypassentry");
                 if (requirement instanceof DependencyRequirement) {
                     DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
                     List<String> discoveries = new ArrayList<>();
@@ -59,17 +61,17 @@ public interface IntegrationManager {
                         e.printStackTrace();
                     }
 
-                    if (!player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(discoveries)) {
-                        requirement.getPreventType().prevent(event);
-                        Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-                        return false;
+                    flag = !player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(discoveries);
+                }
+
+                if (flag) {
+                    requirement.getPreventType().prevent(event);
+                    if (requirement.getPreventMessage() != null) {
+                        String requirementMessage = MessageUtils.setPapi(player, requirement.getPreventMessage());
+                        player.sendMessage(requirementMessage);
                     }
-                } else {
-                    if (!player.hasPermission("rpgregions.bypassentry") && !requirement.meetsRequirements(player)) {
-                        requirement.getPreventType().prevent(event);
-                        Translations.CANNOT_ENTER.send(player, requirement.getText(player));
-                        return false;
-                    }
+                    Translations.CANNOT_ENTER.send(player, requirement.getText(player));
+                    return false;
                 }
             }
         }

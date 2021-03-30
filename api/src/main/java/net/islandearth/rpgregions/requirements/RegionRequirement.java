@@ -8,12 +8,16 @@ import org.apache.commons.lang3.EnumUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedback {
 
     private final transient IRPGRegionsAPI api;
     @GuiEditable(value = "Prevent Type", type = GuiEditable.GuiEditableType.CHAT)
     private PreventType preventType;
+
+    @GuiEditable(value = "Prevention Entry Message", type = GuiEditable.GuiEditableType.CHAT)
+    private String preventMessage;
 
     public RegionRequirement(IRPGRegionsAPI api) {
         this(api, PreventType.TELEPORT);
@@ -43,6 +47,15 @@ public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedb
 
     public String getPluginRequirement() {
         return null;
+    }
+
+    @Nullable
+    public String getPreventMessage() {
+        return preventMessage;
+    }
+
+    public void setPreventMessage(String preventMessage) {
+        this.preventMessage = preventMessage;
     }
 
     @Override
