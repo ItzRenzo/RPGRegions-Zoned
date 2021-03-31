@@ -10,6 +10,7 @@ public enum PreventType {
     PUSH;
 
     public void prevent(PlayerMoveEvent event) {
+        if (event.getTo() == null) return;
         Player player = event.getPlayer();
         switch (this) {
             case TELEPORT:

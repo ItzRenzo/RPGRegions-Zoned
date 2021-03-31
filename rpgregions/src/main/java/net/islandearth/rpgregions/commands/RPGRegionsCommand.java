@@ -148,11 +148,10 @@ public class RPGRegionsCommand extends BaseCommand {
         for (File file : folder.listFiles()) {
             // Exclude non-json files
             if (file.getName().endsWith(".json")) {
-                try {
-                    Reader reader = new FileReader(file);
+                try (Reader reader = new FileReader(file)) {
                     ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
-                    if (!region.getId().equals("exampleconfig")) plugin.getManagers().getRegionsCache().addConfiguredRegion(region);
-                    reader.close();
+                    if (!region.getId().equals("exampleconfig"))
+                        plugin.getManagers().getRegionsCache().addConfiguredRegion(region);
                 } catch (Exception e) {
                     plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
                     e.printStackTrace();

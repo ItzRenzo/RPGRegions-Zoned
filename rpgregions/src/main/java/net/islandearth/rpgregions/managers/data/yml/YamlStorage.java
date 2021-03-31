@@ -51,7 +51,7 @@ public class YamlStorage implements IStorageManager {
             }
 
             RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
-            cachedAccounts.put(uuid, account);
+            cachedAccounts.putIfAbsent(uuid, account);
             future.complete(account);
             long endTime = System.currentTimeMillis();
             long totalTime = endTime - startTime;

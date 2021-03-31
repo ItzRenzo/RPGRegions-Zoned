@@ -318,11 +318,11 @@ public class ConfiguredRegion {
         try {
             File file = this.findFile(plugin);
             if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
-            Writer writer = new FileWriter(file);
-            Gson gson = plugin.getGson();
-            gson.toJson(this, writer);
-            writer.flush();
-            writer.close();
+            try (Writer writer = new FileWriter(file)) {
+                Gson gson = plugin.getGson();
+                gson.toJson(this, writer);
+                writer.flush();
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }

@@ -127,11 +127,9 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                 }
                 // Exclude non-json files
                 if (file.getName().endsWith(".json")) {
-                    try {
-                        Reader reader = new FileReader(file);
+                    try (Reader reader = new FileReader(file)) {
                         ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
                         if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
-                        reader.close();
                     } catch (Exception e) {
                         plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
                         e.printStackTrace();
