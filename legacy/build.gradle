@@ -9,29 +9,48 @@ sourceCompatibility = 1.8
 targetCompatibility = 1.8
 
 repositories {
-    mavenLocal()
     mavenCentral()
+    mavenLocal()
+
+    maven { url 'https://jitpack.io' }
+
     maven {
-        name = 'papermc-repo'
-        url = 'https://papermc.io/repo/repository/maven-public/'
+        name 'papermc-repo'
+        url 'https://papermc.io/repo/repository/maven-public/'
     }
 
     maven {
-        name = 'sonatype'
-        url = 'https://oss.sonatype.org/content/groups/public/'
+        name 'sonatype'
+        url 'https://oss.sonatype.org/content/groups/public/'
     }
 
     maven {
-        name = 'CodeMC'
-        url = 'https://repo.codemc.org/repository/maven-public'
+        name 'CodeMC'
+        url 'https://repo.codemc.org/repository/maven-public'
     }
 
-    maven { url = "https://repo.aikar.co/content/groups/aikar/" }
+    maven { url "https://repo.aikar.co/content/groups/aikar/" }
 
     // worldguard
     maven { url "https://maven.enginehub.org/repo/" }
 
-    maven { url 'https://jitpack.io' }
+    // PAPI
+    maven { url 'http://repo.extendedclip.com/content/repositories/placeholderapi/' }
+
+    // plan
+    maven {
+        name 'bintray'
+        url 'https://dl.bintray.com/rsl1122/Plan-repository'
+    }
+
+    maven { url 'https://hub.spigotmc.org/nexus/content/repositories/public/' }
+
+    // MythicMobs
+    maven { url 'https://mvn.lumine.io/repository/maven-public/' }
+
+    maven { url 'https://repo.codemc.io/repository/maven-snapshots/' }
+
+    flatDir { dir '../libraries' }
 }
 
 dependencies {

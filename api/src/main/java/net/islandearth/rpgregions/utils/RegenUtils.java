@@ -102,6 +102,7 @@ public class RegenUtils {
         return false;
     }
 
+    // This is awful and needs changing
     private static void generateRandomEntities(ProtectedRegion region, ConfiguredRegion configuredRegion) {
         Regenerate regenerate = configuredRegion.getRegenerate();
         if (regenerate == null) return;
