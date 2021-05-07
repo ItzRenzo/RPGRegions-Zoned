@@ -39,7 +39,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class RegenUtils {
 
     public static boolean regenerate(ConfiguredRegion region) {
-        if (region == null) return false;
+        if (region == null || region.getWorld() == null) return false;
         Regenerate regenerate = region.getRegenerate();
         if (regenerate != null) {
             IRPGRegionsAPI plugin = RPGRegionsAPI.getAPI();
