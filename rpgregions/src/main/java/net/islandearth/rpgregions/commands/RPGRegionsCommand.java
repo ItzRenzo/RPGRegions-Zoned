@@ -33,9 +33,11 @@ import java.io.Reader;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 @CommandAlias("rpgregions")
 public class RPGRegionsCommand extends BaseCommand {
@@ -168,8 +170,10 @@ public class RPGRegionsCommand extends BaseCommand {
 
     @Subcommand("save")
     @CommandPermission("rpgregions.save")
-    public void onSave(CommandSender sender) {
-        sender.sendMessage(ChatColor.GREEN + "Saving data...");
+    @CommandCompletion("@async")
+    public void onSave(CommandSender sender, @co.aikar.commands.annotation.Optional String[] args) {
+        boolean async = Arrays.asList(args).contains("--async");
+        sender.sendMessage(ChatColor.GREEN + "Saving data..." + (async ? ChatColor.GOLD + " (async)" : ""));
         long startTime = System.currentTimeMillis();
 
         // Save all player data (quit event not called for shutdown)
@@ -179,11 +183,15 @@ public class RPGRegionsCommand extends BaseCommand {
         });
 
         // Save all region configs
-        plugin.getManagers().getRegionsCache().getConfiguredRegions().forEach((id, region) -> region.save(plugin));
-
-        long endTime = System.currentTimeMillis();
-        long totalTime = endTime - startTime;
-        sender.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
+        long asyncStartTime = System.currentTimeMillis();
+        CompletableFuture<Boolean> saveFuture = plugin.getManagers().getRegionsCache().saveAll(async);
+        long mainEndTime = System.currentTimeMillis();
+        long mainTotalTime = mainEndTime - startTime;
+        saveFuture.thenAccept(saved -> {
+           long asyncTotalTime = System.currentTimeMillis() - asyncStartTime;
+           sender.sendMessage(ChatColor.GREEN + "Done! (" + mainTotalTime + "ms) "
+                    + ChatColor.GOLD + "(async execution took " + asyncTotalTime + "ms)");
+        });
     }
 
     @Subcommand("reset")
@@ -289,7 +297,6 @@ public class RPGRegionsCommand extends BaseCommand {
                 regenerateConfirm.add(player.getUniqueId());
                 player.sendMessage(ChatColor.YELLOW + "Run /rpgregions addschematic " + schematicName + " again to confirm. Only use if you know what you are doing!");
                 player.sendMessage(ChatColor.RED + "MAKE SURE YOU ARE STANDING WHERE YOU CREATED THE SCHEMATIC ORIGINALLY (//copy, //schematic save), OTHERWISE IT WILL NOT PASTE CORRECTLY.");
-                player.sendMessage(WARNING_MESSAGE);
             } else {
                 regenerateConfirm.remove(player.getUniqueId());
                 Regenerate regenerate = configuredRegion.getRegenerate();
@@ -297,10 +304,10 @@ public class RPGRegionsCommand extends BaseCommand {
                 regenerate.setSchematicName(schematicName);
                 regenerate.setOrigin(player.getLocation());
                 configuredRegion.setRegenerate(regenerate);
-                player.sendMessage(ChatColor.GREEN + "This region has had a regenerate section added, and schematicName set to " + schematicName + " and origin set to " + player.getLocation().toString() + ".");
+                player.sendMessage(ChatColor.GREEN + "This region has had a regenerate section added, and schematicName set to " + schematicName + " and origin set to " + player.getLocation() + ".");
                 player.sendMessage(ChatColor.YELLOW + "Run /rpgregions save and " + ChatColor.BOLD + "CONFIGURE BEFORE RELOADING OR RESTARTING THE SERVER.");
-                player.sendMessage(WARNING_MESSAGE);
             }
+            player.sendMessage(WARNING_MESSAGE);
         }
     }
 

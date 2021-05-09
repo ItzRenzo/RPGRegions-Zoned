@@ -2,9 +2,11 @@ package net.islandearth.rpgregions.managers.data;
 
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import org.bukkit.Bukkit;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class RPGRegionsCache implements IRPGRegionsCache {
@@ -35,5 +37,20 @@ public class RPGRegionsCache implements IRPGRegionsCache {
     @Override
     public Map<String, ConfiguredRegion> getConfiguredRegions() {
         return configuredRegions;
+    }
+
+    @Override
+    public CompletableFuture<Boolean> saveAll(boolean async) {
+        CompletableFuture<Boolean> future = new CompletableFuture<>();
+        if (async) {
+            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+                configuredRegions.forEach((id, region) -> region.save(plugin));
+                future.complete(true);
+            });
+        } else {
+            configuredRegions.forEach((id, region) -> region.save(plugin));
+            future.complete(true);
+        }
+        return future;
     }
 }

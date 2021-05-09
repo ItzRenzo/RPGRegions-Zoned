@@ -233,6 +233,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		manager.enableUnstableAPI("help");
 		manager.getCommandCompletions().registerAsyncCompletion("regions", context -> ImmutableList.copyOf(getManagers().getRegionsCache().getConfiguredRegions().keySet()));
 		manager.getCommandCompletions().registerAsyncCompletion("integration-regions", context -> ImmutableList.copyOf(this.getManagers().getIntegrationManager().getAllRegionNames(context.getPlayer().getWorld())));
+		manager.getCommandCompletions().registerAsyncCompletion("async", context -> ImmutableList.of("--async"));
 		manager.getCommandCompletions().registerAsyncCompletion("schematics", context -> {
 			File schematicFolder = new File("plugins/WorldEdit/schematics/");
 			List<String> files = new ArrayList<>();
