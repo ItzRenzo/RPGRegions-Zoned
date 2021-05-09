@@ -44,7 +44,9 @@ import net.islandearth.rpgregions.rewards.MessageReward;
 import net.islandearth.rpgregions.rewards.MoneyReward;
 import net.islandearth.rpgregions.rewards.PlayerCommandReward;
 import net.islandearth.rpgregions.rewards.QuestReward;
+import net.islandearth.rpgregions.rewards.RegionDiscoverReward;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
+import net.islandearth.rpgregions.rewards.TeleportReward;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
@@ -268,6 +270,8 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		registry.register(PlayerCommandReward.class);
 		registry.register(AlonsoLevelReward.class);
 		registry.register(QuestReward.class);
+		registry.register(TeleportReward.class);
+		registry.register(RegionDiscoverReward.class);
 	}
 
 	private void registerRequirements() {

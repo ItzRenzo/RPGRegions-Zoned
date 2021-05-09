@@ -13,6 +13,7 @@ import net.islandearth.rpgregions.gui.element.GuiFieldElementRegistry;
 import net.islandearth.rpgregions.gui.element.IGuiFieldElementRegistry;
 import net.islandearth.rpgregions.gui.element.IntegerGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.ItemStackGuiFieldElement;
+import net.islandearth.rpgregions.gui.element.LocationGuiFieldElement;
 import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
@@ -152,6 +153,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         guiFieldElementRegistry.register(new BooleanGuiFieldElement());
         guiFieldElementRegistry.register(new IntegerGuiFieldElement());
         guiFieldElementRegistry.register(new ItemStackGuiFieldElement());
+        guiFieldElementRegistry.register(new LocationGuiFieldElement());
     }
 
     @Override
