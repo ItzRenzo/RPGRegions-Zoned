@@ -12,7 +12,9 @@ import net.islandearth.languagy.api.language.LanguagyPluginHook;
 import net.islandearth.languagy.api.language.Translator;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
+import net.islandearth.rpgregions.commands.DiscoveriesCommand;
 import net.islandearth.rpgregions.commands.RPGRegionsCommand;
+import net.islandearth.rpgregions.commands.RPGRegionsDebugCommand;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
@@ -53,7 +55,9 @@ import net.islandearth.rpgregions.utils.XSound;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -152,6 +156,10 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		header += "------ Support ------" + eol;
 		header += "Found a bug? Create an issue at https://gitlab.com/SamB440/rpgregions-2/issues" + eol;
 		header += "Need help? Join our discord at https://discord.gg/fh62mxU" + eol;
+		header += "------ Setting explanation ------" + eol;
+		header += "See wiki for more detailed information." + eol;
+		header += " search-offline-players: Tab complete will list offline players where possible. This can cause lag with lots of offline players due to Bukkit loading all of their data." + eol;
+		header += " worlds.forceload: Forcefully load worlds on startup to ensure RPGRegions recognises them. ONLY ENABLE IF YOU KNOW WHAT YOU ARE DOING!" + eol;
 		config.options().header(header);
 		config.addDefault("settings.dev.debug", false);
 		config.addDefault("settings.integration.name", getIntegration());
@@ -161,6 +169,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		config.addDefault("settings.sql.db", "RPGRegions");
 		config.addDefault("settings.sql.user", "user");
 		config.addDefault("settings.sql.pass", "pass");
+		config.addDefault("settings.server.tabcomplete.search-offline-players", true);
 		config.addDefault("settings.server.discoveries.discovered.name-colour", "GREEN");
 		config.addDefault("settings.server.discoveries.undiscovered.name-colour", "RED");
 		config.addDefault("settings.server.discoveries.date.format", "dd-MM-yyyy HH:mm:ss");
@@ -236,6 +245,20 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		manager.getCommandCompletions().registerAsyncCompletion("regions", context -> ImmutableList.copyOf(getManagers().getRegionsCache().getConfiguredRegions().keySet()));
 		manager.getCommandCompletions().registerAsyncCompletion("integration-regions", context -> ImmutableList.copyOf(this.getManagers().getIntegrationManager().getAllRegionNames(context.getPlayer().getWorld())));
 		manager.getCommandCompletions().registerAsyncCompletion("async", context -> ImmutableList.of("--async"));
+		manager.getCommandCompletions().registerAsyncCompletion("offline-players", context -> {
+			List<String> players = new ArrayList<>();
+			if (!getConfig().getBoolean("settings.server.tabcomplete.search-offline-players")) {
+				for (Player player : Bukkit.getOnlinePlayers()) {
+					players.add(player.getName());
+				}
+				return ImmutableList.copyOf(players);
+			}
+
+			for (OfflinePlayer offlinePlayer : Bukkit.getOfflinePlayers()) {
+				players.add(offlinePlayer.getName());
+			}
+			return ImmutableList.copyOf(players);
+		});
 		manager.getCommandCompletions().registerAsyncCompletion("schematics", context -> {
 			File schematicFolder = new File("plugins/WorldEdit/schematics/");
 			List<String> files = new ArrayList<>();
@@ -254,6 +277,8 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 			throw new InvalidCommandArgument("Could not find a region with that id.");
 		});
 		manager.registerCommand(new RPGRegionsCommand(this));
+		manager.registerCommand(new DiscoveriesCommand(this));
+		manager.registerCommand(new RPGRegionsDebugCommand(this));
 	}
 
 	private void registerRewards() {

@@ -1,12 +1,17 @@
 package net.islandearth.rpgregions.managers.data;
 
+import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 
+import java.util.LinkedList;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentMap;
 
 public interface IStorageManager {
+
+     List<Long> TIMINGS = new LinkedList<>();
 
     /**
      * Gets a player's account from the storage.
@@ -50,5 +55,28 @@ public interface IStorageManager {
      */
     default String getDatabaseUuid(UUID uuid) {
         return uuid.toString().replace("-", "");
+    }
+
+    default void timing(long ms) {
+        if (TIMINGS.size() >= 3) TIMINGS.remove(2);
+        TIMINGS.add(ms);
+        System.out.println(ms);
+        if (ms >= 20) {
+            RPGRegionsAPI.getAPI().getLogger().warning("Grabbing accounts is taking a long time! (" + ms + "ms)");
+        }
+    }
+
+    default List<Long> getTimings() {
+        return TIMINGS;
+    }
+
+    default long getTimingsAverage() {
+        if (TIMINGS.size() < 3) {
+            final int size = TIMINGS.size();
+            for (int i = 0; i < 3 - size; i++) {
+                TIMINGS.add(0L);
+            }
+        }
+        return (TIMINGS.get(0) + TIMINGS.get(1) + TIMINGS.get(2)) / 3;
     }
 }

@@ -14,7 +14,6 @@ import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.gui.DiscoveryGUI;
 import net.islandearth.rpgregions.gui.RegionCreateGUI;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
-import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.utils.RegenUtils;
@@ -30,8 +29,6 @@ import org.bukkit.entity.Player;
 import java.io.File;
 import java.io.FileReader;
 import java.io.Reader;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -39,7 +36,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-@CommandAlias("rpgregions")
+@CommandAlias("rpgregions|rpgr")
 public class RPGRegionsCommand extends BaseCommand {
 
     private final RPGRegions plugin;
@@ -314,16 +311,12 @@ public class RPGRegionsCommand extends BaseCommand {
     @Subcommand("discover")
     @CommandPermission("rpgregions.discover")
     @CommandCompletion("@regions @players")
+    @Deprecated
     public void onDiscover(Player player, ConfiguredRegion configuredRegion, Player target) {
-        plugin.getManagers().getStorageManager().getAccount(target.getUniqueId()).thenAccept(account -> {
-            LocalDateTime date = LocalDateTime.now();
-            DateTimeFormatter format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
-
-            String formattedDate = date.format(format);
-            account.addDiscovery(new WorldDiscovery(formattedDate, configuredRegion.getId()));
-            target.sendMessage(ChatColor.GREEN + "An administrator added a discovery to your account.");
-            player.sendMessage(ChatColor.GREEN + "The player " + target.getName() + " has had the discovery added.");
-        });
+        player.sendMessage(ChatColor.RED + "Use of this command format is deprecated/discouraged. " +
+                "Please switch to the /discoveries command to handle this. " +
+                "The new format also supports console and offline player usage.");
+        player.performCommand("discoveries discover " + configuredRegion.getId() + " " + target.getName());
     }
 
     @Subcommand("forceupdateicons")

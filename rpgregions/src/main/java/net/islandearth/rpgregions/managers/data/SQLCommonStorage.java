@@ -39,6 +39,12 @@ public abstract class SQLCommonStorage implements IStorageManager {
         // Add a check to ensure accounts aren't taking a long time
         long startTime = System.currentTimeMillis();
         CompletableFuture<RPGRegionsAccount> future = new CompletableFuture<>();
+        future.thenAccept(account -> {
+            long endTime = System.currentTimeMillis();
+            long totalTime = endTime - startTime;
+            timing(totalTime);
+        });
+
         if (cachedAccounts.containsKey(uuid)) {
             future.complete(cachedAccounts.get(uuid));
         } else {
@@ -52,11 +58,6 @@ public abstract class SQLCommonStorage implements IStorageManager {
                 RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
                 cachedAccounts.put(uuid, account);
                 future.complete(account);
-                long endTime = System.currentTimeMillis();
-                long totalTime = endTime - startTime;
-                if (totalTime >= 20) {
-                    plugin.getLogger().warning("Grabbing accounts is taking a long time! (" + totalTime + "ms)");
-                }
             }).exceptionally(t -> {
                 t.printStackTrace();
                 return null;
