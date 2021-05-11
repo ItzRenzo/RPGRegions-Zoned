@@ -55,7 +55,7 @@ public class RegionListener implements Listener {
                     }
                 }
 
-                this.checkEffects(configuredRegion, player);
+                Bukkit.getScheduler().runTask(plugin, () -> this.checkEffects(configuredRegion, player));
 
                 if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
                     this.sendTitles(player, configuredRegion, false);
