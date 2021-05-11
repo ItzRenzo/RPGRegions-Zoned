@@ -28,6 +28,7 @@ public class DynmapTask implements Runnable {
     @Override
     public void run() {
         plugin.getManagers().getRegionsCache().getConfiguredRegions().forEach((name, region) -> {
+            if (!region.isDynmap()) return;
             List<Location> boundingBox = region.getBoundingBox();
             if (boundingBox == null) return;
             if (!markers.containsKey(name)) {

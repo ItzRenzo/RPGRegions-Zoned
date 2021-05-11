@@ -77,6 +77,7 @@ public class ConfiguredRegion {
     @EditableField(material = XMaterial.RED_DYE, name = "Hex display colour", description = "Set the colour of the region. It is a hex colour (e.g 0x42f4f1 for red) and is used in dynmap.")
     private final String colour;
     private final String lineColour;
+    private final boolean dynmap;
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
                             List<DiscoveryReward> rewards, List<RegionEffect> effects) {
@@ -103,6 +104,7 @@ public class ConfiguredRegion {
         this.showActionbar = true;
         this.colour = String.valueOf(13369344);
         this.lineColour = String.valueOf(13369344);
+        this.dynmap = true;
     }
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -332,6 +334,10 @@ public class ConfiguredRegion {
     public String getLineColour() {
         if (lineColour == null) return "0";
         return lineColour;
+    }
+
+    public boolean isDynmap() {
+        return dynmap;
     }
 
     public void save(IRPGRegionsAPI plugin) {
