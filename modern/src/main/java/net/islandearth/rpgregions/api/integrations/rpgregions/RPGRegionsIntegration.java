@@ -8,6 +8,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -40,6 +41,6 @@ public class RPGRegionsIntegration implements IntegrationManager {
 
     @Override
     public @NotNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
-        return null;
+        return new ArrayList<>(); // TODO
     }
 }

@@ -70,6 +70,14 @@ public class GriefPreventionIntegration implements IntegrationManager {
 
     @Override
     public @NotNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
-        return null;
+        List<Location> points = new ArrayList<>();
+        Claim claim = GriefPrevention.instance.dataStore.getClaimAt(regionLocation, false, null);
+        if (regionId != null && !String.valueOf(claim.getID()).equals(regionId)) {
+            return points;
+        }
+
+        points.add(claim.getGreaterBoundaryCorner());
+        points.add(claim.getLesserBoundaryCorner());
+        return points;
     }
 }

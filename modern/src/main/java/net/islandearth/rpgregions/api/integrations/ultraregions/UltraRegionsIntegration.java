@@ -90,7 +90,17 @@ public class UltraRegionsIntegration implements IntegrationManager {
 
     @Override
     public @NotNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
-        return null;
+        List<Location> points = new ArrayList<>();
+        for (Region region : getProtectedRegions(regionLocation)) {
+            if (regionId != null && !region.getName().equals(regionId)) {
+                continue;
+            }
+
+            for (XYZ point : region.getSelection().getTracePoints()) {
+                points.add(new Location(regionLocation.getWorld(), point.getX(), regionLocation.getY(), point.getZ()));
+            }
+        }
+        return points;
     }
 
     private List<Region> getProtectedRegions(Location location) {
