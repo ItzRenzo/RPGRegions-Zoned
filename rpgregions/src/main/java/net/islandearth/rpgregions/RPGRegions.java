@@ -49,6 +49,7 @@ import net.islandearth.rpgregions.rewards.QuestReward;
 import net.islandearth.rpgregions.rewards.RegionDiscoverReward;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.rewards.TeleportReward;
+import net.islandearth.rpgregions.tasks.DynmapTask;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
@@ -70,6 +71,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import java.util.logging.Level;
 
 public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, LanguagyPluginHook {
 	
@@ -108,6 +110,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		this.registerListeners();
 		this.registerCommands();
 		this.hook(this);
+		this.registerTasks();
 		this.registerMetrics();
 	}
 
@@ -163,6 +166,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		config.options().header(header);
 		config.addDefault("settings.dev.debug", false);
 		config.addDefault("settings.integration.name", getIntegration());
+		config.addDefault("settings.external.dynmap", true);
 		config.addDefault("settings.storage.mode", "file");
 		config.addDefault("settings.sql.host", "localhost");
 		config.addDefault("settings.sql.port", 3306);
@@ -370,6 +374,14 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		return "WorldGuard";
 	}
 
+	private void registerTasks() {
+		if (Bukkit.getPluginManager().getPlugin("Dynmap") != null
+				&& getConfig().getBoolean("settings.external.dynmap")) {
+			Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new DynmapTask(this), 0L, 20L);
+			getLogger().info("Registered support for Dynmap.");
+		}
+	}
+
 	private void registerMetrics() {
 		Metrics metrics = new Metrics(this, 2066);
 		// regions_discovered chart currently causes lag due to bStats not running it async :(
@@ -391,5 +403,13 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 	@Override
 	public boolean debug() {
 		return this.getConfig().getBoolean("settings.dev.debug");
+	}
+
+	public void debug(String debug) {
+		this.debug(debug, Level.INFO);
+	}
+
+	public void debug(String debug, Level level) {
+		if (debug()) this.getLogger().log(level, "[Debug] " + debug);
 	}
 }

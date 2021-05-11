@@ -60,7 +60,6 @@ public interface IStorageManager {
     default void timing(long ms) {
         if (TIMINGS.size() >= 3) TIMINGS.remove(2);
         TIMINGS.add(ms);
-        System.out.println(ms);
         if (ms >= 20) {
             RPGRegionsAPI.getAPI().getLogger().warning("Grabbing accounts is taking a long time! (" + ms + "ms)");
         }

@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.api.integrations.worldguard;
 
 import com.sk89q.worldedit.bukkit.BukkitAdapter;
+import com.sk89q.worldedit.math.BlockVector2;
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
@@ -13,6 +14,8 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -93,6 +96,22 @@ public class WorldGuardIntegration implements IntegrationManager {
                 .getRegionContainer()
                 .get(BukkitAdapter.adapt(world))
                 .getRegions().keySet();
+    }
+
+    @Override
+    @NotNull
+    public List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
+        List<Location> points = new ArrayList<>();
+        for (ProtectedRegion protectedRegion : getProtectedRegions(regionLocation)) {
+            if (regionId != null && !protectedRegion.getId().equals(regionId)) {
+                continue;
+            }
+
+            for (BlockVector2 point : protectedRegion.getPoints()) {
+                points.add(new Location(regionLocation.getWorld(), point.getX(), regionLocation.getY(), point.getZ()));
+            }
+        }
+        return points;
     }
 
     private Set<ProtectedRegion> getProtectedRegions(Location location) {

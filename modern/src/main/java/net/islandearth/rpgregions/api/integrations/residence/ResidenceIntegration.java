@@ -11,7 +11,10 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Set;
 
 public class ResidenceIntegration implements IntegrationManager {
@@ -54,5 +57,10 @@ public class ResidenceIntegration implements IntegrationManager {
     @Override
     public Set<String> getAllRegionNames(World world) {
         return Residence.getInstance().getResidenceManager().getResidences().keySet();
+    }
+
+    @Override
+    public @NotNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
+        return null;
     }
 }

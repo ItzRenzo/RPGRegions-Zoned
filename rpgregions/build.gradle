@@ -50,6 +50,9 @@ repositories {
 
     maven { url 'https://repo.codemc.io/repository/maven-snapshots/' }
 
+    // Dynmap
+    maven { url 'https://repo.mikeprimm.com' }
+
     flatDir { dir '../libraries' }
 }
 
@@ -85,6 +88,7 @@ dependencies {
     compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
     compileOnly 'com.djrapitops:Plan-api:5.1-R0.4' // plan
     compileOnly 'io.lumine.xikage:MythicMobs:4.9.1'
+    compileOnly name: 'Dynmap-3.1-spigot' // Dynmap
     compileOnly 'org.jetbrains:annotations:20.1.0'
 
     compileOnly project(':api')

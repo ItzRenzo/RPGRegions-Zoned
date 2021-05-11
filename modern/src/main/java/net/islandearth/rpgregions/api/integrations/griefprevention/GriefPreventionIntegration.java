@@ -11,6 +11,8 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -64,5 +66,10 @@ public class GriefPreventionIntegration implements IntegrationManager {
             claims.add("" + claim.getID());
         }
         return claims;
+    }
+
+    @Override
+    public @NotNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
+        return null;
     }
 }

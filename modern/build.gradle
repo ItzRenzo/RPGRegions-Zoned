@@ -67,6 +67,7 @@ dependencies {
     compileOnly name: 'Residence4.9.2.2' // residence
     compileOnly name: 'GriefPrevention' // griefprevention
     if (ultraRegionsSupport) compileOnly name: 'UltraRegions' // ultraregions
+    compileOnly 'org.jetbrains:annotations:20.1.0'
     compileOnly project(':api')
     compileOnly project(':rpgregions')
 }

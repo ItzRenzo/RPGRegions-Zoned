@@ -52,6 +52,9 @@ repositories {
 
     maven { url 'https://repo.codemc.io/repository/maven-snapshots/' }
 
+    // Dynmap
+    maven { url 'https://repo.mikeprimm.com' }
+
     flatDir { dir '../libraries' }
 }
 

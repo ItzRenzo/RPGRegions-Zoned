@@ -5,7 +5,10 @@ import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Set;
 
 public class RPGRegionsIntegration implements IntegrationManager {
@@ -32,6 +35,11 @@ public class RPGRegionsIntegration implements IntegrationManager {
 
     @Override
     public Set<String> getAllRegionNames(World world) {
+        return null;
+    }
+
+    @Override
+    public @NotNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
         return null;
     }
 }

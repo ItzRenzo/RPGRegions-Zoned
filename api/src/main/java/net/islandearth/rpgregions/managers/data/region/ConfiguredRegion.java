@@ -74,6 +74,9 @@ public class ConfiguredRegion {
     @EditableField(material = XMaterial.NETHER_STAR, name = "Set teleport cooldown", description = "Set the cooldown for teleportation")
     private int teleportCooldown;
     private boolean showActionbar;
+    @EditableField(material = XMaterial.RED_DYE, name = "Hex display colour", description = "Set the colour of the region. It is a hex colour (e.g 0x42f4f1 for red) and is used in dynmap.")
+    private final String colour;
+    private final String lineColour;
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
                             List<DiscoveryReward> rewards, List<RegionEffect> effects) {
@@ -98,6 +101,8 @@ public class ConfiguredRegion {
         this.alwaysShowTitles = false;
         this.teleportCooldown = 0;
         this.showActionbar = true;
+        this.colour = String.valueOf(13369344);
+        this.lineColour = String.valueOf(13369344);
     }
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
@@ -312,6 +317,21 @@ public class ConfiguredRegion {
 
     public void setShowActionbar(boolean showActionbar) {
         this.showActionbar = showActionbar;
+    }
+
+    @Nullable
+    public List<Location> getBoundingBox() {
+        return RPGRegionsAPI.getAPI().getManagers().getIntegrationManager().getBoundingBoxPoints(location, id);
+    }
+
+    public String getColour() {
+        if (colour == null) return "0";
+        return colour;
+    }
+
+    public String getLineColour() {
+        if (lineColour == null) return "0";
+        return lineColour;
     }
 
     public void save(IRPGRegionsAPI plugin) {
