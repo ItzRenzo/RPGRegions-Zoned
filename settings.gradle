@@ -1,5 +1,4 @@
 include 'rpgregions'
 include 'modern'
-include 'legacy'
 include 'api'
 

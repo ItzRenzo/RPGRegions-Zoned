@@ -2,15 +2,13 @@ plugins {
     id 'java'
 }
 
-group = pluginGroup
-version = pluginVersion
-
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
-
 repositories {
     mavenCentral()
     mavenLocal()
+
+    maven { url 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+
+    maven { url 'https://repo.codemc.io/repository/maven-snapshots/' }
 
     maven { url 'https://jitpack.io' }
 
@@ -24,18 +22,13 @@ repositories {
         url 'https://oss.sonatype.org/content/groups/public/'
     }
 
-    maven {
-        name 'CodeMC'
-        url 'https://repo.codemc.org/repository/maven-public'
-    }
-
     maven { url "https://repo.aikar.co/content/groups/aikar/" }
 
     // worldguard
     maven { url "https://maven.enginehub.org/repo/" }
 
     // PAPI
-    maven { url 'http://repo.extendedclip.com/content/repositories/placeholderapi/' }
+    maven { url 'https://repo.extendedclip.com/content/repositories/placeholderapi/' }
 
     // plan
     maven {
@@ -43,12 +36,8 @@ repositories {
         url 'https://dl.bintray.com/rsl1122/Plan-repository'
     }
 
-    maven { url 'https://hub.spigotmc.org/nexus/content/repositories/public/' }
-
     // MythicMobs
     maven { url 'https://mvn.lumine.io/repository/maven-public/' }
-
-    maven { url 'https://repo.codemc.io/repository/maven-snapshots/' }
 
     // Dynmap
     maven { url 'https://repo.mikeprimm.com' }
@@ -57,19 +46,19 @@ repositories {
 }
 
 dependencies {
-    testCompile group: 'junit', name: 'junit', version: '4.5'
+    testImplementation group: 'junit', name: 'junit', version: '4.5'
     testImplementation 'com.github.seeseemelk:MockBukkit-v1.15:0.3.0-SNAPSHOT'
     testImplementation 'org.reflections:reflections:0.9.12'
 
+    implementation 'com.github.WesJD.AnvilGUI:anvilgui:bb60945f7a' // anvilgui
     implementation 'com.gitlab.samb440:languagy:2.0.3-RELEASE' // languagy
     implementation 'co.aikar:acf-paper:0.5.0-SNAPSHOT' // commands
     implementation 'co.aikar:idb-core:1.0.0-SNAPSHOT' // database
     implementation 'com.zaxxer:HikariCP:2.4.1' // database
     implementation 'org.apache.commons:commons-lang3:3.6' // apache commons (included as it has changed in versions)
-    implementation 'com.github.stefvanschie.inventoryframework:IF:0.9.5' // inventory framework
+    implementation 'com.github.stefvanschie.inventoryframework:IF:0.9.7' // inventory framework
     implementation 'org.bstats:bstats-bukkit:1.7' // plugin stats
     implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
-    implementation 'net.wesjd:anvilgui:1.5.0-SNAPSHOT' // anvilgui
 
     compileOnly ('com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT') {
         exclude group: 'com.destroystokyo.paper'
@@ -80,7 +69,7 @@ dependencies {
         exclude group: 'org.bukkit'
         exclude group: 'org.spigotmc'
     }
-    compileOnly 'org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT' // spigot
+    compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT' // spigot
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly 'com.github.MilkBowl:VaultAPI:1.7' // vault
     compileOnly name: 'AlonsoLevels_v2.0-BETA' // alonsolevels
@@ -100,12 +89,4 @@ javadoc {
     exclude 'net/islandearth/rpgregions/gson/**'
     exclude 'net/islandearth/rpgregions/commands/**'
     exclude 'net/islandearth/rpgregions/utils/**'
-}
-
-import org.apache.tools.ant.filters.ReplaceTokens
-
-processResources {
-    from(sourceSets.main.resources.srcDirs) {
-        filter ReplaceTokens, tokens: [version: version]
-    }
 }
