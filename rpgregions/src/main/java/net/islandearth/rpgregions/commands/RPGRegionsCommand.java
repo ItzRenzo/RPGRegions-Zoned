@@ -202,28 +202,24 @@ public class RPGRegionsCommand extends BaseCommand {
         }
 
         switch (args.length) {
-            case 1: {
+            case 1 -> {
                 plugin.getManagers().getStorageManager().clearDiscoveries(player.getUniqueId());
-                if (!player.isOnline()) plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+                if (!player.isOnline())
+                    plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
                 sender.sendMessage(ChatColor.GREEN + "Players discoveries has been cleared.");
-                break;
             }
-
-            case 2: {
+            case 2 -> {
                 String regionId = args[1];
                 if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(regionId)) {
                     plugin.getManagers().getStorageManager().clearDiscovery(player.getUniqueId(), regionId);
-                    if (!player.isOnline()) plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+                    if (!player.isOnline())
+                        plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
                     sender.sendMessage(ChatColor.GREEN + "Discovery cleared.");
                 } else {
                     sender.sendMessage(ChatColor.RED + "Region does not exist or is not configured.");
                 }
-                break;
             }
-
-            default:
-                sender.sendMessage(ChatColor.RED + "Usage: /rpgregions reset <player> [region_id]");
-                break;
+            default -> sender.sendMessage(ChatColor.RED + "Usage: /rpgregions reset <player> [region_id]");
         }
     }
 
@@ -306,17 +302,6 @@ public class RPGRegionsCommand extends BaseCommand {
             }
             player.sendMessage(WARNING_MESSAGE);
         }
-    }
-
-    @Subcommand("discover")
-    @CommandPermission("rpgregions.discover")
-    @CommandCompletion("@regions @players")
-    @Deprecated
-    public void onDiscover(Player player, ConfiguredRegion configuredRegion, Player target) {
-        player.sendMessage(ChatColor.RED + "Use of this command format is deprecated/discouraged. " +
-                "Please switch to the /discoveries command to handle this. " +
-                "The new format also supports console and offline player usage.");
-        player.performCommand("discoveries discover " + configuredRegion.getId() + " " + target.getName());
     }
 
     @Subcommand("forceupdateicons")

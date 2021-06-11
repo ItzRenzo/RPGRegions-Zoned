@@ -102,12 +102,8 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         rewards.add(new ConsoleCommandReward(plugin, "say Server sees you discovered a region!"));
         rewards.add(new MessageReward(plugin, Collections.singletonList("&aExample message as a reward")));
         List<RegionEffect> effects = new ArrayList<>();
-        if (!plugin.isLegacyServer()) effects.add(new PotionRegionEffect(plugin,
+        effects.add(new PotionRegionEffect(plugin,
                 new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true, true),
-                true,
-                Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
-        else effects.add(new PotionRegionEffect(plugin,
-                new PotionEffect(PotionEffectType.GLOWING, 100, 1, true, true),
                 true,
                 Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
 

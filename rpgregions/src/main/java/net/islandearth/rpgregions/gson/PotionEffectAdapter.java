@@ -35,23 +35,14 @@ public class PotionEffectAdapter implements JsonSerializer<PotionEffect>, JsonDe
     @Override
     public JsonElement serialize(PotionEffect potionEffect, Type type, JsonSerializationContext context) {
         // Our own serialisation - use type name instead of id
-        if (!plugin.isLegacyServer())
-            return gson.toJsonTree(ImmutableMap.<String, Object>builder()
-                .put("type", potionEffect.getType().getName())
-                .put("duration", potionEffect.getDuration())
-                .put("amplifier", potionEffect.getAmplifier())
-                .put("ambient", potionEffect.isAmbient())
-                .put("particles", potionEffect.hasParticles())
-                .put("icon", potionEffect.hasIcon())
-                .build());
-        else
-            return gson.toJsonTree(ImmutableMap.<String, Object>builder()
-                    .put("type", potionEffect.getType().getName())
-                    .put("duration", potionEffect.getDuration())
-                    .put("amplifier", potionEffect.getAmplifier())
-                    .put("ambient", potionEffect.isAmbient())
-                    .put("particles", potionEffect.hasParticles())
-                    .build());
+        return gson.toJsonTree(ImmutableMap.<String, Object>builder()
+            .put("type", potionEffect.getType().getName())
+            .put("duration", potionEffect.getDuration())
+            .put("amplifier", potionEffect.getAmplifier())
+            .put("ambient", potionEffect.isAmbient())
+            .put("particles", potionEffect.hasParticles())
+            .put("icon", potionEffect.hasIcon())
+            .build());
     }
 
     /*
@@ -63,9 +54,7 @@ public class PotionEffectAdapter implements JsonSerializer<PotionEffect>, JsonDe
         double amplifier = (double) map.get("amplifier");
         boolean ambient = (boolean) map.get("ambient");
         boolean particles = (boolean) map.get("particles");
-        if (!plugin.isLegacyServer()) {
-            boolean icon = (boolean) map.get("icon");
-            return new PotionEffect(type, (int) duration, (int) amplifier, ambient, particles, icon);
-        } else return new PotionEffect(type, (int) duration, (int) amplifier, ambient, particles);
+        boolean icon = (boolean) map.get("icon");
+        return new PotionEffect(type, (int) duration, (int) amplifier, ambient, particles, icon);
     }
 }

@@ -350,14 +350,6 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 				.serializeNulls().create();
 	}
 
-	public boolean isLegacyServer() {
-		return Bukkit.getVersion().contains("1.12")
-				|| Bukkit.getVersion().contains("1.11")
-				|| Bukkit.getVersion().contains("1.10")
-				|| Bukkit.getVersion().contains("1.9")
-				|| Bukkit.getVersion().contains("1.8");
-	}
-
 	@Override
 	public boolean hasHeadDatabase() {
 		return Bukkit.getPluginManager().getPlugin("HeadDatabase") != null;
@@ -366,7 +358,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 	@NotNull
 	private String getIntegration() {
 		if (Bukkit.getPluginManager().getPlugin("WorldGuard") != null) {
-			return isLegacyServer() ? "WorldGuard_Legacy" : "WorldGuard";
+			return "WorldGuard";
 		} else if (Bukkit.getPluginManager().getPlugin("Residence") != null) {
 			return "Residence";
 		} else if (Bukkit.getPluginManager().getPlugin("GriefPrevention") != null) {
