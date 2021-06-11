@@ -27,6 +27,7 @@ import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
 import net.islandearth.rpgregions.requirements.AlonsoLevelRequirement;
@@ -55,6 +56,8 @@ import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bstats.bukkit.Metrics;
+import org.bstats.charts.SimplePie;
+import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
@@ -163,7 +166,9 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		header += "See wiki for more detailed information." + eol;
 		header += " search-offline-players: Tab complete will list offline players where possible. This can cause lag with lots of offline players due to Bukkit loading all of their data." + eol;
 		header += " worlds.forceload: Forcefully load worlds on startup to ensure RPGRegions recognises them. ONLY ENABLE IF YOU KNOW WHAT YOU ARE DOING!" + eol;
+		header += " settings.metrics.send_custom_info: Disable if experiencing bStats lag spikes.";
 		config.options().header(header);
+		config.addDefault("settings.metrics.send_custom_info", true);
 		config.addDefault("settings.dev.debug", false);
 		config.addDefault("settings.integration.name", getIntegration());
 		config.addDefault("settings.external.dynmap", true);
@@ -385,19 +390,23 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 	private void registerMetrics() {
 		Metrics metrics = new Metrics(this, 2066);
 		// regions_discovered chart currently causes lag due to bStats not running it async :(
-		/*metrics.addCustomChart(new Metrics.SingleLineChart("regions_discovered", () -> {
-			int discoveries = 0;
-			for (OfflinePlayer offlinePlayer : Bukkit.getOfflinePlayers()) {
-				RPGRegionsAccount account = getManagers().getStorageManager().getAccount(offlinePlayer.getUniqueId()).get();
-				discoveries = discoveries + account.getDiscoveredRegions().values().size();
-				Player player = Bukkit.getPlayer(offlinePlayer.getUniqueId());
-				if (player == null) getManagers().getStorageManager().removeCachedAccount(offlinePlayer.getUniqueId()); // Cleanup so we don't use memory
-			}
-			return discoveries;
-		}));*/
-		metrics.addCustomChart(new Metrics.SingleLineChart("regions_configured", () -> getManagers().getRegionsCache().getConfiguredRegions().size()));
-		metrics.addCustomChart(new Metrics.SimplePie("storage_mode", () -> getConfig().getString("settings.storage.mode")));
-		metrics.addCustomChart(new Metrics.SimplePie("integration_type", () -> getConfig().getString("settings.integration.name")));
+		if (getConfig().getBoolean("settings.metrics.send_custom_info")) {
+			metrics.addCustomChart(new SingleLineChart("regions_discovered", () -> {
+				debug("Submitting custom metrics on thread: " + Thread.currentThread().getName());
+				int discoveries = 0;
+				for (OfflinePlayer offlinePlayer : Bukkit.getOfflinePlayers()) {
+					RPGRegionsAccount account = getManagers().getStorageManager().getAccount(offlinePlayer.getUniqueId()).get();
+					discoveries = discoveries + account.getDiscoveredRegions().values().size();
+					Player player = Bukkit.getPlayer(offlinePlayer.getUniqueId());
+					if (player == null)
+						getManagers().getStorageManager().removeCachedAccount(offlinePlayer.getUniqueId()); // Cleanup so we don't use memory
+				}
+				return discoveries;
+			}));
+		}
+		metrics.addCustomChart(new SingleLineChart("regions_configured", () -> getManagers().getRegionsCache().getConfiguredRegions().size()));
+		metrics.addCustomChart(new SimplePie("storage_mode", () -> getConfig().getString("settings.storage.mode")));
+		metrics.addCustomChart(new SimplePie("integration_type", () -> getConfig().getString("settings.integration.name")));
 	}
 
 	@Override
