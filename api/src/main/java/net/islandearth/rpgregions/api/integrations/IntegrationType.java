@@ -26,8 +26,6 @@ public enum IntegrationType {
         if (plugin.getManagers() != null && plugin.getManagers().getIntegrationManager() != null) throw new UnsupportedOperationException("IntegrationManager already loaded");
         plugin.getLogger().info("Loading IntegrationManager implementation...");
         if (Bukkit.getPluginManager().getPlugin(this.plugin) == null) {
-            plugin.getLogger().severe("Unable to load IntegrationManager. The requested plugin is not enabled.");
-            Bukkit.getPluginManager().disablePlugin((JavaPlugin) plugin);
             return Optional.empty();
         }
 

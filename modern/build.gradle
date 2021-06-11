@@ -56,7 +56,7 @@ dependencies {
         exclude group: 'com.destroystokyo.paper'
         exclude group: 'org.spigotmc'
     }
-    compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT' // spigot
+    compileOnly 'org.spigotmc:spigot-api:1.17-R0.1-SNAPSHOT' // spigot
     compileOnly name: 'Residence4.9.2.2' // residence
     compileOnly name: 'GriefPrevention' // griefprevention
     if (ultraRegionsSupport) compileOnly name: 'UltraRegions' // ultraregions

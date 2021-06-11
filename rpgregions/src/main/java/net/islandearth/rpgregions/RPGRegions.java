@@ -18,6 +18,7 @@ import net.islandearth.rpgregions.commands.RPGRegionsDebugCommand;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
+import net.islandearth.rpgregions.exception.CouldNotStartException;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
 import net.islandearth.rpgregions.gson.LocationAdapter;
@@ -98,9 +99,8 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		this.generateLang();
 		try {
 			this.managers = new RPGRegionsManagers(this);
-		} catch (ReflectiveOperationException | IOException e) {
-			getLogger().severe("Error starting managers: ");
-			e.printStackTrace();
+		} catch (ReflectiveOperationException | IOException | CouldNotStartException e) {
+			getLogger().log(Level.SEVERE, "Error starting managers, please report this!", e);
 			Bukkit.getPluginManager().disablePlugin(this);
 			return;
 		}

@@ -8,6 +8,7 @@ import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
+import net.islandearth.rpgregions.exception.CouldNotStartException;
 import net.islandearth.rpgregions.gui.element.BooleanGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.GuiFieldElementRegistry;
 import net.islandearth.rpgregions.gui.element.IGuiFieldElementRegistry;
@@ -55,28 +56,34 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class RPGRegionsManagers implements IRPGRegionsManagers {
 
     private IStorageManager storageManager;
-    private IntegrationManager integrationManager;
+    private final IntegrationManager integrationManager;
     private final IRPGRegionsCache regionsCache;
     private final IRegenerationManager regenerationManager;
     private final Map<Class<? extends RPGRegionsRegistry<?>>, RPGRegionsRegistry<?>> registry;
     private final IGuiFieldElementRegistry guiFieldElementRegistry;
 
-    public RPGRegionsManagers(RPGRegions plugin) throws ReflectiveOperationException, IllegalStateException, IOException {
+    public RPGRegionsManagers(RPGRegions plugin) throws ReflectiveOperationException, CouldNotStartException, IOException {
         StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
                 .get()
                 .ifPresent(storageManager1 -> storageManager = storageManager1);
-        if (storageManager == null) throw new IllegalStateException("Could not find StorageManager!");
+        if (storageManager == null) throw new CouldNotStartException("Could not find StorageManager!");
 
-        IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase())
-                .get(plugin)
-                .ifPresent(integrationManager1 -> integrationManager = integrationManager1);
+        Optional<IntegrationManager> integrationManager = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase())
+                .get(plugin);
+        if (integrationManager.isPresent()) {
+            this.integrationManager = integrationManager.get();
+        } else {
+            throw new CouldNotStartException("Unable to load IntegrationManager. The requested plugin is not enabled.");
+        }
 
         this.regionsCache = new RPGRegionsCache(plugin);
         this.registry = new ConcurrentHashMap<>();
@@ -121,9 +128,11 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
             .collect(Collectors.toList())
             .forEach(path -> {
                 File file = path.toFile();
+                plugin.debug("Walking file tree: " + file);
                 if (regionsCache.getConfiguredRegions().containsKey(file.getName().replace(".json", ""))) {
                     plugin.getLogger().severe("Duplicate region files have been found for " + file.getName() + ". " +
-                            "In order to protect your data, the plugin will NOT load the duplicate region config.");
+                            "In order to protect your data, the plugin will NOT load the duplicate region config " +
+                            "(which is " + file + ").");
                     return;
                 }
                 // Exclude non-json files
@@ -132,8 +141,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                         ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
                         if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
                     } catch (Exception e) {
-                        plugin.getLogger().severe("Error loading region config " + file.getName() + ":");
-                        e.printStackTrace();
+                        plugin.getLogger().log(Level.SEVERE, "Error loading region config " + file.getName() + ".", e);
                     }
                 }
             });

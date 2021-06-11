@@ -31,7 +31,6 @@ public abstract class SQLCommonStorage implements IStorageManager {
 
     public SQLCommonStorage(RPGRegions plugin) {
         this.plugin = plugin;
-
     }
 
     @Override

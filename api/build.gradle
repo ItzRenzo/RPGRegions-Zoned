@@ -53,7 +53,7 @@ dependencies {
     implementation 'com.gitlab.samb440:languagy:2.0.3-RELEASE' // languagy
     implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
 
-    compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT' // spigot
+    compileOnly 'org.spigotmc:spigot-api:1.17-R0.1-SNAPSHOT' // spigot
     compileOnly 'com.github.MilkBowl:VaultAPI:1.7' // vault
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly name: 'AlonsoLevels_v2.0-BETA' // alonsolevels
