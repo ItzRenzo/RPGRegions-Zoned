@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class RPGRegionsIntegration implements IntegrationManager {
@@ -25,7 +26,7 @@ public class RPGRegionsIntegration implements IntegrationManager {
     }
 
     @Override
-    public ConfiguredRegion getPrioritisedRegion(Location location) {
+    public Optional<ConfiguredRegion> getPrioritisedRegion(Location location) {
         return null;
     }
 

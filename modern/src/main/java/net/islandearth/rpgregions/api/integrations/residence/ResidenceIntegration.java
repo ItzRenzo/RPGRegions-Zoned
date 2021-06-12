@@ -16,6 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class ResidenceIntegration implements IntegrationManager {
@@ -44,7 +45,7 @@ public class ResidenceIntegration implements IntegrationManager {
     }
 
     @Override
-    public ConfiguredRegion getPrioritisedRegion(Location location) {
+    public Optional<ConfiguredRegion> getPrioritisedRegion(Location location) {
         ClaimedResidence res = Residence.getInstance().getResidenceManager().getByLoc(location);
         return plugin.getManagers().getRegionsCache().getConfiguredRegion(res.getName());
     }

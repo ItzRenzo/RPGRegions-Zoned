@@ -19,6 +19,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class WorldGuardIntegration implements IntegrationManager {
@@ -47,22 +48,23 @@ public class WorldGuardIntegration implements IntegrationManager {
         Set<ProtectedRegion> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
         Set<ProtectedRegion> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
-        ConfiguredRegion prioritisedRegion = getPrioritisedRegion(pme.getTo());
-        if (prioritisedRegion == null) return;
-        List<String> stringRegions = new ArrayList<>();
-        regions.forEach(region -> {
-            if (!prioritisedRegion.getId().equals(region.getId())
-                    && checkRequirements(pme, region.getId())) stringRegions.add(region.getId());
-        });
+        Optional<ConfiguredRegion> configuredRegion = getPrioritisedRegion(pme.getTo());
+        configuredRegion.ifPresent(prioritisedRegion -> {
+            List<String> stringRegions = new ArrayList<>();
+            regions.forEach(region -> {
+                if (!prioritisedRegion.getId().equals(region.getId())
+                        && checkRequirements(pme, region.getId())) stringRegions.add(region.getId());
+            });
 
-        if (checkRequirements(pme, prioritisedRegion.getId())) {
-            stringRegions.add(0, prioritisedRegion.getId());
-            Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
-        }
+            if (checkRequirements(pme, prioritisedRegion.getId())) {
+                stringRegions.add(0, prioritisedRegion.getId());
+                Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
+            }
+        });
     }
 
     @Override
-    public ConfiguredRegion getPrioritisedRegion(Location location) {
+    public Optional<ConfiguredRegion> getPrioritisedRegion(Location location) {
         Set<ProtectedRegion> regions = this.getProtectedRegions(location);
         ProtectedRegion highest = null;
         for (ProtectedRegion region : regions) {
@@ -76,7 +78,7 @@ public class WorldGuardIntegration implements IntegrationManager {
             }
         }
 
-        if (highest == null) return null;
+        if (highest == null) return Optional.empty();
         return plugin.getManagers().getRegionsCache().getConfiguredRegion(highest.getId());
     }
 

@@ -60,8 +60,8 @@ public class PlaceholderRegionHook extends PlaceholderExpansion {
 
         switch (identifier.toLowerCase()) {
             case "region":
-                if (plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()) != null)
-                    return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).getCustomName();
+                if (plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).isPresent())
+                    return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).get().getCustomName();
                 else
                     return Translations.UNKNOWN_REGION.get(player);
             case "discovered_count":

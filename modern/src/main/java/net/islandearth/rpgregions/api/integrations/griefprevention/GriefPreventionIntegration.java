@@ -17,6 +17,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class GriefPreventionIntegration implements IntegrationManager {
@@ -48,9 +49,9 @@ public class GriefPreventionIntegration implements IntegrationManager {
     }
 
     @Override
-    public ConfiguredRegion getPrioritisedRegion(Location location) {
+    public Optional<ConfiguredRegion> getPrioritisedRegion(Location location) {
         Claim claim = GriefPrevention.instance.dataStore.getClaimAt(location, false, null);
-        return plugin.getManagers().getRegionsCache().getConfiguredRegions().get("" + claim.getID());
+        return plugin.getManagers().getRegionsCache().getConfiguredRegion("" + claim.getID());
     }
 
     @Override

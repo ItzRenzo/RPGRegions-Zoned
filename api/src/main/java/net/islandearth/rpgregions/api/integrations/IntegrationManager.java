@@ -18,6 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
 
@@ -41,7 +42,7 @@ public interface IntegrationManager {
      * @param location location to check
      * @return highest prioritised region
      */
-    ConfiguredRegion getPrioritisedRegion(Location location);
+    Optional<ConfiguredRegion> getPrioritisedRegion(Location location);
 
     boolean exists(World location, String region);
 
@@ -50,12 +51,12 @@ public interface IntegrationManager {
     default boolean checkRequirements(PlayerMoveEvent event, String region) {
         Player player = event.getPlayer();
         IRPGRegionsAPI plugin = RPGRegionsAPI.getAPI();
-        ConfiguredRegion configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
-        if (configuredRegion != null && configuredRegion.getRequirements() != null) {
-            for (RegionRequirement requirement : configuredRegion.getRequirements()) {
+        Optional<ConfiguredRegion> configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
+        if (configuredRegion.isEmpty()) return false;
+        if (configuredRegion.get().getRequirements() != null) {
+            for (RegionRequirement requirement : configuredRegion.get().getRequirements()) {
                 boolean flag = !requirement.meetsRequirements(player) && !player.hasPermission("rpgregions.bypassentry");
-                if (requirement instanceof DependencyRequirement) {
-                    DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
+                if (requirement instanceof DependencyRequirement dependencyRequirement) {
                     List<String> discoveries = new ArrayList<>();
                     try {
                         RPGRegionsAccount account = RPGRegionsAPI.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).get();

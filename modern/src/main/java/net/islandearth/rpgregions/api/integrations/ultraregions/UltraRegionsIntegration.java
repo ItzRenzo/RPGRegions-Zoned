@@ -58,9 +58,9 @@ public class UltraRegionsIntegration implements IntegrationManager {
     }
 
     @Override
-    public ConfiguredRegion getPrioritisedRegion(Location location) {
+    public Optional<ConfiguredRegion> getPrioritisedRegion(Location location) {
         List<Region> regions = this.getProtectedRegions(location);
-        if (regions.isEmpty()) return null;
+        if (regions.isEmpty()) return Optional.empty();
         return plugin.getManagers().getRegionsCache().getConfiguredRegion(regions.get(0).getName());
     }
 
