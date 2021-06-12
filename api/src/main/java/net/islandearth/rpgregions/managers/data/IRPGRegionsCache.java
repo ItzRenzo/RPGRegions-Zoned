@@ -1,8 +1,8 @@
 package net.islandearth.rpgregions.managers.data;
 
+import com.google.common.collect.ImmutableMap;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 
-import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
@@ -14,12 +14,9 @@ public interface IRPGRegionsCache {
 
     void removeConfiguredRegion(String id);
 
-    /**
-     * @deprecated Subject to removal, as direct access should not be used.
-     * @return {@link Map} of region names and the {@link ConfiguredRegion} pair.
-     */
-    @Deprecated
-    Map<String, ConfiguredRegion> getConfiguredRegions();
+    ImmutableMap<String, ConfiguredRegion> getConfiguredRegions();
+
+    void clear();
 
     CompletableFuture<Boolean> saveAll(boolean async);
 }

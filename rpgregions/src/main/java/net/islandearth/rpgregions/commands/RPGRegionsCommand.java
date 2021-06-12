@@ -142,7 +142,7 @@ public class RPGRegionsCommand extends BaseCommand {
         sender.sendMessage(ChatColor.GREEN + "Reloading region files...");
         long startTime = System.currentTimeMillis();
         File folder = new File(plugin.getDataFolder() + "/regions/");
-        plugin.getManagers().getRegionsCache().getConfiguredRegions().clear();
+        plugin.getManagers().getRegionsCache().clear();
 
         for (File file : folder.listFiles()) {
             // Exclude non-json files
@@ -195,6 +195,7 @@ public class RPGRegionsCommand extends BaseCommand {
     @CommandPermission("rpgregions.reset")
     @CommandCompletion("@players @regions")
     public void onReset(CommandSender sender, String[] args) {
+        @SuppressWarnings({"deprecation"}) // We know what we're doing.
         OfflinePlayer player = Bukkit.getOfflinePlayer(args[0]);
         if (!player.hasPlayedBefore()) {
             sender.sendMessage(ChatColor.RED + "That player cannot be found.");
