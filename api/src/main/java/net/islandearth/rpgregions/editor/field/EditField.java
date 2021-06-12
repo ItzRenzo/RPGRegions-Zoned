@@ -8,6 +8,10 @@ import org.bukkit.ChatColor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
+/**
+ * @deprecated in favour of {@link net.islandearth.rpgregions.gui.GuiEditable}
+ */
+@Deprecated
 public class EditField {
 
     private final ConfiguredRegion clazz;

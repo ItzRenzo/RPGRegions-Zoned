@@ -8,6 +8,10 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * @deprecated in favour of {@link net.islandearth.rpgregions.gui.GuiEditable}
+ */
+@Deprecated
 public class ClassEditor {
     
     private final List<EditField> editable = new ArrayList<>();
