@@ -1,12 +1,11 @@
 name: RPGRegions
 version: @version@
 main: net.islandearth.rpgregions.RPGRegions
-api-version: '1.16'
+api-version: '1.17'
+libraries:
+  - "com.zaxxer:HikariCP:4.0.3" # database
+  - "com.github.stefvanschie.inventoryframework:IF:0.9.8" # inventory framework
 softdepend: [Hyperverse, Multiverse, Languagy, UltraRegions, WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention, Vault, MythicMobs, AlonsoLevels, Dynmap]
 authors: [SamB440]
 description: Discoverable regions
 website: https://fortitude.islandearth.net
-commands:
-  rpgregions:
-    usage: /rpgregions
-    description: Base RPGRegions command

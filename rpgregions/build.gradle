@@ -1,4 +1,5 @@
 plugins {
+    id 'com.github.johnrengelman.shadow'
     id 'java'
 }
 
@@ -57,9 +58,6 @@ dependencies {
     implementation 'com.gitlab.samb440:languagy:2.0.3-RELEASE' // languagy
     implementation 'co.aikar:acf-paper:0.5.0-SNAPSHOT' // commands
     implementation 'co.aikar:idb-core:1.0.0-SNAPSHOT' // database
-    implementation 'com.zaxxer:HikariCP:2.4.1' // database
-    implementation 'org.apache.commons:commons-lang3:3.6' // apache commons (included as it has changed in versions)
-    implementation 'com.github.stefvanschie.inventoryframework:IF:0.9.8' // inventory framework
     implementation 'org.bstats:bstats-bukkit:2.2.1' // plugin stats
     implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
 
@@ -72,9 +70,13 @@ dependencies {
         exclude group: 'org.bukkit'
         exclude group: 'org.spigotmc'
     }
+    compileOnly 'com.github.stefvanschie.inventoryframework:IF:0.9.8' // IMPLEMENTED VIA LIBRARIES - inventory framework
+    compileOnly 'com.zaxxer:HikariCP:2.4.1' // IMPLEMENTED VIA LIBRARIES - database
     compileOnly 'org.spigotmc:spigot-api:1.17-R0.1-SNAPSHOT' // spigot
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
-    compileOnly 'com.github.MilkBowl:VaultAPI:1.7' // vault
+    compileOnly ('com.github.MilkBowl:VaultAPI:1.7') { // vault
+        exclude group: 'org.bukkit'
+    }
     compileOnly name: 'AlonsoLevels_v2.0-BETA' // alonsolevels
     compileOnly name: 'Quests-4.0.1' // quests
     compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
@@ -84,6 +86,11 @@ dependencies {
     compileOnly 'org.jetbrains:annotations:20.1.0'
 
     compileOnly project(':api')
+}
+
+configurations.all {
+    exclude group: 'commons-io'
+    exclude group: 'commons-codec'
 }
 
 javadoc {

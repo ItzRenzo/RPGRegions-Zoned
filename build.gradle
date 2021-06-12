@@ -57,7 +57,15 @@ dependencies {
     implementation project(':api')
 }
 
-shadowJar {
+tasks.shadowJar {
+    dependencies {
+        exclude(dependency {
+            it.moduleGroup == 'commons-io'
+        })
+        exclude(dependency {
+            it.moduleGroup == 'commons-codec'
+        })
+    }
     relocate 'net.islandearth.languagy', 'net.islandearth.rpgregions.libs.languagy'
     relocate 'co.aikar.commands', 'net.islandearth.rpgregions.libs.acf'
     relocate 'co.aikar.idb', 'net.islandearth.rpgregions.libs.idb'
