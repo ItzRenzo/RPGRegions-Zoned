@@ -6,18 +6,17 @@ import com.github.stefvanschie.inventoryframework.pane.OutlinePane;
 import com.github.stefvanschie.inventoryframework.pane.Pane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import net.islandearth.rpgregions.RPGRegions;
-import net.islandearth.rpgregions.chat.RPGRegionsConversationPrefix;
-import net.islandearth.rpgregions.chat.RPGRegionsStringPrompt;
+import net.islandearth.rpgregions.chat.preset.ConfirmConversationPreset;
+import net.islandearth.rpgregions.chat.preset.ReturnValueConversationPrefix;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.requirements.RegionRequirementRegistry;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.XSound;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.conversations.Conversation;
-import org.bukkit.conversations.ConversationFactory;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemFlag;
@@ -55,7 +54,7 @@ public class RegionCreateGUI extends RPGRegionsGUI {
         StaticPane questInfo = new StaticPane(4, 0, 1, 1, Pane.Priority.HIGH);
         ItemStack questInfoItem = new ItemStackBuilder(Material.TOTEM_OF_UNDYING)
                 .withName("&6" + region.getCustomName())
-                .withLore("&7" + region.getDiscoveredLore(), "&e&lClick &7to save the region.")
+                .withLore("&6Information:", "&fIt is recommended you edit the region file directly!", "&7&o" + region.getFile(plugin), "&7" + region.getDiscoveredLore(), "&e&lClick &7to save the region.")
                 .build();
         questInfo.addItem(new GuiItem(questInfoItem, event -> {
             region.save(plugin);
@@ -69,17 +68,8 @@ public class RegionCreateGUI extends RPGRegionsGUI {
                 .withLore("&7Your region can be renamed at any time.", "&e&lClick &7to rename the region.")
                 .build();
         displayName.addItem(new GuiItem(displayNameItem, event -> {
-            ConversationFactory factory = new ConversationFactory(plugin)
-                    .withModality(true)
-                    .withPrefix(new RPGRegionsConversationPrefix())
-                    .withFirstPrompt(new RPGRegionsStringPrompt("What display name should this region have?"))
-                    .withEscapeSequence("quit")
-                    .withLocalEcho(true)
-                    .withTimeout(60);
-            Conversation conversation = factory.buildConversation(player);
-            conversation.begin();
-            conversation.addConversationAbandonedListener(abandonedEvent -> {
-                region.setCustomName((String) abandonedEvent.getContext().getSessionData("input"));
+            new ReturnValueConversationPrefix(player, "What display name should this region have?", input -> {
+                region.setCustomName(input);
                 open();
             });
             player.closeInventory();
@@ -116,9 +106,16 @@ public class RegionCreateGUI extends RPGRegionsGUI {
                 .build();
         delete.addItem(new GuiItem(deleteItem, event -> {
             if (event.getClick() == ClickType.SHIFT_LEFT) {
-                //TODO chat delete
+                new ConfirmConversationPreset(player, accepted -> {
+                    if (accepted) {
+                        plugin.getManagers().getRegionsCache().removeConfiguredRegion(region.getId());
+                        region.delete(plugin);
+                        player.sendMessage(ChatColor.RED + "Region has been deleted.");
+                        return;
+                    }
+                    open();
+                });
             }
-            player.closeInventory();
         }),0, 0);
         gui.addPane(delete);
 

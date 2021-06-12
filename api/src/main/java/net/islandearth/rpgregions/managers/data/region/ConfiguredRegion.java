@@ -340,6 +340,17 @@ public class ConfiguredRegion {
         return dynmap;
     }
 
+    public File getFile(IRPGRegionsAPI plugin) {
+        File file = null;
+        try {
+            file = this.findFile(plugin);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
+        return file;
+    }
+
     public void save(IRPGRegionsAPI plugin) {
         try {
             File file = this.findFile(plugin);
