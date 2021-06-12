@@ -81,6 +81,7 @@ public class AddRegionElementGUI extends RPGRegionsGUI {
                     region.getRequirements().add((RegionRequirement) newInstance);
                 }
 
+                new EditRegionElementGUI(plugin, player, region, registry).open();
                 player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 1f, 1f);
             });
             items.add(guiItem);
