@@ -27,7 +27,6 @@ import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
-import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
 import net.islandearth.rpgregions.requirements.AlonsoLevelRequirement;
@@ -383,7 +382,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		Metrics metrics = new Metrics(this, 2066);
 		// regions_discovered chart currently causes lag due to bStats not running it async :(
 		if (getConfig().getBoolean("settings.metrics.send_custom_info")) {
-			metrics.addCustomChart(new SingleLineChart("regions_discovered", () -> {
+			/*metrics.addCustomChart(new SingleLineChart("regions_discovered", () -> {
 				debug("Submitting custom metrics on thread: " + Thread.currentThread().getName());
 				int discoveries = 0;
 				for (OfflinePlayer offlinePlayer : Bukkit.getOfflinePlayers()) {
@@ -394,7 +393,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 						getManagers().getStorageManager().removeCachedAccount(offlinePlayer.getUniqueId()); // Cleanup so we don't use memory
 				}
 				return discoveries;
-			}));
+			}));*/
 		}
 		metrics.addCustomChart(new SingleLineChart("regions_configured", () -> getManagers().getRegionsCache().getConfiguredRegions().size()));
 		metrics.addCustomChart(new SimplePie("storage_mode", () -> getConfig().getString("settings.storage.mode")));
