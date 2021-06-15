@@ -406,6 +406,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		return this.getConfig().getBoolean("settings.dev.debug");
 	}
 
+	@Override
 	public void debug(String debug) {
 		this.debug(debug, Level.INFO);
 	}

@@ -25,6 +25,8 @@ public interface IRPGRegionsAPI {
     IRPGRegionsManagers getManagers();
 
     boolean debug();
+    
+    void debug(String debug);
 
     boolean hasHeadDatabase();
 }

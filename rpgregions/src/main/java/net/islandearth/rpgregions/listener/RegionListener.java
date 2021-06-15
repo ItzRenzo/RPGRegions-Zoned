@@ -45,6 +45,7 @@ public class RegionListener implements Listener {
         Player player = event.getPlayer();
         plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
             for (String region : event.getRegions()) {
+                plugin.debug("Checking region: " + region);
                 plugin.getManagers().getRegionsCache().getConfiguredRegion(region).ifPresent(configuredRegion -> {
                     boolean has = false;
                     boolean prioritised = event.getPriority().equals(region);
@@ -54,7 +55,9 @@ public class RegionListener implements Listener {
                             break;
                         }
                     }
-
+                    plugin.debug("Has the player discovered this region? " + has);
+                    plugin.debug("Is this the prioritised region? " + prioritised);
+                    
                     Bukkit.getScheduler().runTask(plugin, () -> this.checkEffects(configuredRegion, player));
 
                     if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
@@ -66,6 +69,7 @@ public class RegionListener implements Listener {
                     }
 
                     if (!has && configuredRegion.isDiscoverable() && prioritised) {
+                        plugin.debug("Discovering region.");
                         LocalDateTime date = LocalDateTime.now();
                         String formattedDate = date.format(format);
                         account.addDiscovery(new WorldDiscovery(formattedDate, region));
@@ -110,16 +114,21 @@ public class RegionListener implements Listener {
     }
 
     private void sendTitles(Player player, ConfiguredRegion configuredRegion, boolean discovered) {
-        if (titleCooldown.contains(player.getUniqueId())) return;
-        else {
-            titleCooldown.add(player.getUniqueId());
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                titleCooldown.remove(player.getUniqueId());
-            }, plugin.getConfig().getInt("settings.server.discoveries.discovered.title.cooldown"));
+        if (titleCooldown.contains(player.getUniqueId())) {
+            plugin.debug("Player is on title cooldown");
+            return;
         }
+        
+        plugin.debug("Added to title cooldown");
+        titleCooldown.add(player.getUniqueId());
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            plugin.debug("Removed from title cooldown");
+            titleCooldown.remove(player.getUniqueId());
+        }, plugin.getConfig().getInt("settings.server.discoveries.discovered.title.cooldown"));
         if (!discovered) {
             List<String> discoveredTitle = configuredRegion.getDiscoveredTitle(player);
             List<String> discoveredSubtitle = configuredRegion.getDiscoveredSubtitle(player);
+            plugin.debug("Region is not discovered, sending discovery titles! " + discoveredTitle + ":" + discoveredSubtitle);
             new TitleAnimator(player,
                     plugin,
                     discoveredTitle,
@@ -130,6 +139,7 @@ public class RegionListener implements Listener {
 
         List<String> title = configuredRegion.getTitle(player);
         List<String> subtitle = configuredRegion.getSubtitle(player);
+        plugin.debug("Region is discovered, sending discovery titles! " + title + ":" + subtitle);
         new TitleAnimator(player,
                 plugin,
                 title,
@@ -139,6 +149,7 @@ public class RegionListener implements Listener {
 
     private void checkEffects(ConfiguredRegion configuredRegion, Player player) {
         if (configuredRegion.getEffects() != null) {
+            plugin.debug("Checking effects");
             configuredRegion.getEffects().forEach(regionEffect -> {
                 boolean canEffect = true;
                 if (regionEffect.isWearingRequired()) {
@@ -148,7 +159,7 @@ public class RegionListener implements Listener {
                             break;
                         }
                     }
-
+                    plugin.debug("Wearing required, canEffect? " + canEffect);
                     if (canEffect) regionEffect.effect(player);
                     return;
                 }
@@ -160,6 +171,7 @@ public class RegionListener implements Listener {
                     }
                 }
 
+                plugin.debug("Wearing not required, canEffect? " + canEffect);
                 if (canEffect) regionEffect.effect(player);
             });
         }

@@ -16,12 +16,15 @@ public class TitleAnimator {
             public void run() {
                 String title = current < titles.size() ? titles.get(current) : "";
                 String subtitle = current < subtitles.size() ? subtitles.get(current) : "";
+                plugin.debug("Title is: " + title + " Subtitle is: " + subtitle);
                 if (current >= titles.size()
                         && current >= subtitles.size()) {
+                    plugin.debug("Cancelling! No more titles left to send.");
                     this.cancel();
                     return;
                 }
 
+                plugin.debug("Successful title send!");
                 player.sendTitle(title,
                         subtitle,
                         plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein"),
