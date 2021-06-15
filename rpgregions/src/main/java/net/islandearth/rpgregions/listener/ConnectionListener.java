@@ -11,13 +11,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.UUID;
 
-public class ConnectionListener implements Listener {
-
-    private final RPGRegions plugin;
-
-    public ConnectionListener(RPGRegions plugin) {
-        this.plugin = plugin;
-    }
+public record ConnectionListener(RPGRegions plugin) implements Listener {
 
     @EventHandler
     public void onJoin(AsyncPlayerPreLoginEvent event) {
