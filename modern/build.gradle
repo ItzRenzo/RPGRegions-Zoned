@@ -30,12 +30,6 @@ repositories {
     // PAPI
     maven { url 'https://repo.extendedclip.com/content/repositories/placeholderapi/' }
 
-    // plan
-    maven {
-        name 'bintray'
-        url 'https://dl.bintray.com/rsl1122/Plan-repository'
-    }
-
     // MythicMobs
     maven { url 'https://mvn.lumine.io/repository/maven-public/' }
 

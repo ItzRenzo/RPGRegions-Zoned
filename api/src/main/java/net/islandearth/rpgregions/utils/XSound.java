@@ -47,6 +47,7 @@ import java.util.regex.Pattern;
  * @version 3.0.0
  * @see Sound
  */
+@Deprecated
 public enum XSound {
     AMBIENT_CAVE("AMBIENCE_CAVE"),
     AMBIENT_UNDERWATER_ENTER,

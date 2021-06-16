@@ -36,6 +36,10 @@ import java.io.IOException;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
+/**
+ * @deprecated this entire thing needs replacing
+ */
+@Deprecated
 public class RegenUtils {
 
     public static boolean regenerate(ConfiguredRegion region) {

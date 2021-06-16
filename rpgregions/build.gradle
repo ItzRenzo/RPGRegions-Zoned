@@ -48,7 +48,7 @@ dependencies {
     testImplementation 'com.github.seeseemelk:MockBukkit-v1.16:1.0.0'
     testImplementation 'org.reflections:reflections:0.9.12'
 
-    implementation 'com.github.WesJD.AnvilGUI:anvilgui:bb60945f7a' // anvilgui
+    implementation 'net.wesjd:anvilgui:1.5.1-SNAPSHOT' // anvilgui
     implementation 'com.github.stefvanschie.inventoryframework:IF:0.9.8' // inventory framework
     implementation 'com.gitlab.samb440:languagy:2.0.3-RELEASE' // languagy
     implementation 'co.aikar:acf-paper:0.5.0-SNAPSHOT' // commands
