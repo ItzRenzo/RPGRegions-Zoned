@@ -26,8 +26,12 @@ public enum StorageType {
         plugin.getLogger().info("Loading StorageManager implementation...");
         IStorageManager generatedClazz = null;
         try {
-            generatedClazz = clazz.getConstructor(RPGRegions.class).newInstance(JavaPlugin.getPlugin(RPGRegions.class));
+            generatedClazz = clazz.getConstructor(RPGRegions.class).newInstance(plugin);
             plugin.getLogger().info("Loaded StorageManager implementation " + clazz.getName() + ".");
+            if (generatedClazz instanceof YamlStorage) {
+                plugin.getLogger().warning("You are using the YamlStorage implementation which is " +
+                        "not recommended for performance if dealing with lots of players.");
+            }
         } catch (InstantiationException | InvocationTargetException | NoSuchMethodException | IllegalAccessException e) {
             plugin.getLogger().severe("Unable to load StorageManager (" + clazz.getName() + ")! Plugin will disable.");
             e.printStackTrace();

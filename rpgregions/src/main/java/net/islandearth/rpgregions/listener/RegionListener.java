@@ -72,8 +72,9 @@ public class RegionListener implements Listener {
                         plugin.debug("Discovering region.");
                         LocalDateTime date = LocalDateTime.now();
                         String formattedDate = date.format(format);
-                        account.addDiscovery(new WorldDiscovery(formattedDate, region));
-                        Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region));
+                        Discovery discovery = new WorldDiscovery(formattedDate, region);
+                        account.addDiscovery(discovery);
+                        Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region, discovery));
                     }
                 });
             }

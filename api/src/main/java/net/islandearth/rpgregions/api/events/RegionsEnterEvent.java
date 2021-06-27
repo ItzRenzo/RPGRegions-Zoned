@@ -30,14 +30,27 @@ public class RegionsEnterEvent extends Event {
 		return player;
 	}
 
+	/**
+	 * Gets a list of all regions that have been entered.
+	 * @return {@link List} of regions
+	 */
 	public List<String> getRegions() {
 		return regions;
 	}
 
+	/**
+	 * Gets the prioritised region. This will be the first element in the regions array.
+	 * This is the region that will be prioritised for particles. Effects etc will stack.
+	 * @return the region at the start of the regions array
+	 */
 	public String getPriority() {
 		return regions.get(0);
 	}
 
+	/**
+	 * Returns whether the player has truly moved into a new region.
+	 * @return whether player has truly moved into a new region
+	 */
 	public boolean hasChanged() {
 		return hasChanged;
 	}

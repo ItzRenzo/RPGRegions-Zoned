@@ -17,10 +17,18 @@ public class RegionsEffectEvent extends Event {
 		this.regions = regions;
 	}
 
+	/**
+	 * The player involved in this event.
+	 * @return the player involved
+	 */
 	public Player getPlayer() {
 		return player;
 	}
 
+	/**
+	 * Gets a list of all regions that will give effects to the player.
+	 * @return {@link List} of regions
+	 */
 	public List<String> getRegions() {
 		return regions;
 	}

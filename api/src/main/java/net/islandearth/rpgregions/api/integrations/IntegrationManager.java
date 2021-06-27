@@ -44,8 +44,19 @@ public interface IntegrationManager {
      */
     Optional<ConfiguredRegion> getPrioritisedRegion(Location location);
 
+    /**
+     * Checks whether this region exists within the world specified
+     * @param location {@link World} to check
+     * @param region the region id
+     * @return true if region exists in world, false otherwise
+     */
     boolean exists(World location, String region);
 
+    /**
+     * Gets an immutable set of all region names in the specified world.
+     * @param world {@link World} to check
+     * @return set of all region names
+     */
     Set<String> getAllRegionNames(World world);
 
     default boolean checkRequirements(PlayerMoveEvent event, String region) {
