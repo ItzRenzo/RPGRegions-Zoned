@@ -39,8 +39,9 @@ repositories {
     flatDir { dir '../libraries' }
 }
 
+var compileWithUltraRegions = Boolean.parseBoolean(ultraRegionsSupport)
 compileJava {
-    if (!ultraRegionsSupport) sourceSets.main.java.exclude "**/net/islandearth/rpgregions/api/integrations/ultraregions/UltraRegionsIntegration.java"
+    if (!compileWithUltraRegions) sourceSets.main.java.exclude "**/net/islandearth/rpgregions/api/integrations/ultraregions/UltraRegionsIntegration.java"
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -65,7 +66,7 @@ dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.17-R0.1-SNAPSHOT' // spigot
     compileOnly name: 'Residence4.9.2.2' // residence
     compileOnly name: 'GriefPrevention' // griefprevention
-    if (ultraRegionsSupport) compileOnly name: 'UltraRegions' // ultraregions
+    if (compileWithUltraRegions) compileOnly name: 'UltraRegions' // ultraregions
     compileOnly 'org.jetbrains:annotations:20.1.0'
     compileOnly project(':api')
     compileOnly project(':rpgregions')
