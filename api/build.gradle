@@ -62,7 +62,9 @@ dependencies {
         exclude group: 'com.destroystokyo.paper'
         exclude group: 'org.spigotmc'
     }
-    compileOnly 'io.lumine.xikage:MythicMobs:4.9.1'
+    compileOnly ('io.lumine.xikage:MythicMobs:4.9.1') {
+        exclude group: 'org.apache.commons'
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

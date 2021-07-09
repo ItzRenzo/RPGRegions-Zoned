@@ -1,11 +1,12 @@
 package net.islandearth.rpgregions.requirements;
 
+import com.google.common.base.Enums;
+import com.google.common.base.Optional;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
 import net.islandearth.rpgregions.gui.IGuiEditable;
 import net.islandearth.rpgregions.gui.element.ICustomGuiFeedback;
-import org.apache.commons.lang3.EnumUtils;
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang.StringUtils;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
@@ -59,7 +60,8 @@ public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedb
 
     @Override
     public boolean feedback(Player player, String input) {
-        if (EnumUtils.isValidEnum(PreventType.class, input.toUpperCase())) {
+        Optional<?> value = Enums.getIfPresent(PreventType.class, input.toUpperCase());
+        if (value.isPresent()) {
             this.preventType = PreventType.valueOf(input.toUpperCase());
             return true;
         }

@@ -56,7 +56,6 @@ dependencies {
     implementation 'org.bstats:bstats-bukkit:2.2.1' // plugin stats
     implementation 'io.papermc:paperlib:1.0.4' // paperlib - async teleport on Paper
     implementation 'com.zaxxer:HikariCP:2.4.1' //todo remove in future in favour of libraries in plugin.yml
-    implementation 'org.apache.commons:commons-lang3:3.12.0'
 
     compileOnly ('com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT') {
         exclude group: 'com.destroystokyo.paper'
