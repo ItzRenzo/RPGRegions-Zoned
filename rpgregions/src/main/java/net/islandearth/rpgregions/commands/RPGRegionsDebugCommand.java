@@ -8,7 +8,11 @@ import co.aikar.commands.annotation.Subcommand;
 import co.aikar.idb.DB;
 import co.aikar.idb.Database;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.managers.data.IStorageManager;
+import net.islandearth.rpgregions.requirements.RegionRequirement;
+import net.islandearth.rpgregions.rewards.DiscoveryReward;
+import net.islandearth.rpgregions.thread.Blocking;
 import org.apache.commons.lang.StringUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -43,6 +47,24 @@ public class RPGRegionsDebugCommand extends BaseCommand {
             sender.sendMessage(ChatColor.GRAY + "Driver: " + connection.getMetaData().getDriverName());
             sender.sendMessage(ChatColor.GRAY + "Version: " + connection.getMetaData().getDriverVersion());
         }
+
+        plugin.getManagers().getRegionsCache().getConfiguredRegions().forEach((name, configuredRegion) -> {
+            for (DiscoveryReward reward : configuredRegion.getRewards()) {
+                if (reward instanceof Blocking) {
+                    sender.sendMessage(ChatColor.RED + "Region " + name + " has blocking class " + reward + ".");
+                }
+            }
+            for (RegionRequirement requirement : configuredRegion.getRequirements()) {
+                if (requirement instanceof Blocking) {
+                    sender.sendMessage(ChatColor.RED + "Region " + name + " has blocking class " + requirement + ".");
+                }
+            }
+            for (RegionEffect effect : configuredRegion.getEffects()) {
+                if (effect instanceof Blocking) {
+                    sender.sendMessage(ChatColor.RED + "Region " + name + " has blocking class " + effect + ".");
+                }
+            }
+        });
     }
 
     @Subcommand("cache")

@@ -27,6 +27,7 @@ import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
 import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.regenerate.entity.RegeneratingEntity;
+import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirementRegistry;
 import net.islandearth.rpgregions.rewards.ConsoleCommandReward;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
@@ -35,6 +36,7 @@ import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.rewards.MessageReward;
 import net.islandearth.rpgregions.rewards.PlayerCommandReward;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
+import net.islandearth.rpgregions.thread.Blocking;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
@@ -137,6 +139,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                     try (Reader reader = new FileReader(file)) {
                         ConfiguredRegion region = plugin.getGson().fromJson(reader, ConfiguredRegion.class);
                         if (!region.getId().equals("exampleconfig")) regionsCache.addConfiguredRegion(region);
+                        warnBlocking(plugin, region);
                     } catch (Exception e) {
                         plugin.getLogger().log(Level.SEVERE, "Error loading region config " + file.getName() + ".", e);
                     }
@@ -161,6 +164,28 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         guiFieldElementRegistry.register(new LocationGuiFieldElement());
         guiFieldElementRegistry.register(new PotionEffectGuiFieldElement());
         guiFieldElementRegistry.register(new CompareTypeGuiFieldElement());
+    }
+
+    private void warnBlocking(RPGRegions plugin, ConfiguredRegion region) {
+        List<Blocking> blocking = new ArrayList<>();
+        for (DiscoveryReward reward : region.getRewards()) {
+            if (reward instanceof Blocking) {
+                blocking.add((Blocking) reward);
+            }
+        }
+        for (RegionRequirement requirement : region.getRequirements()) {
+            if (requirement instanceof Blocking) {
+                blocking.add((Blocking) requirement);
+            }
+        }
+        for (RegionEffect effect : region.getEffects()) {
+            if (effect instanceof Blocking) {
+                blocking.add((Blocking) effect);
+            }
+        }
+        for (Blocking blockingClass : blocking) {
+            blockingClass.log(plugin);
+        }
     }
 
     @Override

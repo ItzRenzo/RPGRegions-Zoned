@@ -3,12 +3,13 @@ package net.islandearth.rpgregions.api.integrations.hooks;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
+import net.islandearth.rpgregions.thread.Blocking;
 import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.entity.Player;
 
 import java.util.concurrent.ExecutionException;
 
-public class PlaceholderRegionHook extends PlaceholderExpansion {
+public class PlaceholderRegionHook extends PlaceholderExpansion implements Blocking {
 
     private final RPGRegions plugin;
 

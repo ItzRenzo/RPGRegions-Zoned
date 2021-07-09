@@ -5,12 +5,13 @@ import me.blackvein.quests.Quester;
 import me.blackvein.quests.Quests;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.thread.Blocking;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.concurrent.ExecutionException;
 
-public class QuestRequirement extends RegionRequirement {
+public class QuestRequirement extends RegionRequirement implements Blocking {
 
     @GuiEditable("Quest id")
     private final String questId;
