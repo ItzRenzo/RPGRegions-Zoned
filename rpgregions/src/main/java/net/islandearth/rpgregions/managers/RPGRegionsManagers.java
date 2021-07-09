@@ -10,6 +10,7 @@ import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.exception.CouldNotStartException;
 import net.islandearth.rpgregions.gui.element.BooleanGuiFieldElement;
+import net.islandearth.rpgregions.gui.element.CompareTypeGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.GuiFieldElementRegistry;
 import net.islandearth.rpgregions.gui.element.IGuiFieldElementRegistry;
 import net.islandearth.rpgregions.gui.element.IntegerGuiFieldElement;
@@ -159,6 +160,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         guiFieldElementRegistry.register(new ItemStackGuiFieldElement());
         guiFieldElementRegistry.register(new LocationGuiFieldElement());
         guiFieldElementRegistry.register(new PotionEffectGuiFieldElement());
+        guiFieldElementRegistry.register(new CompareTypeGuiFieldElement());
     }
 
     @Override

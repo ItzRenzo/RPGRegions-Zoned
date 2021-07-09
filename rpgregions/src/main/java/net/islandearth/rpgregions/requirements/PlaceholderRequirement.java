@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 
 public class PlaceholderRequirement extends RegionRequirement {
 
+    @GuiEditable("Compare type")
     private final CompareType integerCompareType;
     @GuiEditable("The Placeholder")
     private final String placeholder;
