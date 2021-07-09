@@ -10,9 +10,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.function.Consumer;
 
-public class ReturnValueConversationPrefix {
+public class ReturnValueConversationPreset {
 
-    public ReturnValueConversationPrefix(Player player, String question, Consumer<String> action) {
+    public ReturnValueConversationPreset(Player player, String question, Consumer<String> action) {
         RPGRegions plugin = JavaPlugin.getPlugin(RPGRegions.class);
         ConversationFactory factory = new ConversationFactory(plugin)
                 .withModality(true)

@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.effects;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.islandearth.rpgregions.gui.GuiEditable;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -10,6 +11,7 @@ import java.util.List;
 
 public class PotionRegionEffect extends RegionEffect {
 
+	@GuiEditable(value = "Potion", type = GuiEditable.GuiEditableType.CHAT)
 	private final PotionEffect potionEffect;
 
 	public PotionRegionEffect(IRPGRegionsAPI api) {

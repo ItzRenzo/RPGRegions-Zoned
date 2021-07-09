@@ -7,7 +7,7 @@ import com.github.stefvanschie.inventoryframework.pane.Pane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.chat.preset.ConfirmConversationPreset;
-import net.islandearth.rpgregions.chat.preset.ReturnValueConversationPrefix;
+import net.islandearth.rpgregions.chat.preset.ReturnValueConversationPreset;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.requirements.RegionRequirementRegistry;
@@ -68,7 +68,7 @@ public class RegionCreateGUI extends RPGRegionsGUI {
                 .withLore("&7Your region can be renamed at any time.", "&e&lClick &7to rename the region.")
                 .build();
         displayName.addItem(new GuiItem(displayNameItem, event -> {
-            new ReturnValueConversationPrefix(player, "What display name should this region have?", input -> {
+            new ReturnValueConversationPreset(player, "What display name should this region have?", input -> {
                 region.setCustomName(input);
                 open();
             });
