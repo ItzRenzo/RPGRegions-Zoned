@@ -18,10 +18,10 @@ import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.StringUtils;
-import net.islandearth.rpgregions.utils.XMaterial;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -308,7 +308,7 @@ public class RPGRegionsCommand extends BaseCommand {
     @Subcommand("forceupdateicons")
     @CommandPermission("rpgregions.forceupdate")
     public void onForceUpdateIcons(Player player) {
-        Optional<XMaterial> defaultIcon = XMaterial.matchXMaterial(RPGRegionsAPI.getAPI().getConfig().getString("settings.server.gui.default_region_icon"));
+        Optional<Material> defaultIcon = Optional.of(Material.valueOf(RPGRegionsAPI.getAPI().getConfig().getString("settings.server.gui.default_region_icon")));
         defaultIcon.ifPresent(xMaterial -> {
             plugin.getManagers().getRegionsCache().getConfiguredRegions().forEach((name, region) -> {
                 region.setUndiscoveredIcon(xMaterial);

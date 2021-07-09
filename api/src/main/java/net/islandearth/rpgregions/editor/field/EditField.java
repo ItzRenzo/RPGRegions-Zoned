@@ -2,8 +2,8 @@ package net.islandearth.rpgregions.editor.field;
 
 import net.islandearth.rpgregions.editor.annotate.EditableField;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
-import net.islandearth.rpgregions.utils.XMaterial;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -16,7 +16,7 @@ public class EditField {
 
     private final ConfiguredRegion clazz;
     private final Field field;
-    private final XMaterial material;
+    private final Material material;
     private final String name;
     private final String description;
 
@@ -34,7 +34,7 @@ public class EditField {
         return field;
     }
 
-    public XMaterial getMaterial() {
+    public Material getMaterial() {
         return material;
     }
 

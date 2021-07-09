@@ -1,6 +1,6 @@
 package net.islandearth.rpgregions.editor.annotate;
 
-import net.islandearth.rpgregions.utils.XMaterial;
+import org.bukkit.Material;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -15,7 +15,7 @@ import java.lang.annotation.Target;
 @Deprecated
 public @interface EditableField {
 
-    XMaterial material() default XMaterial.OAK_SIGN;
+    Material material() default Material.OAK_SIGN;
 
     String name();
 

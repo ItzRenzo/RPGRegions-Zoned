@@ -53,13 +53,13 @@ import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.rewards.TeleportReward;
 import net.islandearth.rpgregions.tasks.DynmapTask;
 import net.islandearth.rpgregions.translation.Translations;
-import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
@@ -183,7 +183,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		config.addDefault("settings.server.discoveries.discovered.sound.pitch", 1);
 		config.addDefault("settings.server.discoveries.discovered.title.animation_speed", 20);
 		config.addDefault("settings.server.discoveries.discovered.title.cooldown", 0);
-		config.addDefault("settings.server.gui.default_region_icon", XMaterial.TOTEM_OF_UNDYING.name());
+		config.addDefault("settings.server.gui.default_region_icon", Material.TOTEM_OF_UNDYING.name());
 		config.addDefault("settings.server.gui.general.rows", 6);
 		config.addDefault("settings.server.gui.back.posX", 0);
 		config.addDefault("settings.server.gui.back.posY", 5);
@@ -225,11 +225,11 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 				"1111111",
 				"1111111",
 				"1111111"));
-		config.addDefault("settings.server.gui.forward.forward", XMaterial.ARROW.name());
-		config.addDefault("settings.server.gui.back.back", XMaterial.ARROW.name());
-		config.addDefault("settings.server.gui.exit.exit", XMaterial.BARRIER.name());
-		config.addDefault("settings.server.gui.outlinePane.outlinePane", XMaterial.GRAY_STAINED_GLASS_PANE.name());
-		config.addDefault("settings.server.gui.innerPane.innerPane", XMaterial.WHITE_STAINED_GLASS_PANE.name());
+		config.addDefault("settings.server.gui.forward.forward", Material.ARROW.name());
+		config.addDefault("settings.server.gui.back.back", Material.ARROW.name());
+		config.addDefault("settings.server.gui.exit.exit", Material.BARRIER.name());
+		config.addDefault("settings.server.gui.outlinePane.outlinePane", Material.GRAY_STAINED_GLASS_PANE.name());
+		config.addDefault("settings.server.gui.innerPane.innerPane", Material.WHITE_STAINED_GLASS_PANE.name());
 		config.addDefault("settings.server.worlds.forceload", false);
 		config.options().copyDefaults(true);
 		saveConfig();
@@ -329,7 +329,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 
 	@Override
 	public void onLanguagyHook() {
-		translator.setDisplay(XMaterial.MAP.parseMaterial());
+		translator.setDisplay(Material.MAP);
 	}
 
 	@Override

@@ -34,7 +34,6 @@ import net.islandearth.rpgregions.rewards.MessageReward;
 import net.islandearth.rpgregions.rewards.PlayerCommandReward;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
-import net.islandearth.rpgregions.utils.XMaterial;
 import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -97,7 +96,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         // Generate an example config
         List<DiscoveryReward> rewards = new ArrayList<>();
         rewards.add(new ExperienceReward(plugin, 10));
-        rewards.add(new ItemReward(plugin, new ItemStack(XMaterial.IRON_BARS.parseMaterial())));
+        rewards.add(new ItemReward(plugin, new ItemStack(Material.IRON_BARS)));
         rewards.add(new PlayerCommandReward(plugin, "say I discovered a region!"));
         rewards.add(new ConsoleCommandReward(plugin, "say Server sees you discovered a region!"));
         rewards.add(new MessageReward(plugin, Collections.singletonList("&aExample message as a reward")));
@@ -109,7 +108,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
 
         ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
                 XSound.AMBIENT_UNDERWATER_EXIT.parseSound(),
-                XMaterial.WOODEN_AXE);
+                Material.WOODEN_AXE);
         configuredRegion.setRegenerate(new Regenerate(50000,
                 false,
                 Collections.singletonList(

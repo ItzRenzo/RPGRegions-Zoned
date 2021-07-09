@@ -18,9 +18,9 @@ import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
-import net.islandearth.rpgregions.utils.XMaterial;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
@@ -58,8 +58,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
             innerPane.applyMask(new Mask(mask.toArray(new String[]{})));
             innerPane.setOnClick(inventoryClickEvent -> inventoryClickEvent.setCancelled(true));
 
-            innerPane.addItem(new GuiItem(new ItemStackBuilder(XMaterial.matchXMaterial(
-                    plugin.getConfig().getString("settings.server.gui.innerPane.innerPane")).get().parseItem(true))
+            innerPane.addItem(new GuiItem(new ItemStackBuilder(Material.valueOf(
+                    plugin.getConfig().getString("settings.server.gui.innerPane.innerPane")))
                     .withName(" ")
                     .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                     .build()));
@@ -74,8 +74,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
             oPane.applyMask(new Mask(mask.toArray(new String[]{})));
             oPane.setOnClick(inventoryClickEvent -> inventoryClickEvent.setCancelled(true));
 
-            oPane.addItem(new GuiItem(new ItemStackBuilder(XMaterial.matchXMaterial(
-                    plugin.getConfig().getString("settings.server.gui.outlinePane.outlinePane")).get().parseItem(true))
+            oPane.addItem(new GuiItem(new ItemStackBuilder(Material.valueOf(
+                    plugin.getConfig().getString("settings.server.gui.outlinePane.outlinePane")))
                     .withName(" ")
                     .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                     .build()));
@@ -93,8 +93,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build()
                 :
-                new ItemStackBuilder(XMaterial.matchXMaterial(
-                        plugin.getConfig().getString("settings.server.gui.back.back")).get().parseItem(true))
+                new ItemStackBuilder(Material.valueOf(
+                        plugin.getConfig().getString("settings.server.gui.back.back")))
                         .withName(Translations.PREVIOUS_PAGE.get(player))
                         .withLore(Translations.PREVIOUS_PAGE_LORE.getList(player))
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
@@ -120,8 +120,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build()
                 :
-                new ItemStackBuilder(XMaterial.matchXMaterial(
-                        plugin.getConfig().getString("settings.server.gui.forward.forward")).get().parseItem(true))
+                new ItemStackBuilder(Material.valueOf(
+                        plugin.getConfig().getString("settings.server.gui.forward.forward")))
                         .withName(Translations.NEXT_PAGE.get(player))
                         .withLore(Translations.NEXT_PAGE_LORE.getList(player))
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
@@ -148,8 +148,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                             .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                             .build()
                     :
-                    new ItemStackBuilder(XMaterial.matchXMaterial(
-                            plugin.getConfig().getString("settings.server.gui.exit.exit")).get().parseItem(true))
+                    new ItemStackBuilder(Material.valueOf(
+                            plugin.getConfig().getString("settings.server.gui.exit.exit")))
                             .withName(Translations.EXIT.get(player))
                             .withLore(Translations.EXIT_LORE.getList(player))
                             .addFlags(ItemFlag.HIDE_ATTRIBUTES)

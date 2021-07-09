@@ -5,9 +5,9 @@ import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import net.islandearth.rpgregions.gui.IGuiEditable;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
-import net.islandearth.rpgregions.utils.XMaterial;
 import org.apache.commons.lang.reflect.FieldUtils;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -23,7 +23,7 @@ public class ItemStackGuiFieldElement implements IGuiFieldElement {
         CompletableFuture<Void> completableFuture = new CompletableFuture<>();
         ChestGui gui = new ChestGui(1, "Inventory");
         StaticPane pane = new StaticPane(4, 0, 1, 1);
-        ItemStack info = new ItemStackBuilder(XMaterial.OAK_SIGN.parseMaterial(true))
+        ItemStack info = new ItemStackBuilder(Material.OAK_SIGN)
                 .withName("&6Information")
                 .withLore("&7Click on an item in your inventory below to set the value.",
                         "&7You are editing: " + field.getName() + ".")

@@ -69,6 +69,7 @@ tasks.shadowJar {
     relocate 'org.bstats', 'net.islandearth.rpgregions.libs.bstats'
     relocate 'io.papermc.lib', 'net.islandearth.rpgregions.libs.paperlib'
     relocate 'net.wesjd', 'net.islandearth.rpgregions.libs.anvilgui'
+    relocate 'org.apache.commons', 'net.islandearth.libs.commons'
 }
 
 tasks.withType(JavaCompile).configureEach {
