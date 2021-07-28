@@ -36,8 +36,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
     public DiscoveryGUI(RPGRegions plugin, Player player) {
         super(plugin, player);
-       this.plugin = plugin;
-       this.player = player;
+        this.plugin = plugin;
+        this.player = player;
     }
 
     @Override
@@ -207,8 +207,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                 if (!player.hasPermission("rpgregions.bypassentry") && configuredRegion.getRequirements() != null) {
                     for (RegionRequirement requirement : configuredRegion.getRequirements()) {
                         boolean meets = requirement.meetsRequirements(player);
-                        if (requirement instanceof DependencyRequirement) {
-                            DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
+                        if (requirement instanceof DependencyRequirement dependencyRequirement) {
                             List<String> discoveries = new ArrayList<>(account.getDiscoveredRegions().keySet());
                             meets = dependencyRequirement.meetsRequirements(discoveries);
                         }
