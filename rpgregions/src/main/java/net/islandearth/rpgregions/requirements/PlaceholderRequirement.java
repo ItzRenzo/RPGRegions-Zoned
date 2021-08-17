@@ -11,7 +11,7 @@ public class PlaceholderRequirement extends RegionRequirement {
     private final CompareType integerCompareType;
     @GuiEditable("The Placeholder")
     private final String placeholder;
-    @GuiEditable("Value to equal")
+    @GuiEditable("Value to equal, or compare (e.g 5-10). Supports doubles.")
     private final String equal;
 
     public PlaceholderRequirement(IRPGRegionsAPI api) {
@@ -28,8 +28,14 @@ public class PlaceholderRequirement extends RegionRequirement {
     @Override
     public boolean meetsRequirements(Player player) {
         try {
-            int number = Integer.parseInt(equal);
-            int parsedNumber = Integer.parseInt(PlaceholderAPI.setPlaceholders(player, placeholder));
+            double parsedNumber = Double.parseDouble(PlaceholderAPI.setPlaceholders(player, placeholder));
+            if (integerCompareType == CompareType.RANGE) {
+                double lower = Double.parseDouble(equal.split("-")[0]);
+                double upper = Double.parseDouble(equal.split("-")[1]);
+                return parsedNumber >= lower && parsedNumber <= upper;
+            }
+
+            double number = Double.parseDouble(equal);
             switch (integerCompareType) {
                 case GREATER_THAN:
                     if (parsedNumber > number) {
@@ -86,6 +92,7 @@ public class PlaceholderRequirement extends RegionRequirement {
         EQUAL_TO,
         GREATER_THAN_OR_EQUAL_TO,
         LESS_THAN,
-        LESS_THAN_OR_EQUAL_TO
+        LESS_THAN_OR_EQUAL_TO,
+        RANGE
     }
 }
