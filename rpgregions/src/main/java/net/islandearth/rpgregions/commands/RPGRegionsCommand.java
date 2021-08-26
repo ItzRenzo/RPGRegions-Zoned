@@ -203,13 +203,13 @@ public class RPGRegionsCommand extends BaseCommand {
         }
 
         switch (args.length) {
-            case 1 -> {
+            case 1: {
                 plugin.getManagers().getStorageManager().clearDiscoveries(player.getUniqueId());
                 if (!player.isOnline())
                     plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
                 sender.sendMessage(ChatColor.GREEN + "Players discoveries has been cleared.");
             }
-            case 2 -> {
+            case 2: {
                 String regionId = args[1];
                 if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(regionId)) {
                     plugin.getManagers().getStorageManager().clearDiscovery(player.getUniqueId(), regionId);
@@ -220,7 +220,7 @@ public class RPGRegionsCommand extends BaseCommand {
                     sender.sendMessage(ChatColor.RED + "Region does not exist or is not configured.");
                 }
             }
-            default -> sender.sendMessage(ChatColor.RED + "Usage: /rpgregions reset <player> [region_id]");
+            default: sender.sendMessage(ChatColor.RED + "Usage: /rpgregions reset <player> [region_id]");
         }
     }
 

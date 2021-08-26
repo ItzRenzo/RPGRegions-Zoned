@@ -67,7 +67,8 @@ public interface IntegrationManager {
         if (configuredRegion.get().getRequirements() != null) {
             for (RegionRequirement requirement : configuredRegion.get().getRequirements()) {
                 boolean flag = !requirement.meetsRequirements(player) && !player.hasPermission("rpgregions.bypassentry");
-                if (requirement instanceof DependencyRequirement dependencyRequirement) {
+                if (requirement instanceof DependencyRequirement) {
+                    DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
                     List<String> discoveries = new ArrayList<>();
                     try {
                         RPGRegionsAccount account = RPGRegionsAPI.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).get();

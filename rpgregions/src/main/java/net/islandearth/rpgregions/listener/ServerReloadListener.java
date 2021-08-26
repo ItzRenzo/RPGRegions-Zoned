@@ -5,7 +5,13 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.server.ServerLoadEvent;
 
-public record ServerReloadListener(RPGRegions plugin) implements Listener {
+public class ServerReloadListener implements Listener {
+
+    private final RPGRegions plugin;
+
+    public ServerReloadListener(final RPGRegions plugin) {
+        this.plugin = plugin;
+    }
 
     @EventHandler
     public void onLoad(ServerLoadEvent event) {
