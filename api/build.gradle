@@ -41,7 +41,7 @@ repositories {
 
 dependencies {
     testImplementation group: 'junit', name: 'junit', version: '4.5'
-    testImplementation 'com.github.seeseemelk:MockBukkit-v1.15:0.3.0-SNAPSHOT'
+    testImplementation 'com.github.seeseemelk:MockBukkit-v1.15:0.3.0'
     testImplementation 'org.reflections:reflections:0.9.12'
 
     implementation 'com.gitlab.samb440:languagy:2.0.3-RELEASE' // languagy
@@ -52,7 +52,7 @@ dependencies {
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly name: 'AlonsoLevels_v2.0-BETA' // alonsolevels
     compileOnly 'com.github.shynixn.headdatabase:hdb-api:1.0' // head database
-    compileOnly 'org.jetbrains:annotations:20.1.0'
+    compileOnly 'org.jetbrains:annotations:22.0.0'
     compileOnly ('com.sk89q.worldedit:worldedit-bukkit:7.2.0-SNAPSHOT') {
         exclude group: 'com.google'
         exclude group: 'org.bukkit'
