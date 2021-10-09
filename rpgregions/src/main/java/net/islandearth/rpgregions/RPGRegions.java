@@ -12,6 +12,8 @@ import net.islandearth.languagy.api.language.LanguagyPluginHook;
 import net.islandearth.languagy.api.language.Translator;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
+import net.islandearth.rpgregions.api.integrations.rpgregions.RPGRegionsIntegration;
+import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsRegion;
 import net.islandearth.rpgregions.commands.DiscoveriesCommand;
 import net.islandearth.rpgregions.commands.RPGRegionsCommand;
 import net.islandearth.rpgregions.commands.RPGRegionsDebugCommand;
@@ -53,7 +55,6 @@ import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.rewards.TeleportReward;
 import net.islandearth.rpgregions.tasks.DynmapTask;
 import net.islandearth.rpgregions.translation.Translations;
-import net.islandearth.rpgregions.utils.XSound;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bstats.charts.SingleLineChart;
@@ -61,7 +62,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
@@ -72,14 +72,19 @@ import org.jetbrains.annotations.NotNull;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 
 public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, LanguagyPluginHook {
 	
 	private RPGRegionsManagers managers;
+	private PaperCommandManager commandManager;
+
+	public PaperCommandManager getCommandManager() {
+		return commandManager;
+	}
 
 	@Override
 	public Translator getTranslator() {
@@ -94,6 +99,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		RPGRegionsAPI.setAPI(this);
 		this.createConfig();
 		this.generateLang();
+		this.commandManager = new PaperCommandManager(this);
 		try {
 			this.managers = new RPGRegionsManagers(this);
 		} catch (ReflectiveOperationException | IOException | CouldNotStartException e) {
@@ -109,6 +115,11 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		this.hook(this);
 		this.registerTasks();
 		this.registerMetrics();
+
+		// Tell integration to enable
+		if (managers.getIntegrationManager() instanceof RPGRegionsIntegration rpgRegionsIntegration) {
+			rpgRegionsIntegration.onEnable();
+		}
 	}
 
 	@Override
@@ -126,6 +137,11 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 					}
 				}
 			});
+
+			// Tell integration to save
+			if (managers.getIntegrationManager() instanceof RPGRegionsIntegration rpgRegionsIntegration) {
+				rpgRegionsIntegration.onDisable();
+			}
 
 			// Save all region configs
 			managers.getRegionsCache().getConfiguredRegions().forEach((id, region) -> region.save(this));
@@ -145,94 +161,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 	}
 
 	private void createConfig() {
-		// TODO move this logic to another class - it's getting too long!
-		FileConfiguration config = this.getConfig();
-		String header;
-		String eol = System.getProperty("line.separator");
-		header = "This is the config for RPGRegions." + eol;
-		header += "------ Useful information ------" + eol;
-		header += "Documentation can be found at https://fortitude.islandearth.net" + eol;
-		header += "Sounds can be found at https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html" + eol;
-		header += "------ Support ------" + eol;
-		header += "Found a bug? Create an issue at https://gitlab.com/SamB440/rpgregions-2/issues" + eol;
-		header += "Need help? Join our discord at https://discord.gg/fh62mxU" + eol;
-		header += "------ Setting explanation ------" + eol;
-		header += "See wiki for more detailed information." + eol;
-		header += " search-offline-players: Tab complete will list offline players where possible. This can cause lag with lots of offline players due to Bukkit loading all of their data." + eol;
-		header += " worlds.forceload: Forcefully load worlds on startup to ensure RPGRegions recognises them. ONLY ENABLE IF YOU KNOW WHAT YOU ARE DOING!" + eol;
-		header += " settings.metrics.send_custom_info: Disable if experiencing bStats lag spikes.";
-		config.options().header(header);
-		config.addDefault("settings.metrics.send_custom_info", true);
-		config.addDefault("settings.dev.debug", false);
-		config.addDefault("settings.integration.name", getIntegration());
-		config.addDefault("settings.external.dynmap", true);
-		config.addDefault("settings.storage.mode", "file");
-		config.addDefault("settings.sql.host", "localhost");
-		config.addDefault("settings.sql.port", 3306);
-		config.addDefault("settings.sql.db", "RPGRegions");
-		config.addDefault("settings.sql.user", "user");
-		config.addDefault("settings.sql.pass", "pass");
-		config.addDefault("settings.server.tabcomplete.search-offline-players", true);
-		config.addDefault("settings.server.discoveries.discovered.name-colour", "GREEN");
-		config.addDefault("settings.server.discoveries.undiscovered.name-colour", "RED");
-		config.addDefault("settings.server.discoveries.date.format", "dd-MM-yyyy HH:mm:ss");
-		config.addDefault("settings.server.discoveries.discovered.title.fadein", 20);
-		config.addDefault("settings.server.discoveries.discovered.title.stay", 60);
-		config.addDefault("settings.server.discoveries.discovered.title.fadeout", 20);
-		config.addDefault("settings.server.discoveries.discovered.sound.name", XSound.UI_TOAST_CHALLENGE_COMPLETE.name());
-		config.addDefault("settings.server.discoveries.discovered.sound.pitch", 1);
-		config.addDefault("settings.server.discoveries.discovered.title.animation_speed", 20);
-		config.addDefault("settings.server.discoveries.discovered.title.cooldown", 0);
-		config.addDefault("settings.server.gui.default_region_icon", Material.TOTEM_OF_UNDYING.name());
-		config.addDefault("settings.server.gui.general.rows", 6);
-		config.addDefault("settings.server.gui.back.posX", 0);
-		config.addDefault("settings.server.gui.back.posY", 5);
-		config.addDefault("settings.server.gui.back.length", 1);
-		config.addDefault("settings.server.gui.back.height", 1);
-		config.addDefault("settings.server.gui.forward.posX", 8);
-		config.addDefault("settings.server.gui.forward.posY", 5);
-		config.addDefault("settings.server.gui.forward.length", 1);
-		config.addDefault("settings.server.gui.forward.height", 1);
-		config.addDefault("settings.server.gui.exit.posX", 4);
-		config.addDefault("settings.server.gui.exit.posY", 5);
-		config.addDefault("settings.server.gui.exit.length", 1);
-		config.addDefault("settings.server.gui.exit.height", 1);
-		config.addDefault("settings.server.gui.exit.command", "");
-		config.addDefault("settings.server.gui.exit.show", true);
-		config.addDefault("settings.server.gui.pane.posX", 1);
-		config.addDefault("settings.server.gui.pane.posY", 1);
-		config.addDefault("settings.server.gui.pane.length", 7);
-		config.addDefault("settings.server.gui.pane.height", 4);
-		config.addDefault("settings.server.gui.outlinePane.posX", 0);
-		config.addDefault("settings.server.gui.outlinePane.posY", 0);
-		config.addDefault("settings.server.gui.outlinePane.length", 9);
-		config.addDefault("settings.server.gui.outlinePane.height", 6);
-		config.addDefault("settings.server.gui.outlinePane.show", true);
-		config.addDefault("settings.server.gui.outlinePane.mask", Arrays.asList(
-				"111111111",
-				"100000001",
-				"100000001",
-				"100000001",
-				"100000001",
-				"111111111"));
-		config.addDefault("settings.server.gui.innerPane.posX", 1);
-		config.addDefault("settings.server.gui.innerPane.posY", 1);
-		config.addDefault("settings.server.gui.innerPane.length", 7);
-		config.addDefault("settings.server.gui.innerPane.height", 4);
-		config.addDefault("settings.server.gui.innerPane.show", true);
-		config.addDefault("settings.server.gui.innerPane.mask", Arrays.asList(
-				"1111111",
-				"1111111",
-				"1111111",
-				"1111111"));
-		config.addDefault("settings.server.gui.forward.forward", Material.ARROW.name());
-		config.addDefault("settings.server.gui.back.back", Material.ARROW.name());
-		config.addDefault("settings.server.gui.exit.exit", Material.BARRIER.name());
-		config.addDefault("settings.server.gui.outlinePane.outlinePane", Material.GRAY_STAINED_GLASS_PANE.name());
-		config.addDefault("settings.server.gui.innerPane.innerPane", Material.WHITE_STAINED_GLASS_PANE.name());
-		config.addDefault("settings.server.worlds.forceload", false);
-		config.options().copyDefaults(true);
-		saveConfig();
+		saveDefaultConfig(); // Moved to config.yml
 	}
 
 	private void registerListeners() {
@@ -244,11 +173,12 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 	}
 
 	private void registerCommands() {
-		PaperCommandManager manager = new PaperCommandManager(this);
+		final PaperCommandManager manager = commandManager;
 		manager.enableUnstableAPI("help");
 		manager.getCommandCompletions().registerAsyncCompletion("regions", context -> ImmutableList.copyOf(getManagers().getRegionsCache().getConfiguredRegions().keySet()));
 		manager.getCommandCompletions().registerAsyncCompletion("integration-regions", context -> ImmutableList.copyOf(this.getManagers().getIntegrationManager().getAllRegionNames(context.getPlayer().getWorld())));
 		manager.getCommandCompletions().registerAsyncCompletion("async", context -> ImmutableList.of("--async"));
+		manager.getCommandCompletions().registerAsyncCompletion("region-types", context -> ImmutableList.of("Cuboid", "Poly"));
 		manager.getCommandCompletions().registerAsyncCompletion("offline-players", context -> {
 			List<String> players = new ArrayList<>();
 			if (!getConfig().getBoolean("settings.server.tabcomplete.search-offline-players")) {
@@ -338,6 +268,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 				.registerTypeAdapter(DiscoveryReward.class, new AbstractAdapter<DiscoveryReward>(null))
 				.registerTypeAdapter(RegionEffect.class, new AbstractAdapter<RegionEffect>(null))
 				.registerTypeAdapter(RegionRequirement.class, new AbstractAdapter<RegionRequirement>(null))
+				.registerTypeAdapter(RPGRegionsRegion.class, new AbstractAdapter<RPGRegionsRegion>(null))
 				.registerTypeHierarchyAdapter(PotionEffect.class, new PotionEffectAdapter(this))
 				.registerTypeHierarchyAdapter(ItemStack.class, new ItemStackAdapter())
 				.registerTypeHierarchyAdapter(Location.class, new LocationAdapter())
@@ -363,7 +294,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		} else if (Bukkit.getPluginManager().getPlugin("UltraRegions") != null) {
 			return "UltraRegions";
 		}
-		return "WorldGuard";
+		return "RPGRegions";
 	}
 
 	private void registerTasks() {
@@ -403,7 +334,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 
 	@Override
 	public void debug(String debug) {
-		this.debug(debug, Level.INFO);
+		if (debug()) this.debug(debug, Level.INFO);
 	}
 
 	public void debug(String debug, Level level) {

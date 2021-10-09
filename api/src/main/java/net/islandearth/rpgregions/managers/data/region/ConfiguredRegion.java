@@ -11,7 +11,6 @@ import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.translation.Translations;
-import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -85,7 +84,7 @@ public class ConfiguredRegion {
         this.id = id;
         this.customName = customName;
         this.rewards = rewards;
-        this.sound = XSound.UI_TOAST_CHALLENGE_COMPLETE.parseSound();
+        this.sound = Sound.UI_TOAST_CHALLENGE_COMPLETE;
         Optional<Material> defaultIcon = Optional.of(Material.valueOf(RPGRegionsAPI.getAPI().getConfig().getString("settings.server.gui.default_region_icon")));
         this.icon = defaultIcon.map(Enum::name).orElseGet(Material.TOTEM_OF_UNDYING::name);
         this.undiscoveredIcon = defaultIcon.map(Enum::name).orElseGet(Material.TOTEM_OF_UNDYING::name);

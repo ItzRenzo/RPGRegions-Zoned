@@ -38,9 +38,9 @@ import net.islandearth.rpgregions.rewards.PlayerCommandReward;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.thread.Blocking;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
-import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -111,7 +111,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                 Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
 
         ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
-                XSound.AMBIENT_UNDERWATER_EXIT.parseSound(),
+                Sound.AMBIENT_UNDERWATER_EXIT,
                 Material.WOODEN_AXE);
         configuredRegion.setRegenerate(new Regenerate(50000,
                 false,

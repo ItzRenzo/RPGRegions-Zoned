@@ -8,11 +8,11 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Optional;
 
 public enum IntegrationType {
-    WORLDGUARD_LEGACY("WorldGuard", "worldguard.WorldGuardLegacyIntegration"),
     WORLDGUARD("WorldGuard", "worldguard.WorldGuardIntegration"),
     RESIDENCE("Residence", "residence.ResidenceIntegration"),
     GRIEFPREVENTION("GriefPrevention", "griefprevention.GriefPreventionIntegration"),
-    ULTRAREGIONS("UltraRegions", "ultraregions.UltraRegionsIntegration");
+    ULTRAREGIONS("UltraRegions", "ultraregions.UltraRegionsIntegration"),
+    RPGREGIONS("RPGRegions", "rpgregions.RPGRegionsIntegration");
 
     private final String plugin;
     private final String path;
@@ -25,7 +25,7 @@ public enum IntegrationType {
     public Optional<IntegrationManager> get(IRPGRegionsAPI plugin) throws ClassNotFoundException {
         if (plugin.getManagers() != null && plugin.getManagers().getIntegrationManager() != null) throw new UnsupportedOperationException("IntegrationManager already loaded");
         plugin.getLogger().info("Loading IntegrationManager implementation...");
-        if (Bukkit.getPluginManager().getPlugin(this.plugin) == null) {
+        if (!this.plugin.equals("RPGRegions") && Bukkit.getPluginManager().getPlugin(this.plugin) == null) {
             return Optional.empty();
         }
 
