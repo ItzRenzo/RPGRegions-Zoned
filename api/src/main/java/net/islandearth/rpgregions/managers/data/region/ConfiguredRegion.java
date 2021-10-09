@@ -6,6 +6,7 @@ import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.editor.annotate.EditableField;
+import net.islandearth.rpgregions.editor.annotate.NeedsGUI;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
@@ -40,31 +41,27 @@ public class ConfiguredRegion {
 
     private final UUID world;
     private final String id;
-    @EditableField(material = Material.NAME_TAG, name = "Set name", description = "Set the display name of the region")
     private String customName;
     private final List<DiscoveryReward> rewards;
-    private Sound sound;
-    private String icon;
-    private String undiscoveredIcon;
+    @NeedsGUI private Sound sound;
+    @NeedsGUI private String icon;
+    @NeedsGUI private String undiscoveredIcon;
     private final List<IconCommand> iconCommand;
     @EditableField(description = "Toggle whether the coordinates of the region are shown", name = "Toggle coordinates")
-    private final boolean showCoords;
+    @NeedsGUI private final boolean showCoords;
     @EditableField(material = Material.ENDER_PEARL, name = "Set teleport location", description = "Set the teleport location to your current location")
-    private Location location;
-    private final List<String> hints;
+    @NeedsGUI private Location location;
+    @NeedsGUI private final List<String> hints;
     @EditableField(description = "Toggle whether the hint is shown", name = "Toggle hint")
-    private final boolean showHint;
-    @EditableField(description = "Toggle whether this region can be teleported to", name = "Toggle teleportable")
+    @NeedsGUI private final boolean showHint;
     private boolean teleportable;
-    @EditableField(name = "Toggle hidden", description = "Toggle whether this region is hidden")
     private boolean hidden;
-    @EditableField(name = "Toggle discoverable", description = "Toggle whether this region can be discovered")
     private boolean discoverable;
     private final List<RegionEffect> effects;
     private final List<RegionRequirement> requirements;
     private final List<String> discoveredLore;
     @EditableField(description = "Toggle whether the title is always shown on entry after discovery", name = "Toggle always showing titles")
-    private final boolean alwaysShowTitles;
+    @NeedsGUI private final boolean alwaysShowTitles;
     private List<String> title;
     private List<String> subtitle;
     private List<String> discoveredTitle;
@@ -72,11 +69,11 @@ public class ConfiguredRegion {
     private Regenerate regenerate;
     @EditableField(material = Material.NETHER_STAR, name = "Set teleport cooldown", description = "Set the cooldown for teleportation")
     private int teleportCooldown;
-    private boolean showActionbar;
+    @NeedsGUI private boolean showActionbar;
     @EditableField(material = Material.RED_DYE, name = "Hex display colour", description = "Set the colour of the region. It is a hex colour (e.g 0x42f4f1 for red) and is used in dynmap.")
     private final String colour;
     private final String lineColour;
-    private final boolean dynmap;
+    @NeedsGUI private final boolean dynmap;
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
                             List<DiscoveryReward> rewards, List<RegionEffect> effects) {

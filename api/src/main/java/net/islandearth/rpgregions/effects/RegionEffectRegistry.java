@@ -6,6 +6,8 @@ import org.bukkit.Material;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Constructor;
+import java.util.Arrays;
+import java.util.List;
 
 public final class RegionEffectRegistry extends RPGRegionsRegistry<RegionEffect> {
 
@@ -22,7 +24,7 @@ public final class RegionEffectRegistry extends RPGRegionsRegistry<RegionEffect>
 
     @Override
     public String getRegistryName() {
-        return "effects";
+        return "Effects";
     }
 
     @Override
@@ -32,6 +34,11 @@ public final class RegionEffectRegistry extends RPGRegionsRegistry<RegionEffect>
 
     @Override
     public Material getIcon() {
-        return Material.POTION;
+        return Material.WRITABLE_BOOK;
+    }
+
+    @Override
+    public List<String> getDescription() {
+        return Arrays.asList("&7Effects that are present within a region.", "&e&lClick &7to edit region effects.");
     }
 }

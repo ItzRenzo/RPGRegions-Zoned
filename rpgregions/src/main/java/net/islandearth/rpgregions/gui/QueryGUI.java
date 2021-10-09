@@ -4,8 +4,15 @@ import com.github.stefvanschie.inventoryframework.gui.GuiItem;
 import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
+import net.islandearth.rpgregions.utils.ItemStackBuilder;
+import net.islandearth.rpgregions.utils.XSound;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class QueryGUI extends RPGRegionsGUI {
@@ -13,9 +20,25 @@ public class QueryGUI extends RPGRegionsGUI {
     private final List<GuiItem> items;
     private ChestGui gui;
 
-    public QueryGUI(RPGRegions plugin, Player player, List<GuiItem> items) {
+    public QueryGUI(RPGRegions plugin, Player player, ConfiguredRegion region, IRPGRegionsRegistry<?> registry) {
         super(plugin, player);
-        this.items = items;
+        this.items = new ArrayList<>();
+        ItemStack edit = new ItemStackBuilder(Material.WRITABLE_BOOK)
+                .withName("&6Edit " + registry.getRegistryName())
+                .build();
+        ItemStack add = new ItemStackBuilder(Material.WRITABLE_BOOK)
+                .withName("&6Add " + registry.getRegistryName())
+                .build();
+        GuiItem editRegistryGuiItem = new GuiItem(edit, click -> {
+            new EditRegionElementGUI(plugin, player, region, registry).open();
+            XSound.ITEM_BOOK_PAGE_TURN.play(player, 1f, 1f);
+        });
+        GuiItem addRegistryGuiItem = new GuiItem(add, click -> {
+            new AddRegionElementGUI(plugin, player, region, registry).open();
+            XSound.ITEM_BOOK_PAGE_TURN.play(player, 1f, 1f);
+        });
+        items.add(editRegistryGuiItem);
+        items.add(addRegistryGuiItem);
     }
 
     @Override

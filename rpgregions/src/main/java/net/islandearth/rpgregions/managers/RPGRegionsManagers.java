@@ -56,6 +56,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -221,5 +222,9 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     @Override
     public IRPGRegionsRegistry<?> getRegistry(Class<? extends IRPGRegionsRegistry<?>> clazz) {
         return registry.get(clazz);
+    }
+
+    public Collection<RPGRegionsRegistry<?>> getRegistries() {
+        return registry.values();
     }
 }

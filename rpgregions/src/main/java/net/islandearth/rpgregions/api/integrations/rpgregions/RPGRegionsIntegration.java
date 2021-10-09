@@ -5,8 +5,8 @@ import com.google.gson.Gson;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
-import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsRegion;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
+import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsRegion;
 import net.islandearth.rpgregions.commands.RPGRegionsIntegrationCommand;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Bukkit;
@@ -18,7 +18,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;

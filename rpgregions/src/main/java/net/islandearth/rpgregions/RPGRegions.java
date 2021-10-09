@@ -73,7 +73,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 
@@ -255,6 +254,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 			return;
 		}
 		registry.register(PotionRegionEffect.class);
+		//registry.register(VanishEffect.class); //TODO
 	}
 
 	@Override

@@ -35,7 +35,6 @@ public class AbstractAdapter<T> implements JsonSerializer<T>, JsonDeserializer<T
             result.add("type",
                     new JsonPrimitive(src.getClass().getPackage().getName() + "." + src.getClass().getSimpleName()));
 
-        System.out.println("adding:" + src.getClass());
         result.add("properties", context.serialize(src, src.getClass()));
         return result;
     }

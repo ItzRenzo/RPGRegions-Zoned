@@ -6,6 +6,8 @@ import org.bukkit.Material;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public interface IRPGRegionsRegistry<T> {
 
     @NotNull
@@ -29,4 +31,6 @@ public interface IRPGRegionsRegistry<T> {
     Class<T> getImplementation();
 
     Material getIcon();
+
+    List<String> getDescription();
 }

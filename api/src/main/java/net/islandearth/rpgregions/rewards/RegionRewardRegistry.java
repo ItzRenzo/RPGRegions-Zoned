@@ -7,6 +7,8 @@ import org.bukkit.Material;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Constructor;
+import java.util.Arrays;
+import java.util.List;
 
 public final class RegionRewardRegistry extends RPGRegionsRegistry<DiscoveryReward> {
 
@@ -28,7 +30,7 @@ public final class RegionRewardRegistry extends RPGRegionsRegistry<DiscoveryRewa
 
     @Override
     public String getRegistryName() {
-        return "rewards";
+        return "Rewards";
     }
 
     @Override
@@ -38,6 +40,11 @@ public final class RegionRewardRegistry extends RPGRegionsRegistry<DiscoveryRewa
 
     @Override
     public Material getIcon() {
-        return Material.GOLD_NUGGET;
+        return Material.CHEST;
+    }
+
+    @Override
+    public List<String> getDescription() {
+        return Arrays.asList("&7Rewards are granted upon region discovery", "&e&lClick &7to edit region rewards.");
     }
 }

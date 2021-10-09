@@ -7,6 +7,8 @@ import org.bukkit.Material;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Constructor;
+import java.util.Arrays;
+import java.util.List;
 
 public final class RegionRequirementRegistry extends RPGRegionsRegistry<RegionRequirement> {
 
@@ -28,7 +30,7 @@ public final class RegionRequirementRegistry extends RPGRegionsRegistry<RegionRe
 
     @Override
     public String getRegistryName() {
-        return "requirements";
+        return "Requirements";
     }
 
     @Override
@@ -38,6 +40,11 @@ public final class RegionRequirementRegistry extends RPGRegionsRegistry<RegionRe
 
     @Override
     public Material getIcon() {
-        return Material.REDSTONE;
+        return Material.COMPARATOR;
+    }
+
+    @Override
+    public List<String> getDescription() {
+        return Arrays.asList("&7Requirements before a region can", "&7be entered by a player", "&e&lClick &7to edit region requirements.");
     }
 }

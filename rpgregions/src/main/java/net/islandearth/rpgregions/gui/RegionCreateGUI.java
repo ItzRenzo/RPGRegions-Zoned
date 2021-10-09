@@ -8,12 +8,9 @@ import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.chat.preset.ConfirmConversationPreset;
 import net.islandearth.rpgregions.chat.preset.ReturnValueConversationPreset;
-import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
-import net.islandearth.rpgregions.requirements.RegionRequirementRegistry;
-import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
+import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
-import net.islandearth.rpgregions.utils.XSound;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -21,8 +18,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-
-import java.util.Arrays;
 
 public class RegionCreateGUI extends RPGRegionsGUI {
 
@@ -51,16 +46,16 @@ public class RegionCreateGUI extends RPGRegionsGUI {
                 .build()));
         gui.addPane(oPane);
 
-        StaticPane questInfo = new StaticPane(4, 0, 1, 1, Pane.Priority.HIGH);
-        ItemStack questInfoItem = new ItemStackBuilder(Material.TOTEM_OF_UNDYING)
+        StaticPane regionInfo = new StaticPane(4, 0, 1, 1, Pane.Priority.HIGH);
+        ItemStack regionInfoItem = new ItemStackBuilder(Material.TOTEM_OF_UNDYING)
                 .withName("&6" + region.getCustomName())
                 .withLore("&6Information:", "&fIt is recommended you edit the region file directly!", "&7&o" + region.getFile(plugin), "&7" + region.getDiscoveredLore(), "&e&lClick &7to save the region.")
                 .build();
-        questInfo.addItem(new GuiItem(questInfoItem, event -> {
+        regionInfo.addItem(new GuiItem(regionInfoItem, event -> {
             region.save(plugin);
             player.playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_GENERIC, 1f, 1f);
         }),0, 0);
-        gui.addPane(questInfo);
+        gui.addPane(regionInfo);
 
         StaticPane displayName = new StaticPane(0, 2, 1, 1, Pane.Priority.HIGH);
         ItemStack displayNameItem = new ItemStackBuilder(Material.PAPER)
@@ -119,55 +114,22 @@ public class RegionCreateGUI extends RPGRegionsGUI {
         }),0, 0);
         gui.addPane(delete);
 
-        StaticPane requirements = new StaticPane(4, 2, 1, 1, Pane.Priority.HIGH);
-        ItemStack requirementsItem = new ItemStackBuilder(Material.COMPARATOR)
-                .withName("&6Requirements")
-                .withLore("&7Requirements before a region can", "&7be entered by a player", "&e&lClick &7to edit region requirements.")
-                .build();
-        requirements.addItem(new GuiItem(requirementsItem, event -> {
-            player.playSound(player.getLocation(), Sound.BLOCK_COMPARATOR_CLICK, 1f, 1f);
-            ItemStack editRequirements = new ItemStackBuilder(Material.WRITABLE_BOOK)
-                    .withName("&6Edit requirements")
-                    .build();
-            ItemStack addObjectives = new ItemStackBuilder(Material.WRITABLE_BOOK)
-                    .withName("&6Add requirements")
-                    .build();
-            GuiItem editRequirementGuiItem = new GuiItem(editRequirements, click -> {
-                new EditRegionElementGUI(plugin, player, region, plugin.getManagers().getRegistry(RegionRequirementRegistry.class)).open();
-                XSound.ITEM_BOOK_PAGE_TURN.play(player, 1f, 1f);
-            });
-            GuiItem addRequirementGuiItem = new GuiItem(addObjectives, click -> {
-                new AddRegionElementGUI(plugin, player, region, plugin.getManagers().getRegistry(RegionRequirementRegistry.class)).open();
-                XSound.ITEM_BOOK_PAGE_TURN.play(player, 1f, 1f);
-            });
-            new QueryGUI(plugin, player, Arrays.asList(addRequirementGuiItem, editRequirementGuiItem)).open();
-        }),0, 0);
-        gui.addPane(requirements);
+        int x = 4;
+        for (RPGRegionsRegistry<?> registry : plugin.getManagers().getRegistries()) {
+            StaticPane registryPane = new StaticPane(x, 2, 1, 1, Pane.Priority.HIGH);
+            ItemStackBuilder registryItem = new ItemStackBuilder(registry.getIcon())
+                    .withName("&6" + registry.getRegistryName());
+            for (String description : registry.getDescription()) {
+                registryItem.withLore(description); // Use this to translate colours
+            }
 
-        StaticPane effects = new StaticPane(6, 2, 1, 1, Pane.Priority.HIGH);
-        ItemStack effectsItem = new ItemStackBuilder(Material.WRITABLE_BOOK)
-                .withName("&6Effects")
-                .withLore("&7Effects that are present within a region.", "&e&lClick &7to edit region effects.")
-                .build();
-        effects.addItem(new GuiItem(effectsItem, event -> {
-            XSound.ITEM_BOOK_PAGE_TURN.play(player);
-            ItemStack editEffects = new ItemStackBuilder(Material.WRITABLE_BOOK)
-                    .withName("&6Edit effects")
-                    .build();
-            ItemStack addEffects = new ItemStackBuilder(Material.WRITABLE_BOOK)
-                    .withName("&6Add effects")
-                    .build();
-            GuiItem editEffectGuiItem = new GuiItem(editEffects, click -> {
-                new EditRegionElementGUI(plugin, player, region, plugin.getManagers().getRegistry(RegionEffectRegistry.class)).open();
-                XSound.ITEM_BOOK_PAGE_TURN.play(player);
-            });
-            GuiItem addEffectGuiItem = new GuiItem(addEffects, click -> {
-                new AddRegionElementGUI(plugin, player, region, plugin.getManagers().getRegistry(RegionEffectRegistry.class)).open();
-                XSound.ITEM_BOOK_PAGE_TURN.play(player);
-            });
-            new QueryGUI(plugin, player, Arrays.asList(addEffectGuiItem, editEffectGuiItem)).open();
-        }),0, 0);
-        gui.addPane(effects);
+            registryPane.addItem(new GuiItem(registryItem.build(), event -> {
+                player.playSound(player.getLocation(), Sound.BLOCK_ENDER_CHEST_OPEN, 1f, 1f);
+                new QueryGUI(plugin, player, region, registry).open();
+            }),0, 0);
+            gui.addPane(registryPane);
+            x = x + 2;
+        }
 
         StaticPane hidden = new StaticPane(6, 3, 1, 1, Pane.Priority.HIGH);
         ItemStack hiddenItem = new ItemStackBuilder(Material.ORANGE_BANNER)
@@ -210,31 +172,6 @@ public class RegionCreateGUI extends RPGRegionsGUI {
             }
         }),0, 0);
         gui.addPane(teleportable);
-
-        StaticPane rewards = new StaticPane(8, 2, 1, 1, Pane.Priority.HIGH);
-        ItemStack rewardsItem = new ItemStackBuilder(Material.CHEST)
-                .withName("&6Rewards")
-                .withLore("&7Rewards are granted upon region discovery", "&e&lClick &7to edit region rewards.")
-                .build();
-        rewards.addItem(new GuiItem(rewardsItem, event -> {
-            player.playSound(player.getLocation(), Sound.BLOCK_CHEST_OPEN, 1f, 1f);
-            ItemStack editRewards = new ItemStackBuilder(Material.WRITABLE_BOOK)
-                    .withName("&6Edit rewards")
-                    .build();
-            ItemStack addRewards = new ItemStackBuilder(Material.WRITABLE_BOOK)
-                    .withName("&6Add rewards")
-                    .build();
-            GuiItem editRewardGuiItem = new GuiItem(editRewards, click -> {
-                new EditRegionElementGUI(plugin, player, region, plugin.getManagers().getRegistry(RegionRewardRegistry.class)).open();
-                XSound.ITEM_BOOK_PAGE_TURN.play(player);
-            });
-            GuiItem addRewardGuiItem = new GuiItem(addRewards, click -> {
-                new AddRegionElementGUI(plugin, player, region, plugin.getManagers().getRegistry(RegionRewardRegistry.class)).open();
-                XSound.ITEM_BOOK_PAGE_TURN.play(player);
-            });
-            new QueryGUI(plugin, player, Arrays.asList(addRewardGuiItem, editRewardGuiItem)).open();
-        }),0, 0);
-        gui.addPane(rewards);
         gui.update();
     }
 
