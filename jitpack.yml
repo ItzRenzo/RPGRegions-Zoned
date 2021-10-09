@@ -1,4 +1,4 @@
 jdk:
-  - openjdk11
+  - openjdk16
 install:
    - gradle api:install
