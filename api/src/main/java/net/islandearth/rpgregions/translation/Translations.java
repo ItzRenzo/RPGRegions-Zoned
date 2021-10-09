@@ -33,8 +33,7 @@ public enum Translations {
     EXIT_LORE("&fExit the GUI", true),
     CANNOT_ENTER("&cYou require %0 to enter this area."),
     COOLDOWN("&cThat is currently on cooldown."),
-    REGION_ENTER_ACTIONBAR("&a%0"),
-    TEST("test");
+    REGION_ENTER_ACTIONBAR("&a%0");
 
     private final String defaultValue;
     private final boolean isList;

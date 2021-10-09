@@ -23,4 +23,3 @@ exit_lore:
   - "&fExit the GUI"
 cooldown: "&cThat is currently on cooldown."
 region_enter_actionbar: "&a%0"
-test: "test"
