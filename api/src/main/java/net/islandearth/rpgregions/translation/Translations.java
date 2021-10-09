@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,7 +33,8 @@ public enum Translations {
     EXIT_LORE("&fExit the GUI", true),
     CANNOT_ENTER("&cYou require %0 to enter this area."),
     COOLDOWN("&cThat is currently on cooldown."),
-    REGION_ENTER_ACTIONBAR("&a%0");
+    REGION_ENTER_ACTIONBAR("&a%0"),
+    TEST("test");
 
     private final String defaultValue;
     private final boolean isList;
@@ -122,8 +124,14 @@ public enum Translations {
                 FileConfiguration config = YamlConfiguration.loadConfiguration(file);
                 for (Translations key : values()) {
                     if (config.get(key.toString().toLowerCase()) == null) {
+                        config.set(key.toString().toLowerCase(), key.defaultValue);
+                        try {
+                            config.save(file);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
                         plugin.getLogger().warning("No value in translation file for key "
-                                + key.toString() + " was found. Regenerate language files?");
+                                + key + " was found. We will attempt to fix this. Otherwise, try to regenerate language files?");
                     }
                 }
             }

@@ -38,6 +38,7 @@ public class RPGRegionsIntegration implements IntegrationManager {
     public RPGRegionsIntegration(IRPGRegionsAPI plugin) {
         this.plugin = plugin;
         this.regions = new HashMap<>();
+        // Register command completions and command, it's here because we only want it to enable if enabled.
         if (plugin instanceof RPGRegions rpgRegions) {
             rpgRegions.getCommandManager().getCommandContexts().registerContext(RPGRegionsRegion.class, context -> {
                 String id = context.popFirstArg();

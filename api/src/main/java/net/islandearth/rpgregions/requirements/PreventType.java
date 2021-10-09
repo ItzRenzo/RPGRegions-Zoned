@@ -14,15 +14,9 @@ public enum PreventType {
         if (event.getTo() == null) return;
         Player player = event.getPlayer();
         switch (this) {
-            case TELEPORT:
-                PaperLib.teleportAsync(player, event.getFrom());
-                break;
-            case PUSH:
-                player.setVelocity(event.getTo().toVector().subtract(event.getFrom().toVector()).multiply(-3));
-                break;
-            case CANCEL:
-                event.setCancelled(true);
-                break;
+            case TELEPORT -> PaperLib.teleportAsync(player, event.getFrom());
+            case PUSH -> player.setVelocity(event.getTo().toVector().subtract(event.getFrom().toVector()).multiply(-3));
+            case CANCEL -> event.setCancelled(true);
         }
         player.spawnParticle(Particle.BARRIER, event.getTo().getBlock().getLocation().add(0.5, 0.5, 0.5), 1);
     }
