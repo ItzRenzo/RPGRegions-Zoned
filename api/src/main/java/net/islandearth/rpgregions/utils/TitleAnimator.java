@@ -27,17 +27,22 @@ public class TitleAnimator {
                 }
 
                 plugin.debug("Successful title send!");
+                int fadein = plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein");
+                if (current >= 1) {
+                    fadein = 0;
+                    final String animationSound = plugin.getConfig().getString("settings.server.discoveries.discovered.title.animation_sound", Sound.BLOCK_TRIPWIRE_CLICK_ON.name());
+                    final int animationSoundPitch = plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_sound_pitch", 1);
+                    if (current >= 1) {
+                        final Sound sound = Sound.valueOf(animationSound.toUpperCase(Locale.ROOT));
+                        player.playSound(player.getLocation(), sound, 1f, animationSoundPitch);
+                    }
+                }
+
                 player.sendTitle(title,
                         subtitle,
-                        plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein"),
+                        fadein,
                         plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay"),
                         plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout"));
-                final String animationSound = plugin.getConfig().getString("settings.server.discoveries.discovered.title.animation_sound", Sound.BLOCK_TRIPWIRE_CLICK_ON.name());
-                final int animationSoundPitch = plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_sound_pitch", 1);
-                if (current >= 1) {
-                    final Sound sound = Sound.valueOf(animationSound.toUpperCase(Locale.ROOT));
-                    player.playSound(player.getLocation(), sound, 1f, animationSoundPitch);
-                }
 
                 current++;
             }
