@@ -21,6 +21,7 @@ import net.islandearth.rpgregions.effects.FogEffect;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
+import net.islandearth.rpgregions.effects.VanishEffect;
 import net.islandearth.rpgregions.exception.CouldNotStartException;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
@@ -256,7 +257,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		}
 		registry.register(PotionRegionEffect.class);
 		registry.register(FogEffect.class);
-		//registry.register(VanishEffect.class); //TODO
+		registry.register(VanishEffect.class);
 	}
 
 	@Override

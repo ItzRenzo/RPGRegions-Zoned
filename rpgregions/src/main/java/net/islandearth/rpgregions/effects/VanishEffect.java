@@ -21,6 +21,14 @@ public class VanishEffect extends RegionEffect {
     }
 
     @Override
+    public void uneffect(Player player) {
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            onlinePlayer.showPlayer((Plugin) RPGRegionsAPI.getAPI(), player);
+            player.showPlayer((Plugin) RPGRegionsAPI.getAPI(), onlinePlayer);
+        }
+    }
+
+    @Override
     public String getName() {
         return "Vanish";
     }
