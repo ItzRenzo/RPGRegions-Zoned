@@ -87,6 +87,11 @@ public class RPGRegionsCommand extends BaseCommand {
             return;
         }
 
+        if (plugin.getManagers().getRegionsCache().getConfiguredRegion(region).isPresent()) {
+            player.sendMessage(StringUtils.colour("&cThat region is already configured."));
+            return;
+        }
+
         ConfiguredRegion configuredRegion = new ConfiguredRegion(player.getWorld(), region, region, new ArrayList<>(),
                 new ArrayList<>());
         configuredRegion.setLocation(player.getLocation());
