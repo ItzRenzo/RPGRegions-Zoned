@@ -68,7 +68,7 @@ public class AddRegionElementGUI extends RPGRegionsGUI {
             GuiItem guiItem = new GuiItem(item, click -> {
                 Object newInstance = registry.getNew(name, plugin, region);
                 if (newInstance == null) {
-                    player.sendMessage(ChatColor.RED + "This requires a plugin which is not installed.");
+                    player.sendMessage(ChatColor.RED + "This requires a newer Minecraft version or a plugin which is not installed.");
                     player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_LAND, 1f, 1f);
                     return;
                 }

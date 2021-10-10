@@ -4,6 +4,7 @@ import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.IGuiEditable;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +30,21 @@ public abstract class RegionEffect implements IGuiEditable {
 	 * @param player
 	 */
 	public abstract void effect(Player player);
+
+	/**
+	 * Called when a player exits all regions and effects should be entirely removed.
+	 * @param player
+	 */
+	public void uneffect(Player player) {}
+
+	/**
+	 * Gets the required Minecraft version for this effect to function.
+	 * @return minecraft version
+	 */
+	@Nullable
+	public String getRequiredVersion() {
+		return null;
+	}
 
 	/**
 	 * Whether the items are required to be worn in armour slots

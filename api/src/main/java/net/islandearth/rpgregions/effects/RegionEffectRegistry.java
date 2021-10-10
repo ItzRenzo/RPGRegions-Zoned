@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.effects;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.jetbrains.annotations.Nullable;
 
@@ -14,8 +15,16 @@ public final class RegionEffectRegistry extends RPGRegionsRegistry<RegionEffect>
     @Override
     public @Nullable RegionEffect getNew(Class<? extends RegionEffect> clazz, IRPGRegionsAPI plugin, Object... data) {
         try {
-            Constructor<?> constructor = clazz.getConstructor(IRPGRegionsAPI.class);
-            return (RegionEffect) constructor.newInstance(plugin);
+            try {
+                Constructor<?> constructor = clazz.getConstructor(IRPGRegionsAPI.class);
+                RegionEffect effect = (RegionEffect) constructor.newInstance(plugin);
+                if (effect.getRequiredVersion() != null && !Bukkit.getVersion().contains(effect.getRequiredVersion())) {
+                    return null;
+                }
+                return effect;
+            } catch (NoClassDefFoundError e) {
+                return null;
+            }
         } catch (ReflectiveOperationException e) {
             e.printStackTrace();
         }

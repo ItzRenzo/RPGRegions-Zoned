@@ -6,6 +6,10 @@ plugins {
 group = pluginGroup
 version = pluginVersion
 
+repositories {
+    maven { url = "https://repo.codemc.io/repository/nms/" }
+}
+
 dependencies {
     testImplementation group: 'junit', name: 'junit', version: '4.5'
     testImplementation 'com.github.seeseemelk:MockBukkit-v1.17-SNAPSHOT'
@@ -30,7 +34,7 @@ dependencies {
         exclude group: 'org.spigotmc'
     }
     //compileOnly 'com.zaxxer:HikariCP:2.4.1' // IMPLEMENTED VIA LIBRARIES - database
-    compileOnly 'org.spigotmc:spigot-api:1.17-R0.1-SNAPSHOT' // spigot
+    compileOnly 'org.spigotmc:spigot:1.17.1-R0.1-SNAPSHOT' // spigot
     compileOnly 'me.clip:placeholderapi:2.10.4' // PAPI
     compileOnly ('com.github.MilkBowl:VaultAPI:1.7') { // vault
         exclude group: 'org.bukkit'
