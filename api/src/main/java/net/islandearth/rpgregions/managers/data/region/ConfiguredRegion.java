@@ -267,7 +267,7 @@ public class ConfiguredRegion {
      */
     @NotNull
     public List<String> getDiscoveredTitle(Player player) {
-        if (title == null) {
+        if (discoveredTitle == null) {
             return Translations.ALREADY_DISCOVERED_TITLE.getList(player, customName);
         }
 
