@@ -237,6 +237,7 @@ public class RPGRegionsCommand extends BaseCommand {
     public void onDelete(CommandSender sender, Player player) {
         if (player != null) {
             plugin.getManagers().getStorageManager().deleteAccount(player.getUniqueId());
+            sender.sendMessage(ChatColor.GREEN + "Deleted account of player.");
         } else {
             sender.sendMessage(ChatColor.RED + "That player cannot be found.");
         }

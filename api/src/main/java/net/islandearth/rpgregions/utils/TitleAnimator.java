@@ -1,11 +1,13 @@
 package net.islandearth.rpgregions.utils;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.List;
+import java.util.Locale;
 
 public class TitleAnimator {
 
@@ -30,6 +32,13 @@ public class TitleAnimator {
                         plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadein"),
                         plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay"),
                         plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout"));
+                final String animationSound = plugin.getConfig().getString("settings.server.discoveries.discovered.title.animation_sound", Sound.BLOCK_TRIPWIRE_CLICK_ON.name());
+                final int animationSoundPitch = plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_sound_pitch", 1);
+                if (current >= 1) {
+                    final Sound sound = Sound.valueOf(animationSound.toUpperCase(Locale.ROOT));
+                    player.playSound(player.getLocation(), sound, 1f, animationSoundPitch);
+                }
+
                 current++;
             }
         }.runTaskTimer((JavaPlugin) plugin, 0L, speed);
