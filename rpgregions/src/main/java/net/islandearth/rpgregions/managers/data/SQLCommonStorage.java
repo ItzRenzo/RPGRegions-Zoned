@@ -6,6 +6,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
+import org.intellij.lang.annotations.Language;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -107,11 +108,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
 
             for (Discovery region : account.getDiscoveredRegions().values()) {
                 if (!current.contains(region.getRegion())) {
-                    try {
-                        DB.executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), region.getRegion(), region.getDate());
-                    } catch (SQLException e) {
-                        e.printStackTrace();
-                    }
+                    executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), region.getRegion(), region.getDate());
                 }
             }
             cachedAccounts.remove(uuid);
@@ -119,5 +116,13 @@ public abstract class SQLCommonStorage implements IStorageManager {
             t.printStackTrace();
             return null;
         });
+    }
+
+    protected void executeInsert(@Language("SQL") String query, Object... params) {
+        try {
+            DB.executeInsert(query, params);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

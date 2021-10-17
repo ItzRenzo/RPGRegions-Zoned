@@ -69,7 +69,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.io.IOException;
@@ -282,22 +281,6 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 	@Override
 	public boolean hasHeadDatabase() {
 		return Bukkit.getPluginManager().getPlugin("HeadDatabase") != null;
-	}
-
-	@NotNull
-	private String getIntegration() {
-		if (Bukkit.getPluginManager().getPlugin("WorldGuard") != null) {
-			return "WorldGuard";
-		} else if (Bukkit.getPluginManager().getPlugin("Residence") != null) {
-			return "Residence";
-		} else if (Bukkit.getPluginManager().getPlugin("GriefPrevention") != null) {
-			return "GriefPrevention";
-		} else if (Bukkit.getPluginManager().getPlugin("PlotSquared") != null) {
-			return "PlotSquared";
-		} else if (Bukkit.getPluginManager().getPlugin("UltraRegions") != null) {
-			return "UltraRegions";
-		}
-		return "RPGRegions";
 	}
 
 	private void registerTasks() {

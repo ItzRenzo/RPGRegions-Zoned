@@ -19,7 +19,7 @@ public class PolyRegion extends RPGRegionsRegion {
         List<Integer> yPoints = new ArrayList<>();
         getPoints().forEach(point -> {
             xPoints.add(point.getBlockX());
-            yPoints.add(point.getBlockY());
+            yPoints.add(point.getBlockZ());
         });
         Polygon polygon = new Polygon(xPoints.stream().mapToInt(Integer::intValue).toArray(), yPoints.stream().mapToInt(Integer::intValue).toArray(), xPoints.size());
         return polygon.contains(location.getX(), location.getZ());

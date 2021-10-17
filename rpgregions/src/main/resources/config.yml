@@ -2,6 +2,7 @@
 # ------ Useful information ------
 # Documentation can be found at https://fortitude.islandearth.net
 # Sounds can be found at https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html
+# Materials can be found at https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
 # ------ Support ------
 # Found a bug? Create an issue at https://gitlab.com/SamB440/rpgregions-2/issues
 # Need help? Join our discord at https://discord.gg/fh62mxU
@@ -10,6 +11,10 @@
 #  search-offline-players: Tab complete will list offline players where possible. This can cause lag with lots of offline players due to Bukkit loading all of their data.
 #  worlds.forceload: Forcefully load worlds on startup to ensure RPGRegions recognises them. ONLY ENABLE IF YOU KNOW WHAT YOU ARE DOING!
 #  settings.metrics.send_custom_info: Disable if experiencing bStats lag spikes.
+# ------ Other config files ------
+# See lang folder for language settings.
+# See regions folder for editing region files.
+
 settings:
   metrics:
     send_custom_info: true # Send extra info to bStats. May want to disable if experiencing lag spikes from bStats.
@@ -20,7 +25,7 @@ settings:
   external:
     dynmap: true # Enable dynmap support
   storage:
-    mode: file # Storage mode to use: sqlite, file, mysql
+    mode: file # Storage mode to use: sqlite, file, mysql. If you are dealing with lots of players, please use a mysql database.
   sql: # SQL settings
     host: localhost # If you are in a docker container, please use the docker IP. Should be something like 172.18.0.1 for pterodactyl users.
     port: 3306
@@ -47,7 +52,7 @@ settings:
       undiscovered:
         name-colour: RED # The colour of undiscovered item titles in the discovery GUI
       date:
-        format: dd-MM-yyyy HH:mm:ss
+        format: dd-MM-yyyy HH:mm:ss # https://docs.oracle.com/en/java/javase/16/docs/api/java.base/java/text/SimpleDateFormat.html
     gui:
       # ! READ ME FIRST !
       #  RPGRegions allows full control of GUIs and thus configuration may be complex.
@@ -109,6 +114,6 @@ settings:
           - '1111111'
           - '1111111'
           - '1111111'
-        innerPane: WHITE_STAINED_GLASS_PANE # Item to fill the inner pane with
+        innerPane: WHITE_STAINED_GLASS_PANE # Item to fill the inner pane with if no region to display
     worlds: # Do not touch this section unless you know what you're doing
       forceload: false # Forcefully load worlds that do not exist for RPGRegions

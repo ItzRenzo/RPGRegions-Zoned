@@ -1,9 +1,9 @@
 name: RPGRegions
 version: @version@
 main: net.islandearth.rpgregions.RPGRegions
-api-version: '1.14'
-#libraries:
-#  - "com.zaxxer:HikariCP:4.0.3" # database
+api-version: '1.16'
+libraries:
+  - "com.zaxxer:HikariCP:4.0.3" # database
 softdepend: [Hyperverse, Multiverse, Languagy, UltraRegions, WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention, Vault, MythicMobs, AlonsoLevels, Dynmap]
 authors: [SamB440]
 description: Discoverable regions
