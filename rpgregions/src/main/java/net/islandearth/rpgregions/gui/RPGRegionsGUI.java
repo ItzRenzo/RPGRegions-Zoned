@@ -162,7 +162,7 @@ public abstract class RPGRegionsGUI {
 
         forward.addItem(new GuiItem(forwardItem, event -> {
             event.setCancelled(true);
-            if (pane.getPages() == 0 || pane.getPage() == pane.getPages()) return;
+            if (pane.getPages() == 0 || pane.getPages() == 1) return;
 
             pane.setPage(pane.getPage() + 1);
 
