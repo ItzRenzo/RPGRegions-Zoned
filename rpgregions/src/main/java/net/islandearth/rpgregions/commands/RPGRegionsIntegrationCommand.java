@@ -21,7 +21,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 @CommandAlias("rpgri|rpgrintegration")
-@CommandPermission("rpgri.use")
+@CommandPermission("rpgregions.integration")
 public class RPGRegionsIntegrationCommand extends BaseCommand {
 
     private final RPGRegions plugin;
