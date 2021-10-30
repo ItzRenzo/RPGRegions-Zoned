@@ -4,6 +4,7 @@ import co.aikar.commands.BaseCommand;
 import co.aikar.commands.CommandHelp;
 import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandCompletion;
+import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.HelpCommand;
 import co.aikar.commands.annotation.Subcommand;
@@ -20,6 +21,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 @CommandAlias("rpgri|rpgrintegration")
+@CommandPermission("rpgri.use")
 public class RPGRegionsIntegrationCommand extends BaseCommand {
 
     private final RPGRegions plugin;
