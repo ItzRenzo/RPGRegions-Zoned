@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.effects;
 
+import com.comphenix.protocol.events.PacketContainer;
 import com.mojang.serialization.Lifecycle;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.effects.fog.nms.biome.BiomeBaseWrapper_1_17R1;
@@ -19,7 +20,6 @@ import org.bukkit.craftbukkit.v1_17_R1.CraftServer;
 import org.bukkit.craftbukkit.v1_17_R1.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -95,18 +95,11 @@ public class FogEffect extends RegionEffect {
         }
     }
 
-    public Object onSendChunk(PacketPlayOutMapChunk packet, Player target) {
+    public PacketContainer onSendChunk(PacketContainer packet, Player target) {
         if (effect != null && effect.contains(target.getUniqueId())) {
-            int[] biomeIDs = packet.h();
+            int[] biomeIDs = packet.getIntegerArrays().read(0);
             Arrays.fill(biomeIDs, biomeId);
-            try {
-                Field field = packet.getClass().getDeclaredField("f");
-                field.setAccessible(true);
-                field.set(packet, biomeIDs);
-                return packet;
-            } catch (ReflectiveOperationException e) {
-                e.printStackTrace();
-            }
+            packet.getIntegerArrays().write(0, biomeIDs);
         }
         return packet;
     }

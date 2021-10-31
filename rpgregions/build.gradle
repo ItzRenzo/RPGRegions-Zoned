@@ -8,6 +8,7 @@ version = pluginVersion
 
 repositories {
     maven { url = "https://repo.codemc.io/repository/nms/" }
+    maven { url "https://repo.dmulloy2.net/repository/public/" }
 }
 
 dependencies {
@@ -47,6 +48,7 @@ dependencies {
     }
     compileOnly name: 'Dynmap-3.1-spigot' // Dynmap
     compileOnly 'org.jetbrains:annotations:22.0.0'
+    compileOnly group: "com.comphenix.protocol", name: "ProtocolLib", version: "4.7.0"
 
     compileOnly project(':api')
 }

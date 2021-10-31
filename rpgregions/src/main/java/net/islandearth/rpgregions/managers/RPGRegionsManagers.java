@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.managers;
 
-import io.netty.channel.Channel;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
@@ -10,7 +9,7 @@ import net.islandearth.rpgregions.effects.FogEffect;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
-import net.islandearth.rpgregions.effects.fog.tinyprotocol.TinyProtocol;
+import net.islandearth.rpgregions.effects.protocol.ProtocolCreator;
 import net.islandearth.rpgregions.exception.CouldNotStartException;
 import net.islandearth.rpgregions.gui.element.BooleanGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.CompareTypeGuiFieldElement;
@@ -41,12 +40,10 @@ import net.islandearth.rpgregions.rewards.PlayerCommandReward;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.thread.Blocking;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
-import net.minecraft.network.protocol.game.PacketPlayOutMapChunk;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -79,7 +76,6 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     private final IRegenerationManager regenerationManager;
     private final Map<Class<? extends RPGRegionsRegistry<?>>, RPGRegionsRegistry<?>> registry;
     private final IGuiFieldElementRegistry guiFieldElementRegistry;
-    private TinyProtocol tinyProtocol;
 
     public RPGRegionsManagers(RPGRegions plugin) throws ReflectiveOperationException, CouldNotStartException, IOException {
         StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
@@ -176,23 +172,9 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         guiFieldElementRegistry.register(new PotionEffectGuiFieldElement());
         guiFieldElementRegistry.register(new CompareTypeGuiFieldElement());
 
-        if (Bukkit.getBukkitVersion().contains("1.17")) {
-            this.tinyProtocol = new TinyProtocol(plugin) {
-                @Override
-                public Object onPacketOutAsync(Player target, Channel channel, Object packet) {
-                    if (packet instanceof PacketPlayOutMapChunk mapChunk) {
-                        for (ConfiguredRegion region : regionsCache.getConfiguredRegions().values()) {
-                            if (region.getEffects() == null) continue;
-                            for (RegionEffect effect : region.getEffects()) {
-                                if (effect instanceof FogEffect fogEffect) {
-                                    return fogEffect.onSendChunk(mapChunk, target);
-                                }
-                            }
-                        }
-                    }
-                    return packet;
-                }
-            };
+        if (Bukkit.getPluginManager().getPlugin("ProtocolLib") != null && Bukkit.getBukkitVersion().contains("1.17")) {
+            plugin.getLogger().info("Detected ProtcolLib, enabling fog support!");
+            new ProtocolCreator(plugin, this);
         }
     }
 
