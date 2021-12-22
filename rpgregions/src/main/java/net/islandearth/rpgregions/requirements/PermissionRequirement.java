@@ -2,11 +2,12 @@ package net.islandearth.rpgregions.requirements;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public final class PermissionRequirement extends RegionRequirement {
 
-    @GuiEditable("Permission")
+    @GuiEditable(value = "Permission", icon = Material.PAPER)
     private final String permission;
 
     public PermissionRequirement(IRPGRegionsAPI api) {

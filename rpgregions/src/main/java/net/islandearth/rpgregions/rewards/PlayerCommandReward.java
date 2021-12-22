@@ -2,11 +2,12 @@ package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public class PlayerCommandReward extends DiscoveryReward {
 
-	@GuiEditable("Command")
+	@GuiEditable(value = "Command", icon = Material.STICK)
 	private final String command;
 
 	public PlayerCommandReward(IRPGRegionsAPI api) {

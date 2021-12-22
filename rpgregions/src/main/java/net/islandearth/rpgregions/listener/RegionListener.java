@@ -75,6 +75,12 @@ public class RegionListener implements Listener {
                         Discovery discovery = new WorldDiscovery(formattedDate, region);
                         account.addDiscovery(discovery);
                         Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region, discovery));
+                    } else if (prioritised && configuredRegion.isDiscoverable() && has) {
+                        if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> {
+                            if (reward.isAlwaysAward()) {
+                                reward.award(player);
+                            }
+                        });
                     }
                 });
             }

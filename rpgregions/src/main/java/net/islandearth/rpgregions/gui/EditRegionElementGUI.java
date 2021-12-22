@@ -102,7 +102,7 @@ public class EditRegionElementGUI extends RPGRegionsGUI {
     public GuiItem getDefaultGuiItem(IGuiEditable guiEditable, IRPGRegionsRegistry<?> registry, Predicate<ClickType> function) {
         ItemStack item = new ItemStackBuilder(registry.getIcon())
                 .withName("&6" + guiEditable.getName())
-                .withLore("&7No additional data to display", "&c&lShift-Click &cto remove.")
+                .withLore("&e&lClick &7to edit.", "&c&lShift-Click &cto remove.")
                 .build();
         GuiItem guiItem = new GuiItem(item);
         guiItem.setAction(click -> {

@@ -61,6 +61,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -78,12 +79,12 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     private final IGuiFieldElementRegistry guiFieldElementRegistry;
 
     public RPGRegionsManagers(RPGRegions plugin) throws ReflectiveOperationException, CouldNotStartException, IOException {
-        StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase())
+        StorageType.valueOf(plugin.getConfig().getString("settings.storage.mode").toUpperCase(Locale.ROOT))
                 .get()
                 .ifPresent(storageManager1 -> storageManager = storageManager1);
         if (storageManager == null) throw new CouldNotStartException("Could not find StorageManager!");
 
-        Optional<IntegrationManager> integrationManager = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase())
+        Optional<IntegrationManager> integrationManager = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase(Locale.ROOT))
                 .get(plugin);
         if (integrationManager.isPresent()) {
             this.integrationManager = integrationManager.get();

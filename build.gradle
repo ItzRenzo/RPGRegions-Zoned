@@ -55,10 +55,9 @@ allprojects {
         mavenLocal()
 
         maven { url 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
-
         maven { url 'https://repo.codemc.io/repository/maven-snapshots/' }
-
         maven { url 'https://jitpack.io' }
+        maven { url 'https://repo.convallyria.com/snapshots' }
 
         maven {
             name 'papermc-repo'

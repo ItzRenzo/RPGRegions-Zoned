@@ -23,22 +23,22 @@ public class QueryGUI extends RPGRegionsGUI {
     public QueryGUI(RPGRegions plugin, Player player, ConfiguredRegion region, IRPGRegionsRegistry<?> registry) {
         super(plugin, player);
         this.items = new ArrayList<>();
-        ItemStack edit = new ItemStackBuilder(Material.WRITABLE_BOOK)
-                .withName("&6Edit " + registry.getRegistryName())
-                .build();
         ItemStack add = new ItemStackBuilder(Material.WRITABLE_BOOK)
                 .withName("&6Add " + registry.getRegistryName())
                 .build();
-        GuiItem editRegistryGuiItem = new GuiItem(edit, click -> {
-            new EditRegionElementGUI(plugin, player, region, registry).open();
-            XSound.ITEM_BOOK_PAGE_TURN.play(player, 1f, 1f);
-        });
+        ItemStack edit = new ItemStackBuilder(Material.WRITTEN_BOOK)
+                .withName("&6Edit " + registry.getRegistryName())
+                .build();
         GuiItem addRegistryGuiItem = new GuiItem(add, click -> {
             new AddRegionElementGUI(plugin, player, region, registry).open();
             XSound.ITEM_BOOK_PAGE_TURN.play(player, 1f, 1f);
         });
-        items.add(editRegistryGuiItem);
+        GuiItem editRegistryGuiItem = new GuiItem(edit, click -> {
+            new EditRegionElementGUI(plugin, player, region, registry).open();
+            XSound.ITEM_BOOK_PAGE_TURN.play(player, 1f, 1f);
+        });
         items.add(addRegistryGuiItem);
+        items.add(editRegistryGuiItem);
     }
 
     @Override

@@ -8,7 +8,7 @@ import org.bukkit.inventory.ItemStack;
 
 public class ItemReward extends DiscoveryReward {
 
-	@GuiEditable("Item")
+	@GuiEditable(value = "Item", icon = Material.BARREL)
 	private final ItemStack item;
 
 	public ItemReward(IRPGRegionsAPI api) {

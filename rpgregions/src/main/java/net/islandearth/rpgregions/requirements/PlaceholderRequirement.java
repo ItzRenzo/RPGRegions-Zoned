@@ -3,15 +3,16 @@ package net.islandearth.rpgregions.requirements;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public class PlaceholderRequirement extends RegionRequirement {
 
-    @GuiEditable("Compare type")
+    @GuiEditable(value = "Compare type", icon = Material.COMMAND_BLOCK)
     private final CompareType integerCompareType;
-    @GuiEditable("The Placeholder")
+    @GuiEditable(value = "The Placeholder", icon = Material.PAPER)
     private final String placeholder;
-    @GuiEditable("Value to equal, or compare (e.g 5-10). Supports doubles.")
+    @GuiEditable(value = "Value to equal, or compare (e.g 5-10). Supports doubles.", icon = Material.JUNGLE_SIGN)
     private final String equal;
 
     public PlaceholderRequirement(IRPGRegionsAPI api) {

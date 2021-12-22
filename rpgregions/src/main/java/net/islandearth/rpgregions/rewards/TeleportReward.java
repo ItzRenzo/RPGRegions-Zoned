@@ -5,11 +5,12 @@ import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public class TeleportReward extends DiscoveryReward {
 
-    @GuiEditable("Teleport location")
+    @GuiEditable(value = "Teleport location", icon = Material.ENDER_PEARL)
     private Location location;
 
     public TeleportReward(IRPGRegionsAPI api) {

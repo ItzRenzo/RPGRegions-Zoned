@@ -2,11 +2,12 @@ package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public class ExperienceReward extends DiscoveryReward {
 
-	@GuiEditable("Experience")
+	@GuiEditable(value = "Experience", icon = Material.EXPERIENCE_BOTTLE)
 	private final int xp;
 
 	public ExperienceReward(IRPGRegionsAPI api) {
