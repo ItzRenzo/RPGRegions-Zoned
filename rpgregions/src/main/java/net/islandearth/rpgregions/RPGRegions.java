@@ -36,6 +36,7 @@ import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
 import net.islandearth.rpgregions.requirements.AlonsoLevelRequirement;
 import net.islandearth.rpgregions.requirements.DependencyRequirement;
+import net.islandearth.rpgregions.requirements.ItemRequirement;
 import net.islandearth.rpgregions.requirements.LevelRequirement;
 import net.islandearth.rpgregions.requirements.MoneyRequirement;
 import net.islandearth.rpgregions.requirements.PermissionRequirement;
@@ -239,8 +240,10 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 			getLogger().warning("Unable to register requirements");
 			return;
 		}
-		registry.register(LevelRequirement.class);
+
 		registry.register(AlonsoLevelRequirement.class);
+		registry.register(ItemRequirement.class);
+		registry.register(LevelRequirement.class);
 		registry.register(MoneyRequirement.class);
 		registry.register(PlaceholderRequirement.class);
 		registry.register(DependencyRequirement.class);
