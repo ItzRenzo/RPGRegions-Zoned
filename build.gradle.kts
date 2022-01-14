@@ -34,9 +34,6 @@ tasks.shadowJar {
     relocate("net.wesjd", "net.islandearth.rpgregions.libs.anvilgui")
 }
 
-java.targetCompatibility = JavaVersion.VERSION_16
-java.sourceCompatibility = JavaVersion.VERSION_16
-
 allprojects {
     //tasks.withType(JavaCompile).configureEach {
         // ensure that the encoding is set to UTF-8, no matter what the system default is

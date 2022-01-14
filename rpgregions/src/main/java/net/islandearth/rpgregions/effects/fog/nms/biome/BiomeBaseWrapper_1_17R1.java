@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.WorldGenStage;
 public class BiomeBaseWrapper_1_17R1 implements Biome {
 
     private String fogColor, waterColor, waterFogColor, skyColor;
-    private String grassColor,foliageColor;
+    private String grassColor, foliageColor;
 
     @Override
     public BiomeBase build(String fogColor, String waterColor, String waterFogColor, String skyColor) {
