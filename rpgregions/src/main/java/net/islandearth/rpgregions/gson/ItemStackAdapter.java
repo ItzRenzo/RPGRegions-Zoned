@@ -8,6 +8,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
 import com.google.gson.reflect.TypeToken;
+import me.lucko.helper.serialize.Serializers;
+import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import org.bukkit.inventory.ItemStack;
 
 import java.lang.reflect.Type;
@@ -24,11 +26,16 @@ public class ItemStackAdapter implements JsonSerializer<ItemStack>, JsonDeserial
     @Override
     public ItemStack deserialize(JsonElement jsonElement, Type type,
                                  JsonDeserializationContext context) {
-        return ItemStack.deserialize(gson.fromJson(jsonElement, new TypeToken<Map<String, Object>>(){}.getType()));
+        try {
+            return Serializers.deserializeItemstack(jsonElement);
+        } catch (Exception e) { // Legacy data, load it as normal, when it's next saved it will be normal.
+            RPGRegionsAPI.getAPI().getLogger().warning("Trying to migrate legacy ItemStack...");
+            return ItemStack.deserialize(gson.fromJson(jsonElement, new TypeToken<Map<String, Object>>(){}.getType()));
+        }
     }
 
     @Override
     public JsonElement serialize(ItemStack itemStack, Type type, JsonSerializationContext context) {
-        return gson.toJsonTree(itemStack.serialize());
+        return Serializers.serializeItemstack(itemStack);
     }
 }

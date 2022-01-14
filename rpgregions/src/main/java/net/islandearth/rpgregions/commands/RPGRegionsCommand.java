@@ -139,7 +139,6 @@ public class RPGRegionsCommand extends BaseCommand {
         sender.sendMessage(StringUtils.colour("&aSet name of region '" + region + "' to: " + regionName));
     }
 
-
     @Subcommand("remove")
     @CommandPermission("rpgregions.remove")
     @CommandCompletion("@regions")
