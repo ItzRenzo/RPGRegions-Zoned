@@ -28,7 +28,7 @@ public class ItemRequirement extends RegionRequirement {
     public boolean meetsRequirements(Player player) {
         boolean hasItem = false;
         for (ItemStack content : player.getInventory()) {
-            if (content.isSimilar(itemStack)) {
+            if (content != null && content.getType() != Material.AIR && content.isSimilar(itemStack)) {
                 hasItem = true;
                 break;
             }
