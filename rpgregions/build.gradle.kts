@@ -9,12 +9,12 @@ repositories {
 }
 
 dependencies {
-    testImplementation("junit:junit:4.5")
-    testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.12.0")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
     implementation("net.wesjd:anvilgui:1.5.3-SNAPSHOT") // anvilgui
-    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.3") // inventory framework
+    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.4") // inventory framework
     implementation("net.islandearth:languagy:2.0.4-SNAPSHOT") // languagy
     implementation("co.aikar:acf-paper:0.5.0-SNAPSHOT") // commands
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
