@@ -17,6 +17,7 @@ import net.islandearth.rpgregions.gui.element.GuiFieldElementRegistry;
 import net.islandearth.rpgregions.gui.element.IGuiFieldElementRegistry;
 import net.islandearth.rpgregions.gui.element.IntegerGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.ItemStackGuiFieldElement;
+import net.islandearth.rpgregions.gui.element.ListGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.LocationGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.PotionEffectGuiFieldElement;
 import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
@@ -172,6 +173,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         guiFieldElementRegistry.register(new LocationGuiFieldElement());
         guiFieldElementRegistry.register(new PotionEffectGuiFieldElement());
         guiFieldElementRegistry.register(new CompareTypeGuiFieldElement());
+        guiFieldElementRegistry.register(new ListGuiFieldElement());
 
         if (Bukkit.getPluginManager().getPlugin("ProtocolLib") != null && Bukkit.getBukkitVersion().contains("1.17")) {
             plugin.getLogger().info("Detected ProtcolLib, enabling fog support!");

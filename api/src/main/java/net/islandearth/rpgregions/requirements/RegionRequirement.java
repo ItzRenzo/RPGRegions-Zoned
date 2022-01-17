@@ -10,14 +10,21 @@ import org.apache.commons.lang.StringUtils;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedback {
 
     private final transient IRPGRegionsAPI api;
+
     @GuiEditable(value = "Prevent Type", type = GuiEditable.GuiEditableType.CHAT)
     private PreventType preventType;
 
     @GuiEditable(value = "Prevention Entry Message", type = GuiEditable.GuiEditableType.CHAT)
     private String preventMessage;
+
+    @GuiEditable(value = "Prevention Commands", type = GuiEditable.GuiEditableType.CHAT)
+    private List<String> preventCommands;
 
     public RegionRequirement(IRPGRegionsAPI api) {
         this(api, PreventType.TELEPORT);
@@ -26,6 +33,7 @@ public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedb
     public RegionRequirement(IRPGRegionsAPI api, PreventType preventType) {
         this.api = api;
         this.preventType = preventType;
+        this.preventCommands = new ArrayList<>();
     }
 
     public IRPGRegionsAPI getApi() {
@@ -56,6 +64,14 @@ public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedb
 
     public void setPreventMessage(String preventMessage) {
         this.preventMessage = preventMessage;
+    }
+
+    public List<String> getPreventCommands() {
+        return preventCommands;
+    }
+
+    public void setPreventCommands(List<String> preventCommand) {
+        this.preventCommands = preventCommand;
     }
 
     @Override

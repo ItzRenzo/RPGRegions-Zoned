@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.api.integrations;
 
+import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
@@ -8,6 +9,7 @@ import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.MessageUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -82,6 +84,11 @@ public interface IntegrationManager {
                 if (flag) {
                     requirement.getPreventType().prevent(event);
                     if (requirement.getPreventMessage() != null) {
+                        for (String preventCommand : requirement.getPreventCommands()) {
+                            final String converted = Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI") ? PlaceholderAPI.setPlaceholders(player, preventCommand) : preventCommand;
+                            Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), converted.replace("[player]", player.getName()));
+                        }
+
                         String requirementMessage = MessageUtils.setPapi(player, requirement.getPreventMessage());
                         player.sendMessage(ChatColor.translateAlternateColorCodes('&', requirementMessage));
                     } else Translations.CANNOT_ENTER.send(player, requirement.getText(player));
