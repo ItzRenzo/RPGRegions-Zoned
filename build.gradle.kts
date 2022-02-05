@@ -1,30 +1,22 @@
 plugins {
-    id("com.github.johnrengelman.shadow") version("7.1.1")
+    id("com.github.johnrengelman.shadow") version("7.1.2")
     id("java")
 }
 
 group = "net.islandearth.rpgregions"
-version = "1.4.2"
+version = "1.4.3"
 
 java.sourceCompatibility = JavaVersion.VERSION_16
 java.targetCompatibility = JavaVersion.VERSION_16
 
 dependencies {
-    testImplementation("junit:junit:4.5")
+    testImplementation("junit:junit:4.13.2")
     implementation(project(":rpgregions"))
     implementation(project(":modern"))
     implementation(project(":api"))
 }
 
 tasks.shadowJar {
-    //dependencies {
-    //    exclude(dependency {
-    //        it.moduleGroup == 'commons-io'
-    //    })
-    //    exclude(dependency {
-    //        it.moduleGroup == 'commons-codec'
-    //    })
-    //}
     relocate("net.islandearth.languagy", "net.islandearth.rpgregions.libs.languagy")
     relocate("co.aikar.commands", "net.islandearth.rpgregions.libs.acf")
     relocate("co.aikar.idb", "net.islandearth.rpgregions.libs.idb")

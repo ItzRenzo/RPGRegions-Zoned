@@ -18,7 +18,7 @@ dependencies {
     implementation("net.islandearth:languagy:2.0.4-SNAPSHOT") // languagy
     implementation("co.aikar:acf-paper:0.5.0-SNAPSHOT") // commands
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
-    implementation("org.bstats:bstats-bukkit:2.2.1") // plugin stats
+    implementation("org.bstats:bstats-bukkit:3.0.0") // plugin stats
     implementation("io.papermc:paperlib:1.0.4") // paperlib - async teleport on Paper
 
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
@@ -39,7 +39,7 @@ dependencies {
     compileOnly(":AlonsoLevels_v2.0-BETA") // alonsolevels
     compileOnly(":Quests-4.0.1") // quests
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
-    compileOnly("com.github.plan-player-analytics:Plan:5.3.1284") // plan
+    compileOnly("com.github.plan-player-analytics:Plan:5.4.1366") // plan
     compileOnly("io.lumine.xikage:MythicMobs:4.9.1") {
         exclude("org.apache.commons")
     }

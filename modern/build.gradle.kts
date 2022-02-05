@@ -11,7 +11,7 @@ tasks.compileJava {
 }
 
 dependencies {
-    testImplementation("junit:junit:4.12")
+    testImplementation("junit:junit:4.13.2")
     implementation("net.islandearth:languagy:2.0.4-SNAPSHOT") // languagy
 
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {

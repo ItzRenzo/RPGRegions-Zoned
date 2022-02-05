@@ -29,6 +29,3 @@ dependencies {
         exclude("org.apache.commons")
     }
 }
-repositories {
-    mavenCentral()
-}
