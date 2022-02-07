@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.gui.element;
 
+import com.google.common.collect.Lists;
 import net.islandearth.rpgregions.gui.IGuiEditable;
 import org.bukkit.entity.Player;
 
@@ -29,7 +30,7 @@ public class ListGuiFieldElement implements IGuiFieldElement {
 
     @Override
     public List<Class<?>> getType() {
-        return List.of(List.class, ArrayList.class, AbstractList.class);
+        return Lists.newArrayList(List.class, ArrayList.class, AbstractList.class);
     }
 
     @Override

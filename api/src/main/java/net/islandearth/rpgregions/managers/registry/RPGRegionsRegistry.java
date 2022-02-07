@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.managers.registry;
 
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Lists;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import org.bukkit.Material;
 import org.jetbrains.annotations.NotNull;
@@ -57,6 +58,6 @@ public abstract class RPGRegionsRegistry<T> implements IRPGRegionsRegistry<T> {
 
     @Override
     public List<String> getDescription() {
-        return List.of("");
+        return Lists.newArrayList("");
     }
 }

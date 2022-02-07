@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.api.integrations.rpgregions;
 
 import co.aikar.commands.InvalidCommandArgument;
+import com.google.common.collect.Sets;
 import com.google.gson.Gson;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
@@ -66,7 +67,7 @@ public class RPGRegionsIntegration implements IntegrationManager {
         for (RPGRegionsRegion region : regions.values()) {
             if (region.isWithinBounds(location)) foundRegions.add(region);
         }
-        return Set.copyOf(foundRegions);
+        return Sets.newHashSet(foundRegions);
     }
 
     public Optional<RPGRegionsRegion> getRegion(final String name) {
