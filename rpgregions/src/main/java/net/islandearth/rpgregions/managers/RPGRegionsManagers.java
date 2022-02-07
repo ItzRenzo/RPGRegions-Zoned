@@ -147,7 +147,10 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                         warnBlocking(plugin, region);
                         if (region.getEffects() != null)
                             for (RegionEffect effect : region.getEffects()) {
-                                if (effect instanceof FogEffect fogEffect) fogEffect.generateBiomes();
+                                if (effect instanceof FogEffect) {
+                                    FogEffect fogEffect = (FogEffect) effect;
+                                    fogEffect.generateBiomes();
+                                }
                             }
                     } catch (Exception e) {
                         plugin.getLogger().log(Level.SEVERE, "Error loading region config " + file.getName() + ".", e);

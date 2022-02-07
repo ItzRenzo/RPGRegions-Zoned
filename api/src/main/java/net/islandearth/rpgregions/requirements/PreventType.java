@@ -16,9 +16,15 @@ public enum PreventType {
         if (event.getTo() == null) return;
         Player player = event.getPlayer();
         switch (this) {
-            case TELEPORT -> PaperLib.teleportAsync(player, event.getFrom());
-            case PUSH -> player.setVelocity(event.getTo().toVector().subtract(event.getFrom().toVector()).multiply(-3));
-            case CANCEL -> event.setCancelled(true);
+            case TELEPORT:
+                PaperLib.teleportAsync(player, event.getFrom());
+                break;
+            case PUSH:
+                player.setVelocity(event.getTo().toVector().subtract(event.getFrom().toVector()).multiply(-3));
+                break;
+            case CANCEL:
+                event.setCancelled(true);
+                break;
         }
 
         if (getVersionNumber() <= 17) {

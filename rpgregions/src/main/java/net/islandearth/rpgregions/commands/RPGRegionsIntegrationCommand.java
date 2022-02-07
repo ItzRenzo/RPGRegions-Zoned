@@ -72,11 +72,13 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
     @Subcommand("create")
     @CommandCompletion("@regions @region-types")
     public void onCreate(final CommandSender sender, final String name, final String regionType) {
-        RPGRegionsRegion region = switch (regionType.toLowerCase(Locale.ENGLISH)) {
-            case "cuboid" -> new CuboidRegion(name);
-            case "poly" -> new PolyRegion(name);
-            default -> null;
-        };
+        final String regionTypeName = regionType.toLowerCase(Locale.ENGLISH);
+        RPGRegionsRegion region = null;
+        if (regionTypeName.equals("cuboid")) {
+            region = new CuboidRegion(name);
+        } else if(regionTypeName.equals("poly")) {
+            region = new PolyRegion(name);
+        }
 
         if (region == null) {
             sender.sendMessage(ChatColor.RED + "A region of the type " + regionType + " cannot be found!");

@@ -16,7 +16,8 @@ public class ListGuiFieldElement implements IGuiFieldElement {
         try {
             Object object = field.get(guiEditable);
             if (object == null) object = new ArrayList<>();
-            if (object instanceof ArrayList list) {
+            if (object instanceof ArrayList) {
+                List list = (List) object;
                 list.add(String.valueOf(value));
                 field.set(guiEditable, object);
             }

@@ -207,7 +207,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                 if (!player.hasPermission("rpgregions.bypassentry") && configuredRegion.getRequirements() != null) {
                     for (RegionRequirement requirement : configuredRegion.getRequirements()) {
                         boolean meets = requirement.meetsRequirements(player);
-                        if (requirement instanceof DependencyRequirement dependencyRequirement) {
+                        if (requirement instanceof DependencyRequirement) {
+                            DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
                             List<String> discoveries = new ArrayList<>(account.getDiscoveredRegions().keySet());
                             meets = dependencyRequirement.meetsRequirements(discoveries);
                         }

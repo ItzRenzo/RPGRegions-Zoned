@@ -26,7 +26,8 @@ public class ProtocolCreator {
                 for (ConfiguredRegion region : managers.getRegionsCache().getConfiguredRegions().values()) {
                     if (region.getEffects() == null) continue;
                     for (RegionEffect effect : region.getEffects()) {
-                        if (effect instanceof FogEffect fogEffect) {
+                        if (effect instanceof FogEffect) {
+                            FogEffect fogEffect = (FogEffect) effect;
                             event.setPacket(fogEffect.onSendChunk(packet, player));
                         }
                     }

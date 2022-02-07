@@ -65,11 +65,12 @@ public interface IntegrationManager {
         Player player = event.getPlayer();
         IRPGRegionsAPI plugin = RPGRegionsAPI.getAPI();
         Optional<ConfiguredRegion> configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
-        if (configuredRegion.isEmpty()) return false;
+        if (!configuredRegion.isPresent()) return false;
         if (configuredRegion.get().getRequirements() != null) {
             for (RegionRequirement requirement : configuredRegion.get().getRequirements()) {
                 boolean flag = !requirement.meetsRequirements(player) && !player.hasPermission("rpgregions.bypassentry");
-                if (requirement instanceof DependencyRequirement dependencyRequirement) {
+                if (requirement instanceof DependencyRequirement) {
+                    DependencyRequirement dependencyRequirement = (DependencyRequirement) requirement;
                     List<String> discoveries = new ArrayList<>();
                     try {
                         RPGRegionsAccount account = RPGRegionsAPI.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).get();

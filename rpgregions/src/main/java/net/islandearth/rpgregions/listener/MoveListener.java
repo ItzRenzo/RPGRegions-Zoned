@@ -8,7 +8,13 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
-public record MoveListener(RPGRegions plugin) implements Listener {
+public class MoveListener implements Listener {
+
+    private final RPGRegions plugin;
+
+    public MoveListener(final RPGRegions plugin) {
+        this.plugin = plugin;
+    }
 
     @EventHandler
     public void onMove(PlayerMoveEvent event) {

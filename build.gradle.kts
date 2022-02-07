@@ -6,8 +6,9 @@ plugins {
 group = "net.islandearth.rpgregions"
 version = "1.4.3"
 
-java.sourceCompatibility = JavaVersion.VERSION_16
-java.targetCompatibility = JavaVersion.VERSION_16
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(8))
+}
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
@@ -109,6 +110,11 @@ allprojects {
             filesMatching("plugin.yml") {
                 expand("version" to project.version)
             }
+        }
+
+        withType(JavaCompile::class.java) {
+            targetCompatibility = "8"
+            sourceCompatibility = "8"
         }
     }
 }

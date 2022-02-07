@@ -91,7 +91,8 @@ public class RPGRegionsCommand extends BaseCommand {
         }
 
         Location location = null;
-        if (sender instanceof Player player) {
+        if (sender instanceof Player) {
+            Player player = (Player) sender;
             location = player.getLocation();
         }
 
@@ -131,7 +132,7 @@ public class RPGRegionsCommand extends BaseCommand {
     @CommandCompletion("@regions")
     public void onSetName(CommandSender sender, String region, String regionName) {
         Optional<ConfiguredRegion> configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
-        if (configuredRegion.isEmpty()) {
+        if (!configuredRegion.isPresent()) {
             sender.sendMessage(StringUtils.colour("&cRegion '" + region + "' does not exist yet, create it first."));
             return;
         }
@@ -228,8 +229,8 @@ public class RPGRegionsCommand extends BaseCommand {
         saveFuture.thenAccept(saved -> {
            long asyncTotalTime = System.currentTimeMillis() - asyncStartTime;
            StringBuilder sb = new StringBuilder();
-           sb.append(ChatColor.GREEN).append("Done! (%sms)".formatted(mainTotalTime));
-           if (async) sb.append(' ').append(ChatColor.GOLD).append("(async execution took %sms)".formatted(asyncTotalTime));
+           sb.append(ChatColor.GREEN).append(String.format("Done! (%sms)", mainTotalTime));
+           if (async) sb.append(' ').append(ChatColor.GOLD).append(String.format("(async execution took %sms)", asyncTotalTime));
            sender.sendMessage(sb.toString());
         });
     }
@@ -246,13 +247,14 @@ public class RPGRegionsCommand extends BaseCommand {
         }
 
         switch (args.length) {
-            case 1 -> {
+            case 1: {
                 plugin.getManagers().getStorageManager().clearDiscoveries(player.getUniqueId());
                 if (!player.isOnline())
                     plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
                 sender.sendMessage(ChatColor.GREEN + "Players discoveries has been cleared.");
+                break;
             }
-            case 2 -> {
+            case 2: {
                 String regionId = args[1];
                 if (plugin.getManagers().getRegionsCache().getConfiguredRegions().containsKey(regionId)) {
                     plugin.getManagers().getStorageManager().clearDiscovery(player.getUniqueId(), regionId);
@@ -262,8 +264,11 @@ public class RPGRegionsCommand extends BaseCommand {
                 } else {
                     sender.sendMessage(ChatColor.RED + "Region does not exist or is not configured.");
                 }
+                break;
             }
-            default -> sender.sendMessage(ChatColor.RED + "Usage: /rpgregions reset <player> [region_id]");
+            default:
+                sender.sendMessage(ChatColor.RED + "Usage: /rpgregions reset <player> [region_id]");
+                break;
         }
     }
 

@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
-    testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
+    testImplementation("com.github.seeseemelk:MockBukkit:v1.16-SNAPSHOT")
     testImplementation("org.reflections:reflections:0.10.2")
 
     implementation("net.islandearth:languagy:2.0.4-SNAPSHOT") // languagy

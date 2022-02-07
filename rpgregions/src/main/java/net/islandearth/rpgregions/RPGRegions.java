@@ -118,7 +118,8 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		this.registerMetrics();
 
 		// Tell integration to enable
-		if (managers.getIntegrationManager() instanceof RPGRegionsIntegration rpgRegionsIntegration) {
+		if (managers.getIntegrationManager() instanceof RPGRegionsIntegration) {
+			RPGRegionsIntegration rpgRegionsIntegration = (RPGRegionsIntegration) managers.getIntegrationManager();
 			rpgRegionsIntegration.onEnable();
 		}
 	}
@@ -140,7 +141,8 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 			});
 
 			// Tell integration to save
-			if (managers.getIntegrationManager() instanceof RPGRegionsIntegration rpgRegionsIntegration) {
+			if (managers.getIntegrationManager() instanceof RPGRegionsIntegration) {
+				RPGRegionsIntegration rpgRegionsIntegration = (RPGRegionsIntegration) managers.getIntegrationManager();
 				rpgRegionsIntegration.onDisable();
 			}
 
