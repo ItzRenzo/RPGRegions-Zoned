@@ -43,25 +43,25 @@ allprojects {
         mavenCentral()
         mavenLocal()
 
-        maven { url = uri("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") }
-        maven { url = uri("https://repo.codemc.io/repository/maven-snapshots/") }
-        maven { url = uri("https://jitpack.io") }
-        maven { url = uri("https://repo.convallyria.com/snapshots") }
-        maven { url = uri("https://papermc.io/repo/repository/maven-public/") }
-        maven { url = uri("https://oss.sonatype.org/content/groups/public/") }
-        maven { url = uri("https://repo.aikar.co/content/groups/aikar/") }
+        maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
+        maven("https://repo.codemc.io/repository/maven-snapshots/")
+        maven("https://jitpack.io")
+        maven("https://repo.convallyria.com/snapshots")
+        maven("https://papermc.io/repo/repository/maven-public/")
+        maven("https://oss.sonatype.org/content/groups/public/")
+        maven("https://repo.aikar.co/content/groups/aikar/")
 
         // worldguard
-        maven { url = uri("https://maven.enginehub.org/repo/") }
+        maven("https://maven.enginehub.org/repo/")
 
         // PAPI
-        maven { url = uri("https://repo.extendedclip.com/content/repositories/placeholderapi/") }
+        maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
 
         // MythicMobs
-        maven { url = uri("https://mvn.lumine.io/repository/maven-public/") }
+        maven("https://mvn.lumine.io/repository/maven-public/")
 
         // Dynmap
-        maven { url = uri("https://repo.mikeprimm.com") }
+        maven("https://repo.mikeprimm.com")
 
         flatDir { dir("../libraries") }
     }
@@ -81,7 +81,7 @@ allprojects {
             name = "sonatype"
             url = uri("https://oss.sonatype.org/content/groups/public/")
         }
-        maven { url = uri("https://hub.spigotmc.org/nexus/content/repositories/public/") }
+        maven("https://hub.spigotmc.org/nexus/content/repositories/public/")
     }
 
     dependencies {

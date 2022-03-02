@@ -4,8 +4,8 @@ plugins {
 }
 
 repositories {
-    maven { url = uri("https://repo.codemc.io/repository/nms/") }
-    maven { url = uri("https://repo.dmulloy2.net/repository/public/") }
+    maven("https://repo.codemc.io/repository/nms/")
+    maven("https://repo.dmulloy2.net/repository/public/")
 }
 
 dependencies {
@@ -14,7 +14,7 @@ dependencies {
     testImplementation("org.reflections:reflections:0.10.2")
 
     implementation("net.wesjd:anvilgui:1.5.3-SNAPSHOT") // anvilgui
-    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.4") // inventory framework
+    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.5") // inventory framework
     implementation("net.islandearth:languagy:2.0.4-SNAPSHOT") // languagy
     implementation("co.aikar:acf-paper:0.5.0-SNAPSHOT") // commands
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
@@ -31,7 +31,7 @@ dependencies {
         exclude("org.spigotmc")
     }
     //compileOnly 'com.zaxxer:HikariCP:2.4.1' // IMPLEMENTED VIA LIBRARIES - database
-    compileOnly("org.spigotmc:spigot:1.17.1-R0.1-SNAPSHOT") // spigot
+    compileOnly("org.spigotmc:spigot:1.18.2-R0.1-SNAPSHOT") // spigot
     compileOnly("me.clip:placeholderapi:2.10.4") // PAPI
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") { // vault
         exclude("org.bukkit")
