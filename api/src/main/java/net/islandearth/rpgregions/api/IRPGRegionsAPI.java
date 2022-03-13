@@ -1,7 +1,7 @@
 package net.islandearth.rpgregions.api;
 
+import com.convallyria.languagy.api.language.Translator;
 import com.google.gson.Gson;
-import net.islandearth.languagy.api.language.Translator;
 import net.islandearth.rpgregions.managers.IRPGRegionsManagers;
 import org.bukkit.configuration.Configuration;
 

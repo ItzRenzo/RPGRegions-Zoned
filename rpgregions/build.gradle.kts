@@ -1,8 +1,3 @@
-plugins {
-    id("com.github.johnrengelman.shadow")
-    id("java")
-}
-
 repositories {
     maven("https://repo.codemc.io/repository/nms/")
     maven("https://repo.dmulloy2.net/repository/public/")
@@ -15,7 +10,6 @@ dependencies {
 
     implementation("net.wesjd:anvilgui:1.5.3-SNAPSHOT") // anvilgui
     implementation("com.github.stefvanschie.inventoryframework:IF:0.10.5") // inventory framework
-    implementation("net.islandearth:languagy:2.0.4-SNAPSHOT") // languagy
     implementation("co.aikar:acf-paper:0.5.0-SNAPSHOT") // commands
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
     implementation("org.bstats:bstats-bukkit:3.0.0") // plugin stats
@@ -31,7 +25,6 @@ dependencies {
         exclude("org.spigotmc")
     }
     //compileOnly 'com.zaxxer:HikariCP:2.4.1' // IMPLEMENTED VIA LIBRARIES - database
-    compileOnly("org.spigotmc:spigot:1.18.2-R0.1-SNAPSHOT") // spigot
     compileOnly("me.clip:placeholderapi:2.10.4") // PAPI
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") { // vault
         exclude("org.bukkit")
@@ -44,7 +37,6 @@ dependencies {
         exclude("org.apache.commons")
     }
     compileOnly(":Dynmap-3.1-spigot") // Dynmap
-    compileOnly("org.jetbrains:annotations:22.0.0")
     compileOnly("com.comphenix.protocol:ProtocolLib:4.7.0")
 
     compileOnly(project(":api"))

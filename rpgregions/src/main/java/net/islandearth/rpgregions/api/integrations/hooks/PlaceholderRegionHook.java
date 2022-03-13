@@ -64,7 +64,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                 if (plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).isPresent())
                     return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).get().getCustomName();
                 else
-                    return Translations.UNKNOWN_REGION.get(player);
+                    return Translations.UNKNOWN_REGION.get(player).get(0);
             case "discovered_count":
                 // We have to do a blocking operation :(
                 try {

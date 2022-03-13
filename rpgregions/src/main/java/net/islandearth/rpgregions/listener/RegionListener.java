@@ -65,7 +65,7 @@ public class RegionListener implements Listener {
                     }
 
                     if (configuredRegion.showActionbar() && event.hasChanged() && prioritised) {
-                        player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName())));
+                        player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName()).get(0)));
                     }
 
                     if (!has && configuredRegion.isDiscoverable() && prioritised) {

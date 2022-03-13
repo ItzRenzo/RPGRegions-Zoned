@@ -3,13 +3,10 @@ package net.islandearth.rpgregions;
 import co.aikar.commands.InvalidCommandArgument;
 import co.aikar.commands.PaperCommandManager;
 import co.aikar.idb.DB;
+import com.convallyria.languagy.api.language.Translator;
 import com.google.common.collect.ImmutableList;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.islandearth.languagy.api.language.Language;
-import net.islandearth.languagy.api.language.LanguagyImplementation;
-import net.islandearth.languagy.api.language.LanguagyPluginHook;
-import net.islandearth.languagy.api.language.Translator;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.api.integrations.rpgregions.RPGRegionsIntegration;
@@ -63,7 +60,6 @@ import org.bstats.charts.SimplePie;
 import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -78,7 +74,7 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 
-public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, LanguagyPluginHook {
+public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 	
 	private RPGRegionsManagers managers;
 	private PaperCommandManager commandManager;
@@ -92,7 +88,6 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		return translator;
 	}
 
-	@LanguagyImplementation(Language.ENGLISH)
 	private Translator translator;
 
 	@Override
@@ -113,7 +108,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		this.registerEffects();
 		this.registerListeners();
 		this.registerCommands();
-		this.hook(this);
+		this.translator = Translator.of(this);
 		this.registerTasks();
 		this.registerMetrics();
 
@@ -260,11 +255,6 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI, Lang
 		registry.register(PotionRegionEffect.class);
 		registry.register(FogEffect.class);
 		registry.register(VanishEffect.class);
-	}
-
-	@Override
-	public void onLanguagyHook() {
-		translator.setDisplay(Material.MAP);
 	}
 
 	@Override

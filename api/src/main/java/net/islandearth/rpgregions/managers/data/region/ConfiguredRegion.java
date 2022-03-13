@@ -236,7 +236,7 @@ public class ConfiguredRegion {
     @NotNull
     public List<String> getTitle(Player player) {
         if (title == null) {
-            return Translations.DISCOVERED_TITLE.getList(player, customName);
+            return Translations.DISCOVERED_TITLE.get(player, customName);
         }
 
         List<String> translatedTitle = new ArrayList<>();
@@ -252,7 +252,7 @@ public class ConfiguredRegion {
     @NotNull
     public List<String> getSubtitle(Player player) {
         if (subtitle == null) {
-            return Translations.DISCOVERED_SUBTITLE.getList(player, customName);
+            return Translations.DISCOVERED_SUBTITLE.get(player, customName);
         }
 
         List<String> translatedSubtitle = new ArrayList<>();
@@ -268,7 +268,7 @@ public class ConfiguredRegion {
     @NotNull
     public List<String> getDiscoveredTitle(Player player) {
         if (discoveredTitle == null) {
-            return Translations.ALREADY_DISCOVERED_TITLE.getList(player, customName);
+            return Translations.ALREADY_DISCOVERED_TITLE.get(player, customName);
         }
 
         List<String> translatedTitle = new ArrayList<>();
@@ -284,7 +284,7 @@ public class ConfiguredRegion {
     @NotNull
     public List<String> getDiscoveredSubtitle(Player player) {
         if (discoveredSubtitle == null) {
-            return Translations.ALREADY_DISCOVERED_SUBTITLE.getList(player, customName);
+            return Translations.ALREADY_DISCOVERED_SUBTITLE.get(player, customName);
         }
 
         List<String> translatedSubtitle = new ArrayList<>();

@@ -39,6 +39,9 @@ allprojects {
         //options.deprecation = true
     //}
 
+    apply(plugin = "com.github.johnrengelman.shadow")
+    apply(plugin = "java")
+
     repositories {
         mavenCentral()
         mavenLocal()
@@ -46,7 +49,7 @@ allprojects {
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
         maven("https://repo.codemc.io/repository/maven-snapshots/")
         maven("https://jitpack.io")
-        maven("https://repo.convallyria.com/snapshots")
+        maven("https://repo.convallyria.com/releases")
         maven("https://papermc.io/repo/repository/maven-public/")
         maven("https://oss.sonatype.org/content/groups/public/")
         maven("https://repo.aikar.co/content/groups/aikar/")
@@ -64,6 +67,13 @@ allprojects {
         maven("https://repo.mikeprimm.com")
 
         flatDir { dir("../libraries") }
+    }
+
+    dependencies {
+        implementation("com.convallyria.languagy:api:3.0.0")
+
+        compileOnly("org.spigotmc:spigot-api:1.18.2-R0.1-SNAPSHOT") // spigot
+        compileOnly("org.jetbrains:annotations:23.0.0")
     }
 }
 

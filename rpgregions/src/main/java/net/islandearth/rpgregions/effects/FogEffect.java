@@ -1,23 +1,14 @@
 package net.islandearth.rpgregions.effects;
 
+import com.comphenix.protocol.PacketType;
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.ProtocolManager;
 import com.comphenix.protocol.events.PacketContainer;
-import com.mojang.serialization.Lifecycle;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
-import net.islandearth.rpgregions.effects.fog.nms.biome.BiomeBaseWrapper_1_17R1;
 import net.islandearth.rpgregions.gui.GuiEditable;
-import net.minecraft.core.IRegistry;
-import net.minecraft.core.IRegistryWritable;
-import net.minecraft.network.protocol.game.PacketPlayOutMapChunk;
-import net.minecraft.resources.MinecraftKey;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.dedicated.DedicatedServer;
-import net.minecraft.world.level.biome.BiomeBase;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.World;
-import org.bukkit.craftbukkit.v1_17_R1.CraftChunk;
-import org.bukkit.craftbukkit.v1_17_R1.CraftServer;
-import org.bukkit.craftbukkit.v1_17_R1.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -37,7 +28,7 @@ public class FogEffect extends RegionEffect {
     @GuiEditable("Grass Colour") private final String grassColour;
     @GuiEditable("Foilage Colour") private final String foilageColour;
 
-    private transient BiomeBase biomeBase;
+    //private transient BiomeBase biomeBase;
     private transient int biomeId;
     private transient List<UUID> effect;
 
@@ -53,7 +44,7 @@ public class FogEffect extends RegionEffect {
     }
 
     public void generateBiomes() {
-        ResourceKey<BiomeBase> key = ResourceKey.a(IRegistry.aO, new MinecraftKey(UUID.randomUUID().toString()));
+        /*ResourceKey<BiomeBase> key = ResourceKey.a(IRegistry.aO, new MinecraftKey(UUID.randomUUID().toString()));
         BiomeBase biomeBase = new BiomeBaseWrapper_1_17R1()
                 .build(fogColour,
                         waterColour,
@@ -66,7 +57,7 @@ public class FogEffect extends RegionEffect {
         IRegistryWritable<BiomeBase> rw = ds.getCustomRegistry().b(IRegistry.aO);
         rw.a(key, biomeBase, Lifecycle.stable());
         this.biomeId = ds.getCustomRegistry().d(IRegistry.aO).getId(biomeBase);
-        this.biomeBase = biomeBase;
+        this.biomeBase = biomeBase;*/
     }
 
     @Override
@@ -75,9 +66,16 @@ public class FogEffect extends RegionEffect {
 
         if (!effect.contains(player.getUniqueId())) {
             effect.add(player.getUniqueId());
+
+            ProtocolManager manager = ProtocolLibrary.getProtocolManager();
             for (Chunk chunk : getChunkAround(player.getLocation().getChunk(), Bukkit.getServer().getViewDistance())) {
-                net.minecraft.world.level.chunk.Chunk c = ((CraftChunk)chunk).getHandle();
-                ((CraftPlayer) player).getHandle().b.sendPacket(new PacketPlayOutMapChunk(c));
+                final PacketContainer packetContainer = new PacketContainer(PacketType.Play.Server.MAP_CHUNK);
+
+                //try {
+                //    manager.sendServerPacket(player, packetContainer);
+                //} catch (InvocationTargetException e) {
+                //    e.printStackTrace();
+                //}
             }
         }
     }
@@ -89,8 +87,8 @@ public class FogEffect extends RegionEffect {
         if (effect.contains(player.getUniqueId())) {
             effect.remove(player.getUniqueId());
             for (Chunk chunk : getChunkAround(player.getLocation().getChunk(), Bukkit.getServer().getViewDistance())) {
-                net.minecraft.world.level.chunk.Chunk c = ((CraftChunk)chunk).getHandle();
-                ((CraftPlayer) player).getHandle().b.sendPacket(new PacketPlayOutMapChunk(c));
+                //net.minecraft.world.level.chunk.Chunk c = ((CraftChunk)chunk).getHandle();
+                //((CraftPlayer) player).getHandle().b.sendPacket(new PacketPlayOutMapChunk(c));
             }
         }
     }
