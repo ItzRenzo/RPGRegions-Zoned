@@ -3,9 +3,6 @@ plugins {
     id("java")
 }
 
-group = "net.islandearth.rpgregions"
-version = "1.4.3"
-
 java.sourceCompatibility = JavaVersion.VERSION_16
 java.targetCompatibility = JavaVersion.VERSION_16
 
@@ -17,16 +14,19 @@ dependencies {
 }
 
 allprojects {
-    //tasks.withType(JavaCompile).configureEach {
-        // ensure that the encoding is set to UTF-8, no matter what the system default is
-        // this fixes some edge cases with special characters not displaying correctly
-        // see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
-        // If Javadoc is generated, this must be specified in that task too.
-        //it.options.encoding = "UTF-8"
+    group = "net.islandearth.rpgregions"
+    version = "1.4.3"
 
-        // Force warnings
-        //options.compilerArgs << '-Xlint:all'
-        //options.deprecation = true
+    //tasks.withType(JavaCompile).configureEach {
+    // ensure that the encoding is set to UTF-8, no matter what the system default is
+    // this fixes some edge cases with special characters not displaying correctly
+    // see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
+    // If Javadoc is generated, this must be specified in that task too.
+    //it.options.encoding = "UTF-8"
+
+    // Force warnings
+    //options.compilerArgs << '-Xlint:all'
+    //options.deprecation = true
     //}
 
     apply(plugin = "com.github.johnrengelman.shadow")
@@ -57,35 +57,6 @@ allprojects {
         maven("https://repo.mikeprimm.com")
 
         flatDir { dir("../libraries") }
-    }
-
-    dependencies {
-        implementation("com.convallyria.languagy:api:3.0.0")
-
-        compileOnly("org.spigotmc:spigot-api:1.18.2-R0.1-SNAPSHOT") // spigot
-        compileOnly("org.jetbrains:annotations:23.0.0")
-    }
-}
-
-allprojects {
-    group = "net.islandearth.rpgregions"
-    version = "1.4.2"
-
-    apply(plugin = "com.github.johnrengelman.shadow")
-    apply(plugin = "java")
-
-    repositories {
-        mavenCentral()
-        mavenLocal()
-        maven {
-            name = "sonatype"
-            url = uri("https://oss.sonatype.org/content/groups/public/")
-        }
-        maven("https://hub.spigotmc.org/nexus/content/repositories/public/")
-    }
-
-    dependencies {
-
     }
 
     tasks {

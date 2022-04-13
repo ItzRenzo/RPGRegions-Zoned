@@ -3,6 +3,7 @@ dependencies {
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
+    implementation("com.convallyria.languagy:api:3.0.0")
     implementation("net.wesjd:anvilgui:1.5.3-SNAPSHOT") // anvilgui
     implementation("com.github.stefvanschie.inventoryframework:IF:0.10.5") // inventory framework
     implementation("co.aikar:acf-paper:0.5.0-SNAPSHOT") // commands
@@ -10,6 +11,7 @@ dependencies {
     implementation("org.bstats:bstats-bukkit:3.0.0") // plugin stats
     implementation("io.papermc:paperlib:1.0.4") // paperlib - async teleport on Paper
 
+    compileOnly("org.spigotmc:spigot-api:1.18.2-R0.1-SNAPSHOT")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
         exclude("com.destroystokyo.paper")
         exclude("org.spigotmc")
@@ -52,8 +54,9 @@ tasks {
     }
 
     shadowJar {
-        relocate("net.islandearth.languagy", "net.islandearth.rpgregions.libs.languagy")
+        relocate("com.convallyria.languagy", "net.islandearth.rpgregions.libs.languagy")
         relocate("co.aikar.commands", "net.islandearth.rpgregions.libs.acf")
+        relocate("co.aikar.locales", "net.islandearth.rpgregions.libs.acf.locales")
         relocate("co.aikar.idb", "net.islandearth.rpgregions.libs.idb")
         relocate("com.github.stefvanschie.inventoryframework", "net.islandearth.rpgregions.libs.inventoryframework")
         relocate("org.bstats", "net.islandearth.rpgregions.libs.bstats")
