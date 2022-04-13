@@ -120,6 +120,8 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 
 	@Override
 	public void onDisable() {
+		translator.close();
+
 		if (managers == null || managers.getRegionsCache() == null || managers.getStorageManager() == null) {
 			getLogger().warning("Unable to save data as managers were null");
 		} else {
