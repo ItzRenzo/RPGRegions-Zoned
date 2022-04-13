@@ -7,8 +7,7 @@ dependencies {
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
-    implementation("io.papermc:paperlib:1.0.4") // paperlib - async teleport on Paper
-
+    compileOnly("io.papermc:paperlib:1.0.4") // we include paperlib and relocate elsewhere
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") // vault
     compileOnly("me.clip:placeholderapi:2.10.4") // PAPI
     compileOnly(":AlonsoLevels_v2.0-BETA") // alonsolevels
@@ -22,7 +21,7 @@ dependencies {
         exclude("org.bukkit")
         exclude("org.spigotmc")
     }
-    compileOnly("io.lumine.xikage:MythicMobs:4.9.1") {
+    compileOnly("io.lumine:Mythic-Dist:5.0.3-SNAPSHOT") {
         exclude("org.apache.commons")
     }
 }

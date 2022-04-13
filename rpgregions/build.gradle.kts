@@ -1,8 +1,3 @@
-repositories {
-    maven("https://repo.codemc.io/repository/nms/")
-    maven("https://repo.dmulloy2.net/repository/public/")
-}
-
 dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
@@ -47,11 +42,22 @@ configurations.all {
     exclude("commons-codec")
 }
 
-tasks.javadoc {
-    exclude("net/islandearth/rpgregions/translation/**")
-    exclude("net/islandearth/rpgregions/listener/**")
-    exclude("net/islandearth/rpgregions/gson/**")
-    exclude("net/islandearth/rpgregions/commands/**")
-    exclude("net/islandearth/rpgregions/utils/**")
-}
+tasks {
+    javadoc {
+        exclude("net/islandearth/rpgregions/translation/**")
+        exclude("net/islandearth/rpgregions/listener/**")
+        exclude("net/islandearth/rpgregions/gson/**")
+        exclude("net/islandearth/rpgregions/commands/**")
+        exclude("net/islandearth/rpgregions/utils/**")
+    }
 
+    shadowJar {
+        relocate("net.islandearth.languagy", "net.islandearth.rpgregions.libs.languagy")
+        relocate("co.aikar.commands", "net.islandearth.rpgregions.libs.acf")
+        relocate("co.aikar.idb", "net.islandearth.rpgregions.libs.idb")
+        relocate("com.github.stefvanschie.inventoryframework", "net.islandearth.rpgregions.libs.inventoryframework")
+        relocate("org.bstats", "net.islandearth.rpgregions.libs.bstats")
+        relocate("io.papermc.lib", "net.islandearth.rpgregions.libs.paperlib")
+        relocate("net.wesjd", "net.islandearth.rpgregions.libs.anvilgui")
+    }
+}
