@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentMap;
 
 public interface IStorageManager {
 
-     List<Long> TIMINGS = new LinkedList<>();
+    List<Long> TIMINGS = new LinkedList<>();
 
     /**
      * Gets a player's account from the storage.
