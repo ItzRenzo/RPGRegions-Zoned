@@ -14,8 +14,8 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -106,7 +106,7 @@ public class WorldGuardIntegration implements IntegrationManager {
     }
 
     @Override
-    @NotNull
+    @NonNull
     public List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
         List<Location> points = new ArrayList<>();
         for (ProtectedRegion protectedRegion : getProtectedRegions(regionLocation)) {

@@ -18,7 +18,6 @@ dependencies {
     compileOnly(":GriefPrevention") // griefprevention
     if (ultraRegionsSupport) compileOnly(":UltraRegions") // ultraregions
 
-    compileOnly("org.jetbrains:annotations:23.0.0")
-    compileOnly(project(":api"))
-    compileOnly(project(":rpgregions"))
+    compileOnly(project(":api", "shadow"))
+    compileOnly(project(":rpgregions", "shadow"))
 }

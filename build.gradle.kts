@@ -70,6 +70,9 @@ allprojects {
 
         shadowJar {
             archiveClassifier.set("")
+
+            relocate("com.convallyria.languagy", "net.islandearth.rpgregions.libs.languagy")
+            relocate("io.papermc.lib", "net.islandearth.rpgregions.libs.paperlib")
         }
 
         build {
