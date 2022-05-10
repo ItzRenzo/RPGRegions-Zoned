@@ -16,9 +16,29 @@ public class QuestReward extends DiscoveryReward implements Blocking {
     @GuiEditable("Quest id")
     private final String questId;
 
+    @GuiEditable("Start or complete?")
+    private final boolean start;
+
+    @GuiEditable("Ignore requirements for starting?")
+    private final boolean ignoreRequirements;
+
     public QuestReward(IRPGRegionsAPI api) {
         super(api);
         this.questId = "test";
+        this.start = true;
+        this.ignoreRequirements = false;
+    }
+
+    public String getQuestId() {
+        return questId;
+    }
+
+    public boolean startOrComplete() {
+        return start;
+    }
+
+    public boolean ignoreRequirements() {
+        return ignoreRequirements;
     }
 
     @Override
@@ -28,7 +48,8 @@ public class QuestReward extends DiscoveryReward implements Blocking {
             Quester quester = quests.getStorage().loadQuesterData(player.getUniqueId()).get();
             Quest quest = quests.getQuestById(questId);
             if (quest == null) return;
-            quest.completeQuest(quester);
+            if (start) quester.takeQuest(quest, ignoreRequirements);
+            else quest.completeQuest(quester);
         } catch (InterruptedException | ExecutionException e) {
             e.printStackTrace();
         }
@@ -39,6 +60,7 @@ public class QuestReward extends DiscoveryReward implements Blocking {
         return "Quest";
     }
 
+    @Override
     public String getPluginRequirement() {
         return "Quests";
     }

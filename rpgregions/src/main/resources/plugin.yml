@@ -4,7 +4,7 @@ main: net.islandearth.rpgregions.RPGRegions
 api-version: '1.16'
 libraries:
   - "com.zaxxer:HikariCP:4.0.3" # database
-softdepend: [Hyperverse, Multiverse, Languagy, UltraRegions, WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention, Vault, MythicMobs, AlonsoLevels, Dynmap, ProtocolLib]
+softdepend: [Hyperverse, Multiverse, UltraRegions, WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention, Vault, MythicMobs, AlonsoLevels, Dynmap, ProtocolLib, Quests, BetonQuest]
 authors: [SamB440]
 description: Discoverable regions
 website: https://fortitude.islandearth.net

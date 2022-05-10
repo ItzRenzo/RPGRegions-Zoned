@@ -1,3 +1,7 @@
+repositories {
+    maven("https://betonquest.org/nexus/repository/betonquest/")
+}
+
 dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
@@ -28,6 +32,7 @@ dependencies {
     }
     compileOnly(":AlonsoLevels_v2.0-BETA") // alonsolevels
     compileOnly(":Quests-4.0.1") // quests
+    compileOnly("pl.betoncraft:betonquest:1.12.0")
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
     compileOnly("com.github.plan-player-analytics:Plan:5.4.1366") // plan
     compileOnly("io.lumine.xikage:MythicMobs:4.9.1") {
