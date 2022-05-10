@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.managers.data;
 
-import com.google.common.collect.ImmutableMap;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Bukkit;
@@ -35,8 +34,8 @@ public class RPGRegionsCache implements IRPGRegionsCache {
     }
 
     @Override
-    public ImmutableMap<String, ConfiguredRegion> getConfiguredRegions() {
-        return ImmutableMap.copyOf(configuredRegions);
+    public Map<String, ConfiguredRegion> getConfiguredRegions() {
+        return Map.copyOf(configuredRegions);
     }
 
     @Override
