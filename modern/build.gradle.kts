@@ -16,6 +16,7 @@ dependencies {
     }
     compileOnly(":Residence4.9.2.2") // residence
     compileOnly(":GriefPrevention") // griefprevention
+    compileOnly("com.github.angeschossen:LandsAPI:6.0.2") // lands
     if (ultraRegionsSupport) compileOnly(":UltraRegions") // ultraregions
 
     compileOnly(project(":api", "shadow"))
