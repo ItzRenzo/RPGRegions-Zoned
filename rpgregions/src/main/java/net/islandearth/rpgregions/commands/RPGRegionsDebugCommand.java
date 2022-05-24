@@ -67,6 +67,12 @@ public class RPGRegionsDebugCommand extends BaseCommand {
         });
     }
 
+
+    @Subcommand("enable")
+    public void onEnable(CommandSender sender) {
+        plugin.getConfig().set("settings.dev.debug", !plugin.debug());
+    }
+
     @Subcommand("cache")
     public void onCache(CommandSender sender) {
         IStorageManager storageManager = plugin.getManagers().getStorageManager();
