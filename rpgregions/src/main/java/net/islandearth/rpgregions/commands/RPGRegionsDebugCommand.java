@@ -68,9 +68,12 @@ public class RPGRegionsDebugCommand extends BaseCommand {
     }
 
 
-    @Subcommand("enable")
+    @Subcommand("enable|disable")
     public void onEnable(CommandSender sender) {
-        plugin.getConfig().set("settings.dev.debug", !plugin.debug());
+        final boolean newValue = !plugin.debug();
+        plugin.getConfig().set("settings.dev.debug", newValue);
+        if (newValue) sender.sendMessage(ChatColor.GREEN + "Debug enabled.");
+        else sender.sendMessage(ChatColor.RED + "Debug disabled.");
     }
 
     @Subcommand("cache")
