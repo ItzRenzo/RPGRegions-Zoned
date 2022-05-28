@@ -59,6 +59,10 @@ allprojects {
         flatDir { dir("../libraries") }
     }
 
+    dependencies {
+        implementation("com.convallyria.languagy:api:3.0.0")
+    }
+
     tasks {
         test {
             useJUnitPlatform()

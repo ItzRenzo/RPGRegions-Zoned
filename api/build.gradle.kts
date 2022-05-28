@@ -8,7 +8,6 @@ dependencies {
     testImplementation("org.reflections:reflections:0.10.2")
 
     compileOnly("org.spigotmc:spigot-api:1.18.2-R0.1-SNAPSHOT")
-    compileOnly("com.convallyria.languagy:api:3.0.0")
     compileOnly("io.papermc:paperlib:1.0.4") // we include paperlib and relocate elsewhere
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") // vault
     compileOnly("me.clip:placeholderapi:2.10.4") // PAPI
