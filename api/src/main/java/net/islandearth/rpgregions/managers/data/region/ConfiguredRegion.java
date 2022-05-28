@@ -347,15 +347,22 @@ public class ConfiguredRegion {
         return file;
     }
 
-    public void save(IRPGRegionsAPI plugin) {
+    public void save(IRPGRegionsAPI plugin, File file) {
         try {
-            File file = this.findFile(plugin);
             if (file == null) file = new File(plugin.getDataFolder() + "/regions/" + this.id + ".json");
             try (Writer writer = new FileWriter(file)) {
                 Gson gson = plugin.getGson();
                 gson.toJson(this, writer);
                 writer.flush();
             }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void save(IRPGRegionsAPI plugin) {
+        try {
+            this.save(plugin, this.findFile(plugin));
         } catch (IOException e) {
             e.printStackTrace();
         }

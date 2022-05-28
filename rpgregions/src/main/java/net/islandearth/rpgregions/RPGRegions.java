@@ -14,6 +14,7 @@ import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsR
 import net.islandearth.rpgregions.commands.DiscoveriesCommand;
 import net.islandearth.rpgregions.commands.RPGRegionsCommand;
 import net.islandearth.rpgregions.commands.RPGRegionsDebugCommand;
+import net.islandearth.rpgregions.commands.RPGRegionsExportCommand;
 import net.islandearth.rpgregions.effects.FogEffect;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
@@ -200,6 +201,14 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
             }
             return files;
         });
+        manager.getCommandCompletions().registerAsyncCompletion("templates", context -> {
+            File templates = new File(this.getDataFolder() + File.separator + "templates");
+            List<String> files = new ArrayList<>();
+            for (File file : templates.listFiles()) {
+                files.add(file.getName());
+            }
+            return files;
+        });
         manager.getCommandContexts().registerContext(ConfiguredRegion.class, context -> {
             String id = context.popFirstArg();
             for (ConfiguredRegion region : managers.getRegionsCache().getConfiguredRegions().values()) {
@@ -212,6 +221,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         manager.registerCommand(new RPGRegionsCommand(this));
         manager.registerCommand(new DiscoveriesCommand(this));
         manager.registerCommand(new RPGRegionsDebugCommand(this));
+        manager.registerCommand(new RPGRegionsExportCommand(this));
     }
 
     private void registerRewards() {

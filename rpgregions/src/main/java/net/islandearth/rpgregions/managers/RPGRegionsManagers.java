@@ -99,8 +99,11 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         registry.put(RegionRewardRegistry.class, new RegionRewardRegistry());
         registry.put(RegionEffectRegistry.class, new RegionEffectRegistry());
 
-        File folder = new File(plugin.getDataFolder() + "/regions/");
+        File folder = new File(plugin.getDataFolder() + File.separator + "regions");
         if (!folder.exists()) folder.mkdirs();
+
+        File templates = new File(plugin.getDataFolder() + File.separator + "templates");
+        if (!templates.exists()) templates.mkdirs();
 
         // Generate an example config
         List<DiscoveryReward> rewards = new ArrayList<>();
