@@ -39,8 +39,8 @@ import java.util.stream.Stream;
 
 public class ConfiguredRegion {
 
-    private final UUID world;
-    private final String id;
+    private UUID world;
+    private String id;
     private String customName;
     private final List<DiscoveryReward> rewards;
     @NeedsGUI private Sound sound;
@@ -112,6 +112,11 @@ public class ConfiguredRegion {
 
     public String getId() {
         return id;
+    }
+
+    @Deprecated //todo find better way to do this (templates)
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getCustomName() {
@@ -191,6 +196,11 @@ public class ConfiguredRegion {
     @Nullable
     public World getWorld() {
         return Bukkit.getWorld(world);
+    }
+
+    @Deprecated //todo find better way to do this (templates)
+    public void setWorld(UUID world) {
+        this.world = world;
     }
 
     public boolean isDiscoverable() {

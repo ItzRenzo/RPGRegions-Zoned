@@ -8,12 +8,14 @@ import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.plugin.Plugin;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -23,11 +25,22 @@ import java.util.Set;
 public class LandsIntegration implements IntegrationManager {
 
     private final IRPGRegionsAPI plugin;
+    private final YamlConfiguration config;
     private final me.angeschossen.lands.api.integration.LandsIntegration lands;
 
     public LandsIntegration(IRPGRegionsAPI plugin) {
         this.plugin = plugin;
+        this.config = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder() + File.separator + "integrations" + File.separator + "lands.yml"));
         this.lands = new me.angeschossen.lands.api.integration.LandsIntegration((Plugin) plugin);
+        Bukkit.getPluginManager().registerEvents(new LandsListener(this), (Plugin) plugin);
+    }
+
+    public IRPGRegionsAPI getPlugin() {
+        return plugin;
+    }
+
+    public YamlConfiguration getConfig() {
+        return config;
     }
 
     @Override

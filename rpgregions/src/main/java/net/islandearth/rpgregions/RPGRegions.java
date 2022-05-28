@@ -162,6 +162,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 
     private void createConfig() {
         saveDefaultConfig(); // Moved to config.yml
+        saveResource("integrations/lands.yml", false);
     }
 
     private void registerListeners() {
