@@ -3,13 +3,14 @@ package net.islandearth.rpgregions.requirements;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.utils.PlaceholderCompareType;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public class PlaceholderRequirement extends RegionRequirement {
 
     @GuiEditable(value = "Compare type", icon = Material.COMMAND_BLOCK)
-    private final CompareType integerCompareType;
+    private final PlaceholderCompareType integerCompareType;
     @GuiEditable(value = "The Placeholder", icon = Material.PAPER)
     private final String placeholder;
     @GuiEditable(value = "Value to equal, or compare (e.g 5-10). Supports doubles.", icon = Material.JUNGLE_SIGN)
@@ -21,7 +22,7 @@ public class PlaceholderRequirement extends RegionRequirement {
 
     public PlaceholderRequirement(IRPGRegionsAPI api, String placeholder, String equal) {
         super(api);
-        this.integerCompareType = CompareType.GREATER_THAN_OR_EQUAL_TO;
+        this.integerCompareType = PlaceholderCompareType.GREATER_THAN_OR_EQUAL_TO;
         this.placeholder = placeholder;
         this.equal = equal;
     }
@@ -30,7 +31,7 @@ public class PlaceholderRequirement extends RegionRequirement {
     public boolean meetsRequirements(Player player) {
         try {
             double parsedNumber = Double.parseDouble(PlaceholderAPI.setPlaceholders(player, placeholder));
-            if (integerCompareType == CompareType.RANGE) {
+            if (integerCompareType == PlaceholderCompareType.RANGE) {
                 double lower = Double.parseDouble(equal.split("-")[0]);
                 double upper = Double.parseDouble(equal.split("-")[1]);
                 return parsedNumber >= lower && parsedNumber <= upper;
@@ -69,7 +70,12 @@ public class PlaceholderRequirement extends RegionRequirement {
         }
         return false;
     }
-    
+
+    @Override
+    public String getPluginRequirement() {
+        return "PlaceholderAPI";
+    }
+
     @Override
     public String getName() {
         return "Placeholder";
@@ -86,14 +92,5 @@ public class PlaceholderRequirement extends RegionRequirement {
     
     public String getEqual() {
         return equal;
-    }
-
-    public enum CompareType {
-        GREATER_THAN,
-        EQUAL_TO,
-        GREATER_THAN_OR_EQUAL_TO,
-        LESS_THAN,
-        LESS_THAN_OR_EQUAL_TO,
-        RANGE
     }
 }
