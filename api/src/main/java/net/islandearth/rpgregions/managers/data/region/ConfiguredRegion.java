@@ -74,6 +74,7 @@ public class ConfiguredRegion {
     private final String colour;
     private final String lineColour;
     @NeedsGUI private final boolean dynmap;
+    private int secondsInsideToDiscover;
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
                             List<DiscoveryReward> rewards, List<RegionEffect> effects) {
@@ -344,6 +345,18 @@ public class ConfiguredRegion {
 
     public boolean isDynmap() {
         return dynmap;
+    }
+
+    public int getSecondsInsideToDiscover() {
+        return secondsInsideToDiscover;
+    }
+
+    public void setSecondsInsideToDiscover(int secondsInsideToDiscover) {
+        this.secondsInsideToDiscover = secondsInsideToDiscover;
+    }
+
+    public boolean isTimedRegion() {
+        return secondsInsideToDiscover != 0;
     }
 
     public File getFile(IRPGRegionsAPI plugin) {

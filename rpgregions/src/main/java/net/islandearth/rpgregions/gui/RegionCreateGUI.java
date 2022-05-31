@@ -114,6 +114,25 @@ public class RegionCreateGUI extends RPGRegionsGUI {
         }),0, 0);
         gui.addPane(delete);
 
+        StaticPane time = new StaticPane(0, 4, 1, 1, Pane.Priority.HIGH);
+        ItemStack timeItem = new ItemStackBuilder(Material.SAND)
+                .withName("&6Set region timer &7- &6" + region.getSecondsInsideToDiscover())
+                .withLore("&7How long should the player have to", "&7stay in the region to discover it?", "", "&e&lClick &7to set region timer.")
+                .build();
+        time.addItem(new GuiItem(timeItem, event -> {
+            new ReturnValueConversationPreset(player, "How long should the player have to stay in the region to discover it? (in seconds)", input -> {
+                try {
+                    final int potentialTime = Integer.parseInt(input);
+                    region.setSecondsInsideToDiscover(potentialTime);
+                } catch (NumberFormatException e) {
+                    player.sendMessage(ChatColor.RED + "'" + input + "' is not a valid number.");
+                }
+                open();
+            });
+            player.closeInventory();
+        }),0, 0);
+        gui.addPane(time);
+
         int x = 4;
         for (RPGRegionsRegistry<?> registry : plugin.getManagers().getRegistries()) {
             StaticPane registryPane = new StaticPane(x, 2, 1, 1, Pane.Priority.HIGH);
