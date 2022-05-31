@@ -3,6 +3,8 @@ repositories {
 }
 
 dependencies {
+    implementation(project(":api"))
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
     testImplementation("org.reflections:reflections:0.10.2")
@@ -39,8 +41,6 @@ dependencies {
     }
     compileOnly(":Dynmap-3.1-spigot") // Dynmap
     compileOnly("com.comphenix.protocol:ProtocolLib:4.7.0")
-
-    compileOnly(project(":api"))
 }
 
 configurations.all {

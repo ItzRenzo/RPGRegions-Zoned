@@ -10,7 +10,6 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     implementation(project(":rpgregions", "shadow"))
     implementation(project(":modern", "shadow"))
-    implementation(project(":api", "shadow"))
 }
 
 allprojects {
