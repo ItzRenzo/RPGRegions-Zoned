@@ -24,3 +24,4 @@ exit_lore:
   - "&fExit the GUI"
 cooldown: "&cThat is currently on cooldown."
 region_enter_actionbar: "&a%0"
+discovering_area_placeholder: "&6Discovering a new area (%0%)..."

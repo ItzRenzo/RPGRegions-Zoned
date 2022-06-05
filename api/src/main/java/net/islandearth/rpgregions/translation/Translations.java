@@ -36,7 +36,8 @@ public enum Translations {
     EXIT_LORE(TranslationKey.of("exit_lore")),
     CANNOT_ENTER(TranslationKey.of("cannot_enter")),
     COOLDOWN(TranslationKey.of("cooldown")),
-    REGION_ENTER_ACTIONBAR(TranslationKey.of("region_enter_actionbar"));
+    REGION_ENTER_ACTIONBAR(TranslationKey.of("region_enter_actionbar")),
+    DISCOVERING_AREA_PLACEHOLDER(TranslationKey.of("discovering_area_placeholder"));
 
     private final TranslationKey key;
     private final boolean isList;

@@ -3,11 +3,14 @@ package net.islandearth.rpgregions.api.integrations.hooks;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
+import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.thread.Blocking;
 import net.islandearth.rpgregions.translation.Translations;
 import org.bukkit.entity.Player;
 
+import java.util.Optional;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
 
 public class PlaceholderRegionHook extends PlaceholderExpansion implements Blocking {
 
@@ -84,6 +87,35 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                 }
             case "region_total":
                 return String.valueOf(plugin.getManagers().getRegionsCache().getConfiguredRegions().size());
+            case "region_timed": {
+                final Optional<ConfiguredRegion> region = plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation());
+                if (region.isEmpty()) {
+                    return Translations.UNKNOWN_REGION.get(player).get(0);
+                }
+
+                final ConfiguredRegion configuredRegion = region.get();
+                if (!configuredRegion.isTimedRegion()) return region.get().getCustomName();
+
+                // We have to do a blocking operation :(
+                try {
+                    RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
+                    if (account.getDiscoveredRegions().containsKey(region.get().getId())) {
+                        return region.get().getCustomName();
+                    }
+
+                    final Optional<Long> startTimeInRegion = account.getStartTimeInRegion(region.get().getId());
+                    if (startTimeInRegion.isEmpty()) return region.get().getCustomName();
+
+                    final double entry = startTimeInRegion.get();
+                    final double time = TimeUnit.MILLISECONDS.toSeconds((long) (System.currentTimeMillis() - entry));
+                    final double secondsInsideToDiscover = configuredRegion.getSecondsInsideToDiscover();
+                    final double percent = (time / secondsInsideToDiscover) * 100;
+                    return Translations.DISCOVERING_AREA_PLACEHOLDER.get(player, (int) percent, region.get().getId()).get(0);
+                } catch (InterruptedException | ExecutionException e) {
+                    e.printStackTrace();
+                }
+            }
+
             default:
                 return null;
         }

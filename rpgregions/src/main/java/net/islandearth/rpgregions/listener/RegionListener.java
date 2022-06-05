@@ -22,9 +22,7 @@ import org.bukkit.inventory.ItemStack;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -32,13 +30,11 @@ public class RegionListener implements Listener {
 
     private final RPGRegions plugin;
     private final List<UUID> titleCooldown;
-    private final Map<UUID, Long> secondsInRegion;
     private final DateTimeFormatter format;
 
     public RegionListener(RPGRegions plugin) {
         this.plugin = plugin;
         this.titleCooldown = new ArrayList<>();
-        this.secondsInRegion = new HashMap<>();
         this.format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
     }
 
@@ -73,15 +69,14 @@ public class RegionListener implements Listener {
                         player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName()).get(0)));
                     }
 
-
                     if (!has && configuredRegion.isDiscoverable() && prioritised) {
                         if (configuredRegion.isTimedRegion()) {
                             final long currentTimeMillis = System.currentTimeMillis();
-                            if (!secondsInRegion.containsKey(player.getUniqueId())) {
-                                secondsInRegion.put(player.getUniqueId(), currentTimeMillis);
+                            if (account.getStartTimeInRegion(region).isEmpty()) {
+                                account.addStartTimeInRegion(region, currentTimeMillis);
                             }
 
-                            final long entry = secondsInRegion.get(player.getUniqueId());
+                            final long entry = account.getStartTimeInRegion(region).get();
                             long time = TimeUnit.MILLISECONDS.toSeconds(currentTimeMillis - entry);
                             final int secondsInsideToDiscover = configuredRegion.getSecondsInsideToDiscover();
                             if (time < secondsInsideToDiscover) {
@@ -91,7 +86,7 @@ public class RegionListener implements Listener {
                         }
 
                         // Remove as we are now discovering it.
-                        secondsInRegion.remove(player.getUniqueId());
+                        account.removeStartTimeInRegion(region);
 
                         plugin.debug("Discovering region.");
                         LocalDateTime date = LocalDateTime.now();
