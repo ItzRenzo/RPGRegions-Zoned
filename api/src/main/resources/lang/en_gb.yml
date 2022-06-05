@@ -11,6 +11,7 @@ already_discovered_title:
 already_discovered_subtitle:
   - "&fAlready discovered!"
 teleport: "&aClick to teleport"
+teleport_cooldown: "&cTeleport is on cooldown."
 cannot_teleport: "&cWe can't teleport you because that world doesn't exist!"
 unknown_region: "Unknown Realm"
 exit: "&cExit"

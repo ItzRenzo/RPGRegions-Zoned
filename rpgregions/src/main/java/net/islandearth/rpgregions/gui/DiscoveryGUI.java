@@ -200,7 +200,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                 List<String> teleport = configuredRegion.isTeleportable()
                         && player.hasPermission("rpgregions.teleport")
                         && hasDiscovered
-                        ? Translations.TELEPORT.get(player)
+                        ? account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT) ? Translations.TELEPORT_COOLDOWN.get(player) : Translations.TELEPORT.get(player)
                         : null;
                 List<String> requirementStrings = new ArrayList<>();
                 boolean requirements = true;

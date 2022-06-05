@@ -29,6 +29,7 @@ public enum Translations {
     ALREADY_DISCOVERED_TITLE(TranslationKey.of("already_discovered_title")),
     ALREADY_DISCOVERED_SUBTITLE(TranslationKey.of("already_discovered_subtitle")),
     TELEPORT(TranslationKey.of("teleport")),
+    TELEPORT_COOLDOWN(TranslationKey.of("teleport_cooldown")),
     CANNOT_TELEPORT(TranslationKey.of("cannot_teleport")),
     UNKNOWN_REGION(TranslationKey.of("unknown_region")),
     EXIT(TranslationKey.of("exit")),
