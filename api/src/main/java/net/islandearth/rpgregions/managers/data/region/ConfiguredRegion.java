@@ -45,6 +45,7 @@ public class ConfiguredRegion {
     private final List<DiscoveryReward> rewards;
     @NeedsGUI private Sound sound;
     @NeedsGUI private String icon;
+    private int iconModel;
     @NeedsGUI private String undiscoveredIcon;
     private final List<IconCommand> iconCommand;
     @EditableField(description = "Toggle whether the coordinates of the region are shown", name = "Toggle coordinates")
@@ -147,6 +148,14 @@ public class ConfiguredRegion {
 
     public void setIcon(@NotNull Material material) {
         this.icon = material.name();
+    }
+
+    public int getIconModel() {
+        return iconModel;
+    }
+
+    public void setIconModel(int iconModel) {
+        this.iconModel = iconModel;
     }
 
     @Nullable

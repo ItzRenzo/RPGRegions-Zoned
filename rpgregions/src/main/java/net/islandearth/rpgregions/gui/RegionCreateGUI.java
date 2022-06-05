@@ -5,6 +5,8 @@ import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import com.github.stefvanschie.inventoryframework.pane.OutlinePane;
 import com.github.stefvanschie.inventoryframework.pane.Pane;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
+import com.google.common.base.Enums;
+import com.google.common.base.Optional;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.chat.preset.ConfirmConversationPreset;
 import net.islandearth.rpgregions.chat.preset.ReturnValueConversationPreset;
@@ -47,7 +49,7 @@ public class RegionCreateGUI extends RPGRegionsGUI {
         gui.addPane(oPane);
 
         StaticPane regionInfo = new StaticPane(4, 0, 1, 1, Pane.Priority.HIGH);
-        ItemStack regionInfoItem = new ItemStackBuilder(Material.TOTEM_OF_UNDYING)
+        ItemStack regionInfoItem = new ItemStackBuilder(region.getIcon()).withModel(region.getIconModel())
                 .withName("&6" + region.getCustomName())
                 .withLore("&6Information:", "&fIt is recommended you edit the region file directly!", "&7&o" + region.getFile(plugin), "&7" + region.getDiscoveredLore(), "&e&lClick &7to save the region.")
                 .build();
@@ -56,6 +58,34 @@ public class RegionCreateGUI extends RPGRegionsGUI {
             player.playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_GENERIC, 1f, 1f);
         }),0, 0);
         gui.addPane(regionInfo);
+
+        StaticPane model = new StaticPane(8, 0, 1, 1, Pane.Priority.HIGH);
+        ItemStack modelItem = new ItemStackBuilder(Material.PAPER)
+                .withName("&6Set icon material & model &7- &6" + region.getIcon().getType() + " (" + region.getIconModel() + ")")
+                .withLore("&7Set the material & custom model data of the icon.", "", "&e&lClick &7to set material and icon model.")
+                .build();
+        model.addItem(new GuiItem(modelItem, event -> {
+            new ReturnValueConversationPreset(player, "Enter the material and model, split using ':'. Example: TOTEM_OF_UNDYING:1", input -> {
+                final String[] split = input.split(":");
+                try {
+                    final Optional<Material> materialOptional = Enums.getIfPresent(Material.class, split[0]);
+                    if (!materialOptional.isPresent()) {
+                        player.sendMessage(ChatColor.RED + "'" + split[0] + "' is not a valid material.");
+                        open();
+                        return;
+                    }
+
+                    final int potentialModel = Integer.parseInt(split[1]);
+                    region.setIconModel(potentialModel);
+                    region.setIcon(materialOptional.get());
+                } catch (NumberFormatException e) {
+                    player.sendMessage(ChatColor.RED + "'" + split[1] + "' is not a valid number.");
+                }
+                open();
+            });
+            player.closeInventory();
+        }),0, 0);
+        gui.addPane(model);
 
         StaticPane displayName = new StaticPane(0, 2, 1, 1, Pane.Priority.HIGH);
         ItemStack displayNameItem = new ItemStackBuilder(Material.PAPER)

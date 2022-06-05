@@ -228,6 +228,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         ?
                         new ItemStackBuilder(configuredRegion.getIcon())
                                 .withLore(translatedDiscoveredLore)
+                                .withModel(configuredRegion.getIconModel())
                                 .build()
                         :
                         new ItemStackBuilder(configuredRegion.getUndiscoveredIcon())
