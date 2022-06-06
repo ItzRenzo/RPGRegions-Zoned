@@ -9,6 +9,7 @@ import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.RegenUtils;
+import net.islandearth.rpgregions.utils.TimeEntry;
 import net.islandearth.rpgregions.utils.TitleAnimator;
 import net.islandearth.rpgregions.utils.XSound;
 import net.md_5.bungee.api.ChatMessageType;
@@ -72,12 +73,14 @@ public class RegionListener implements Listener {
                     if (!has && configuredRegion.isDiscoverable() && prioritised) {
                         if (configuredRegion.isTimedRegion()) {
                             final long currentTimeMillis = System.currentTimeMillis();
-                            if (account.getStartTimeInRegion(region).isEmpty()) {
-                                account.addStartTimeInRegion(region, currentTimeMillis);
+                            if (account.getTimeEntryInRegion(region).isEmpty()) {
+                                account.addTimeEntryInRegion(region, currentTimeMillis);
                             }
 
-                            final long entry = account.getStartTimeInRegion(region).get();
-                            long time = TimeUnit.MILLISECONDS.toSeconds(currentTimeMillis - entry);
+                            final TimeEntry entry = account.getTimeEntryInRegion(region).get();
+                            long time = TimeUnit.MILLISECONDS.toSeconds(currentTimeMillis - entry.getStart());
+                            entry.setLatestEntry(currentTimeMillis);
+
                             final int secondsInsideToDiscover = configuredRegion.getSecondsInsideToDiscover();
                             if (time < secondsInsideToDiscover) {
                                 plugin.debug(String.format("Unable to discover region for %s because they have not reached the time requirement (c: %d, e: %d, t: %d).", player.getName(), secondsInsideToDiscover, entry, time));

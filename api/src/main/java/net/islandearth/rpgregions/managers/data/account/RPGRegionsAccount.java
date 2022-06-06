@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.managers.data.account;
 
 import net.islandearth.rpgregions.managers.data.region.Discovery;
+import net.islandearth.rpgregions.utils.TimeEntry;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,7 +15,7 @@ public class RPGRegionsAccount {
     private final UUID uuid;
     private final Map<String, Discovery> discoveredRegions;
     private final List<AccountCooldown> cooldowns;
-    private final Map<String, Long> secondsInRegion;
+    private final Map<String, TimeEntry> secondsInRegion;
 
     public RPGRegionsAccount(UUID uuid, Map<String, Discovery> discoveredRegions) {
         this.uuid = uuid;
@@ -39,12 +40,12 @@ public class RPGRegionsAccount {
         return cooldowns;
     }
 
-    public Optional<Long> getStartTimeInRegion(String region) {
+    public Optional<TimeEntry> getTimeEntryInRegion(String region) {
         return Optional.ofNullable(secondsInRegion.getOrDefault(region, null));
     }
 
-    public void addStartTimeInRegion(String region, long time) {
-        secondsInRegion.put(region, time);
+    public void addTimeEntryInRegion(String region, long time) {
+        secondsInRegion.put(region, new TimeEntry(time));
     }
 
     public void removeStartTimeInRegion(String region) {

@@ -6,6 +6,7 @@ import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.thread.Blocking;
 import net.islandearth.rpgregions.translation.Translations;
+import net.islandearth.rpgregions.utils.TimeEntry;
 import org.bukkit.entity.Player;
 
 import java.util.Optional;
@@ -103,11 +104,11 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                         return region.get().getCustomName();
                     }
 
-                    final Optional<Long> startTimeInRegion = account.getStartTimeInRegion(region.get().getId());
-                    if (startTimeInRegion.isEmpty()) return region.get().getCustomName();
+                    final Optional<TimeEntry> timeEntry = account.getTimeEntryInRegion(region.get().getId());
+                    if (timeEntry.isEmpty()) return region.get().getCustomName();
 
-                    final double entry = startTimeInRegion.get();
-                    final double time = TimeUnit.MILLISECONDS.toSeconds((long) (System.currentTimeMillis() - entry));
+                    final double entry = timeEntry.get().getStart();
+                    final double time = TimeUnit.MILLISECONDS.toSeconds((long) (timeEntry.get().getLatestEntry() - entry));
                     final double secondsInsideToDiscover = configuredRegion.getSecondsInsideToDiscover();
                     final double percent = (time / secondsInsideToDiscover) * 100;
                     return Translations.DISCOVERING_AREA_PLACEHOLDER.get(player, (int) percent, region.get().getId()).get(0);
