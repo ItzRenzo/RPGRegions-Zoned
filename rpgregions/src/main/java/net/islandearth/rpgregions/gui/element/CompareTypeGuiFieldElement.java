@@ -5,7 +5,7 @@ import com.google.common.base.Optional;
 import net.islandearth.rpgregions.chat.preset.ReturnValueConversationPreset;
 import net.islandearth.rpgregions.gui.IGuiEditable;
 import net.islandearth.rpgregions.utils.PlaceholderCompareType;
-import org.apache.commons.lang.reflect.FieldUtils;
+import org.apache.commons.lang3.reflect.FieldUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 

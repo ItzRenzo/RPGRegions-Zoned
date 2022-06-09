@@ -31,7 +31,7 @@ import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.listener.ServerReloadListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
-import net.islandearth.rpgregions.managers.registry.RPGRegionsRegistry;
+import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
 import net.islandearth.rpgregions.requirements.AlonsoLevelRequirement;
 import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.ItemRequirement;
@@ -226,7 +226,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     }
 
     private void registerRewards() {
-        RPGRegionsRegistry<DiscoveryReward> registry = (RegionRewardRegistry) managers.getRegistry(RegionRewardRegistry.class);
+        IRPGRegionsRegistry<DiscoveryReward> registry = managers.getRegistry(RegionRewardRegistry.class);
         if (registry == null) {
             getLogger().warning("Unable to register rewards");
             return;
@@ -245,7 +245,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     }
 
     private void registerRequirements() {
-        RPGRegionsRegistry<RegionRequirement> registry = (RegionRequirementRegistry) managers.getRegistry(RegionRequirementRegistry.class);
+        IRPGRegionsRegistry<RegionRequirement> registry = managers.getRegistry(RegionRequirementRegistry.class);
         if (registry == null) {
             getLogger().warning("Unable to register requirements");
             return;
@@ -262,7 +262,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     }
 
     private void registerEffects() {
-        RPGRegionsRegistry<RegionEffect> registry = (RegionEffectRegistry) managers.getRegistry(RegionEffectRegistry.class);
+        IRPGRegionsRegistry<RegionEffect> registry = managers.getRegistry(RegionEffectRegistry.class);
         if (registry == null) {
             getLogger().warning("Unable to register effects");
             return;

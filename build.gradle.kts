@@ -60,6 +60,7 @@ allprojects {
 
     dependencies {
         implementation("com.convallyria.languagy:api:3.0.0")
+        compileOnly("org.spigotmc:spigot-api:1.19-R0.1-SNAPSHOT")
     }
 
     tasks {
@@ -72,6 +73,7 @@ allprojects {
         }
 
         shadowJar {
+            minimize()
             archiveClassifier.set("")
 
             relocate("com.convallyria.languagy", "net.islandearth.rpgregions.libs.languagy")

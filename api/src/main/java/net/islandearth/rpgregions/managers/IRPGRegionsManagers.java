@@ -18,5 +18,5 @@ public interface IRPGRegionsManagers {
 
     IGuiFieldElementRegistry getGuiFieldElementRegistry();
 
-    IRPGRegionsRegistry<?> getRegistry(Class<? extends IRPGRegionsRegistry<?>> clazz);
+    <T> IRPGRegionsRegistry<T> getRegistry(Class<? extends IRPGRegionsRegistry<T>> clazz);
 }

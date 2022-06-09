@@ -7,7 +7,6 @@ dependencies {
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
-    compileOnly("org.spigotmc:spigot-api:1.18.2-R0.1-SNAPSHOT")
     compileOnly("io.papermc:paperlib:1.0.4") // we include paperlib and relocate elsewhere
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") // vault
     compileOnly("me.clip:placeholderapi:2.10.4") // PAPI

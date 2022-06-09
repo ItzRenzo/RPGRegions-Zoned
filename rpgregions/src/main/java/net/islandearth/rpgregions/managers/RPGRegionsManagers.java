@@ -237,8 +237,8 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
 
     @Nullable
     @Override
-    public IRPGRegionsRegistry<?> getRegistry(Class<? extends IRPGRegionsRegistry<?>> clazz) {
-        return registry.get(clazz);
+    public <T> IRPGRegionsRegistry<T> getRegistry(Class<? extends IRPGRegionsRegistry<T>> clazz) {
+        return (IRPGRegionsRegistry<T>) registry.get(clazz);
     }
 
     public Collection<RPGRegionsRegistry<?>> getRegistries() {

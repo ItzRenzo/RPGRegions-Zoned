@@ -9,6 +9,7 @@ dependencies {
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
+    implementation("org.apache.commons:commons-lang3:3.12.0")
     implementation("net.wesjd:anvilgui:1.5.3-SNAPSHOT") // anvilgui
     implementation("com.github.stefvanschie.inventoryframework:IF:0.10.5") // inventory framework
     implementation("co.aikar:acf-paper:0.5.0-SNAPSHOT") // commands
@@ -16,7 +17,6 @@ dependencies {
     implementation("org.bstats:bstats-bukkit:3.0.0") // plugin stats
     implementation("io.papermc:paperlib:1.0.4") // paperlib - async teleport on Paper
 
-    compileOnly("org.spigotmc:spigot-api:1.18.2-R0.1-SNAPSHOT")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
         exclude("com.destroystokyo.paper")
         exclude("org.spigotmc")

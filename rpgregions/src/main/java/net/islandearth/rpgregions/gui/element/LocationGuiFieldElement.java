@@ -1,7 +1,7 @@
 package net.islandearth.rpgregions.gui.element;
 
 import net.islandearth.rpgregions.gui.IGuiEditable;
-import org.apache.commons.lang.reflect.FieldUtils;
+import org.apache.commons.lang3.reflect.FieldUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
