@@ -73,7 +73,6 @@ allprojects {
         }
 
         shadowJar {
-            minimize()
             archiveClassifier.set("")
 
             relocate("com.convallyria.languagy", "net.islandearth.rpgregions.libs.languagy")
