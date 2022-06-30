@@ -21,7 +21,7 @@ settings:
   dev:
     debug: false # Enables debug output. Will spam console!
   integration:
-    name: RPGRegions # Name of the integration: WorldGuard, Residence, GriefPrevention, UltraRegions, RPGRegions
+    name: RPGRegions # Name of the integration: WorldGuard, Residence, GriefPrevention, UltraRegions, Lands, RPGRegions
   external:
     dynmap: true # Enable dynmap support
   storage:
