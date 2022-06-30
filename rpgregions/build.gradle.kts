@@ -11,7 +11,7 @@ dependencies {
 
     implementation("org.apache.commons:commons-lang3:3.12.0")
     implementation("net.wesjd:anvilgui:1.5.3-SNAPSHOT") // anvilgui
-    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.5") // inventory framework
+    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.6") // inventory framework
     implementation("co.aikar:acf-paper:0.5.0-SNAPSHOT") // commands
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
     implementation("org.bstats:bstats-bukkit:3.0.0") // plugin stats
