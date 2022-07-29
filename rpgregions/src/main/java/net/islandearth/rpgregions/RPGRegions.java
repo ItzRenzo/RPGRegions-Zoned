@@ -3,6 +3,7 @@ package net.islandearth.rpgregions;
 import co.aikar.commands.InvalidCommandArgument;
 import co.aikar.commands.PaperCommandManager;
 import co.aikar.idb.DB;
+import com.convallyria.languagy.api.language.Language;
 import com.convallyria.languagy.api.language.Translator;
 import com.google.common.collect.ImmutableList;
 import com.google.gson.Gson;
@@ -110,7 +111,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         this.registerEffects();
         this.registerListeners();
         this.registerCommands();
-        this.translator = Translator.of(this);
+        this.translator = Translator.of(this, "lang", Language.ENGLISH, debug());
         this.registerTasks();
         this.registerMetrics();
 

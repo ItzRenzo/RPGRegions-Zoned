@@ -59,7 +59,7 @@ allprojects {
     }
 
     dependencies {
-        implementation("com.convallyria.languagy:api:3.0.0")
+        implementation("com.convallyria.languagy:api:3.0.1")
         compileOnly("org.spigotmc:spigot-api:1.19-R0.1-SNAPSHOT")
     }
 
