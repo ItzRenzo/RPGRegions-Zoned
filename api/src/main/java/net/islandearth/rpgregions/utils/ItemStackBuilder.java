@@ -136,7 +136,7 @@ public class ItemStackBuilder {
 
     public ItemStackBuilder withModel(int model) {
         final ItemMeta meta = ITEM_STACK.getItemMeta();
-        //meta.setCustomModelData(model);
+        meta.setCustomModelData(model);
         ITEM_STACK.setItemMeta(meta);
         return this;
     }

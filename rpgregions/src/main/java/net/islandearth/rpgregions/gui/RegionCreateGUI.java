@@ -52,6 +52,7 @@ public class RegionCreateGUI extends RPGRegionsGUI {
         ItemStack regionInfoItem = new ItemStackBuilder(region.getIcon()).withModel(region.getIconModel())
                 .withName("&6" + region.getCustomName())
                 .withLore("&6Information:", "&fIt is recommended you edit the region file directly!", "&7&o" + region.getFile(plugin), "&7" + region.getDiscoveredLore(), "&e&lClick &7to save the region.")
+                .withModel(region.getIconModel())
                 .build();
         regionInfo.addItem(new GuiItem(regionInfoItem, event -> {
             region.save(plugin);
@@ -59,10 +60,42 @@ public class RegionCreateGUI extends RPGRegionsGUI {
         }),0, 0);
         gui.addPane(regionInfo);
 
+        StaticPane undiscoveredModel = new StaticPane(7, 0, 1, 1, Pane.Priority.HIGH);
+        ItemStack undiscoveredModelItem = new ItemStackBuilder(region.getUndiscoveredIcon().getType())
+                .withName("&6Set undiscovered icon material & model &7- &6" + region.getUndiscoveredIcon().getType() + " (" + region.getUndiscoveredIconModel() + ")")
+                .withLore("&7Set the material & custom model data of the icon.", "", "&e&lClick &7to set material and icon model.")
+                .withModel(region.getUndiscoveredIconModel())
+                .build();
+        undiscoveredModel.addItem(new GuiItem(undiscoveredModelItem, event -> {
+            new ReturnValueConversationPreset(player, "Enter the material and/or model, split using ':'. Example: TOTEM_OF_UNDYING:1", input -> {
+                final String[] split = input.split(":");
+                try {
+                    final Optional<Material> materialOptional = Enums.getIfPresent(Material.class, split[0]);
+                    if (!materialOptional.isPresent()) {
+                        player.sendMessage(ChatColor.RED + "'" + split[0] + "' is not a valid material.");
+                        open();
+                        return;
+                    }
+
+                    try {
+                        final int potentialModel = Integer.parseInt(split[1]);
+                        region.setUndiscoveredIconModel(potentialModel);
+                    } catch (IndexOutOfBoundsException ignored) {}
+                    region.setUndiscoveredIcon(materialOptional.get());
+                } catch (NumberFormatException e) {
+                    player.sendMessage(ChatColor.RED + "'" + split[1] + "' is not a valid number.");
+                }
+                open();
+            });
+            player.closeInventory();
+        }),0, 0);
+        gui.addPane(undiscoveredModel);
+
         StaticPane model = new StaticPane(8, 0, 1, 1, Pane.Priority.HIGH);
-        ItemStack modelItem = new ItemStackBuilder(Material.PAPER)
+        ItemStack modelItem = new ItemStackBuilder(region.getIcon().getType())
                 .withName("&6Set icon material & model &7- &6" + region.getIcon().getType() + " (" + region.getIconModel() + ")")
                 .withLore("&7Set the material & custom model data of the icon.", "", "&e&lClick &7to set material and icon model.")
+                .withModel(region.getIconModel())
                 .build();
         model.addItem(new GuiItem(modelItem, event -> {
             new ReturnValueConversationPreset(player, "Enter the material and/or model, split using ':'. Example: TOTEM_OF_UNDYING:1", input -> {

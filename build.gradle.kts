@@ -14,7 +14,7 @@ dependencies {
 
 allprojects {
     group = "net.islandearth.rpgregions"
-    version = "1.4.3"
+    version = "1.4.4"
 
     //tasks.withType(JavaCompile).configureEach {
     // ensure that the encoding is set to UTF-8, no matter what the system default is
