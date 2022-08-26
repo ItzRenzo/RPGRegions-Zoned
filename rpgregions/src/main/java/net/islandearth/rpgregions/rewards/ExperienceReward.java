@@ -23,6 +23,7 @@ public class ExperienceReward extends DiscoveryReward {
 	@Override
 	public void award(Player player) {
 		player.giveExp(xp);
+		this.updateAwardTime();
 	}
 
 	@Override

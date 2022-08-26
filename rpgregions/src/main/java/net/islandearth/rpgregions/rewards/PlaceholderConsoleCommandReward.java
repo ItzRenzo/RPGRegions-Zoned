@@ -38,6 +38,7 @@ public class PlaceholderConsoleCommandReward extends DiscoveryReward {
     public void award(Player player) {
         if (hasPlaceholder(player)) {
             Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), PlaceholderAPI.setPlaceholders(player, command.replace("%player%", player.getName())));
+            this.updateAwardTime();
         }
     }
 

@@ -15,6 +15,8 @@ public abstract class DiscoveryReward implements IGuiEditable {
 	@GuiEditable("Time Between Reward (s)")
 	private int timeBetweenReward;
 
+	private long lastReward;
+
 	public DiscoveryReward(IRPGRegionsAPI api) {
 		this.api = api;
 	}
@@ -28,6 +30,10 @@ public abstract class DiscoveryReward implements IGuiEditable {
 	 * @param player player to award to
 	 */
 	public abstract void award(Player player);
+
+	protected void updateAwardTime() {
+		this.lastReward = System.currentTimeMillis();
+	}
 
 	public boolean isAlwaysAward() {
 		return alwaysAward;
@@ -43,6 +49,10 @@ public abstract class DiscoveryReward implements IGuiEditable {
 
 	public void setTimeBetweenReward(int timeBetweenReward) {
 		this.timeBetweenReward = timeBetweenReward;
+	}
+
+	public boolean canAward() {
+		return (System.currentTimeMillis() - lastReward) >= (timeBetweenReward * 1000L);
 	}
 
 	public String getPluginRequirement() {

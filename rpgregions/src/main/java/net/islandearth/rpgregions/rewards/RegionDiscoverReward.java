@@ -36,6 +36,7 @@ public class RegionDiscoverReward extends DiscoveryReward {
             final WorldDiscovery worldDiscovery = new WorldDiscovery(formattedDate, region);
             account.addDiscovery(worldDiscovery);
             Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region, worldDiscovery));
+            this.updateAwardTime();
         });
     }
 }

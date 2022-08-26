@@ -50,6 +50,7 @@ public class QuestReward extends DiscoveryReward implements Blocking {
             if (quest == null) return;
             if (start) quester.takeQuest(quest, ignoreRequirements);
             else quest.completeQuest(quester);
+            this.updateAwardTime();
         } catch (InterruptedException | ExecutionException e) {
             e.printStackTrace();
         }

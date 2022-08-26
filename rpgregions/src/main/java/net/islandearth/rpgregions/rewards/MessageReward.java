@@ -30,6 +30,7 @@ public class MessageReward extends DiscoveryReward {
     @Override
     public void award(Player player) {
         messages.forEach(message -> player.sendMessage(ChatColor.translateAlternateColorCodes('&', message)));
+        this.updateAwardTime();
     }
 
     @Override

@@ -29,6 +29,7 @@ public class ConsoleCommandReward extends DiscoveryReward {
 			command = PlaceholderAPI.setPlaceholders(player, command);
 		}
 		Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), command);
+		this.updateAwardTime();
 	}
 
 	@Override

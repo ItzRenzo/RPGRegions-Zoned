@@ -106,7 +106,7 @@ public class RegionListener implements Listener {
                         Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region, discovery));
                     } else if (prioritised && configuredRegion.isDiscoverable() && has) {
                         if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> {
-                            if (reward.isAlwaysAward()) {
+                            if (reward.isAlwaysAward() && reward.canAward()) {
                                 reward.award(player);
                             }
                         });

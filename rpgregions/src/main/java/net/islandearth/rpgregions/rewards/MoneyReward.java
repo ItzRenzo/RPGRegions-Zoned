@@ -34,6 +34,7 @@ public class MoneyReward extends DiscoveryReward {
         }
 
         economy.getProvider().depositPlayer(player, amount);
+        this.updateAwardTime();
     }
 
     @Override

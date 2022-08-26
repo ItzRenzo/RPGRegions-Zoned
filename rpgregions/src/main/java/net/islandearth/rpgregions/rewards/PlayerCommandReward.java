@@ -29,6 +29,7 @@ public class PlayerCommandReward extends DiscoveryReward {
 			command = PlaceholderAPI.setPlaceholders(player, command);
 		}
 		player.performCommand(command);
+		this.updateAwardTime();
 	}
 
 	@Override

@@ -34,5 +34,6 @@ public class TeleportReward extends DiscoveryReward {
     @Override
     public void award(Player player) {
         PaperLib.teleportAsync(player, location);
+        this.updateAwardTime();
     }
 }

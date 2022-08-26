@@ -25,6 +25,7 @@ public class ItemReward extends DiscoveryReward {
 		player.getInventory().addItem(item).forEach((pos, item) -> {
 			player.getLocation().getWorld().dropItemNaturally(player.getLocation(), item);
 		});
+		this.updateAwardTime();
 	}
 
 	@Override

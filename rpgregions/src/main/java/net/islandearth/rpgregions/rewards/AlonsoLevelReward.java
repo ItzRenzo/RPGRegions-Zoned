@@ -17,6 +17,7 @@ public class AlonsoLevelReward extends LevelReward {
     @Override
     public void award(Player player) {
         AlonsoLevelsAPI.addLevel(player.getUniqueId(), 1);
+        this.updateAwardTime();
     }
 
     public String getPluginRequirement() {
