@@ -135,7 +135,7 @@ public class RPGRegionsIntegration implements IntegrationManager {
         RPGRegionsRegion highest = null;
         for (String key : regions.keySet()) {
             final RPGRegionsRegion region = regions.get(key);
-            if (region.isWithinBounds(location) && (highest == null || region.getPriority() > highest.getPriority())) {
+            if ((highest == null || region.getPriority() > highest.getPriority()) && region.isWithinBounds(location)) {
                 highest = region;
             }
         }

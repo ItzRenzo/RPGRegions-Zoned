@@ -3,6 +3,8 @@ package net.islandearth.rpgregions.api.integrations.rpgregions.region;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 
+import java.util.List;
+
 public class CuboidRegion extends RPGRegionsRegion {
 
     public CuboidRegion(final String name) {
@@ -11,9 +13,10 @@ public class CuboidRegion extends RPGRegionsRegion {
 
     @Override
     public boolean isWithinBounds(Location location) {
-        if (getPoints().size() < 2) return false;
-        Location first = getPoints().get(0);
-        Location second = getPoints().get(1);
+        final List<Location> points = getPoints();
+        if (points.size() < 2) return false;
+        Location first = points.get(0);
+        Location second = points.get(1);
         final double x1 = first.getX();
         final double x2 = second.getX();
         final double y1 = first.getY();

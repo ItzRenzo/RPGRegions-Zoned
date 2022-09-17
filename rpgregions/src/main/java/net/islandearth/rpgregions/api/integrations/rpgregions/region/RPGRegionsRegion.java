@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.api.integrations.rpgregions.region;
 
-import com.google.common.collect.ImmutableList;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -31,8 +30,8 @@ public abstract class RPGRegionsRegion {
         this.priority = priority;
     }
 
-    public ImmutableList<Location> getPoints() {
-        return ImmutableList.copyOf(points);
+    public List<Location> getPoints() {
+        return points;
     }
 
     public void addPoint(final Location location) {
