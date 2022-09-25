@@ -22,6 +22,6 @@ public class MMOCoreLevelRequirement extends LevelRequirement {
 
     @Override
     public String getPluginRequirement() {
-        return "MMOCoreLevel";
+        return "MMOCore";
     }
 }

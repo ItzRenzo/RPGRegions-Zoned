@@ -23,6 +23,6 @@ public class MMOCoreLevelReward extends LevelReward {
 
     @Override
     public String getPluginRequirement() {
-        return "MMOCoreLevel";
+        return "MMOCore";
     }
 }
