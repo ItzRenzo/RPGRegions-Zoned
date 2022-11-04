@@ -25,7 +25,7 @@ public class LevelRequirement extends RegionRequirement {
 
     @Override
     public boolean meetsRequirements(Player player) {
-        return player.getLevel() >= level && maxLevel == -1 || player.getLevel() < maxLevel;
+        return player.getLevel() >= level && (maxLevel == -1 || player.getLevel() < maxLevel);
     }
 
     @Override

@@ -67,8 +67,10 @@ public interface IntegrationManager {
         Optional<ConfiguredRegion> configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);
         if (configuredRegion.isEmpty()) return false;
         if (configuredRegion.get().getRequirements() != null) {
+            boolean hasBypass = player.hasPermission("rpgregions.bypassentry");
+            if (hasBypass) plugin.debug("Player has bypass permission");
             for (RegionRequirement requirement : configuredRegion.get().getRequirements()) {
-                boolean flag = !requirement.meetsRequirements(player) && !player.hasPermission("rpgregions.bypassentry");
+                boolean flag = !requirement.meetsRequirements(player) && !hasBypass;
                 if (requirement instanceof DependencyRequirement dependencyRequirement) {
                     List<String> discoveries = new ArrayList<>();
                     try {
@@ -78,7 +80,7 @@ public interface IntegrationManager {
                         e.printStackTrace();
                     }
 
-                    flag = !player.hasPermission("rpgregions.bypassentry") && !dependencyRequirement.meetsRequirements(discoveries);
+                    flag = !hasBypass && !dependencyRequirement.meetsRequirements(discoveries);
                 }
 
                 if (flag) {
