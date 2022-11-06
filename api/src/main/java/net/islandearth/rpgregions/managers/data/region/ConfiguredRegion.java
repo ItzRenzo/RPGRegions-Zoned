@@ -78,6 +78,8 @@ public class ConfiguredRegion {
     private final String lineColour;
     @NeedsGUI private final boolean dynmap;
     private int secondsInsideToDiscover;
+    // If this is the prioritised region and disablePassthrough is set to true, only the prioritised region shall run
+    private boolean disablePassthrough;
 
     public ConfiguredRegion(@Nullable World world, String id, String customName,
                             List<DiscoveryReward> rewards, List<RegionEffect> effects) {
@@ -376,6 +378,14 @@ public class ConfiguredRegion {
 
     public boolean isTimedRegion() {
         return secondsInsideToDiscover != 0;
+    }
+
+    public boolean disablesPassthrough() {
+        return disablePassthrough;
+    }
+
+    public void setDisablePassthrough(boolean disablePassthrough) {
+        this.disablePassthrough = disablePassthrough;
     }
 
     public File getFile(IRPGRegionsAPI plugin) {

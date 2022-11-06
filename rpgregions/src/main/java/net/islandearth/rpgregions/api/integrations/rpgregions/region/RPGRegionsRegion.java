@@ -47,4 +47,9 @@ public abstract class RPGRegionsRegion {
     }
 
     public abstract boolean isWithinBounds(final Location location);
+
+    @Override
+    public String toString() {
+        return "{name=" + name + ", priority=" + priority + ", points=" + points + "}";
+    }
 }

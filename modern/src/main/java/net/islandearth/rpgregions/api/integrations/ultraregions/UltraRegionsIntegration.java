@@ -51,7 +51,7 @@ public class UltraRegionsIntegration implements IntegrationManager {
 
         List<String> stringRegions = new ArrayList<>();
         regions.forEach(region -> {
-            if (checkRequirements(pme, region.getName())) stringRegions.add(region.getName());
+            if (checkRequirements(pme, getPrioritisedRegion(pme.getTo()).get(), region.getName())) stringRegions.add(region.getName());
         });
 
         Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));

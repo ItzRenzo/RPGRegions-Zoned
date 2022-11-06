@@ -55,7 +55,7 @@ public class LandsIntegration implements IntegrationManager {
         Land oldLand = lands.getLand(pme.getFrom());
         Land land = lands.getLand(pme.getTo());
         if (oldLand == null || land == null || !land.exists()) return;
-        if (!checkRequirements(pme, land.getName())) return;
+        if (!checkRequirements(pme, getPrioritisedRegion(pme.getTo()).get(), land.getName())) return;
 
         Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, land.getName(), !oldLand.equals(land)));
     }

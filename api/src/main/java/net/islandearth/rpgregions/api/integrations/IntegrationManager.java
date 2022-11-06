@@ -61,7 +61,8 @@ public interface IntegrationManager {
      */
     Set<String> getAllRegionNames(World world);
 
-    default boolean checkRequirements(PlayerMoveEvent event, String region) {
+    default boolean checkRequirements(PlayerMoveEvent event, ConfiguredRegion priority, String region) {
+        if (priority.disablesPassthrough() && !region.equals(priority.getId())) return true;
         Player player = event.getPlayer();
         IRPGRegionsAPI plugin = RPGRegionsAPI.getAPI();
         Optional<ConfiguredRegion> configuredRegion = plugin.getManagers().getRegionsCache().getConfiguredRegion(region);

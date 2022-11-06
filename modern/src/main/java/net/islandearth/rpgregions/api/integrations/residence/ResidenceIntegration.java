@@ -39,7 +39,7 @@ public class ResidenceIntegration implements IntegrationManager {
         ClaimedResidence oldResidence = Residence.getInstance().getResidenceManager().getByLoc(pme.getFrom());
         ClaimedResidence residence = Residence.getInstance().getResidenceManager().getByLoc(pme.getTo());
         if (oldResidence == null || residence == null) return;
-        if (!checkRequirements(pme, residence.getName())) return;
+        if (!checkRequirements(pme, getPrioritisedRegion(pme.getTo()).get(), residence.getName())) return;
 
         Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, residence.getName(), !oldResidence.equals(residence)));
     }

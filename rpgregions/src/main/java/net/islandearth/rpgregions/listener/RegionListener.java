@@ -4,6 +4,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.RegionDiscoverEvent;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
@@ -24,6 +25,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -46,74 +48,85 @@ public class RegionListener implements Listener {
     public void onEnter(RegionsEnterEvent event) {
         Player player = event.getPlayer();
         plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
+            final Optional<ConfiguredRegion> prioritised = plugin.getManagers().getRegionsCache().getConfiguredRegion(event.getPriority());
+            if (prioritised.isPresent() && prioritised.get().disablesPassthrough()) {
+                plugin.debug("Checking prioritised region only: " + event.getPriority());
+                runRegionCheck(player, event.getPriority(), prioritised.get(), event, account);
+                return;
+            }
+
             for (String region : event.getRegions()) {
                 plugin.debug("Checking region: " + region);
                 plugin.getManagers().getRegionsCache().getConfiguredRegion(region).ifPresent(configuredRegion -> {
-                    boolean has = false;
-                    boolean prioritised = event.getPriority().equals(region);
-                    for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
-                        if (discoveredRegion.getRegion().equals(region)) {
-                            has = true;
-                            break;
-                        }
-                    }
-                    plugin.debug("Has the player discovered this region? " + has);
-                    plugin.debug("Is this the prioritised region? " + prioritised);
-                    
-                    Bukkit.getScheduler().runTask(plugin, () -> this.checkEffects(configuredRegion, player));
-
-                    if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
-                        this.sendTitles(player, configuredRegion, false);
-                    }
-
-                    if (configuredRegion.showActionbar() && event.hasChanged() && prioritised) {
-                        player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName()).get(0)));
-                    }
-
-                    if (!has && configuredRegion.isDiscoverable() && prioritised) {
-                        if (configuredRegion.isTimedRegion()) {
-                            final long currentTimeMillis = System.currentTimeMillis();
-                            if (account.getTimeEntryInRegion(region).isEmpty()) {
-                                account.addTimeEntryInRegion(region, currentTimeMillis);
-                            }
-
-                            final TimeEntry entry = account.getTimeEntryInRegion(region).get();
-                            long lostTime = System.currentTimeMillis() - entry.getLatestEntry();
-                            if (lostTime >= 1000) {
-                                entry.setStart(entry.getStart() + lostTime);
-
-                                plugin.debug("Lost time from standing still: " + lostTime);
-                            }
-
-                            long time = TimeUnit.MILLISECONDS.toSeconds(currentTimeMillis - entry.getStart());
-                            entry.setLatestEntry(currentTimeMillis);
-
-                            final int secondsInsideToDiscover = configuredRegion.getSecondsInsideToDiscover();
-                            if (time < secondsInsideToDiscover) {
-                                plugin.debug(String.format("Unable to discover region for %s because they have not reached the time requirement (c: %d, e: %d, t: %d).", player.getName(), secondsInsideToDiscover, entry, time));
-                                return;
-                            }
-                        }
-
-                        // Remove as we are now discovering it.
-                        account.removeStartTimeInRegion(region);
-
-                        plugin.debug("Discovering region.");
-                        LocalDateTime date = LocalDateTime.now();
-                        String formattedDate = date.format(format);
-                        Discovery discovery = new WorldDiscovery(formattedDate, region);
-                        account.addDiscovery(discovery);
-                        Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region, discovery));
-                    } else if (prioritised && configuredRegion.isDiscoverable() && has) {
-                        if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> {
-                            if (reward.isAlwaysAward() && reward.canAward()) {
-                                reward.award(player);
-                            }
-                        });
-                    }
+                    runRegionCheck(player, region, configuredRegion, event, account);
                 });
             }
         });
+    }
+
+    private void runRegionCheck(Player player, String region, ConfiguredRegion configuredRegion, RegionsEnterEvent event, RPGRegionsAccount account) {
+        boolean has = false;
+        boolean prioritised = event.getPriority().equals(region);
+        for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
+            if (discoveredRegion.getRegion().equals(region)) {
+                has = true;
+                break;
+            }
+        }
+        plugin.debug("Has the player discovered this region? " + has);
+        plugin.debug("Is this the prioritised region? " + prioritised);
+
+        Bukkit.getScheduler().runTask(plugin, () -> this.checkEffects(configuredRegion, player));
+
+        if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
+            this.sendTitles(player, configuredRegion, false);
+        }
+
+        if (configuredRegion.showActionbar() && event.hasChanged() && prioritised) {
+            player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName()).get(0)));
+        }
+
+        if (!has && configuredRegion.isDiscoverable() && prioritised) {
+            if (configuredRegion.isTimedRegion()) {
+                final long currentTimeMillis = System.currentTimeMillis();
+                if (account.getTimeEntryInRegion(region).isEmpty()) {
+                    account.addTimeEntryInRegion(region, currentTimeMillis);
+                }
+
+                final TimeEntry entry = account.getTimeEntryInRegion(region).get();
+                long lostTime = System.currentTimeMillis() - entry.getLatestEntry();
+                if (lostTime >= 1000) {
+                    entry.setStart(entry.getStart() + lostTime);
+
+                    plugin.debug("Lost time from standing still: " + lostTime);
+                }
+
+                long time = TimeUnit.MILLISECONDS.toSeconds(currentTimeMillis - entry.getStart());
+                entry.setLatestEntry(currentTimeMillis);
+
+                final int secondsInsideToDiscover = configuredRegion.getSecondsInsideToDiscover();
+                if (time < secondsInsideToDiscover) {
+                    plugin.debug(String.format("Unable to discover region for %s because they have not reached the time requirement (c: %d, e: %d, t: %d).", player.getName(), secondsInsideToDiscover, entry, time));
+                    return;
+                }
+            }
+
+            // Remove as we are now discovering it.
+            account.removeStartTimeInRegion(region);
+
+            plugin.debug("Discovering region.");
+            LocalDateTime date = LocalDateTime.now();
+            String formattedDate = date.format(format);
+            Discovery discovery = new WorldDiscovery(formattedDate, region);
+            account.addDiscovery(discovery);
+            Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region, discovery));
+        } else if (prioritised && configuredRegion.isDiscoverable() && has) {
+            if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> {
+                if (reward.isAlwaysAward() && reward.canAward()) {
+                    reward.award(player);
+                }
+            });
+        }
     }
 
     @EventHandler

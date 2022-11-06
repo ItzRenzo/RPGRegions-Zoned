@@ -119,10 +119,10 @@ public class RPGRegionsIntegration implements IntegrationManager {
             List<String> stringRegions = new ArrayList<>();
             regions.forEach(region -> {
                 if (!prioritisedRegion.getId().equals(region.getName())
-                        && checkRequirements(pme, region.getName())) stringRegions.add(region.getName());
+                        && checkRequirements(pme, prioritisedRegion, region.getName())) stringRegions.add(region.getName());
             });
 
-            if (checkRequirements(pme, prioritisedRegion.getId())) {
+            if (checkRequirements(pme, prioritisedRegion, prioritisedRegion.getId())) {
                 plugin.debug("Requirements passed, calling");
                 stringRegions.add(0, prioritisedRegion.getId());
                 Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));

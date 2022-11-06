@@ -42,7 +42,7 @@ public class GriefPreventionIntegration implements IntegrationManager {
         if (oldClaim == null || claim == null) return;
 
         List<String> stringClaim = new ArrayList<>();
-        if (!checkRequirements(pme, "" + claim.getID())) return;
+        if (!checkRequirements(pme, getPrioritisedRegion(pme.getTo()).get(), "" + claim.getID())) return;
 
         stringClaim.add("" + claim.getID());
         Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringClaim, !oldClaim.equals(claim)));
