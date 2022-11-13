@@ -119,4 +119,16 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
         region.setPriority(priority);
         player.sendMessage(ChatColor.GREEN + "Set priority of " + region.getName() + " to " + priority + ".");
     }
+
+    @Subcommand("setworld")
+    @CommandCompletion("@regions @worlds")
+    public void onSetWorld(final CommandSender sender, final RPGRegionsRegion region, final String worldName) {
+        final World world = Bukkit.getWorld(worldName);
+        if (world == null) {
+            sender.sendMessage(ChatColor.RED + "That world could not be found.");
+            return;
+        }
+        region.setWorld(world.getUID());
+        sender.sendMessage(ChatColor.GREEN + "Set region '" + region.getName() + "' world to '" + world.getName() + "'.");
+    }
 }

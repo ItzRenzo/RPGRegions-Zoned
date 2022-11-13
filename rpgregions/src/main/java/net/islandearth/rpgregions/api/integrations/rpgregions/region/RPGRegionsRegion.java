@@ -11,7 +11,7 @@ import java.util.UUID;
 public abstract class RPGRegionsRegion {
 
     private final String name;
-    private final UUID world;
+    private UUID world;
     private final List<Location> points;
     private int priority;
 
@@ -28,6 +28,10 @@ public abstract class RPGRegionsRegion {
 
     public UUID getWorld() {
         return world;
+    }
+
+    public void setWorld(UUID world) {
+        this.world = world;
     }
 
     public int getPriority() {
