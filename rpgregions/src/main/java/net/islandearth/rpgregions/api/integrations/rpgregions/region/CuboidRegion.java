@@ -1,18 +1,20 @@
 package net.islandearth.rpgregions.api.integrations.rpgregions.region;
 
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.util.Vector;
 
 import java.util.List;
 
 public class CuboidRegion extends RPGRegionsRegion {
 
-    public CuboidRegion(final String name) {
-        super(name);
+    public CuboidRegion(final String name, final World world) {
+        super(name, world);
     }
 
     @Override
     public boolean isWithinBounds(Location location) {
+        if (!this.isWithinWorldBounds(location.getWorld())) return false;
         final List<Location> points = getPoints();
         if (points.size() < 2) return false;
         Location first = points.get(0);

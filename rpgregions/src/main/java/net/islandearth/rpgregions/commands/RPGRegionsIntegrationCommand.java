@@ -13,9 +13,12 @@ import net.islandearth.rpgregions.api.integrations.rpgregions.RPGRegionsIntegrat
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.CuboidRegion;
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.PolyRegion;
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsRegion;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -70,17 +73,24 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
     }
 
     @Subcommand("create")
-    @CommandCompletion("@regions @region-types")
-    public void onCreate(final CommandSender sender, final String name, final String regionType) {
+    @CommandCompletion("@regions @region-types @worlds")
+    public void onCreate(final CommandSender sender, final String name, final String regionType,
+                         @co.aikar.commands.annotation.Optional @Nullable String worldName) {
+        // If worldName is null, try to get from sender if they are a player, else overworld, else worldName world
+        World world = worldName == null ? sender instanceof Player player ? player.getWorld() : Bukkit.getWorlds().get(0) : Bukkit.getWorld(worldName);
         RPGRegionsRegion region = switch (regionType.toLowerCase(Locale.ENGLISH)) {
-            case "cuboid" -> new CuboidRegion(name);
-            case "poly" -> new PolyRegion(name);
+            case "cuboid" -> new CuboidRegion(name, world);
+            case "poly" -> new PolyRegion(name, world);
             default -> null;
         };
 
         if (region == null) {
             sender.sendMessage(ChatColor.RED + "A region of the type " + regionType + " cannot be found!");
             return;
+        }
+
+        if (worldName == null && !(sender instanceof Player)) {
+            sender.sendMessage(ChatColor.YELLOW + "WARNING: World name was not provided and you are not a player. Defaulted to '" + world.getName() + "'.");
         }
 
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();

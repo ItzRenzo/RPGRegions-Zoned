@@ -1,25 +1,33 @@
 package net.islandearth.rpgregions.api.integrations.rpgregions.region;
 
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public abstract class RPGRegionsRegion {
 
     private final String name;
+    private final UUID world;
     private final List<Location> points;
     private int priority;
 
-    public RPGRegionsRegion(final String name) {
+    public RPGRegionsRegion(final String name, final World world) {
         this.name = name;
+        this.world = world.getUID();
         this.points = new ArrayList<>();
         this.priority = 1;
     }
 
     public String getName() {
         return name;
+    }
+
+    public UUID getWorld() {
+        return world;
     }
 
     public int getPriority() {
@@ -44,6 +52,10 @@ public abstract class RPGRegionsRegion {
 
     public boolean isWithinBounds(final Player player) {
         return this.isWithinBounds(player.getLocation());
+    }
+
+    public boolean isWithinWorldBounds(final World world) {
+        return this.world != null && this.world.equals(world.getUID());
     }
 
     public abstract boolean isWithinBounds(final Location location);

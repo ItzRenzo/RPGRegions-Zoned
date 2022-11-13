@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.api.integrations.rpgregions.region;
 
 import org.bukkit.Location;
+import org.bukkit.World;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -8,12 +9,13 @@ import java.util.List;
 
 public class PolyRegion extends RPGRegionsRegion {
 
-    public PolyRegion(final String name) {
-        super(name);
+    public PolyRegion(final String name, final World world) {
+        super(name, world);
     }
 
     @Override
     public boolean isWithinBounds(Location location) {
+        if (!this.isWithinWorldBounds(location.getWorld())) return false;
         if (getPoints().size() < 2) return false;
         List<Integer> xPoints = new ArrayList<>();
         List<Integer> yPoints = new ArrayList<>();
