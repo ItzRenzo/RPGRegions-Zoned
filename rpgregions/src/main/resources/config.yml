@@ -20,6 +20,7 @@ settings:
     send_custom_info: true # Send extra info to bStats. May want to disable if experiencing lag spikes from bStats.
   dev:
     debug: false # Enables debug output. Will spam console!
+    disable-slow-storage-warn: false # Should we send a warning if storage response times are slow?
   integration:
     name: RPGRegions # Name of the integration: WorldGuard, Residence, GriefPrevention, UltraRegions, Lands, RPGRegions
   external:

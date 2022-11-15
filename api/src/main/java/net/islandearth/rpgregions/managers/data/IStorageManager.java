@@ -1,7 +1,9 @@
 package net.islandearth.rpgregions.managers.data;
 
+import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
+import org.bukkit.configuration.Configuration;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -66,8 +68,11 @@ public interface IStorageManager {
     default void timing(long ms) {
         if (TIMINGS.size() >= 3) TIMINGS.remove(2);
         TIMINGS.add(ms);
-        if (ms >= 20) {
-            RPGRegionsAPI.getAPI().getLogger().warning("Grabbing accounts is taking a long time! (" + ms + "ms)");
+
+        final IRPGRegionsAPI api = RPGRegionsAPI.getAPI();
+        final Configuration config = api.getConfig();
+        if (!config.getBoolean("settings.dev.disable-slow-storage-warn") && ms >= 20) {
+            api.getLogger().warning("Grabbing accounts is taking a long time! (" + ms + "ms)");
         }
     }
 
