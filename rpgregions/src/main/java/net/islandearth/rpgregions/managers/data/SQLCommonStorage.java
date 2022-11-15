@@ -98,8 +98,13 @@ public abstract class SQLCommonStorage implements IStorageManager {
     }
 
     @Override
-    public CompletableFuture<Void> removeCachedAccount(UUID uuid) {
+    public CompletableFuture<Void> removeCachedAccount(UUID uuid, boolean save) {
         RPGRegionsAccount account = cachedAccounts.get(uuid);
+        if (!save) {
+            cachedAccounts.remove(uuid);
+            return CompletableFuture.completedFuture(null);
+        }
+
         return DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).thenAccept(results -> {
             List<String> current = new ArrayList<>();
             for (DbRow row : results) {

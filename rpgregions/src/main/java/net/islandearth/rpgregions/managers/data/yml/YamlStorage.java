@@ -135,8 +135,9 @@ public class YamlStorage implements IStorageManager {
     }
 
     @Override
-    public CompletableFuture<Void> removeCachedAccount(UUID uuid) {
-        RPGRegionsAccount account = cachedAccounts.get(uuid);
+    public CompletableFuture<Void> removeCachedAccount(UUID uuid, boolean save) {
+        RPGRegionsAccount account = cachedAccounts.remove(uuid);
+        if (!save) return CompletableFuture.completedFuture(null);
         File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 
@@ -151,7 +152,6 @@ public class YamlStorage implements IStorageManager {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        cachedAccounts.remove(uuid);
         return CompletableFuture.completedFuture(null);
     }
 }
