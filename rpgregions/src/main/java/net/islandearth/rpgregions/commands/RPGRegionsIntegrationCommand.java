@@ -131,4 +131,21 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
         region.setWorld(world.getUID());
         sender.sendMessage(ChatColor.GREEN + "Set region '" + region.getName() + "' world to '" + world.getName() + "'.");
     }
+
+    @Subcommand("migrate")
+    @CommandCompletion("@worlds")
+    public void onMigrate(final CommandSender sender, final String worldName) {
+        final World world = Bukkit.getWorld(worldName);
+        if (world == null) {
+            sender.sendMessage(ChatColor.RED + "That world could not be found.");
+            return;
+        }
+
+        RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
+        for (RPGRegionsRegion region : integration.getRegions()) {
+            region.setWorld(world.getUID());
+        }
+
+        sender.sendMessage(ChatColor.GREEN + "Set all regions to world '" + worldName + "'.");
+    }
 }

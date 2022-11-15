@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,6 +60,10 @@ public class RPGRegionsIntegration implements IntegrationManager {
      * API METHODS
      */
 
+    public Collection<RPGRegionsRegion> getRegions() {
+        return regions.values();
+    }
+
     public Set<RPGRegionsRegion> getRegions(final Location location) {
         List<RPGRegionsRegion> foundRegions = new ArrayList<>();
         for (RPGRegionsRegion region : regions.values()) {
@@ -82,7 +87,6 @@ public class RPGRegionsIntegration implements IntegrationManager {
     public void removeRegion(final String name) {
         regions.remove(name);
     }
-
     /*
      * OVERRIDES
      */
