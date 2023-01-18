@@ -103,6 +103,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
         back.addItem(new GuiItem(backItem, event -> {
             event.setCancelled(true);
             if (pane.getPages() == 0 || pane.getPages() == 1) return;
+            if (pane.getPage() == 0) return;
 
             pane.setPage(pane.getPage() - 1);
 
@@ -130,6 +131,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
         forward.addItem(new GuiItem(forwardItem, event -> {
             event.setCancelled(true);
             if (pane.getPages() == 0 || pane.getPages() == 1) return;
+            if ((pane.getPage() + 1) == pane.getPages()) return;
 
             pane.setPage(pane.getPage() + 1);
 
