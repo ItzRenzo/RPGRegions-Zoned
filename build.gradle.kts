@@ -55,6 +55,9 @@ allprojects {
         // Dynmap
         maven("https://repo.mikeprimm.com")
 
+        // GriefDefender
+        maven("https://repo.glaremasters.me/repository/bloodshot")
+
         flatDir { dir("../libraries") }
     }
 
