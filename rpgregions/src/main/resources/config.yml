@@ -22,7 +22,7 @@ settings:
     debug: false # Enables debug output. Will spam console!
     disable-slow-storage-warn: false # Should we send a warning if storage response times are slow?
   integration:
-    name: RPGRegions # Name of the integration: WorldGuard, Residence, GriefPrevention, UltraRegions, Lands, RPGRegions
+    name: RPGRegions # Name of the integration: WorldGuard, Residence, GriefPrevention, GriefDefender, UltraRegions, Lands, RPGRegions
   external:
     dynmap: true # Enable dynmap support
   storage:

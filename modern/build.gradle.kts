@@ -19,5 +19,6 @@ dependencies {
     compileOnly(":Residence4.9.2.2") // residence
     compileOnly(":GriefPrevention") // griefprevention
     compileOnly("com.github.angeschossen:LandsAPI:6.0.2") // lands
+    compileOnly("com.griefdefender:api:2.1.0-SNAPSHOT") // GriefDefender
     if (ultraRegionsSupport) compileOnly(":UltraRegions") // ultraregions
 }

@@ -11,6 +11,7 @@ public enum IntegrationType {
     WORLDGUARD("WorldGuard", "worldguard.WorldGuardIntegration"),
     RESIDENCE("Residence", "residence.ResidenceIntegration"),
     GRIEFPREVENTION("GriefPrevention", "griefprevention.GriefPreventionIntegration"),
+    GRIEFDEFENDER("GriefDefender", "griefdefender.GriefDefenderIntegration"),
     LANDS("Lands", "lands.LandsIntegration"),
     ULTRAREGIONS("UltraRegions", "ultraregions.UltraRegionsIntegration"),
     RPGREGIONS("RPGRegions", "rpgregions.RPGRegionsIntegration");
