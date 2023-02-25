@@ -25,6 +25,10 @@ settings:
     name: RPGRegions # Name of the integration: WorldGuard, Residence, GriefPrevention, GriefDefender, UltraRegions, Lands, RPGRegions
   external:
     dynmap: true # Enable dynmap support
+  teleport:
+    # Enable a permission for costing money on teleport.
+    # Example: rpgregions.teleport.10*n+100 means It costs $100 per teleport and 10 more per block away from the target location.
+    permission-based-cost: true
   storage:
     mode: file # Storage mode to use: sqlite, file, mysql. If you are dealing with lots of players, please use a mysql database.
   sql: # SQL settings

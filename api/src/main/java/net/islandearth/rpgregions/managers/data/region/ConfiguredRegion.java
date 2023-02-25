@@ -21,8 +21,11 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.permissions.PermissionAttachmentInfo;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import redempt.crunch.CompiledExpression;
+import redempt.crunch.Crunch;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -72,6 +75,8 @@ public class ConfiguredRegion {
     private Regenerate regenerate;
     @EditableField(material = Material.NETHER_STAR, name = "Set teleport cooldown", description = "Set the cooldown for teleportation")
     private int teleportCooldown;
+    @EditableField(material = Material.NETHER_STAR, name = "Set teleport cost", description = "Set the cost for teleportation")
+    private double teleportCost;
     @NeedsGUI private boolean showActionbar;
     @EditableField(material = Material.RED_DYE, name = "Hex display colour", description = "Set the colour of the region. It is a hex colour (e.g 0x42f4f1 for red) and is used in dynmap.")
     private final String colour;
@@ -103,6 +108,7 @@ public class ConfiguredRegion {
         this.discoveredLore = new ArrayList<>();
         this.alwaysShowTitles = false;
         this.teleportCooldown = 0;
+        this.teleportCost = 0.00;
         this.showActionbar = true;
         this.colour = String.valueOf(13369344);
         this.lineColour = String.valueOf(13369344);
@@ -337,9 +343,28 @@ public class ConfiguredRegion {
         return teleportCooldown;
     }
 
+    public double getTeleportCost(Player player) {
+        double cost = teleportCost;
+        if (RPGRegionsAPI.getAPI().getConfig().getBoolean("settings.teleport.permission-based-cost") && cost == 0.00) {
+            for (PermissionAttachmentInfo perm : player.getEffectivePermissions()) {
+                if (perm.getPermission().startsWith("rpgregions.teleport" + ".")) {
+                    String priceExpression = perm.getPermission()
+                            .substring(perm.getPermission().lastIndexOf(".") + 1);
+                    priceExpression = priceExpression.replace("n",
+                            Math.round(player.getLocation().distance(this.location)) + "");
+                    CompiledExpression exp = Crunch.compileExpression(priceExpression);
+                    cost = exp.evaluate();
+                }
+            }
+        }
+        return cost;
+    }
+
     public void setTeleportCooldown(int teleportCooldown) {
         this.teleportCooldown = teleportCooldown;
     }
+
+    public void setTeleportCost(int teleportCost)  { this.teleportCost = teleportCost; }
 
     public boolean showActionbar() {
         return showActionbar;

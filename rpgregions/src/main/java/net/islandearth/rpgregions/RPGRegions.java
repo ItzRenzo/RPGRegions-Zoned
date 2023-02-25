@@ -60,6 +60,7 @@ import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.rewards.TeleportReward;
 import net.islandearth.rpgregions.tasks.DynmapTask;
 import net.islandearth.rpgregions.translation.Translations;
+import net.milkbowl.vault.economy.Economy;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bstats.charts.SingleLineChart;
@@ -69,6 +70,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
+import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 
@@ -83,6 +85,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 
     private RPGRegionsManagers managers;
     private PaperCommandManager commandManager;
+    private Economy ecoProvider;
 
     public PaperCommandManager getCommandManager() {
         return commandManager;
@@ -116,6 +119,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         this.translator = Translator.of(this, "lang", Language.ENGLISH, debug());
         this.registerTasks();
         this.registerMetrics();
+        this.setupEconomy();
 
         // Tell integration to enable
         if (managers.getIntegrationManager() instanceof RPGRegionsIntegration rpgRegionsIntegration) {
@@ -294,6 +298,21 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     @Override
     public boolean hasHeadDatabase() {
         return Bukkit.getPluginManager().getPlugin("HeadDatabase") != null;
+    }
+
+    private void setupEconomy() {
+        if (getServer().getPluginManager().getPlugin("Vault") == null) {
+            return;
+        }
+        RegisteredServiceProvider<Economy> rsp = getServer().getServicesManager().getRegistration(Economy.class);
+        if (rsp == null) {
+            return;
+        }
+        this.ecoProvider = rsp.getProvider();
+    }
+
+    public Economy getEcoProvider() {
+        return ecoProvider;
     }
 
     private void registerTasks() {

@@ -3,6 +3,8 @@ plugins {
 }
 
 dependencies {
+    implementation("com.github.Redempt:Crunch:1.1.2") // used to evaluating mathematical expressions
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
     testImplementation("org.reflections:reflections:0.10.2")
