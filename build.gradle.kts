@@ -58,6 +58,9 @@ allprojects {
         // GriefDefender
         maven("https://repo.glaremasters.me/repository/bloodshot")
 
+        // Crunch
+        maven("https://redempt.dev")
+
         flatDir { dir("../libraries") }
     }
 
@@ -80,6 +83,15 @@ allprojects {
 
             relocate("com.convallyria.languagy", "net.islandearth.rpgregions.libs.languagy")
             relocate("io.papermc.lib", "net.islandearth.rpgregions.libs.paperlib")
+            relocate("redempt.crunch", "net.islandearth.rpgregions.libs.crunch")
+			relocate("co.aikar.commands", "net.islandearth.rpgregions.libs.acf")
+			relocate("co.aikar.locales", "net.islandearth.rpgregions.libs.acf.locales")
+			relocate("co.aikar.idb", "net.islandearth.rpgregions.libs.idb")
+			relocate("com.github.stefvanschie.inventoryframework", "net.islandearth.rpgregions.libs.inventoryframework")
+			relocate("org.bstats", "net.islandearth.rpgregions.libs.bstats")
+			relocate("org.apache.commons.lang3", "net.islandearth.rpgregions.libs.lang3")
+			relocate("me.lucko.helper", "net.islandearth.rpgregions.libs.helper")
+			relocate("net.wesjd", "net.islandearth.rpgregions.libs.anvilgui")
         }
 
         build {

@@ -10,6 +10,7 @@ import com.github.stefvanschie.inventoryframework.pane.util.Mask;
 import io.papermc.lib.PaperLib;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import net.islandearth.rpgregions.RPGRegions;
+import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -18,12 +19,14 @@ import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
+import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.RegisteredServiceProvider;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -237,6 +240,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                 .build();
 
                 boolean finalRequirements = requirements;
+                double teleportCost = configuredRegion.getTeleportCost(player);
+                Economy eco = plugin.getEcoProvider() != null ? plugin.getEcoProvider() : null;
                 items.add(new GuiItem(new ItemStackBuilder(item)
                         .withName(colour + configuredRegion.getCustomName())
                         .withLore(lore)
@@ -245,6 +250,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         .withLore(" ")
                         .withLore(requirementStrings)
                         .withLore(teleport)
+                        .withLore(eco == null ? "" : Translations.TELEPORT_COST.get(player) + " " + teleportCost + eco.currencyNamePlural())
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build(),
                         event -> {
@@ -255,12 +261,17 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                 if (!account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT)) {
                                     if (configuredRegion.getWorld() == null || !finalRequirements) {
                                         Translations.CANNOT_TELEPORT.send(player);
+                                    } else if (eco != null && eco.getBalance(player) < teleportCost) {
+                                        Translations.NO_MONEY.send(player);
                                     } else {
-                                        if (configuredRegion.getLocation() != null) PaperLib.teleportAsync(player, configuredRegion.getLocation());
-                                        else player.sendMessage(ChatColor.RED + "Unable to find teleport location.");
+                                        if (configuredRegion.getLocation() != null) {
+                                            PaperLib.teleportAsync(player, configuredRegion.getLocation());
+                                            if (eco != null) eco.withdrawPlayer(player, teleportCost);
+                                        } else player.sendMessage(ChatColor.RED + "Unable to find teleport location.");
                                         if (configuredRegion.getTeleportCooldown() != 0) {
                                             account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.TELEPORT);
-                                            Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT), configuredRegion.getTeleportCooldown());
+                                            Bukkit.getScheduler().runTaskLater(plugin,
+                                                    () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT), configuredRegion.getTeleportCooldown());
                                         }
                                     }
                                 } else {
