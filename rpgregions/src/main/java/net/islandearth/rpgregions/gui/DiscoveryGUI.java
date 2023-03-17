@@ -10,7 +10,6 @@ import com.github.stefvanschie.inventoryframework.pane.util.Mask;
 import io.papermc.lib.PaperLib;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import net.islandearth.rpgregions.RPGRegions;
-import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.command.IconCommand;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -26,7 +25,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.RegisteredServiceProvider;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -241,7 +239,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
                 boolean finalRequirements = requirements;
                 double teleportCost = configuredRegion.getTeleportCost(player);
-                Economy eco = plugin.getEcoProvider() != null ? plugin.getEcoProvider() : null;
+                Economy eco = plugin.getEcoProvider();
+                String ecoLore = eco == null ? "" : Translations.TELEPORT_COST.get(player) + " " + teleportCost + eco.currencyNamePlural();
                 items.add(new GuiItem(new ItemStackBuilder(item)
                         .withName(colour + configuredRegion.getCustomName())
                         .withLore(lore)
@@ -250,7 +249,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         .withLore(" ")
                         .withLore(requirementStrings)
                         .withLore(teleport)
-                        .withLore(eco == null ? "" : Translations.TELEPORT_COST.get(player) + " " + teleportCost + eco.currencyNamePlural())
+                        .withLore(ecoLore)
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build(),
                         event -> {
