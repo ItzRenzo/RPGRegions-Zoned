@@ -1,4 +1,5 @@
 # This is the file for editing the Lands integration.
+
 # Should we automatically generate regions based on lands created?
 auto-generate: true
 

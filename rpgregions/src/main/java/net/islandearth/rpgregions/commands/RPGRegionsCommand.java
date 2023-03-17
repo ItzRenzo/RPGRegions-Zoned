@@ -10,6 +10,7 @@ import co.aikar.commands.annotation.HelpCommand;
 import co.aikar.commands.annotation.Subcommand;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
+import net.islandearth.rpgregions.api.events.RPGRegionsReloadEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.gui.DiscoveryGUI;
 import net.islandearth.rpgregions.gui.RegionCreateGUI;
@@ -201,6 +202,7 @@ public class RPGRegionsCommand extends BaseCommand {
 
         plugin.reloadConfig();
         plugin.getManagers().getRegenerationManager().reload();
+        Bukkit.getPluginManager().callEvent(new RPGRegionsReloadEvent());
         long endTime = System.currentTimeMillis();
         long totalTime = endTime - startTime;
         sender.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");

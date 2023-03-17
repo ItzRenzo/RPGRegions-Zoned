@@ -15,6 +15,7 @@ import net.islandearth.rpgregions.api.integrations.rpgregions.region.PolyRegion;
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsRegion;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -108,9 +109,20 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
 
     @Subcommand("addpos")
     @CommandCompletion("@regions")
-    public void onAddPos(final Player player, final RPGRegionsRegion region) {
-        region.addPoint(player.getLocation());
-        player.sendMessage(ChatColor.GREEN + "Added point to " + region.getName() + ".");
+    public void onAddPos(final CommandSender sender, final RPGRegionsRegion region, @co.aikar.commands.annotation.Optional World world, Double x, Double y, Double z) {
+        if (sender instanceof Player player && world == null && x != null && y != null && z != null) {
+            region.addPoint(player.getLocation());
+            player.sendMessage(ChatColor.GREEN + "Added point to " + region.getName() + ".");
+        } else {
+            if (world == null || x == null || y == null || z == null) {
+                sender.sendMessage(ChatColor.RED + "You need to specify the world, x, y, z of the point.");
+                return;
+            }
+
+            Location location = new Location(world, x, y, z);
+            region.addPoint(location);
+            sender.sendMessage(ChatColor.GREEN + "Added point to " + region.getName() + ".");
+        }
     }
 
     @Subcommand("setpriority")

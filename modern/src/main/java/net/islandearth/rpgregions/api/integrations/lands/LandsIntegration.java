@@ -32,7 +32,9 @@ public class LandsIntegration implements IntegrationManager {
         this.plugin = plugin;
         this.config = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder() + File.separator + "integrations" + File.separator + "lands.yml"));
         this.lands = new me.angeschossen.lands.api.integration.LandsIntegration((Plugin) plugin);
-        Bukkit.getPluginManager().registerEvents(new LandsListener(this), (Plugin) plugin);
+        if (config.getBoolean("auto-generate")) {
+            Bukkit.getPluginManager().registerEvents(new LandsListener(this), (Plugin) plugin);
+        }
     }
 
     public IRPGRegionsAPI getPlugin() {

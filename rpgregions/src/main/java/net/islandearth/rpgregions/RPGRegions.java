@@ -30,6 +30,7 @@ import net.islandearth.rpgregions.listener.ConnectionListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.listener.ServerReloadListener;
+import net.islandearth.rpgregions.listener.external.CustomStructuresListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
@@ -170,6 +171,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     private void createConfig() {
         saveDefaultConfig(); // Moved to config.yml
         saveResource("integrations/lands.yml", false);
+        saveResource("integrations/custom-structures.yml", false);
     }
 
     private void registerListeners() {
@@ -178,6 +180,9 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         pm.registerEvents(new ConnectionListener(this), this);
         pm.registerEvents(new RegionListener(this), this);
         pm.registerEvents(new MoveListener(this), this);
+        if (Bukkit.getPluginManager().getPlugin("CustomStructures") != null) {
+            pm.registerEvents(new CustomStructuresListener(this), this);
+        }
     }
 
     private void registerCommands() {

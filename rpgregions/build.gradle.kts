@@ -1,6 +1,7 @@
 repositories {
     maven("https://betonquest.org/nexus/repository/betonquest/")
     maven("https://nexus.phoenixdvpt.fr/repository/maven-public/")
+    maven("https://repo.ryandw11.com/repository/maven-releases/")
 }
 
 dependencies {
@@ -43,6 +44,7 @@ dependencies {
     }
     compileOnly(":Dynmap-3.1-spigot") // Dynmap
     compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT")
+    compileOnly("com.ryandw11:CustomStructures:1.8.2")
 }
 
 configurations.all {
