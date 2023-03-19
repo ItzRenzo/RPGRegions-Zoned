@@ -261,7 +261,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                     if (configuredRegion.getWorld() == null || !finalRequirements) {
                                         Translations.CANNOT_TELEPORT.send(player);
                                     } else if (eco != null && eco.getBalance(player) < teleportCost) {
-                                        Translations.NO_MONEY.send(player);
+                                        Translations.TELEPORT_NO_MONEY.send(player);
                                     } else {
                                         if (configuredRegion.getLocation() != null) {
                                             PaperLib.teleportAsync(player, configuredRegion.getLocation());

@@ -177,7 +177,7 @@ public class RegionListener implements Listener {
         if (!discovered) {
             List<String> discoveredTitle = configuredRegion.getDiscoveredTitle(player);
             List<String> discoveredSubtitle = configuredRegion.getDiscoveredSubtitle(player);
-            plugin.debug("Region is not discovered, sending discovery titles! " + discoveredTitle + ":" + discoveredSubtitle);
+            plugin.debug("Sending 'player has already discovered region' titles! " + discoveredTitle + ":" + discoveredSubtitle);
             new TitleAnimator(player,
                     plugin,
                     discoveredTitle,
@@ -188,7 +188,7 @@ public class RegionListener implements Listener {
 
         List<String> title = configuredRegion.getTitle(player);
         List<String> subtitle = configuredRegion.getSubtitle(player);
-        plugin.debug("Region is discovered, sending discovery titles! " + title + ":" + subtitle);
+        plugin.debug("Sending 'player has just discovered region' titles! " + title + ":" + subtitle);
         new TitleAnimator(player,
                 plugin,
                 title,

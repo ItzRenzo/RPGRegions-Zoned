@@ -21,6 +21,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -116,8 +118,11 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
                          @co.aikar.commands.annotation.Optional Double z) {
         System.out.println("world: " + world + ", x:" + x + ", y:" + y + ", z:" + z);
         if (sender instanceof Player player && x == null && y == null && z == null) {
-            region.addPoint(player.getLocation());
-            player.sendMessage(ChatColor.GREEN + "Added point to " + region.getName() + ".");
+            if (!region.addPoint(player.getLocation())) {
+                player.sendMessage(ChatColor.RED + "Could not add a point to that region because it exceeds the size for its type.");
+            } else {
+                player.sendMessage(ChatColor.GREEN + "Added point to " + region.getName() + ".");
+            }
         } else {
             if (world == null || x == null || y == null || z == null) {
                 sender.sendMessage(ChatColor.RED + "You need to specify the world, x, y, z of the point.");
@@ -147,6 +152,32 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
         }
         region.setWorld(world.getUID());
         sender.sendMessage(ChatColor.GREEN + "Set region '" + region.getName() + "' world to '" + world.getName() + "'.");
+    }
+
+    @Subcommand("visualise")
+    @CommandCompletion("@integration-regions")
+    public void onVisualise(final Player sender, final RPGRegionsRegion region) {
+        region.visualise(sender);
+    }
+
+    @Subcommand("whereami")
+    public void onWhereAmI(final Player sender) {
+        final RPGRegionsIntegration manager = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
+        List<RPGRegionsRegion> regions = new ArrayList<>();
+        for (RPGRegionsRegion region : manager.getRegions()) {
+            if (region.isWithinBounds(sender)) {
+                regions.add(region);
+            }
+        }
+
+        if (regions.isEmpty()) {
+            sender.sendMessage(ChatColor.RED + "You are not currently inside any region.");
+        } else {
+            sender.sendMessage(ChatColor.GREEN + "You are currently inside these regions:");
+            for (RPGRegionsRegion region : regions) {
+                sender.sendMessage(ChatColor.GREEN + " - " + region.getName());
+            }
+        }
     }
 
     @Subcommand("migrate")

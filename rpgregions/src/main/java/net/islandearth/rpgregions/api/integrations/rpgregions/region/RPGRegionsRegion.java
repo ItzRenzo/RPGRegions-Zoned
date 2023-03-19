@@ -46,8 +46,8 @@ public abstract class RPGRegionsRegion {
         return points;
     }
 
-    public void addPoint(final Location location) {
-        this.points.add(location);
+    public boolean addPoint(final Location location) {
+        return this.points.add(location);
     }
 
     public void removePoint(final Location location) {
@@ -63,6 +63,8 @@ public abstract class RPGRegionsRegion {
     }
 
     public abstract boolean isWithinBounds(final Location location);
+
+    public abstract void visualise(Player player);
 
     @Override
     public String toString() {
