@@ -175,7 +175,7 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
         } else {
             sender.sendMessage(ChatColor.GREEN + "You are currently inside these regions:");
             for (RPGRegionsRegion region : regions) {
-                sender.sendMessage(ChatColor.GREEN + " - " + region.getName());
+                sender.sendMessage(ChatColor.GREEN + " - " + region.getName() + " (p: " + region.getPriority() + ")");
             }
         }
     }
