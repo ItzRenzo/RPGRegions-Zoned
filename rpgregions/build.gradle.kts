@@ -1,7 +1,5 @@
 repositories {
     maven("https://betonquest.org/nexus/repository/betonquest/")
-    maven("https://nexus.phoenixdvpt.fr/repository/maven-public/")
-    maven("https://repo.ryandw11.com/repository/maven-releases/")
 }
 
 dependencies {
@@ -36,7 +34,7 @@ dependencies {
     compileOnly(":AlonsoLevels_v2.0-BETA") // alonsolevels
     compileOnly(":Quests-4.0.1") // quests
     compileOnly("pl.betoncraft:betonquest:1.12.0")
-    compileOnly("net.Indyuce:MMOCore-API:1.9.5-SNAPSHOT")
+    compileOnly("net.Indyuce:MMOCore-API:1.11.0-SNAPSHOT")
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
     compileOnly("com.github.plan-player-analytics:Plan:5.4.1366") // plan
     compileOnly("io.lumine.xikage:MythicMobs:4.9.1") {

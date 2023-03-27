@@ -39,6 +39,7 @@ allprojects {
         maven("https://repo.codemc.io/repository/maven-snapshots/")
         maven("https://jitpack.io")
         maven("https://repo.convallyria.com/releases")
+        maven("https://repo.convallyria.com/snapshots")
         maven("https://papermc.io/repo/repository/maven-public/")
         maven("https://oss.sonatype.org/content/groups/public/")
         maven("https://repo.aikar.co/content/groups/aikar/")
