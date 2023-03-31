@@ -21,6 +21,9 @@ dependencies {
         exclude("net.kyori")
     }
     implementation("net.kyori:adventure-platform-bukkit:4.3.0")
+    implementation("com.github.ben-manes.caffeine:caffeine:3.1.5") {
+        exclude("org.checkerframework")
+    }
     implementation("org.apache.commons:commons-lang3:3.12.0")
     implementation("net.wesjd:anvilgui:1.6.3-SNAPSHOT") // anvilgui
     implementation("com.github.stefvanschie.inventoryframework:IF:0.10.9") // inventory framework
@@ -45,7 +48,10 @@ dependencies {
     }
     compileOnly(":AlonsoLevels_v2.0-BETA") // alonsolevels
     compileOnly(":Quests-4.0.1") // quests
-    compileOnly("pl.betoncraft:betonquest:1.12.0")
+    compileOnly("pl.betoncraft:betonquest:1.12.0") {
+        exclude("org.bstats")
+        exclude("org.apache.commons")
+    }
     compileOnly("net.Indyuce:MMOCore-API:1.11.0-SNAPSHOT")
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
     compileOnly("com.github.plan-player-analytics:Plan:5.4.1366") // plan
@@ -72,12 +78,8 @@ tasks {
     }
 
     shadowJar {
-        relocate("net.kyori.adventure", "net.islandearth.rpgregions.libs.adventure")
-        relocate("cloud.commandframework", "net.islandearth.rpgregions.libs.commandframework")
-        relocate("io.leangen.geantyref", "net.islandearth.rpgregions.libs.typetoken")
-        relocate("co.aikar.idb", "net.islandearth.rpgregions.libs.idb")
-        relocate("com.github.stefvanschie.inventoryframework", "net.islandearth.rpgregions.libs.inventoryframework")
-        relocate("org.bstats", "net.islandearth.rpgregions.libs.bstats")
-        relocate("net.wesjd", "net.islandearth.rpgregions.libs.anvilgui")
+        minimize {
+            exclude(dependency("com.github.ben-manes.caffeine:caffeine:3.1.5"))
+        }
     }
 }

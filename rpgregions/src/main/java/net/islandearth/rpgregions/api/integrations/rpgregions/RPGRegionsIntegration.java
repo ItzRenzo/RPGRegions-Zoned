@@ -89,12 +89,12 @@ public class RPGRegionsIntegration implements IntegrationManager {
         if (pme.getTo() == null) return;
         plugin.debug("Handling movement");
         Player player = pme.getPlayer();
-        int oldX = pme.getFrom().getBlockX();
-        int oldY = pme.getFrom().getBlockY();
-        int oldZ = pme.getFrom().getBlockZ();
-        int x = pme.getTo().getBlockX();
-        int y = pme.getTo().getBlockY();
-        int z = pme.getTo().getBlockZ();
+        double oldX = pme.getFrom().getX();
+        double oldY = pme.getFrom().getY();
+        double oldZ = pme.getFrom().getZ();
+        double x = pme.getTo().getX();
+        double y = pme.getTo().getY();
+        double z = pme.getTo().getZ();
         Set<RPGRegionsRegion> oldRegions = this.getRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
         Set<RPGRegionsRegion> regions = this.getRegions(new Location(player.getWorld(), x, y, z));
 

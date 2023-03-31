@@ -33,7 +33,7 @@ public class RPGRegionsDebugCommand {
         IStorageManager storageManager = plugin.getManagers().getStorageManager();
         sender.sendMessage(ChatColor.GOLD + "Database status:");
         sender.sendMessage(ChatColor.GRAY + "Storage implementation " + storageManager.getClass().getSimpleName() + ".");
-        sender.sendMessage(ChatColor.GRAY + "" + storageManager.getCachedAccounts().size()
+        sender.sendMessage(ChatColor.GRAY + "" + storageManager.getCachedAccounts().synchronous().asMap().size()
                 + " cached players.");
         sender.sendMessage(ChatColor.GRAY + "Performance (" + storageManager.getTimingsAverage() + " avg. ms)" +
                 " (last 3 retrievals): " + StringUtils.join(storageManager.getTimings(), "ms, ") + "ms");
@@ -77,7 +77,7 @@ public class RPGRegionsDebugCommand {
     public void onCache(CommandSender sender) {
         IStorageManager storageManager = plugin.getManagers().getStorageManager();
         sender.sendMessage(ChatColor.GOLD + "Database cache:");
-        storageManager.getCachedAccounts().forEach((uuid, account) -> {
+        storageManager.getCachedAccounts().synchronous().asMap().forEach((uuid, account) -> {
             sender.sendMessage(ChatColor.GRAY + " - " + uuid.toString());
         });
     }

@@ -2,6 +2,10 @@ package net.islandearth.rpgregions.managers.data;
 
 import co.aikar.idb.DB;
 import co.aikar.idb.DbRow;
+import com.github.benmanes.caffeine.cache.AsyncCache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+import com.github.benmanes.caffeine.cache.RemovalCause;
+import com.github.benmanes.caffeine.cache.Scheduler;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
@@ -15,8 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
+import java.util.concurrent.TimeUnit;
 
 public abstract class SQLCommonStorage implements IStorageManager {
 
@@ -26,16 +29,34 @@ public abstract class SQLCommonStorage implements IStorageManager {
     protected static final String DELETE_DISCOVERIES = "DELETE * FROM rpgregions_discoveries WHERE uuid = ?";
     protected static final String DELETE_DISCOVERY = "DELETE * FROM rpgregions_discoveries WHERE uuid = ? AND region = ?";
 
-    private final ConcurrentMap<UUID, RPGRegionsAccount> cachedAccounts = new ConcurrentHashMap<>();
+    private final AsyncCache<UUID, RPGRegionsAccount> cachedAccounts;
 
     private final RPGRegions plugin;
 
     public SQLCommonStorage(RPGRegions plugin) {
         this.plugin = plugin;
+        this.cachedAccounts = Caffeine.newBuilder()
+                .maximumSize(1_000)
+                .scheduler(Scheduler.systemScheduler())
+                .expireAfterAccess(plugin.getConfig().getInt("settings.storage.cache-expiry-time", 180), TimeUnit.SECONDS)
+                .removalListener((k, v, c) -> {
+                    plugin.debug("Removed user from cache, cause: " + c.name());
+                    // If the user was manually removed, don't save, let other code handle how it wants
+                    if (c == RemovalCause.EXPLICIT) return;
+                    removeCachedAccount(((RPGRegionsAccount) v).getUuid());
+                })
+                .buildAsync((key, executor) -> getAccount(key));
     }
 
     @Override
     public CompletableFuture<RPGRegionsAccount> getAccount(UUID uuid) {
+        // Check if cached
+        final CompletableFuture<RPGRegionsAccount> possibly = cachedAccounts.getIfPresent(uuid);
+        if (possibly != null) {
+            plugin.debug("Using cached user: " + uuid);
+            return possibly;
+        }
+
         // Add a check to ensure accounts aren't taking a long time
         long startTime = System.currentTimeMillis();
         CompletableFuture<RPGRegionsAccount> future = new CompletableFuture<>();
@@ -45,29 +66,27 @@ public abstract class SQLCommonStorage implements IStorageManager {
             timing(totalTime);
         });
 
-        if (cachedAccounts.containsKey(uuid)) {
-            future.complete(cachedAccounts.get(uuid));
-        } else {
-            DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).thenAccept(results -> {
-                Map<String, Discovery> regions = new HashMap<>();
-                for (DbRow row : results) {
-                    String region = row.getString("region");
-                    regions.put(region, new WorldDiscovery(row.getString("time"), region));
-                }
+        cachedAccounts.put(uuid, CompletableFuture.supplyAsync(() -> {
+            final List<DbRow> results = DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).join();
+            Map<String, Discovery> regions = new HashMap<>();
+            for (DbRow row : results) {
+                String region = row.getString("region");
+                regions.put(region, new WorldDiscovery(row.getString("time"), region));
+            }
 
-                RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
-                cachedAccounts.put(uuid, account);
-                future.complete(account);
-            }).exceptionally(t -> {
-                t.printStackTrace();
-                return null;
-            });
-        }
+            plugin.debug("Created user account: " + uuid);
+            final RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
+            future.complete(account);
+            return account;
+        }).exceptionally(t -> {
+            t.printStackTrace();
+            return null;
+        }));
         return future;
     }
 
     @Override
-    public ConcurrentMap<UUID, RPGRegionsAccount> getCachedAccounts() {
+    public AsyncCache<UUID, RPGRegionsAccount> getCachedAccounts() {
         return cachedAccounts;
     }
 
@@ -94,17 +113,28 @@ public abstract class SQLCommonStorage implements IStorageManager {
     @Override
     public void deleteAccount(UUID uuid) {
         this.clearDiscoveries(uuid);
-        cachedAccounts.remove(uuid);
+        cachedAccounts.synchronous().invalidate(uuid);
     }
 
     @Override
     public CompletableFuture<Void> removeCachedAccount(UUID uuid, boolean save) {
-        RPGRegionsAccount account = cachedAccounts.get(uuid);
         if (!save) {
-            cachedAccounts.remove(uuid);
+            cachedAccounts.synchronous().invalidate(uuid);
             return CompletableFuture.completedFuture(null);
         }
 
+        return CompletableFuture.supplyAsync(() -> {
+            final RPGRegionsAccount account = cachedAccounts.synchronous().getIfPresent(uuid);
+            if (account == null) return null;
+            saveAccount(account).join();
+            cachedAccounts.synchronous().invalidate(uuid);
+            return null;
+        });
+    }
+
+    @Override
+    public CompletableFuture<Void> saveAccount(RPGRegionsAccount account) {
+        final UUID uuid = account.getUuid();
         return DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).thenAccept(results -> {
             List<String> current = new ArrayList<>();
             for (DbRow row : results) {
@@ -116,7 +146,6 @@ public abstract class SQLCommonStorage implements IStorageManager {
                     executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), region.getRegion(), region.getDate());
                 }
             }
-            cachedAccounts.remove(uuid);
         }).exceptionally(t -> {
             t.printStackTrace();
             return null;

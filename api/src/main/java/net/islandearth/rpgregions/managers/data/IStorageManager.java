@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.managers.data;
 
+import com.github.benmanes.caffeine.cache.AsyncCache;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
@@ -9,7 +10,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentMap;
 
 public interface IStorageManager {
 
@@ -28,7 +28,7 @@ public interface IStorageManager {
      * Gets a map of currently cached accounts.
      * @return map of cached accounts
      */
-    ConcurrentMap<UUID, RPGRegionsAccount> getCachedAccounts();
+    AsyncCache<UUID, RPGRegionsAccount> getCachedAccounts();
 
     /**
      * Removes all discoveries matching a player.
@@ -55,6 +55,8 @@ public interface IStorageManager {
     default CompletableFuture<Void> removeCachedAccount(UUID uuid) {
         return removeCachedAccount(uuid, true);
     }
+
+    CompletableFuture<Void> saveAccount(RPGRegionsAccount account);
 
     /**
      * Gets a UUID safe to use in databases.

@@ -13,13 +13,14 @@ import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 public record ConnectionListener(RPGRegions plugin) implements Listener {
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         final Player player = event.getPlayer();
-        if (!plugin.getManagers().getStorageManager().getCachedAccounts().containsKey(player.getUniqueId())) {
+        if (!plugin.getManagers().getStorageManager().getCachedAccounts().synchronous().asMap().containsKey(player.getUniqueId())) {
             player.kickPlayer(ChatColor.RED + "Player user data not present! Please contact an administrator.");
         }
     }
@@ -43,17 +44,14 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
         // Otherwise, we will get memory leaks.
         if (event.getLoginResult() != AsyncPlayerPreLoginEvent.Result.ALLOWED) return;
 
-        UUID uuid = event.getUniqueId();
-
-        // If the user is present then we still haven't saved, prevent them joining to avoid corrupt data
-        if (plugin.getManagers().getStorageManager().getCachedAccounts().containsKey(uuid)) {
-            event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, ChatColor.YELLOW + "You're rejoining too quickly! Give us a moment to save your data.");
-            return;
-        }
+        final UUID uuid = event.getUniqueId();
 
         try {
             RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(uuid).get();
-            if (account != null) return;
+            if (account != null) {
+                plugin.debug("Added user: " + account.getUuid());
+                return;
+            }
         } catch (Exception e) {
             // If there was an error, don't allow entry!
             event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, ChatColor.RED + "An error occurred whilst loading player user data! Please contact an administrator.");
@@ -66,7 +64,11 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
     @EventHandler
     public void onLeave(PlayerQuitEvent pqe) {
         Player player = pqe.getPlayer();
-        if (plugin.getManagers().getStorageManager().getCachedAccounts().containsKey(player.getUniqueId()))
-            plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
+        final CompletableFuture<RPGRegionsAccount> future = plugin.getManagers().getStorageManager().getCachedAccounts().getIfPresent(player.getUniqueId());
+        if (future == null) return;
+        // Always save on quit
+        future.thenAccept(account -> {
+            plugin.getManagers().getStorageManager().saveAccount(account);
+        });
     }
 }

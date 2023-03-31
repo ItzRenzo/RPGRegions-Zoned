@@ -82,11 +82,12 @@ allprojects {
         shadowJar {
             archiveClassifier.set("")
 
+            relocate("cloud.commandframework", "net.islandearth.rpgregions.libs.commandframework")
+            relocate("io.leangen.geantyref", "net.islandearth.rpgregions.libs.typetoken")
             relocate("com.convallyria.languagy", "net.islandearth.rpgregions.libs.languagy")
             relocate("io.papermc.lib", "net.islandearth.rpgregions.libs.paperlib")
             relocate("redempt.crunch", "net.islandearth.rpgregions.libs.crunch")
-			relocate("co.aikar.commands", "net.islandearth.rpgregions.libs.acf")
-			relocate("co.aikar.locales", "net.islandearth.rpgregions.libs.acf.locales")
+            relocate("com.github.benmanes.caffeine", "net.islandearth.rpgregions.libs.caffeine")
 			relocate("co.aikar.idb", "net.islandearth.rpgregions.libs.idb")
 			relocate("com.github.stefvanschie.inventoryframework", "net.islandearth.rpgregions.libs.inventoryframework")
 			relocate("org.bstats", "net.islandearth.rpgregions.libs.bstats")

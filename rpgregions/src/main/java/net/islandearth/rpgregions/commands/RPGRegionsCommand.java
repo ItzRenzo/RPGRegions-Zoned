@@ -224,7 +224,7 @@ public class RPGRegionsCommand {
 
         // Save all player data (quit event not called for shutdown)
         Bukkit.getOnlinePlayers().forEach(player -> {
-            if (plugin.getManagers().getStorageManager().getCachedAccounts().containsKey(player.getUniqueId()))
+            if (plugin.getManagers().getStorageManager().getCachedAccounts().synchronous().asMap().containsKey(player.getUniqueId()))
                 plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
         });
 

@@ -28,6 +28,7 @@ import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.listener.ServerReloadListener;
 import net.islandearth.rpgregions.listener.external.CustomStructuresListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
 import net.islandearth.rpgregions.requirements.AlonsoLevelRequirement;
 import net.islandearth.rpgregions.requirements.DependencyRequirement;
@@ -70,9 +71,10 @@ import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.io.IOException;
-import java.util.concurrent.ExecutionException;
+import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 
 public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
@@ -135,13 +137,9 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         } else {
             // Save all player data (quit event not called for shutdown)
             Bukkit.getOnlinePlayers().forEach(player -> {
-                if (managers.getStorageManager().getCachedAccounts().containsKey(player.getUniqueId())) {
-                    try {
-                        this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId()).get();
-                    } catch (InterruptedException | ExecutionException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                }
+                final @Nullable CompletableFuture<RPGRegionsAccount> account = managers.getStorageManager().getCachedAccounts().getIfPresent(player.getUniqueId());
+                if (account == null) return;
+                this.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId()).join();
             });
 
             // Tell integration to save
@@ -153,10 +151,10 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
             managers.getRegionsCache().getConfiguredRegions().forEach((id, region) -> region.save(this));
         }
 
-        if (this.adventure != null) {
-            this.adventure.close();
-            this.adventure = null;
-        }
+//        if (this.adventure != null) {
+//            this.adventure.close();
+//            this.adventure = null;
+//        }
 
         RPGRegionsAPI.setAPI(null);
         DB.close();

@@ -40,12 +40,12 @@ public class UltraRegionsIntegration implements IntegrationManager {
     @Override
     public void handleMove(PlayerMoveEvent pme) {
         Player player = pme.getPlayer();
-        int oldX = pme.getFrom().getBlockX();
-        int oldY = pme.getFrom().getBlockY();
-        int oldZ = pme.getFrom().getBlockZ();
-        int x = pme.getTo().getBlockX();
-        int y = pme.getTo().getBlockY();
-        int z = pme.getTo().getBlockZ();
+        double oldX = pme.getFrom().getX();
+        double oldY = pme.getFrom().getY();
+        double oldZ = pme.getFrom().getZ();
+        double x = pme.getTo().getX();
+        double y = pme.getTo().getY();
+        double z = pme.getTo().getZ();
         List<Region> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
         List<Region> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
