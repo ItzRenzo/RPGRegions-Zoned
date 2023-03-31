@@ -87,11 +87,9 @@ allprojects {
             relocate("com.convallyria.languagy", "net.islandearth.rpgregions.libs.languagy")
             relocate("io.papermc.lib", "net.islandearth.rpgregions.libs.paperlib")
             relocate("redempt.crunch", "net.islandearth.rpgregions.libs.crunch")
-            relocate("com.github.benmanes.caffeine", "net.islandearth.rpgregions.libs.caffeine")
 			relocate("co.aikar.idb", "net.islandearth.rpgregions.libs.idb")
 			relocate("com.github.stefvanschie.inventoryframework", "net.islandearth.rpgregions.libs.inventoryframework")
 			relocate("org.bstats", "net.islandearth.rpgregions.libs.bstats")
-			relocate("org.apache.commons.lang3", "net.islandearth.rpgregions.libs.lang3")
 			relocate("me.lucko.helper", "net.islandearth.rpgregions.libs.helper")
 			relocate("net.wesjd", "net.islandearth.rpgregions.libs.anvilgui")
         }

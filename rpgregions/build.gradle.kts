@@ -20,11 +20,7 @@ dependencies {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
-    implementation("net.kyori:adventure-platform-bukkit:4.3.0")
-    implementation("com.github.ben-manes.caffeine:caffeine:3.1.5") {
-        exclude("org.checkerframework")
-    }
-    implementation("org.apache.commons:commons-lang3:3.12.0")
+
     implementation("net.wesjd:anvilgui:1.6.3-SNAPSHOT") // anvilgui
     implementation("com.github.stefvanschie.inventoryframework:IF:0.10.9") // inventory framework
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
@@ -32,6 +28,10 @@ dependencies {
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
 
     compileOnly("org.spigotmc:spigot-api:1.19.4-R0.1-SNAPSHOT")
+    compileOnly("net.kyori:adventure-platform-bukkit:4.3.0") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.5") { // IMPLEMENTED VIA LIBRARIES
+        exclude("org.checkerframework")
+    }
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
         exclude("com.destroystokyo.paper")
         exclude("org.spigotmc")
@@ -78,8 +78,6 @@ tasks {
     }
 
     shadowJar {
-        minimize {
-            exclude(dependency("com.github.ben-manes.caffeine:caffeine:3.1.5"))
-        }
+        minimize()
     }
 }
