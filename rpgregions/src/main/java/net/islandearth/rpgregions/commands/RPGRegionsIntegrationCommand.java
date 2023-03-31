@@ -1,13 +1,12 @@
 package net.islandearth.rpgregions.commands;
 
-import co.aikar.commands.BaseCommand;
-import co.aikar.commands.CommandHelp;
-import co.aikar.commands.annotation.CommandAlias;
-import co.aikar.commands.annotation.CommandCompletion;
-import co.aikar.commands.annotation.CommandPermission;
-import co.aikar.commands.annotation.Default;
-import co.aikar.commands.annotation.HelpCommand;
-import co.aikar.commands.annotation.Subcommand;
+import cloud.commandframework.annotations.Argument;
+import cloud.commandframework.annotations.CommandDescription;
+import cloud.commandframework.annotations.CommandMethod;
+import cloud.commandframework.annotations.CommandPermission;
+import cloud.commandframework.annotations.specifier.Greedy;
+import cloud.commandframework.minecraft.extras.MinecraftHelp;
+import cloud.commandframework.paper.PaperCommandManager;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.integrations.rpgregions.RPGRegionsIntegration;
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.CuboidRegion;
@@ -24,63 +23,66 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 
-@CommandAlias("rpgri|rpgrintegration")
 @CommandPermission("rpgregions.integration")
-public class RPGRegionsIntegrationCommand extends BaseCommand {
+public class RPGRegionsIntegrationCommand {
 
     private final RPGRegions plugin;
+    private final MinecraftHelp<CommandSender> help;
 
-    public RPGRegionsIntegrationCommand(final RPGRegions plugin) {
+    public RPGRegionsIntegrationCommand(final RPGRegions plugin, PaperCommandManager<CommandSender> manager) {
         this.plugin = plugin;
+        this.help = new MinecraftHelp<>(
+                "/rpgri help",
+                player -> plugin.adventure().sender(player),
+                manager
+        );
     }
 
-    @Default
+    @CommandDescription("The default RPGRegions integration command.")
+    @CommandMethod("rpgri|rpgrintegration")
     public void onDefault(CommandSender sender) {
         sender.sendMessage(ChatColor.GREEN + "RPGRegions region integration is enabled. Type /rpgri help for help.");
     }
 
-    @HelpCommand
-    @Subcommand("help")
-    public void onHelp(final CommandHelp commandHelp) {
-        commandHelp.showHelp();
+    @CommandMethod("rpgri|rpgrintegration help [query]")
+    public void onHelp(final CommandSender sender, @Argument("query") @Greedy @Nullable String query) {
+        help.queryCommands(query == null ? "" : query, sender);
     }
 
-    @Subcommand("list")
+    @CommandDescription("Lists all existing regions in the integration")
+    @CommandMethod("rpgri|rpgrintegration list")
     public void onList(final CommandSender sender) {
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
         integration.getAllRegionNames(null).forEach(name -> sender.sendMessage(ChatColor.GREEN + "- " + name));
     }
 
-    @Subcommand("info")
-    @CommandCompletion("@integration-regions")
-    public void onInfo(final CommandSender sender, final String name) {
-        RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
-        Optional<RPGRegionsRegion> region = integration.getRegion(name);
-        if (region.isPresent()) {
-            sender.sendMessage(ChatColor.GREEN + "Name: " + ChatColor.WHITE + region.get().getName());
-            sender.sendMessage(ChatColor.GREEN + "Priority: " + ChatColor.WHITE + region.get().getPriority());
-            sender.sendMessage(ChatColor.GREEN + "Points for " + region.get().getName() + ":");
-            region.get().getPoints().forEach(point -> sender.sendMessage(" " + point.toString()));
-            return;
-        }
-        sender.sendMessage(ChatColor.RED + "Region " + name + " does not exist!");
+    @CommandDescription("Shows information about a region")
+    @CommandMethod("rpgri|rpgrintegration info <region>")
+    public void onInfo(final CommandSender sender,
+                       @Argument(value = "region") final RPGRegionsRegion region) {
+        sender.sendMessage(ChatColor.GREEN + "Name: " + ChatColor.WHITE + region.getName());
+        sender.sendMessage(ChatColor.GREEN + "Priority: " + ChatColor.WHITE + region.getPriority());
+        sender.sendMessage(ChatColor.GREEN + "Points for " + region.getName() + ":");
+        region.getPoints().forEach(point -> sender.sendMessage(" " + point.toString()));
     }
 
-    @Subcommand("save")
+    @CommandDescription("Saves all regions")
+    @CommandMethod("rpgri|rpgrintegration save")
     public void onSave(final CommandSender sender) {
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
         integration.save();
         sender.sendMessage(ChatColor.GREEN + "Regions saved.");
     }
 
-    @Subcommand("create")
-    @CommandCompletion("@integration-regions @region-types @worlds")
-    public void onCreate(final CommandSender sender, final String name, final String regionType,
-                         @co.aikar.commands.annotation.Optional @Nullable String worldName) {
+    @CommandDescription("Creates a region of the specified name, type, and optionally the world it is in.")
+    @CommandMethod("rpgri|rpgrintegration create <name> <type> <world>")
+    public void onCreate(final CommandSender sender,
+                         @Argument("name") final String name,
+                         @Argument(value = "type", suggestions = "region-types") final String regionType,
+                         @Argument("world") @Nullable World argWorld) {
         // If worldName is null, try to get from sender if they are a player, else overworld, else worldName world
-        World world = worldName == null ? sender instanceof Player player ? player.getWorld() : Bukkit.getWorlds().get(0) : Bukkit.getWorld(worldName);
+        World world = argWorld == null ? sender instanceof Player player ? player.getWorld() : Bukkit.getWorlds().get(0) : argWorld;
         RPGRegionsRegion region = switch (regionType.toLowerCase(Locale.ENGLISH)) {
             case "cuboid" -> new CuboidRegion(name, world);
             case "poly" -> new PolyRegion(name, world);
@@ -92,7 +94,7 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
             return;
         }
 
-        if (worldName == null && !(sender instanceof Player)) {
+        if (argWorld == null && !(sender instanceof Player)) {
             sender.sendMessage(ChatColor.YELLOW + "WARNING: World name was not provided and you are not a player. Defaulted to '" + world.getName() + "'.");
         }
 
@@ -101,66 +103,63 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
         sender.sendMessage(ChatColor.GREEN + "Created region " + name + ".");
     }
 
-    @Subcommand("delete")
-    @CommandCompletion("@integration-regions")
-    public void onDelete(final CommandSender sender, final RPGRegionsRegion region) {
+    @CommandDescription("Deletes a region.")
+    @CommandMethod("rpgri|rpgrintegration delete <region>")
+    public void onDelete(final CommandSender sender,
+                         @Argument("region") final RPGRegionsRegion region) {
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
         integration.removeRegion(region);
         sender.sendMessage(ChatColor.GREEN + "Region " + region.getName() + " has been removed.");
     }
 
-    @Subcommand("addpos")
-    @CommandCompletion("@integration-regions")
-    public void onAddPos(final CommandSender sender, final RPGRegionsRegion region,
-                         @co.aikar.commands.annotation.Optional World world,
-                         @co.aikar.commands.annotation.Optional Double x,
-                         @co.aikar.commands.annotation.Optional Double y,
-                         @co.aikar.commands.annotation.Optional Double z) {
-        System.out.println("world: " + world + ", x:" + x + ", y:" + y + ", z:" + z);
-        if (sender instanceof Player player && x == null && y == null && z == null) {
+    @CommandDescription("Adds a position to a region. Cuboid regions require 2 points to form a cuboid. Poly regions may have any number.")
+    @CommandMethod("rpgri|rpgrintegration addpos <region> [location]")
+    public void onAddPos(final CommandSender sender,
+                         @Argument("region") final RPGRegionsRegion region,
+                         @Argument("location") @Nullable Location location) {
+        if (sender instanceof Player player && location == null) {
             if (!region.addPoint(player.getLocation())) {
                 player.sendMessage(ChatColor.RED + "Could not add a point to that region because it exceeds the size for its type.");
             } else {
                 player.sendMessage(ChatColor.GREEN + "Added point to " + region.getName() + ".");
             }
         } else {
-            if (world == null || x == null || y == null || z == null) {
+            if (location == null) {
                 sender.sendMessage(ChatColor.RED + "You need to specify the world, x, y, z of the point.");
                 return;
             }
 
-            Location location = new Location(world, x, y, z);
             region.addPoint(location);
             sender.sendMessage(ChatColor.GREEN + "Added point to " + region.getName() + ".");
         }
     }
 
-    @Subcommand("setpriority")
-    @CommandCompletion("@integration-regions @range:20")
-    public void onSetPriority(final Player player, final RPGRegionsRegion region, final int priority) {
+    @CommandDescription("Sets the priority of a region. Higher priority regions override lower priority ones in the same location.")
+    @CommandMethod("rpgri|rpgrintegration setpriority <region> <priority>")
+    public void onSetPriority(final Player player,
+                              @Argument("region") final RPGRegionsRegion region,
+                              @Argument("priority") final int priority) {
         region.setPriority(priority);
         player.sendMessage(ChatColor.GREEN + "Set priority of " + region.getName() + " to " + priority + ".");
     }
 
-    @Subcommand("setworld")
-    @CommandCompletion("@integration-regions @worlds")
-    public void onSetWorld(final CommandSender sender, final RPGRegionsRegion region, final String worldName) {
-        final World world = Bukkit.getWorld(worldName);
-        if (world == null) {
-            sender.sendMessage(ChatColor.RED + "That world could not be found.");
-            return;
-        }
+    @CommandDescription("Sets the world a region is in.")
+    @CommandMethod("rpgri|rpgrintegration setworld <region> <world>")
+    public void onSetWorld(final CommandSender sender,
+                           @Argument("region") final RPGRegionsRegion region,
+                           @Argument("world") final World world) {
         region.setWorld(world.getUID());
         sender.sendMessage(ChatColor.GREEN + "Set region '" + region.getName() + "' world to '" + world.getName() + "'.");
     }
 
-    @Subcommand("visualise")
-    @CommandCompletion("@integration-regions")
-    public void onVisualise(final Player sender, final RPGRegionsRegion region) {
+    @CommandDescription("Visualises the boundaries of a region.")
+    @CommandMethod("rpgri|rpgrintegration visualise <region>")
+    public void onVisualise(final Player sender, @Argument("region") final RPGRegionsRegion region) {
         region.visualise(sender);
     }
 
-    @Subcommand("whereami")
+    @CommandDescription("Tells you what region you are in.")
+    @CommandMethod("rpgri|rpgrintegration whereami")
     public void onWhereAmI(final Player sender) {
         final RPGRegionsIntegration manager = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
         List<RPGRegionsRegion> regions = new ArrayList<>();
@@ -180,20 +179,15 @@ public class RPGRegionsIntegrationCommand extends BaseCommand {
         }
     }
 
-    @Subcommand("migrate")
-    @CommandCompletion("@worlds")
-    public void onMigrate(final CommandSender sender, final String worldName) {
-        final World world = Bukkit.getWorld(worldName);
-        if (world == null) {
-            sender.sendMessage(ChatColor.RED + "That world could not be found.");
-            return;
-        }
-
+    @CommandDescription("Migrates all regions to a world.")
+    @CommandMethod("rpgri|rpgrintegration migrate <world>")
+    public void onMigrate(final CommandSender sender,
+                          @Argument("world") final World world) {
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
         for (RPGRegionsRegion region : integration.getRegions()) {
             region.setWorld(world.getUID());
         }
 
-        sender.sendMessage(ChatColor.GREEN + "Set all regions to world '" + worldName + "'.");
+        sender.sendMessage(ChatColor.GREEN + "Set all regions to world '" + world.getName() + "'.");
     }
 }

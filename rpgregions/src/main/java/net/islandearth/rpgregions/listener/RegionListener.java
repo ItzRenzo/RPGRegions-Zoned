@@ -76,7 +76,7 @@ public class RegionListener implements Listener {
         plugin.debug("Has the player discovered this region? " + has);
         plugin.debug("Is this the prioritised region? " + prioritised);
 
-        Bukkit.getScheduler().runTask(plugin, () -> this.checkEffects(configuredRegion, player));
+        plugin.getScheduler().executeOnEntity(player, () -> this.checkEffects(configuredRegion, player));
 
         if (configuredRegion.alwaysShowTitles() && event.hasChanged() && has && prioritised) {
             this.sendTitles(player, configuredRegion, false);
@@ -170,10 +170,10 @@ public class RegionListener implements Listener {
         
         plugin.debug("Added to title cooldown");
         titleCooldown.add(player.getUniqueId());
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+        plugin.getScheduler().executeDelayed(() -> {
             plugin.debug("Removed from title cooldown");
             titleCooldown.remove(player.getUniqueId());
-        }, plugin.getConfig().getInt("settings.server.discoveries.discovered.title.cooldown"));
+        }, plugin.getConfig().getLong("settings.server.discoveries.discovered.title.cooldown"));
         if (!discovered) {
             List<String> discoveredTitle = configuredRegion.getDiscoveredTitle(player);
             List<String> discoveredSubtitle = configuredRegion.getDiscoveredSubtitle(player);

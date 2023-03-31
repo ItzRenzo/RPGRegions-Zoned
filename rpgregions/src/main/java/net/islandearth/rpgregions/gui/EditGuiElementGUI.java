@@ -15,7 +15,6 @@ import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.ReflectionUtils;
 import net.wesjd.anvilgui.AnvilGUI;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -142,7 +141,7 @@ public class EditGuiElementGUI extends RPGRegionsGUI {
                 items.add(guiItem);
             }
 
-            Bukkit.getScheduler().runTask(plugin, () -> { // GUI updates must be sync.
+            plugin.getScheduler().executeOnMain(() -> { // GUI updates must be sync.
                 pane.populateWithGuiItems(items);
                 gui.setTitle(region.getId());
                 gui.update();

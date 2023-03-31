@@ -1,10 +1,7 @@
 plugins {
-    id("com.github.johnrengelman.shadow") version("7.1.2")
+    id("com.github.johnrengelman.shadow") version("8.1.1")
     id("java")
 }
-
-java.sourceCompatibility = JavaVersion.VERSION_16
-java.targetCompatibility = JavaVersion.VERSION_16
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
@@ -30,6 +27,10 @@ allprojects {
 
     apply(plugin = "com.github.johnrengelman.shadow")
     apply(plugin = "java")
+
+    java {
+        toolchain.languageVersion.set(JavaLanguageVersion.of(17))
+    }
 
     repositories {
         mavenCentral()
@@ -66,8 +67,7 @@ allprojects {
     }
 
     dependencies {
-        implementation("com.convallyria.languagy:api:3.0.1")
-        compileOnly("org.spigotmc:spigot-api:1.19.4-R0.1-SNAPSHOT")
+        implementation("com.convallyria.languagy:api:3.0.2")
     }
 
     tasks {
@@ -97,6 +97,12 @@ allprojects {
 
         build {
             dependsOn(shadowJar)
+        }
+
+        compileJava {
+            // Set the release flag. This configures what version bytecode the compiler will emit, as well as what JDK APIs are usable.
+            // See https://openjdk.java.net/jeps/247 for more information.
+            options.release.set(16)
         }
 
         processResources {

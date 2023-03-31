@@ -1,27 +1,23 @@
 package net.islandearth.rpgregions;
 
-import co.aikar.commands.InvalidCommandArgument;
-import co.aikar.commands.PaperCommandManager;
 import co.aikar.idb.DB;
 import com.convallyria.languagy.api.language.Language;
 import com.convallyria.languagy.api.language.Translator;
-import com.google.common.collect.ImmutableList;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.api.integrations.rpgregions.RPGRegionsIntegration;
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsRegion;
-import net.islandearth.rpgregions.commands.DiscoveriesCommand;
-import net.islandearth.rpgregions.commands.RPGRegionsCommand;
-import net.islandearth.rpgregions.commands.RPGRegionsDebugCommand;
-import net.islandearth.rpgregions.commands.RPGRegionsExportCommand;
+import net.islandearth.rpgregions.api.schedule.PlatformScheduler;
+import net.islandearth.rpgregions.commands.Commands;
 import net.islandearth.rpgregions.effects.FogEffect;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.effects.VanishEffect;
 import net.islandearth.rpgregions.exception.CouldNotStartException;
+import net.islandearth.rpgregions.folia.schedule.FoliaScheduler;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
 import net.islandearth.rpgregions.gson.LocationAdapter;
@@ -32,7 +28,6 @@ import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.listener.ServerReloadListener;
 import net.islandearth.rpgregions.listener.external.CustomStructuresListener;
 import net.islandearth.rpgregions.managers.RPGRegionsManagers;
-import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
 import net.islandearth.rpgregions.requirements.AlonsoLevelRequirement;
 import net.islandearth.rpgregions.requirements.DependencyRequirement;
@@ -59,37 +54,39 @@ import net.islandearth.rpgregions.rewards.QuestReward;
 import net.islandearth.rpgregions.rewards.RegionDiscoverReward;
 import net.islandearth.rpgregions.rewards.RegionRewardRegistry;
 import net.islandearth.rpgregions.rewards.TeleportReward;
+import net.islandearth.rpgregions.schedule.BukkitScheduler;
 import net.islandearth.rpgregions.tasks.DynmapTask;
 import net.islandearth.rpgregions.translation.Translations;
+import net.kyori.adventure.platform.bukkit.BukkitAudiences;
 import net.milkbowl.vault.economy.Economy;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.OfflinePlayer;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
+import org.checkerframework.checker.nullness.qual.NonNull;
 
-import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 
 public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 
+    private BukkitAudiences adventure;
+    private PlatformScheduler<? extends IRPGRegionsAPI> scheduler;
     private RPGRegionsManagers managers;
-    private PaperCommandManager commandManager;
     private Economy ecoProvider;
 
-    public PaperCommandManager getCommandManager() {
-        return commandManager;
+    public @NonNull BukkitAudiences adventure() {
+        if (this.adventure == null) {
+            throw new IllegalStateException("Tried to access Adventure when the plugin was disabled!");
+        }
+        return this.adventure;
     }
 
     @Override
@@ -101,10 +98,11 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 
     @Override
     public void onEnable() {
+        this.adventure = BukkitAudiences.create(this);
+        this.scheduler = FoliaScheduler.RUNNING_FOLIA ? new FoliaScheduler(this) : new BukkitScheduler(this);
         RPGRegionsAPI.setAPI(this);
         this.createConfig();
         this.generateLang();
-        this.commandManager = new PaperCommandManager(this);
         try {
             this.managers = new RPGRegionsManagers(this);
         } catch (ReflectiveOperationException | IOException | CouldNotStartException e) {
@@ -112,12 +110,12 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
             Bukkit.getPluginManager().disablePlugin(this);
             return;
         }
+        this.registerCommands();
         this.registerRewards();
         this.registerRequirements();
         this.registerEffects();
         this.registerListeners();
-        this.registerCommands();
-        this.translator = Translator.of(this, "lang", Language.ENGLISH, debug());
+        this.translator = Translator.of(this, "lang", Language.BRITISH_ENGLISH, debug());
         this.registerTasks();
         this.registerMetrics();
         this.setupEconomy();
@@ -155,6 +153,11 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
             managers.getRegionsCache().getConfiguredRegions().forEach((id, region) -> region.save(this));
         }
 
+        if (this.adventure != null) {
+            this.adventure.close();
+            this.adventure = null;
+        }
+
         RPGRegionsAPI.setAPI(null);
         DB.close();
     }
@@ -186,55 +189,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     }
 
     private void registerCommands() {
-        final PaperCommandManager manager = commandManager;
-        manager.enableUnstableAPI("help");
-        manager.getCommandCompletions().registerAsyncCompletion("regions", context -> ImmutableList.copyOf(getManagers().getRegionsCache().getConfiguredRegions().keySet()));
-        manager.getCommandCompletions().registerAsyncCompletion("integration-regions", context -> ImmutableList.copyOf(this.getManagers().getIntegrationManager().getAllRegionNames(context.getPlayer().getWorld())));
-        manager.getCommandCompletions().registerAsyncCompletion("async", context -> ImmutableList.of("--async"));
-        manager.getCommandCompletions().registerAsyncCompletion("region-types", context -> ImmutableList.of("Cuboid", "Poly"));
-        manager.getCommandCompletions().registerAsyncCompletion("offline-players", context -> {
-            List<String> players = new ArrayList<>();
-            if (!getConfig().getBoolean("settings.server.tabcomplete.search-offline-players")) {
-                for (Player player : Bukkit.getOnlinePlayers()) {
-                    players.add(player.getName());
-                }
-                return ImmutableList.copyOf(players);
-            }
-
-            for (OfflinePlayer offlinePlayer : Bukkit.getOfflinePlayers()) {
-                players.add(offlinePlayer.getName());
-            }
-            return ImmutableList.copyOf(players);
-        });
-        manager.getCommandCompletions().registerAsyncCompletion("schematics", context -> {
-            File schematicFolder = new File("plugins/WorldEdit/schematics/");
-            List<String> files = new ArrayList<>();
-            for (File file : schematicFolder.listFiles()) {
-                files.add(file.getName());
-            }
-            return files;
-        });
-        manager.getCommandCompletions().registerAsyncCompletion("templates", context -> {
-            File templates = new File(this.getDataFolder() + File.separator + "templates");
-            List<String> files = new ArrayList<>();
-            for (File file : templates.listFiles()) {
-                files.add(file.getName());
-            }
-            return files;
-        });
-        manager.getCommandContexts().registerContext(ConfiguredRegion.class, context -> {
-            String id = context.popFirstArg();
-            for (ConfiguredRegion region : managers.getRegionsCache().getConfiguredRegions().values()) {
-                if (region.getId().equals(id)) {
-                    return region;
-                }
-            }
-            throw new InvalidCommandArgument("Could not find a region with that id.");
-        });
-        manager.registerCommand(new RPGRegionsCommand(this));
-        manager.registerCommand(new DiscoveriesCommand(this));
-        manager.registerCommand(new RPGRegionsDebugCommand(this));
-        manager.registerCommand(new RPGRegionsExportCommand(this));
+        new Commands(this);
     }
 
     private void registerRewards() {
@@ -305,6 +260,11 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         return Bukkit.getPluginManager().getPlugin("HeadDatabase") != null;
     }
 
+    @Override
+    public PlatformScheduler<? extends IRPGRegionsAPI> getScheduler() {
+        return scheduler;
+    }
+
     private void setupEconomy() {
         if (getServer().getPluginManager().getPlugin("Vault") == null) {
             return;
@@ -323,7 +283,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     private void registerTasks() {
         if (Bukkit.getPluginManager().getPlugin("Dynmap") != null
                 && getConfig().getBoolean("settings.external.dynmap")) {
-            Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new DynmapTask(this), 0L, 20L);
+            getScheduler().executeRepeating(new DynmapTask(this), 0L, 20L);
             getLogger().info("Registered support for Dynmap.");
         }
     }

@@ -1,13 +1,10 @@
 package net.islandearth.rpgregions.api.integrations.rpgregions;
 
-import co.aikar.commands.InvalidCommandArgument;
 import com.google.gson.Gson;
-import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsRegion;
-import net.islandearth.rpgregions.commands.RPGRegionsIntegrationCommand;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -39,20 +36,6 @@ public class RPGRegionsIntegration implements IntegrationManager {
     public RPGRegionsIntegration(IRPGRegionsAPI plugin) {
         this.plugin = plugin;
         this.regions = new HashMap<>();
-        // Register command completions and command, it's here because we only want it to enable if enabled.
-        if (plugin instanceof RPGRegions rpgRegions) {
-            rpgRegions.getCommandManager().getCommandContexts().registerContext(RPGRegionsRegion.class, context -> {
-                String id = context.popFirstArg();
-                if (rpgRegions.getManagers().getIntegrationManager() instanceof RPGRegionsIntegration rpgRegionsIntegration) {
-                    Optional<RPGRegionsRegion> region = rpgRegionsIntegration.getRegion(id);
-                    if (region.isPresent()) {
-                        return region.get();
-                    }
-                }
-                throw new InvalidCommandArgument("Could not find a region with that id.");
-            });
-            rpgRegions.getCommandManager().registerCommand(new RPGRegionsIntegrationCommand(rpgRegions));
-        }
         plugin.getLogger().info("RPGRegions region integration has been enabled.");
     }
 

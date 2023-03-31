@@ -12,6 +12,7 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
 
+    compileOnly("org.spigotmc:spigot-api:1.19.4-R0.1-SNAPSHOT")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
         exclude("com.destroystokyo.paper")
         exclude("org.spigotmc")

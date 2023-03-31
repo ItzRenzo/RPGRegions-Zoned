@@ -8,3 +8,4 @@ softdepend: [Hyperverse, Multiverse, UltraRegions, WorldGuard, PlaceholderAPI, H
 authors: [SamB440]
 description: Discoverable regions
 website: https://fortitude.islandearth.net
+folia-supported: true

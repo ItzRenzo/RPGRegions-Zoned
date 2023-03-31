@@ -19,7 +19,6 @@ import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
 import net.milkbowl.vault.economy.Economy;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -272,8 +271,9 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                         } else player.sendMessage(ChatColor.RED + "Unable to find teleport location.");
                                         if (configuredRegion.getTeleportCooldown() != 0) {
                                             account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.TELEPORT);
-                                            Bukkit.getScheduler().runTaskLater(plugin,
-                                                    () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT), configuredRegion.getTeleportCooldown());
+                                            plugin.getScheduler().executeDelayed(() -> {
+                                                account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.TELEPORT);
+                                            }, configuredRegion.getTeleportCooldown());
                                         }
                                     }
                                 } else {
@@ -299,7 +299,9 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
                                     if (iconCommand.getCooldown() != 0) {
                                         account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);
-                                        Bukkit.getScheduler().runTaskLater(plugin, () -> account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.ICON_COMMAND), iconCommand.getCooldown());
+                                        plugin.getScheduler().executeDelayed(() -> {
+                                            account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);
+                                        }, iconCommand.getCooldown());
                                     }
                                 });
                             }

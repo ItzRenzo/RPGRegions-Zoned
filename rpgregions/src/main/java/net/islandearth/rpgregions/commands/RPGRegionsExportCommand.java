@@ -1,13 +1,11 @@
 package net.islandearth.rpgregions.commands;
 
-import co.aikar.commands.BaseCommand;
-import co.aikar.commands.CommandHelp;
-import co.aikar.commands.annotation.CommandAlias;
-import co.aikar.commands.annotation.CommandCompletion;
-import co.aikar.commands.annotation.CommandPermission;
-import co.aikar.commands.annotation.Default;
-import co.aikar.commands.annotation.HelpCommand;
-import co.aikar.commands.annotation.Subcommand;
+import cloud.commandframework.annotations.Argument;
+import cloud.commandframework.annotations.CommandDescription;
+import cloud.commandframework.annotations.CommandMethod;
+import cloud.commandframework.annotations.specifier.Greedy;
+import cloud.commandframework.minecraft.extras.MinecraftHelp;
+import cloud.commandframework.paper.PaperCommandManager;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -15,36 +13,42 @@ import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.FileReader;
 import java.io.Reader;
 import java.util.logging.Level;
 
-@CommandAlias("rpgre")
-@CommandPermission("rpgregions.export")
-public class RPGRegionsExportCommand extends BaseCommand {
+public class RPGRegionsExportCommand {
 
     private final RPGRegions plugin;
+    private final MinecraftHelp<CommandSender> help;
 
-    public RPGRegionsExportCommand(RPGRegions plugin) {
+    public RPGRegionsExportCommand(RPGRegions plugin, PaperCommandManager<CommandSender> manager) {
         this.plugin = plugin;
+        this.help = new MinecraftHelp<>(
+                "/rpgre help",
+                player -> plugin.adventure().sender(player),
+                manager
+        );
     }
 
-    @Default
+    @CommandDescription("The default RPGRegions export command.")
+    @CommandMethod("rpgre")
     public void onDefault(CommandSender sender) {
         sender.sendMessage(ChatColor.GREEN + "Use this command to export/import a region template.");
     }
 
-    @HelpCommand
-    @Subcommand("help")
-    public void onHelp(final CommandHelp commandHelp) {
-        commandHelp.showHelp();
+    @CommandMethod("rpgre help [query]")
+    public void onHelp(final CommandSender sender, @Argument("query") @Greedy @Nullable String query) {
+        help.queryCommands(query == null ? "" : query, sender);
     }
 
-    @Subcommand("export")
-    @CommandCompletion("@regions")
-    public void onExport(CommandSender sender, ConfiguredRegion region) {
+    @CommandDescription("Exports a region to a template file (`plugins/RPGRegions/templates`).")
+    @CommandMethod("rpgre export <region>")
+    public void onExport(CommandSender sender,
+                         @Argument("region") ConfiguredRegion region) {
         File templates = new File(plugin.getDataFolder() + File.separator + "templates");
         File target = new File(templates + File.separator + region.getId() + "_template.json");
         region.save(plugin, target);
@@ -53,9 +57,13 @@ public class RPGRegionsExportCommand extends BaseCommand {
         sender.sendMessage(ChatColor.YELLOW + "You may use /rpgre import " + region.getId() + " <target> to import the requirements, rewards, etc. of this template to the target region.");
     }
 
-    @Subcommand("import")
-    @CommandCompletion("@templates @regions")
-    public void onImport(CommandSender sender, String template, ConfiguredRegion region) {
+    @CommandDescription("Imports a template region into an existing configured region")
+    @CommandMethod("rpgre import <template> <region>")
+    public void onImport(CommandSender sender,
+                         @Argument(value = "template",
+                                 suggestions = "templates",
+                                 description = "The name of the template file") String template,
+                         @Argument("region") ConfiguredRegion region) {
         File templateFile = new File(plugin.getDataFolder() + File.separator + "templates" + File.separator + template);
         if (!templateFile.exists()) {
             sender.sendMessage(ChatColor.RED + "That template does not exist.");

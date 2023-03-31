@@ -4,19 +4,31 @@ repositories {
 
 dependencies {
     implementation(project(":api"))
+    implementation(project(":folia"))
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
+    implementation("cloud.commandframework:cloud-paper:${properties["cloud_version"]}") {
+        exclude("org.checkerframework")
+    }
+    implementation("cloud.commandframework:cloud-annotations:${properties["cloud_version"]}") {
+        exclude("org.checkerframework")
+    }
+    implementation("cloud.commandframework:cloud-minecraft-extras:${properties["cloud_version"]}") {
+        exclude("org.checkerframework")
+        exclude("net.kyori")
+    }
+    implementation("net.kyori:adventure-platform-bukkit:4.3.0")
     implementation("org.apache.commons:commons-lang3:3.12.0")
     implementation("net.wesjd:anvilgui:1.6.3-SNAPSHOT") // anvilgui
     implementation("com.github.stefvanschie.inventoryframework:IF:0.10.9") // inventory framework
-    implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT") // commands
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
     implementation("org.bstats:bstats-bukkit:3.0.1") // plugin stats
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
 
+    compileOnly("org.spigotmc:spigot-api:1.19.4-R0.1-SNAPSHOT")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
         exclude("com.destroystokyo.paper")
         exclude("org.spigotmc")
@@ -60,8 +72,9 @@ tasks {
     }
 
     shadowJar {
-        relocate("co.aikar.commands", "net.islandearth.rpgregions.libs.acf")
-        relocate("co.aikar.locales", "net.islandearth.rpgregions.libs.acf.locales")
+        relocate("net.kyori.adventure", "net.islandearth.rpgregions.libs.adventure")
+        relocate("cloud.commandframework", "net.islandearth.rpgregions.libs.commandframework")
+        relocate("io.leangen.geantyref", "net.islandearth.rpgregions.libs.typetoken")
         relocate("co.aikar.idb", "net.islandearth.rpgregions.libs.idb")
         relocate("com.github.stefvanschie.inventoryframework", "net.islandearth.rpgregions.libs.inventoryframework")
         relocate("org.bstats", "net.islandearth.rpgregions.libs.bstats")

@@ -1,11 +1,9 @@
 package net.islandearth.rpgregions.commands;
 
-import co.aikar.commands.BaseCommand;
-import co.aikar.commands.annotation.CommandAlias;
-import co.aikar.commands.annotation.CommandCompletion;
-import co.aikar.commands.annotation.CommandPermission;
-import co.aikar.commands.annotation.Default;
-import co.aikar.commands.annotation.Subcommand;
+import cloud.commandframework.annotations.Argument;
+import cloud.commandframework.annotations.CommandDescription;
+import cloud.commandframework.annotations.CommandMethod;
+import cloud.commandframework.annotations.CommandPermission;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.RegionDiscoverEvent;
 import net.islandearth.rpgregions.gui.DiscoveryGUI;
@@ -20,8 +18,7 @@ import org.bukkit.entity.Player;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-@CommandAlias("discoveries|discovery")
-public class DiscoveriesCommand extends BaseCommand {
+public class DiscoveriesCommand {
 
     private final RPGRegions plugin;
 
@@ -29,16 +26,19 @@ public class DiscoveriesCommand extends BaseCommand {
         this.plugin = plugin;
     }
 
-    @Default
+    @CommandDescription("Opens the discovery GUI")
     @CommandPermission("rpgregions.list")
+    @CommandMethod("discoveries|discovery")
     public void onDefault(Player player) {
         new DiscoveryGUI(plugin, player).open();
     }
 
-    @Subcommand("discover")
+    @CommandDescription("Discovers a region for a player")
     @CommandPermission("rpgregions.discover")
-    @CommandCompletion("@regions @offline-players")
-    public void onDiscover(CommandSender sender, ConfiguredRegion configuredRegion, OfflinePlayer target) {
+    @CommandMethod("discoveries|discovery discover <region> <player>")
+    public void onDiscover(CommandSender sender,
+                           @Argument("region") ConfiguredRegion configuredRegion,
+                           @Argument("player") OfflinePlayer target) {
         plugin.getManagers().getStorageManager().getAccount(target.getUniqueId()).thenAccept(account -> {
             LocalDateTime date = LocalDateTime.now();
             DateTimeFormatter format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));

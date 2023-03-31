@@ -1,10 +1,8 @@
 package net.islandearth.rpgregions.commands;
 
-import co.aikar.commands.BaseCommand;
-import co.aikar.commands.annotation.CommandAlias;
-import co.aikar.commands.annotation.CommandPermission;
-import co.aikar.commands.annotation.Default;
-import co.aikar.commands.annotation.Subcommand;
+import cloud.commandframework.annotations.Argument;
+import cloud.commandframework.annotations.CommandMethod;
+import cloud.commandframework.annotations.CommandPermission;
 import co.aikar.idb.DB;
 import co.aikar.idb.Database;
 import net.islandearth.rpgregions.RPGRegions;
@@ -15,14 +13,14 @@ import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.thread.Blocking;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.ChatColor;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 
-@CommandAlias("rpgregionsdebug|rpgrd")
 @CommandPermission("rpgregions.debug")
-public class RPGRegionsDebugCommand extends BaseCommand {
+public class RPGRegionsDebugCommand {
 
     private final RPGRegions plugin;
 
@@ -30,7 +28,7 @@ public class RPGRegionsDebugCommand extends BaseCommand {
         this.plugin = plugin;
     }
 
-    @Default
+    @CommandMethod("rpgregionsdebug|rpgrd")
     public void onDefault(CommandSender sender) throws SQLException {
         IStorageManager storageManager = plugin.getManagers().getStorageManager();
         sender.sendMessage(ChatColor.GOLD + "Database status:");
@@ -67,8 +65,7 @@ public class RPGRegionsDebugCommand extends BaseCommand {
         });
     }
 
-
-    @Subcommand("enable|disable")
+    @CommandMethod("rpgregionsdebug|rpgrd enable|disable|toggle")
     public void onEnable(CommandSender sender) {
         final boolean newValue = !plugin.debug();
         plugin.getConfig().set("settings.dev.debug", newValue);
@@ -76,12 +73,21 @@ public class RPGRegionsDebugCommand extends BaseCommand {
         else sender.sendMessage(ChatColor.RED + "Debug disabled.");
     }
 
-    @Subcommand("cache")
+    @CommandMethod("rpgregionsdebug|rpgrd cache")
     public void onCache(CommandSender sender) {
         IStorageManager storageManager = plugin.getManagers().getStorageManager();
         sender.sendMessage(ChatColor.GOLD + "Database cache:");
         storageManager.getCachedAccounts().forEach((uuid, account) -> {
             sender.sendMessage(ChatColor.GRAY + " - " + uuid.toString());
+        });
+    }
+
+    @CommandMethod("rpgregionsdebug|rpgrd removecached <player>")
+    public void onRemoveCached(CommandSender sender, @Argument("player") OfflinePlayer player) {
+        IStorageManager storageManager = plugin.getManagers().getStorageManager();
+        sender.sendMessage(ChatColor.GREEN + "Removing from cache...");
+        storageManager.removeCachedAccount(player.getUniqueId()).thenAccept((a) -> {
+            sender.sendMessage(ChatColor.GREEN + "Successfully removed and saved " + player.getName() + "'s account from the cache.");
         });
     }
 }
