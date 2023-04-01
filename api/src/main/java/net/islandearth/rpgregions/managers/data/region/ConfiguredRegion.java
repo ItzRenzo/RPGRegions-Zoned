@@ -13,8 +13,8 @@ import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -272,13 +272,13 @@ public class ConfiguredRegion {
      * @return A string list of title
      */
     @NotNull
-    public List<String> getTitle(Player player) {
+    public List<Component> getTitle(Player player) {
         if (title == null) {
             return Translations.DISCOVERED_TITLE.get(player, customName);
         }
 
-        List<String> translatedTitle = new ArrayList<>();
-        title.forEach(titles -> translatedTitle.add(ChatColor.translateAlternateColorCodes('&', titles)));
+        List<Component> translatedTitle = new ArrayList<>();
+        title.forEach(titles -> translatedTitle.add(RPGRegionsAPI.getAPI().miniMessage().deserialize(titles)));
         return translatedTitle;
     }
 
@@ -288,13 +288,13 @@ public class ConfiguredRegion {
      * @return A string list of subtitles
      */
     @NotNull
-    public List<String> getSubtitle(Player player) {
+    public List<Component> getSubtitle(Player player) {
         if (subtitle == null) {
             return Translations.DISCOVERED_SUBTITLE.get(player, customName);
         }
 
-        List<String> translatedSubtitle = new ArrayList<>();
-        subtitle.forEach(sub -> translatedSubtitle.add(ChatColor.translateAlternateColorCodes('&', sub)));
+        List<Component> translatedSubtitle = new ArrayList<>();
+        subtitle.forEach(sub -> translatedSubtitle.add(RPGRegionsAPI.getAPI().miniMessage().deserialize(sub)));
         return translatedSubtitle;
     }
 
@@ -304,13 +304,13 @@ public class ConfiguredRegion {
      * @return A string list of title
      */
     @NotNull
-    public List<String> getDiscoveredTitle(Player player) {
+    public List<Component> getDiscoveredTitle(Player player) {
         if (discoveredTitle == null) {
             return Translations.ALREADY_DISCOVERED_TITLE.get(player, customName);
         }
 
-        List<String> translatedTitle = new ArrayList<>();
-        discoveredTitle.forEach(titles -> translatedTitle.add(ChatColor.translateAlternateColorCodes('&', titles)));
+        List<Component> translatedTitle = new ArrayList<>();
+        discoveredTitle.forEach(titles -> translatedTitle.add(RPGRegionsAPI.getAPI().miniMessage().deserialize(titles)));
         return translatedTitle;
     }
 
@@ -320,13 +320,13 @@ public class ConfiguredRegion {
      * @return A string list of subtitles
      */
     @NotNull
-    public List<String> getDiscoveredSubtitle(Player player) {
+    public List<Component> getDiscoveredSubtitle(Player player) {
         if (discoveredSubtitle == null) {
             return Translations.ALREADY_DISCOVERED_SUBTITLE.get(player, customName);
         }
 
-        List<String> translatedSubtitle = new ArrayList<>();
-        discoveredSubtitle.forEach(sub -> translatedSubtitle.add(ChatColor.translateAlternateColorCodes('&', sub)));
+        List<Component> translatedSubtitle = new ArrayList<>();
+        discoveredSubtitle.forEach(sub -> translatedSubtitle.add(RPGRegionsAPI.getAPI().miniMessage().deserialize(sub)));
         return translatedSubtitle;
     }
 

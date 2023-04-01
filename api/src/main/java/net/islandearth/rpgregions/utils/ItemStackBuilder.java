@@ -1,5 +1,7 @@
 package net.islandearth.rpgregions.utils;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
@@ -45,6 +47,10 @@ public class ItemStackBuilder {
         return this;
     }
 
+    public ItemStackBuilder withName(Component name) {
+        return withName(LegacyComponentSerializer.legacyAmpersand().serialize(name));
+    }
+
     public ItemStackBuilder withLore(String name) {
         if (name == null) return this;
         final ItemMeta meta = ITEM_STACK.getItemMeta();
@@ -58,7 +64,11 @@ public class ItemStackBuilder {
         return this;
     }
 
-    public ItemStackBuilder withLore(List<String> name) {
+    public ItemStackBuilder withLore(Component name) {
+        return withLore(LegacyComponentSerializer.legacyAmpersand().serialize(name));
+    }
+
+    public ItemStackBuilder withLore(@Nullable List<String> name) {
         if (name == null) return this;
         final ItemMeta meta = ITEM_STACK.getItemMeta();
         List<String> lore = meta.getLore();
@@ -70,6 +80,15 @@ public class ItemStackBuilder {
         meta.setLore(lore);
         ITEM_STACK.setItemMeta(meta);
         return this;
+    }
+
+    public ItemStackBuilder lore(@Nullable List<Component> name) {
+        if (name == null) return this;
+        List<String> legacy = new ArrayList<>();
+        for (Component component : name) {
+            legacy.add(ChatColor.translateAlternateColorCodes('&', LegacyComponentSerializer.legacyAmpersand().serialize(component)));
+        }
+        return withLore(legacy);
     }
 
     public ItemStackBuilder withLore(String... name) {

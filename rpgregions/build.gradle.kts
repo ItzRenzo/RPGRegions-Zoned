@@ -28,7 +28,6 @@ dependencies {
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
 
     compileOnly("org.spigotmc:spigot-api:1.19.4-R0.1-SNAPSHOT")
-    compileOnly("net.kyori:adventure-platform-bukkit:4.3.0") // IMPLEMENTED VIA LIBRARIES
     compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.5") { // IMPLEMENTED VIA LIBRARIES
         exclude("org.checkerframework")
     }

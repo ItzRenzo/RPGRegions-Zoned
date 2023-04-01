@@ -13,8 +13,7 @@ import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.TimeEntry;
 import net.islandearth.rpgregions.utils.TitleAnimator;
 import net.islandearth.rpgregions.utils.XSound;
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -83,7 +82,7 @@ public class RegionListener implements Listener {
         }
 
         if (configuredRegion.showActionbar() && event.hasChanged() && prioritised) {
-            player.spigot().sendMessage(ChatMessageType.ACTION_BAR, new TextComponent(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName()).get(0)));
+            plugin.adventure().player(player).sendActionBar(Translations.REGION_ENTER_ACTIONBAR.get(player, configuredRegion.getCustomName()).get(0));
         }
 
         if (!has && configuredRegion.isDiscoverable() && prioritised) {
@@ -175,8 +174,8 @@ public class RegionListener implements Listener {
             titleCooldown.remove(player.getUniqueId());
         }, plugin.getConfig().getLong("settings.server.discoveries.discovered.title.cooldown"));
         if (!discovered) {
-            List<String> discoveredTitle = configuredRegion.getDiscoveredTitle(player);
-            List<String> discoveredSubtitle = configuredRegion.getDiscoveredSubtitle(player);
+            List<Component> discoveredTitle = configuredRegion.getDiscoveredTitle(player);
+            List<Component> discoveredSubtitle = configuredRegion.getDiscoveredSubtitle(player);
             plugin.debug("Sending 'player has already discovered region' titles! " + discoveredTitle + ":" + discoveredSubtitle);
             new TitleAnimator(player,
                     plugin,
@@ -186,8 +185,8 @@ public class RegionListener implements Listener {
             return;
         }
 
-        List<String> title = configuredRegion.getTitle(player);
-        List<String> subtitle = configuredRegion.getSubtitle(player);
+        List<Component> title = configuredRegion.getTitle(player);
+        List<Component> subtitle = configuredRegion.getSubtitle(player);
         plugin.debug("Sending 'player has just discovered region' titles! " + title + ":" + subtitle);
         new TitleAnimator(player,
                 plugin,

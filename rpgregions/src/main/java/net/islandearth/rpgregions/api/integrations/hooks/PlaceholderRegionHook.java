@@ -7,6 +7,7 @@ import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.thread.Blocking;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.TimeEntry;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.entity.Player;
 
 import java.util.Optional;
@@ -68,7 +69,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                 if (plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).isPresent())
                     return plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).get().getCustomName();
                 else
-                    return Translations.UNKNOWN_REGION.get(player).get(0);
+                    return LegacyComponentSerializer.legacyAmpersand().serialize(Translations.UNKNOWN_REGION.get(player).get(0));
             case "discovered_count":
                 // We have to do a blocking operation :(
                 try {
@@ -91,7 +92,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
             case "region_timed": {
                 final Optional<ConfiguredRegion> region = plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation());
                 if (region.isEmpty()) {
-                    return Translations.UNKNOWN_REGION.get(player).get(0);
+                    return LegacyComponentSerializer.legacyAmpersand().serialize(Translations.UNKNOWN_REGION.get(player).get(0));
                 }
 
                 final ConfiguredRegion configuredRegion = region.get();
@@ -111,7 +112,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                     final double time = TimeUnit.MILLISECONDS.toSeconds((long) (timeEntry.get().getLatestEntry() - entry));
                     final double secondsInsideToDiscover = configuredRegion.getSecondsInsideToDiscover();
                     final double percent = (time / secondsInsideToDiscover) * 100;
-                    return Translations.DISCOVERING_AREA_PLACEHOLDER.get(player, (int) percent, region.get().getId()).get(0);
+                    return LegacyComponentSerializer.legacyAmpersand().serialize(Translations.DISCOVERING_AREA_PLACEHOLDER.get(player, (int) percent, region.get().getId()).get(0));
                 } catch (InterruptedException | ExecutionException e) {
                     e.printStackTrace();
                 }

@@ -112,6 +112,7 @@ public abstract class RPGRegionsGUI {
 
             innerPane.addItem(new GuiItem(new ItemStackBuilder(Material.valueOf(
                     plugin.getConfig().getString("settings.server.gui.innerPane.innerPane")))
+                    .withModel(plugin.getConfig().getInt("settings.server.gui.innerPane.model"))
                     .withName(" ")
                     .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                     .build()));
@@ -127,6 +128,7 @@ public abstract class RPGRegionsGUI {
 
             oPane.addItem(new GuiItem(new ItemStackBuilder(Material.valueOf(
                     plugin.getConfig().getString("settings.server.gui.outlinePane.outlinePane")))
+                    .withModel(plugin.getConfig().getInt("settings.server.gui.outlinePane.model"))
                     .withName(" ")
                     .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                     .build()));
@@ -137,8 +139,9 @@ public abstract class RPGRegionsGUI {
         // Back item
         Material bm = Material.valueOf(plugin.getConfig().getString("settings.server.gui.back.back"));
         ItemStack backItem = new ItemStackBuilder(bm)
+                .withModel(plugin.getConfig().getInt("settings.server.gui.back.model"))
                 .withName(Translations.PREVIOUS_PAGE.get(player).get(0))
-                .withLore(Translations.PREVIOUS_PAGE_LORE.get(player))
+                .lore(Translations.PREVIOUS_PAGE_LORE.get(player))
                 .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                 .build();
 
@@ -155,8 +158,9 @@ public abstract class RPGRegionsGUI {
         // Forward item
         Material fm = Material.valueOf(plugin.getConfig().getString("settings.server.gui.forward.forward"));
         ItemStack forwardItem = new ItemStackBuilder(fm)
+                .withModel(plugin.getConfig().getInt("settings.server.gui.forward.model"))
                 .withName(Translations.NEXT_PAGE.get(player).get(0))
-                .withLore(Translations.NEXT_PAGE_LORE.get(player))
+                .lore(Translations.NEXT_PAGE_LORE.get(player))
                 .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                 .build();
 
@@ -173,8 +177,9 @@ public abstract class RPGRegionsGUI {
         // Exit item
         Material em = Material.valueOf(plugin.getConfig().getString("settings.server.gui.exit.exit"));
         ItemStack item = new ItemStackBuilder(em)
+                .withModel(plugin.getConfig().getInt("settings.server.gui.exit.model"))
                 .withName(Translations.EXIT.get(player).get(0))
-                .withLore(Translations.EXIT_LORE.get(player))
+                .lore(Translations.EXIT_LORE.get(player))
                 .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                 .build();
         exit.addItem(new GuiItem(item, event -> {

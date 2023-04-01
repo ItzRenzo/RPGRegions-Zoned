@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.gui;
 
+import com.github.stefvanschie.inventoryframework.adventuresupport.ComponentHolder;
 import com.github.stefvanschie.inventoryframework.gui.GuiItem;
 import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import com.github.stefvanschie.inventoryframework.pane.OutlinePane;
@@ -18,6 +19,7 @@ import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
 import net.islandearth.rpgregions.utils.StringUtils;
+import net.kyori.adventure.text.Component;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -46,7 +48,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
     @Override
     public void render() {
-        this.gui = new ChestGui(plugin.getConfig().getInt("settings.server.gui.general.rows"), Translations.REGIONS.get(player).get(0));
+        this.gui = new ChestGui(plugin.getConfig().getInt("settings.server.gui.general.rows"), ComponentHolder.of(Translations.REGIONS.get(player).get(0)));
         gui.setOnGlobalClick(click -> click.setCancelled(true));
         PaginatedPane pane = new PaginatedPane(paneX, paneY, paneL, paneH, Pane.Priority.HIGHEST);
         OutlinePane oPane = new OutlinePane(oPaneX, oPaneY, oPaneL, oPaneH);
@@ -64,6 +66,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
             innerPane.addItem(new GuiItem(new ItemStackBuilder(Material.valueOf(
                     plugin.getConfig().getString("settings.server.gui.innerPane.innerPane")))
+                    .withModel(plugin.getConfig().getInt("settings.server.gui.innerPane.model"))
                     .withName(" ")
                     .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                     .build()));
@@ -80,6 +83,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
             oPane.addItem(new GuiItem(new ItemStackBuilder(Material.valueOf(
                     plugin.getConfig().getString("settings.server.gui.outlinePane.outlinePane")))
+                    .withModel(plugin.getConfig().getInt("settings.server.gui.outlinePane.model"))
                     .withName(" ")
                     .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                     .build()));
@@ -88,19 +92,20 @@ public class DiscoveryGUI extends RPGRegionsGUI {
         }
 
         // Back item
-        String bm = plugin.getConfig().getString("settings.server.gui.back.back");
+        final String bm = plugin.getConfig().getString("settings.server.gui.back.back");
         ItemStack backItem = bm.startsWith("hdb-") && plugin.hasHeadDatabase()
                 ?
                 new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(bm.replace("hdb-", "")))
+                        .withModel(plugin.getConfig().getInt("settings.server.gui.back.model"))
                         .withName(Translations.PREVIOUS_PAGE.get(player).get(0))
-                        .withLore(Translations.PREVIOUS_PAGE_LORE.get(player))
+                        .lore(Translations.PREVIOUS_PAGE_LORE.get(player))
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build()
                 :
-                new ItemStackBuilder(Material.valueOf(
-                        plugin.getConfig().getString("settings.server.gui.back.back")))
+                new ItemStackBuilder(Material.valueOf(bm))
+                        .withModel(plugin.getConfig().getInt("settings.server.gui.back.model"))
                         .withName(Translations.PREVIOUS_PAGE.get(player).get(0))
-                        .withLore(Translations.PREVIOUS_PAGE_LORE.get(player))
+                        .lore(Translations.PREVIOUS_PAGE_LORE.get(player))
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build();
 
@@ -116,19 +121,20 @@ public class DiscoveryGUI extends RPGRegionsGUI {
         }), 0, 0);
 
         // Forward item
-        String fm = plugin.getConfig().getString("settings.server.gui.forward.forward");
+        final String fm = plugin.getConfig().getString("settings.server.gui.forward.forward");
         ItemStack forwardItem = fm.startsWith("hdb-") && plugin.hasHeadDatabase()
                 ?
                 new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(fm.replace("hdb-", "")))
+                        .withModel(plugin.getConfig().getInt("settings.server.gui.forward.model"))
                         .withName(Translations.NEXT_PAGE.get(player).get(0))
-                        .withLore(Translations.NEXT_PAGE_LORE.get(player))
+                        .lore(Translations.NEXT_PAGE_LORE.get(player))
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build()
                 :
-                new ItemStackBuilder(Material.valueOf(
-                        plugin.getConfig().getString("settings.server.gui.forward.forward")))
+                new ItemStackBuilder(Material.valueOf(fm))
+                        .withModel(plugin.getConfig().getInt("settings.server.gui.forward.model"))
                         .withName(Translations.NEXT_PAGE.get(player).get(0))
-                        .withLore(Translations.NEXT_PAGE_LORE.get(player))
+                        .lore(Translations.NEXT_PAGE_LORE.get(player))
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build();
 
@@ -145,19 +151,20 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
         // Exit item
         if (plugin.getConfig().getBoolean("settings.server.gui.exit.show")) {
-            String em = plugin.getConfig().getString("settings.server.gui.exit.exit");
+            final String em = plugin.getConfig().getString("settings.server.gui.exit.exit");
             ItemStack item = em.startsWith("hdb-") && plugin.hasHeadDatabase()
                     ?
                     new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(em.replace("hdb-", "")))
+                            .withModel(plugin.getConfig().getInt("settings.server.gui.exit.model"))
                             .withName(Translations.EXIT.get(player).get(0))
-                            .withLore(Translations.EXIT_LORE.get(player))
+                            .lore(Translations.EXIT_LORE.get(player))
                             .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                             .build()
                     :
-                    new ItemStackBuilder(Material.valueOf(
-                            plugin.getConfig().getString("settings.server.gui.exit.exit")))
+                    new ItemStackBuilder(Material.valueOf(em))
+                            .withModel(plugin.getConfig().getInt("settings.server.gui.exit.model"))
                             .withName(Translations.EXIT.get(player).get(0))
-                            .withLore(Translations.EXIT_LORE.get(player))
+                            .lore(Translations.EXIT_LORE.get(player))
                             .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                             .build();
             exit.addItem(new GuiItem(item, event -> {
@@ -185,7 +192,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                 ChatColor colour = hasDiscovered
                         ? ChatColor.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.name-colour"))
                         : ChatColor.valueOf(plugin.getConfig().getString("settings.server.discoveries.undiscovered.name-colour"));
-                List<String> lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
+                List<Component> lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
                         ? Translations.DISCOVERED_ON.get(player,
                         account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
                         : null;
@@ -193,22 +200,22 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         && player.hasPermission("rpgregions.showloc")
                         ? ChatColor.GRAY + "" + configuredRegion.getLocation().getBlockX() + ", " + configuredRegion.getLocation().getBlockZ()
                         : null;
-                List<String> translatedHint = new ArrayList<>();
+                List<Component> translatedHint = new ArrayList<>();
                 if (configuredRegion.getHints() != null) {
-                    configuredRegion.getHints().forEach(hint -> translatedHint.add(StringUtils.colour(hint)));
+                    configuredRegion.getHints().forEach(hint -> translatedHint.add(plugin.miniMessage().deserialize(hint)));
                 }
 
-                List<String> hint = configuredRegion.isShowHint()
+                List<Component> hint = configuredRegion.isShowHint()
                         && player.hasPermission("rpgregions.showhint." + configuredRegion.getId()) || player.hasPermission("rpgregions.showhint.*")
                         && !hasDiscovered
                         ? translatedHint
                         : null;
-                List<String> teleport = configuredRegion.isTeleportable()
+                List<Component> teleport = configuredRegion.isTeleportable()
                         && player.hasPermission("rpgregions.teleport")
                         && hasDiscovered
                         ? account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT) ? Translations.TELEPORT_COOLDOWN.get(player) : Translations.TELEPORT.get(player)
                         : null;
-                List<String> requirementStrings = new ArrayList<>();
+                List<Component> requirementLore = new ArrayList<>();
                 boolean requirements = true;
                 if (!player.hasPermission("rpgregions.bypassentry") && configuredRegion.getRequirements() != null) {
                     for (RegionRequirement requirement : configuredRegion.getRequirements()) {
@@ -219,9 +226,9 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         }
                         if (!meets) {
                             requirements = false;
-                            requirementStrings.add(ChatColor.RED + "\u2718 " + requirement.getText(player));
+                            requirementLore = Translations.REQUIREMENT_NOT_MET.get(player, requirement.getText(player));
                         } else {
-                            requirementStrings.add(ChatColor.GREEN + "\u2714 " + requirement.getText(player));
+                            requirementLore = Translations.REQUIREMENT_MET.get(player, requirement.getText(player));
                         }
                     }
                 }
@@ -238,20 +245,21 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                 .build()
                         :
                         new ItemStackBuilder(configuredRegion.getUndiscoveredIcon())
+                                .withModel(configuredRegion.getIconModel())
                                 .build();
 
                 boolean finalRequirements = requirements;
                 double teleportCost = configuredRegion.getTeleportCost(player);
-                String ecoLore = getEcoOrNull() == null ? "" : Translations.TELEPORT_COST.get(player) + " " + teleportCost + getEcoOrNull().currencyNamePlural();
+                List<Component> ecoLore = getEcoOrNull() == null ? List.of(Component.empty()) : Translations.TELEPORT_COST.get(player, teleportCost, getEcoOrNull().currencyNamePlural());
                 items.add(new GuiItem(new ItemStackBuilder(item)
                         .withName(colour + configuredRegion.getCustomName())
-                        .withLore(lore)
+                        .lore(lore)
                         .withLore(lore2)
-                        .withLore(hint)
+                        .lore(hint)
                         .withLore(" ")
-                        .withLore(requirementStrings)
-                        .withLore(teleport)
-                        .withLore(ecoLore)
+                        .lore(requirementLore)
+                        .lore(teleport)
+                        .lore(ecoLore)
                         .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                         .build(),
                         event -> {

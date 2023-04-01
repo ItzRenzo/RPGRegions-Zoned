@@ -6,6 +6,12 @@ public class StringUtils {
 
     private StringUtils() {}
 
+    /**
+     * @deprecated Uses legacy text
+     * @param msg the message
+     * @return the coloured message
+     */
+    @Deprecated
     public static String colour(String msg) {
         return ChatColor.translateAlternateColorCodes('&', msg);
     }

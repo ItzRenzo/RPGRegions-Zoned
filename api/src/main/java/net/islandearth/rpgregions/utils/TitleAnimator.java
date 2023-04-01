@@ -1,23 +1,26 @@
 package net.islandearth.rpgregions.utils;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Locale;
 
 public class TitleAnimator {
 
-    public TitleAnimator(Player player, IRPGRegionsAPI plugin, List<String> titles, List<String> subtitles, int speed) {
+    public TitleAnimator(Player player, IRPGRegionsAPI plugin, List<Component> titles, List<Component> subtitles, int speed) {
         new BukkitRunnable() {
             int current = 0;
             @Override
             public void run() {
-                String title = current < titles.size() ? titles.get(current) : "";
-                String subtitle = current < subtitles.size() ? subtitles.get(current) : "";
+                Component title = current < titles.size() ? titles.get(current) : Component.empty();
+                Component subtitle = current < subtitles.size() ? subtitles.get(current) : Component.empty();
                 plugin.debug("Title is: " + title + " Subtitle is: " + subtitle);
                 if (current >= titles.size()
                         && current >= subtitles.size()) {
@@ -38,12 +41,14 @@ public class TitleAnimator {
                     }
                 }
 
-                player.sendTitle(title,
-                        subtitle,
-                        fadein,
-                        plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay"),
-                        plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout"));
-
+                final int stay = plugin.getConfig().getInt("settings.server.discoveries.discovered.title.stay");
+                final int fadeout = plugin.getConfig().getInt("settings.server.discoveries.discovered.title.fadeout");
+                plugin.adventure().player(player)
+                    .showTitle(Title.title(title, subtitle,
+                        Title.Times.times(
+                            Duration.ofMillis(fadein * 50L),
+                            Duration.ofMillis(stay * 50L),
+                            Duration.ofMillis(fadeout * 50L))));
                 current++;
             }
         }.runTaskTimer((JavaPlugin) plugin, 0L, speed);

@@ -71,18 +71,21 @@ settings:
       general:
         rows: 6 # Amount of rows in the GUI
       back:
+        model: 0 # The item model data
         posX: 0 # Position on the X axis within the back pane
         posY: 5 # Position on the Y axis within the back pane
         length: 1 # Length of the pane (usually the amount of items present)
         height: 1 # Height of the pane
         back: ARROW # Item to display
       forward:
+        model: 0
         posX: 8
         posY: 5
         length: 1
         height: 1
         forward: ARROW
       exit:
+        model: 0
         posX: 4
         posY: 5
         length: 1
@@ -96,6 +99,7 @@ settings:
         length: 7
         height: 4
       outlinePane: # This is the outside pane
+        model: 0
         posX: 0
         posY: 0
         length: 9
@@ -110,6 +114,7 @@ settings:
           - '111111111'
         outlinePane: GRAY_STAINED_GLASS_PANE # Item to fill the outline pane with
       innerPane: # This is the pane where all your regions are displayed
+        model: 0
         posX: 1
         posY: 1
         length: 7

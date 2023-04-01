@@ -54,7 +54,7 @@ public class EditRegionElementGUI extends RPGRegionsGUI {
         Material em = Material.valueOf(plugin.getConfig().getString("settings.server.gui.exit.exit"));
         ItemStack exitItem = new ItemStackBuilder(em)
                 .withName(Translations.EXIT.get(player).get(0))
-                .withLore(Translations.EXIT_LORE.get(player))
+                .lore(Translations.EXIT_LORE.get(player))
                 .addFlags(ItemFlag.HIDE_ATTRIBUTES)
                 .build();
         exit.addItem(new GuiItem(exitItem, event -> {

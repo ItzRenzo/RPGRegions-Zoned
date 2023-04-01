@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions;
 
 import co.aikar.idb.DB;
+import com.convallyria.languagy.api.adventure.AdventurePlatform;
 import com.convallyria.languagy.api.language.Language;
 import com.convallyria.languagy.api.language.Translator;
 import com.google.gson.Gson;
@@ -59,6 +60,7 @@ import net.islandearth.rpgregions.schedule.BukkitScheduler;
 import net.islandearth.rpgregions.tasks.DynmapTask;
 import net.islandearth.rpgregions.translation.Translations;
 import net.kyori.adventure.platform.bukkit.BukkitAudiences;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.milkbowl.vault.economy.Economy;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
@@ -80,15 +82,22 @@ import java.util.logging.Level;
 public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 
     private BukkitAudiences adventure;
+    private MiniMessage miniMessage;
     private PlatformScheduler<? extends IRPGRegionsAPI> scheduler;
     private RPGRegionsManagers managers;
     private Economy ecoProvider;
 
+    @Override
     public @NonNull BukkitAudiences adventure() {
         if (this.adventure == null) {
             throw new IllegalStateException("Tried to access Adventure when the plugin was disabled!");
         }
         return this.adventure;
+    }
+
+    @Override
+    public MiniMessage miniMessage() {
+        return miniMessage;
     }
 
     @Override
@@ -101,6 +110,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     @Override
     public void onEnable() {
         this.adventure = BukkitAudiences.create(this);
+        this.miniMessage = MiniMessage.miniMessage();
         this.scheduler = FoliaScheduler.RUNNING_FOLIA ? new FoliaScheduler(this) : new BukkitScheduler(this);
         RPGRegionsAPI.setAPI(this);
         this.createConfig();
@@ -117,7 +127,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         this.registerRequirements();
         this.registerEffects();
         this.registerListeners();
-        this.translator = Translator.of(this, "lang", Language.BRITISH_ENGLISH, debug());
+        this.translator = Translator.of(this, "lang", Language.BRITISH_ENGLISH, debug(), AdventurePlatform.create(miniMessage, adventure));
         this.registerTasks();
         this.registerMetrics();
         this.setupEconomy();

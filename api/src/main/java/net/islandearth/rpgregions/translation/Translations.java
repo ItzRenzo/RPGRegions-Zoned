@@ -7,6 +7,7 @@ import com.convallyria.languagy.api.language.translation.Translation;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -16,6 +17,8 @@ import org.jetbrains.annotations.NotNull;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UnknownFormatConversionException;
+import java.util.concurrent.CompletionException;
 
 public enum Translations {
     NEXT_PAGE(TranslationKey.of("next_page")),
@@ -39,7 +42,9 @@ public enum Translations {
     CANNOT_ENTER(TranslationKey.of("cannot_enter")),
     COOLDOWN(TranslationKey.of("cooldown")),
     REGION_ENTER_ACTIONBAR(TranslationKey.of("region_enter_actionbar")),
-    DISCOVERING_AREA_PLACEHOLDER(TranslationKey.of("discovering_area_placeholder"));
+    DISCOVERING_AREA_PLACEHOLDER(TranslationKey.of("discovering_area_placeholder")),
+    REQUIREMENT_MET(TranslationKey.of("requirement_met")),
+    REQUIREMENT_NOT_MET(TranslationKey.of("requirement_not_met"));
 
     private final TranslationKey key;
     private final boolean isList;
@@ -58,19 +63,24 @@ public enum Translations {
     }
 
     public void send(Player player, Object... values) {
-        final Translation translation = RPGRegionsAPI.getAPI().getTranslator().getTranslationFor(player, key);
-        for (String translationString : translation.colour()) {
-            player.sendMessage(this.setPapi(player, replaceVariables(translationString, values)));
-        }
+        get(player, values).forEach((component) -> {
+            final IRPGRegionsAPI plugin = RPGRegionsAPI.getAPI();
+            plugin.adventure().player(player).sendMessage(component);
+        });
     }
 
-    public List<String> get(Player player, Object... values) {
+    public List<Component> get(Player player, Object... values) {
         final Translation translation = RPGRegionsAPI.getAPI().getTranslator().getTranslationFor(player, key);
-        List<String> transformed = new ArrayList<>();
-        for (String translationString : translation.colour()) {
-            transformed.add(this.setPapi(player, replaceVariables(translationString, values)));
+        try {
+            translation.format(values);
+        } catch (CompletionException | UnknownFormatConversionException e) {
+            RPGRegionsAPI.getAPI().getLogger().warning("Translation key '" + this.name() +
+                    "' is using legacy variable format. " +
+                    "Some variables may not show correctly. Please update your language files.");
         }
-        return transformed;
+
+        translation.getTranslations().replaceAll((translationString) -> this.setPapi(player, translationString));
+        return new ArrayList<>(translation.colour());
     }
 
     public static void generateLang(IRPGRegionsAPI plugin) {
@@ -98,22 +108,10 @@ public enum Translations {
     }
 
     @NotNull
-    private String replaceVariables(String message, Object... values) {
-        String modifiedMessage = message;
-        for (int i = 0; i < 10; i++) {
-            if (values.length > i) modifiedMessage = modifiedMessage.replaceAll("%" + i, String.valueOf(values[i]));
-            else break;
-        }
-
-        return modifiedMessage;
-    }
-
-    @NotNull
     private String setPapi(Player player, String message) {
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
             return PlaceholderAPI.setPlaceholders(player, message);
         }
-
         return message;
     }
 }
