@@ -12,7 +12,6 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.FileReader;
@@ -140,10 +139,10 @@ public class RPGRegionsIntegration implements IntegrationManager {
     }
 
     @Override
-    public @NotNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
-        for (RPGRegionsRegion region : regions.values()) {
-            if (region.isWithinBounds(regionLocation)) {
-                return region.getPoints();
+    public @NotNull List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
+        for (RPGRegionsRegion rpgRegionsRegion : regions.values()) {
+            if (rpgRegionsRegion.getName().equals(region.getId())) {
+                return rpgRegionsRegion.getPoints();
             }
         }
         return new ArrayList<>();

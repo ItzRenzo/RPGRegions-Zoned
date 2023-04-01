@@ -12,7 +12,7 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.checkerframework.checker.nullness.qual.Nullable;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +62,7 @@ public class ResidenceIntegration implements IntegrationManager {
     }
 
     @Override
-    public @NonNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
+    public @NonNull List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
         return new ArrayList<>();
     }
 }

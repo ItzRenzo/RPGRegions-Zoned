@@ -376,7 +376,7 @@ public class ConfiguredRegion {
 
     @Nullable
     public List<Location> getBoundingBox() {
-        return RPGRegionsAPI.getAPI().getManagers().getIntegrationManager().getBoundingBoxPoints(location, id);
+        return RPGRegionsAPI.getAPI().getManagers().getIntegrationManager().getBoundingBoxPoints(this);
     }
 
     public String getColour() {

@@ -15,7 +15,7 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.checkerframework.checker.nullness.qual.Nullable;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -89,15 +89,17 @@ public class UltraRegionsIntegration implements IntegrationManager {
     }
 
     @Override
-    public @NonNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
+    public @NonNull List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
         List<Location> points = new ArrayList<>();
-        for (Region region : getProtectedRegions(regionLocation)) {
-            if (regionId != null && !region.getName().equals(regionId)) {
-                continue;
-            }
+        final Optional<ManagedWorld> managedWorld = UltraRegions.getAPI().getWorlds().find(region.getWorld());
+        if (managedWorld.isEmpty()) {
+            return points;
+        }
 
-            for (XYZ point : region.getSelection().getTracePoints()) {
-                points.add(new Location(regionLocation.getWorld(), point.getX(), regionLocation.getY(), point.getZ()));
+        for (Region ultraRegion : managedWorld.get().getRegions()) {
+            if (!ultraRegion.getName().equals(region.getId())) continue;
+            for (XYZ point : ultraRegion.getSelection().getTracePoints()) {
+                points.add(new Location(region.getWorld(), point.getX(), point.getY(), point.getZ()));
             }
         }
         return points;

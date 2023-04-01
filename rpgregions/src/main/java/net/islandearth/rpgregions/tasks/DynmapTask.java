@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.tasks;
 
 import net.islandearth.rpgregions.RPGRegions;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.dynmap.DynmapAPI;
 import org.dynmap.bukkit.DynmapPlugin;
@@ -37,6 +38,11 @@ public class DynmapTask implements Runnable {
                 String markerid = region.getWorld() + "_" + name;
                 AreaMarker am = markerSet.createAreaMarker(markerid, region.getCustomName(), true, region.getWorld().getName(), new double[1000], new double[1000], false);
                 markers.put(name, am);
+                Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                    System.out.println("deleted marker");
+                    am.deleteMarker();
+                }, 100L);
+
             }
 
             // Update the marker information

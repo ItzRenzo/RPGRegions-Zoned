@@ -57,7 +57,7 @@ dependencies {
     compileOnly("io.lumine.xikage:MythicMobs:4.9.1") {
         exclude("org.apache.commons")
     }
-    compileOnly(":Dynmap-3.1-spigot") // Dynmap
+    compileOnly(":Dynmap-3.5-beta-3-spigot") // Dynmap
     compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT")
     compileOnly("com.ryandw11:CustomStructures:1.8.2")
 }

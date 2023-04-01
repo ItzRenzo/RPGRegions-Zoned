@@ -15,10 +15,11 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.checkerframework.checker.nullness.qual.Nullable;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -107,16 +108,16 @@ public class WorldGuardIntegration implements IntegrationManager {
 
     @Override
     @NonNull
-    public List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
+    public List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
         List<Location> points = new ArrayList<>();
-        for (ProtectedRegion protectedRegion : getProtectedRegions(regionLocation)) {
-            if (regionId != null && !protectedRegion.getId().equals(regionId)) {
-                continue;
-            }
-
-            for (BlockVector2 point : protectedRegion.getPoints()) {
-                points.add(new Location(regionLocation.getWorld(), point.getX(), regionLocation.getY(), point.getZ()));
-            }
+        final Map<String, ProtectedRegion> regions = WorldGuard.getInstance()
+                .getPlatform()
+                .getRegionContainer()
+                .get(BukkitAdapter.adapt(region.getWorld()))
+                .getRegions();
+        final ProtectedRegion protectedRegion = regions.get(region.getId());
+        for (BlockVector2 point : protectedRegion.getPoints()) {
+            points.add(new Location(region.getWorld(), point.getX(), region.getLocation().getY(), point.getZ()));
         }
         return points;
     }

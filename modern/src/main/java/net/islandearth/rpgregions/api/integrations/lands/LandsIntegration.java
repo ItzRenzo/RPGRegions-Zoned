@@ -13,7 +13,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.plugin.Plugin;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -87,7 +86,8 @@ public class LandsIntegration implements IntegrationManager {
     }
 
     @Override
-    public @NonNull List<Location> getBoundingBoxPoints(Location regionLocation, @Nullable String regionId) {
+    public @NonNull List<Location> getBoundingBoxPoints(ConfiguredRegion region) {
+        //TODO
         return new ArrayList<>();
     }
 }
