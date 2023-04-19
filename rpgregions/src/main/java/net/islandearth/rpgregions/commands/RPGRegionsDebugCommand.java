@@ -69,6 +69,7 @@ public class RPGRegionsDebugCommand {
     public void onEnable(CommandSender sender) {
         final boolean newValue = !plugin.debug();
         plugin.getConfig().set("settings.dev.debug", newValue);
+        plugin.markDebugDirty();
         if (newValue) sender.sendMessage(ChatColor.GREEN + "Debug enabled.");
         else sender.sendMessage(ChatColor.RED + "Debug disabled.");
     }

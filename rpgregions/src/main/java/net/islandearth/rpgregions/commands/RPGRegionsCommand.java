@@ -207,6 +207,7 @@ public class RPGRegionsCommand {
         }
 
         plugin.reloadConfig();
+        plugin.markDebugDirty();
         plugin.getManagers().getRegenerationManager().reload();
         Bukkit.getPluginManager().callEvent(new RPGRegionsReloadEvent());
         long endTime = System.currentTimeMillis();

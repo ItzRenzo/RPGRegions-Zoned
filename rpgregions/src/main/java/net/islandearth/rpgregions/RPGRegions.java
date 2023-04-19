@@ -318,9 +318,20 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         metrics.addCustomChart(new SimplePie("integration_type", () -> getConfig().getString("settings.integration.name")));
     }
 
+    private Boolean debugEnabled;
+
+    // Called when the config is reloaded or the debug value was changed
+    public void markDebugDirty() {
+        this.debugEnabled = null;
+    }
+
     @Override
     public boolean debug() {
-        return this.getConfig().getBoolean("settings.dev.debug");
+        // This part of the code is called very often, caching the boolean gives a big performance boost at high player counts
+        if (this.debugEnabled == null) {
+            this.debugEnabled = this.getConfig().getBoolean("settings.dev.debug");
+        }
+        return debugEnabled;
     }
 
     @Override
