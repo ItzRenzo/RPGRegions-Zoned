@@ -161,10 +161,10 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
             managers.getRegionsCache().getConfiguredRegions().forEach((id, region) -> region.save(this));
         }
 
-//        if (this.adventure != null) {
-//            this.adventure.close();
-//            this.adventure = null;
-//        }
+        if (this.adventure != null) {
+            this.adventure.close();
+            this.adventure = null;
+        }
 
         RPGRegionsAPI.setAPI(null);
         DB.close();
