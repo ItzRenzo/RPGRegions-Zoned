@@ -14,14 +14,14 @@ public record MoveListener(RPGRegions plugin) implements Listener {
     @EventHandler
     public void onMove(PlayerMoveEvent event) {
         final Player player = event.getPlayer();
-        plugin.debug(String.format("Entrypoint move for player '%s'.", player.getName()));
+        plugin.debug("Entrypoint move for player '" + player.getName() + "'.");
         this.move(event);
     }
 
     @EventHandler
     public void onTeleport(PlayerTeleportEvent event) {
         final Player player = event.getPlayer();
-        plugin.debug(String.format("Entrypoint teleport for player '%s'.", player.getName()));
+        plugin.debug("Entrypoint teleport for player '" + player.getName() + "'.");
         this.move(event);
     }
 
