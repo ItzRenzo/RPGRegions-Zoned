@@ -70,7 +70,7 @@ public class UltraRegionsIntegration implements IntegrationManager {
         if (world.isPresent()) {
             List<Region> regions = UltraRegions.getAPI().newRegionQuery(world.get()).getRegions().stream()
                     .filter(region1 -> !region1.getName().equals("Global") && region1.getName().equals(region))
-                    .collect(Collectors.toList());
+                    .toList();
             return !regions.isEmpty();
         }
         return false;
