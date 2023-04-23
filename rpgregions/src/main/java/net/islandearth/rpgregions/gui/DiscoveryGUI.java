@@ -196,7 +196,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         ? Translations.DISCOVERED_ON.get(player,
                         account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
                         : null;
-                String lore2 = configuredRegion.isShowCoords()
+                String lore2 = configuredRegion.showCoords()
                         && player.hasPermission("rpgregions.showloc")
                         ? ChatColor.GRAY + "" + configuredRegion.getLocation().getBlockX() + ", " + configuredRegion.getLocation().getBlockZ()
                         : null;
@@ -205,7 +205,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                     configuredRegion.getHints().forEach(hint -> translatedHint.add(plugin.miniMessage().deserialize(hint)));
                 }
 
-                List<Component> hint = configuredRegion.isShowHint()
+                List<Component> hint = configuredRegion.showHint()
                         && player.hasPermission("rpgregions.showhint." + configuredRegion.getId()) || player.hasPermission("rpgregions.showhint.*")
                         && !hasDiscovered
                         ? translatedHint

@@ -198,6 +198,25 @@ public class RegionCreateGUI extends RPGRegionsGUI {
         }),0, 0);
         gui.addPane(time);
 
+        StaticPane teleport = new StaticPane(0, 5, 1, 1, Pane.Priority.HIGH);
+        ItemStack teleportItem = new ItemStackBuilder(Material.ENDER_PEARL)
+                .withName("&6Set teleport cooldown &7- &6" + region.getTeleportCooldown())
+                .withLore("&7How long should the player have to", "&7wait until teleporting to the region again?", "", "&e&lClick &7to set teleport cooldown.")
+                .build();
+        teleport.addItem(new GuiItem(teleportItem, event -> {
+            new ReturnValueConversationPreset(player, "How long should the player have to wait to teleport to the region again? (in ticks)", input -> {
+                try {
+                    final int potentialTime = Integer.parseInt(input);
+                    region.setTeleportCooldown(potentialTime);
+                } catch (NumberFormatException e) {
+                    player.sendMessage(ChatColor.RED + "'" + input + "' is not a valid number.");
+                }
+                open();
+            });
+            player.closeInventory();
+        }),0, 0);
+        gui.addPane(teleport);
+
         int x = 4;
         for (RPGRegionsRegistry<?> registry : plugin.getManagers().getRegistries()) {
             StaticPane registryPane = new StaticPane(x, 2, 1, 1, Pane.Priority.HIGH);
@@ -256,6 +275,76 @@ public class RegionCreateGUI extends RPGRegionsGUI {
             }
         }),0, 0);
         gui.addPane(teleportable);
+
+        StaticPane showHint = new StaticPane(7, 3, 1, 1, Pane.Priority.HIGH);
+        ItemStack showHintItem = new ItemStackBuilder(Material.BLUE_BANNER)
+                .withName("&6Toggle show hint &7- &6" + region.isTeleportable())
+                .withLore("&7Whether the hint for this region is shown.", "&c&lShift-Click &7to toggle show hint.")
+                .build();
+        showHint.addItem(new GuiItem(showHintItem, event -> {
+            if (event.getClick() == ClickType.SHIFT_LEFT) {
+                region.setShowHint(!region.showHint());
+                player.playSound(player.getLocation(), Sound.BLOCK_TRIPWIRE_CLICK_ON, 1f, 1f);
+                open();
+            }
+        }),0, 0);
+        gui.addPane(showHint);
+
+        StaticPane dynmap = new StaticPane(7, 4, 1, 1, Pane.Priority.HIGH);
+        ItemStack dynmapItem = new ItemStackBuilder(Material.FILLED_MAP)
+                .withName("&6Toggle dynmap &7- &6" + region.dynmap())
+                .withLore("&7Whether this region is shown on dynmap.", "&c&lShift-Click &7to toggle dynmap.")
+                .build();
+        dynmap.addItem(new GuiItem(dynmapItem, event -> {
+            if (event.getClick() == ClickType.SHIFT_LEFT) {
+                region.setDynmap(!region.dynmap());
+                player.playSound(player.getLocation(), Sound.BLOCK_TRIPWIRE_CLICK_ON, 1f, 1f);
+                open();
+            }
+        }),0, 0);
+        gui.addPane(dynmap);
+
+        StaticPane actionbar = new StaticPane(7, 5, 1, 1, Pane.Priority.HIGH);
+        ItemStack actionbarItem = new ItemStackBuilder(Material.BOOK)
+                .withName("&6Toggle actionbar &7- &6" + region.showActionbar())
+                .withLore("&7Whether this region is shown in the actionbar on entry.", "&c&lShift-Click &7to toggle actionbar.")
+                .build();
+        actionbar.addItem(new GuiItem(actionbarItem, event -> {
+            if (event.getClick() == ClickType.SHIFT_LEFT) {
+                region.setShowActionbar(!region.showActionbar());
+                player.playSound(player.getLocation(), Sound.BLOCK_TRIPWIRE_CLICK_ON, 1f, 1f);
+                open();
+            }
+        }),0, 0);
+        gui.addPane(actionbar);
+
+        StaticPane coords = new StaticPane(8, 3, 1, 1, Pane.Priority.HIGH);
+        ItemStack coordsItem = new ItemStackBuilder(Material.MAP)
+                .withName("&6Toggle coords &7- &6" + region.showActionbar())
+                .withLore("&7Whether the coordinates of this region are shown.", "&c&lShift-Click &7to toggle coords.")
+                .build();
+        coords.addItem(new GuiItem(coordsItem, event -> {
+            if (event.getClick() == ClickType.SHIFT_LEFT) {
+                region.setShowCoords(!region.showCoords());
+                player.playSound(player.getLocation(), Sound.BLOCK_TRIPWIRE_CLICK_ON, 1f, 1f);
+                open();
+            }
+        }),0, 0);
+        gui.addPane(coords);
+
+        StaticPane passthrough = new StaticPane(8, 4, 1, 1, Pane.Priority.HIGH);
+        ItemStack passthroughItem = new ItemStackBuilder(Material.BARRIER)
+                .withName("&6Toggle disable passthrough &7- &6" + region.disablesPassthrough())
+                .withLore("&7If this is the prioritised region and disable passthrough is set to true,", "&7 only the prioritised region shall run.", "&c&lShift-Click &7to toggle passthrough.")
+                .build();
+        passthrough.addItem(new GuiItem(passthroughItem, event -> {
+            if (event.getClick() == ClickType.SHIFT_LEFT) {
+                region.setDisablePassthrough(!region.disablesPassthrough());
+                player.playSound(player.getLocation(), Sound.BLOCK_TRIPWIRE_CLICK_ON, 1f, 1f);
+                open();
+            }
+        }),0, 0);
+        gui.addPane(passthrough);
         gui.update();
     }
 
