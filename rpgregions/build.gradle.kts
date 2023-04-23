@@ -40,6 +40,8 @@ dependencies {
         exclude("org.bukkit")
         exclude("org.spigotmc")
     }
+    compileOnly("org.flywaydb:flyway-core:9.16.2") // IMPLEMENTED VIA LIBRARIES - db migration
+    compileOnly("org.flywaydb:flyway-mysql:9.16.3") // IMPLEMENTED VIA LIBRARIES
     //compileOnly 'com.zaxxer:HikariCP:2.4.1' // IMPLEMENTED VIA LIBRARIES - database
     compileOnly("me.clip:placeholderapi:2.10.4") // PAPI
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") { // vault

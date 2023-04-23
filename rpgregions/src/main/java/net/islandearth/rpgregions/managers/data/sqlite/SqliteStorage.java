@@ -7,19 +7,11 @@ import co.aikar.idb.PooledDatabaseOptions;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.SQLCommonStorage;
 
-import java.sql.SQLException;
-
 public class SqliteStorage extends SQLCommonStorage {
 
     public SqliteStorage(RPGRegions plugin) {
-        super(plugin);
-        DatabaseOptions options = DatabaseOptions.builder().sqlite(plugin.getDataFolder() + "/regions.sqlite").build();
-        Database db = PooledDatabaseOptions.builder().options(options).createHikariDatabase();
+        super(plugin, DatabaseOptions.builder().sqlite(plugin.getDataFolder() + "/regions.sqlite").build());
+        Database db = PooledDatabaseOptions.builder().options(getDatabaseOptions()).createHikariDatabase();
         DB.setGlobalDatabase(db);
-        try {
-            db.executeUpdate(CREATE_TABLE);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
     }
 }

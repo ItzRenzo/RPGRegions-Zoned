@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.managers.data;
 
 import co.aikar.idb.DB;
+import co.aikar.idb.DatabaseOptions;
 import co.aikar.idb.DbRow;
 import com.github.benmanes.caffeine.cache.AsyncCache;
 import com.github.benmanes.caffeine.cache.Caffeine;
@@ -10,6 +11,10 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
+import org.bukkit.Bukkit;
+import org.flywaydb.core.Flyway;
+import org.flywaydb.core.api.output.ValidateOutput;
+import org.flywaydb.core.api.output.ValidateResult;
 import org.intellij.lang.annotations.Language;
 
 import java.sql.SQLException;
@@ -23,7 +28,6 @@ import java.util.concurrent.TimeUnit;
 
 public abstract class SQLCommonStorage implements IStorageManager {
 
-    protected static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS rpgregions_discoveries (uuid varchar(32) NOT NULL, region varchar(36) NOT NULL, time varchar(64) NOT NULL, PRIMARY KEY(uuid, region))";
     protected static final String SELECT_REGION = "SELECT * FROM rpgregions_discoveries WHERE uuid = ?";
     protected static final String INSERT_DISCOVERY = "INSERT INTO rpgregions_discoveries (uuid, region, time) VALUES (?, ?, ?)";
     protected static final String DELETE_DISCOVERIES = "DELETE * FROM rpgregions_discoveries WHERE uuid = ?";
@@ -32,9 +36,14 @@ public abstract class SQLCommonStorage implements IStorageManager {
     private final AsyncCache<UUID, RPGRegionsAccount> cachedAccounts;
 
     private final RPGRegions plugin;
+    private final DatabaseOptions options;
 
-    public SQLCommonStorage(RPGRegions plugin) {
+    public SQLCommonStorage(RPGRegions plugin, DatabaseOptions options) {
+        this.options = options;
         this.plugin = plugin;
+
+        migrate();
+
         this.cachedAccounts = Caffeine.newBuilder()
                 .maximumSize(1_000) // Realistically no server can support higher than this, even Folia
                 .scheduler(Scheduler.systemScheduler())
@@ -46,6 +55,53 @@ public abstract class SQLCommonStorage implements IStorageManager {
                     saveAccount(((RPGRegionsAccount) v));
                 })
                 .buildAsync((key, executor) -> getAccount(key));
+    }
+
+    private void migrate() {
+        // Time to migrate!
+        // Create the Flyway instance and point it to the database
+        Flyway flyway = Flyway.configure(plugin.getClass().getClassLoader())
+                .baselineOnMigrate(true)
+                .dataSource("jdbc:" + options.getDsn(), options.getUser(), options.getPass()).load();
+        // Start the migration
+        flyway.migrate();
+        final ValidateResult result = flyway.validateWithResult();
+        if (!result.validationSuccessful) {
+            panic(result);
+            throw new IllegalStateException("Could not migrate the database!");
+        }
+    }
+
+    private void panic(ValidateResult result) {
+        plugin.getLogger().severe("=== UNABLE TO MIGRATE DATABASE, ERROR AS FOLLOWS ===");
+        plugin.getLogger().severe("=== BASIC INFO ===");
+        plugin.getLogger().severe("Flyway Version: " + result.flywayVersion);
+        plugin.getLogger().severe("Plugin Version: " + plugin.getDescription().getVersion());
+        plugin.getLogger().severe("Server Version: " + Bukkit.getServer().getVersion());
+        plugin.getLogger().severe("=== MIGRATION INFO ===");
+        plugin.getLogger().severe("Operation: " + result.operation);
+        plugin.getLogger().severe("Error messages (combined): " + result.getAllErrorMessages());
+        plugin.getLogger().severe("Error code: " + result.errorDetails.errorCode);
+        plugin.getLogger().severe("Error message: " + result.errorDetails.errorMessage);
+        plugin.getLogger().severe("=== INVALID MIGRATIONS ===");
+        for (ValidateOutput invalidMigration : result.invalidMigrations) {
+            plugin.getLogger().severe("-");
+            plugin.getLogger().severe("Error code: " + invalidMigration.errorDetails.errorCode);
+            plugin.getLogger().severe("Error message: " + invalidMigration.errorDetails.errorMessage);
+            plugin.getLogger().severe("Description: " + invalidMigration.description);
+            plugin.getLogger().severe("Version: " + invalidMigration.version);
+            plugin.getLogger().severe("Path: " + invalidMigration.filepath);
+            plugin.getLogger().severe("-");
+        }
+        plugin.getLogger().severe("=== MIGRATION WARNINGS ===");
+        for (String warning : result.warnings) {
+            plugin.getLogger().warning(warning);
+        }
+        plugin.getLogger().severe("=== END ERROR, EXITING ===");
+    }
+
+    protected DatabaseOptions getDatabaseOptions() {
+        return options;
     }
 
     @Override
