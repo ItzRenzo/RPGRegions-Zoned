@@ -44,6 +44,7 @@ public class RPGRegionsDebugCommand {
             sender.sendMessage(ChatColor.GRAY + "Version: " + connection.getMetaData().getDatabaseProductVersion());
             sender.sendMessage(ChatColor.GRAY + "Driver: " + connection.getMetaData().getDriverName());
             sender.sendMessage(ChatColor.GRAY + "Version: " + connection.getMetaData().getDriverVersion());
+            database.closeConnection(connection);
         }
 
         plugin.getManagers().getRegionsCache().getConfiguredRegions().forEach((name, configuredRegion) -> {
