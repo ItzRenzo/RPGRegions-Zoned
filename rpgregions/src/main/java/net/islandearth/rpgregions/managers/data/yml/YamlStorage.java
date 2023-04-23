@@ -10,6 +10,7 @@ import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -35,6 +36,7 @@ public class YamlStorage implements IStorageManager {
         File dataFile = new File(plugin.getDataFolder() + "/accounts/");
         dataFile.mkdirs();
         this.cachedAccounts = Caffeine.newBuilder()
+                .initialCapacity(Bukkit.getMaxPlayers())
                 .maximumSize(1_000) // Realistically no server can support higher than this, even Folia
                 .scheduler(Scheduler.systemScheduler())
                 .expireAfterAccess(plugin.getConfig().getInt("settings.storage.cache-expiry-time", 180), TimeUnit.SECONDS)

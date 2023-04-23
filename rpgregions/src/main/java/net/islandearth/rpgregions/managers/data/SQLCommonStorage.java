@@ -45,6 +45,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
         migrate();
 
         this.cachedAccounts = Caffeine.newBuilder()
+                .initialCapacity(Bukkit.getMaxPlayers())
                 .maximumSize(1_000) // Realistically no server can support higher than this, even Folia
                 .scheduler(Scheduler.systemScheduler())
                 .expireAfterAccess(plugin.getConfig().getInt("settings.storage.cache-expiry-time", 180), TimeUnit.SECONDS)
