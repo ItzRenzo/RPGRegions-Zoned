@@ -25,7 +25,7 @@ public class QuestRequirement extends RegionRequirement implements Blocking {
     public boolean meetsRequirements(Player player) {
         Quests quests = JavaPlugin.getPlugin(Quests.class);
         try { // Have to perform blocking operation.
-            Quester quester = quests.getStorage().loadQuesterData(player.getUniqueId()).get();
+            Quester quester = (Quester) quests.getStorage().loadQuester(player.getUniqueId()).get();
             for (Quest completedQuest : quester.getCompletedQuests()) {
                 if (completedQuest.getId().equals(questId)) return true;
             }

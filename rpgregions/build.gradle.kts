@@ -1,5 +1,6 @@
 repositories {
     maven("https://betonquest.org/nexus/repository/betonquest/")
+    maven("https://repo.codemc.io/repository/maven-public/")
 }
 
 dependencies {
@@ -43,20 +44,21 @@ dependencies {
     compileOnly("org.flywaydb:flyway-core:9.16.2") // IMPLEMENTED VIA LIBRARIES - db migration
     compileOnly("org.flywaydb:flyway-mysql:9.16.3") // IMPLEMENTED VIA LIBRARIES
     //compileOnly 'com.zaxxer:HikariCP:2.4.1' // IMPLEMENTED VIA LIBRARIES - database
-    compileOnly("me.clip:placeholderapi:2.10.4") // PAPI
+    compileOnly("me.clip:placeholderapi:2.11.3") // PAPI
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") { // vault
         exclude("org.bukkit")
     }
-    compileOnly(":AlonsoLevels_v2.0-BETA") // alonsolevels
-    compileOnly(":Quests-4.0.1") // quests
-    compileOnly("pl.betoncraft:betonquest:1.12.0") {
+    compileOnly("com.alonsoaliaga.alonsolevels:api:2.2.4") // alonsolevels
+    compileOnly("me.blackvein.quests:quests-api:4.8.2") // quests
+    compileOnly("me.blackvein.quests:quests-core:4.8.2") // quests
+    compileOnly("pl.betoncraft:betonquest:1.12.10") {
         exclude("org.bstats")
         exclude("org.apache.commons")
     }
     compileOnly("net.Indyuce:MMOCore-API:1.11.0-SNAPSHOT")
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
-    compileOnly("com.github.plan-player-analytics:Plan:5.4.1366") // plan
-    compileOnly("io.lumine.xikage:MythicMobs:4.9.1") {
+    compileOnly("com.github.plan-player-analytics:Plan:5.5.2307") // plan
+    compileOnly("io.lumine:Mythic-Dist:5.2.1") {
         exclude("org.apache.commons")
     }
     compileOnly(":Dynmap-3.5-beta-3-spigot") // Dynmap
