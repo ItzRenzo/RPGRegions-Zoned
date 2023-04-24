@@ -75,6 +75,7 @@ import org.bukkit.potion.PotionEffect;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
@@ -106,6 +107,8 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     }
 
     private Translator translator;
+
+    private boolean firstTimeSetup;
 
     @Override
     public void onEnable() {
@@ -180,9 +183,20 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     }
 
     private void createConfig() {
+        final File setupFile = firstTimeSetupFile();
+        firstTimeSetup = !setupFile.exists();
+
         saveDefaultConfig(); // Moved to config.yml
         saveResource("integrations/lands.yml", false);
         saveResource("integrations/custom-structures.yml", false);
+    }
+
+    public File firstTimeSetupFile() {
+        return new File(this.getDataFolder() + File.separator + "integration" + File.separator + ".setup");
+    }
+
+    public boolean isFirstTimeSetup() {
+        return firstTimeSetup;
     }
 
     private void registerListeners() {
