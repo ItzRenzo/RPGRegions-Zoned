@@ -291,8 +291,8 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
                             if (!configuredRegion.getIconCommand().isEmpty()) {
                                 configuredRegion.getIconCommand().forEach(iconCommand -> {
-                                    if (iconCommand.getClickType() != IconCommand.CommandClickType.DISCOVERED && hasDiscovered
-                                            || iconCommand.getClickType() != IconCommand.CommandClickType.UNDISCOVERED && !hasDiscovered) {
+                                    if (iconCommand.clickType() != IconCommand.CommandClickType.DISCOVERED && hasDiscovered
+                                            || iconCommand.clickType() != IconCommand.CommandClickType.UNDISCOVERED && !hasDiscovered) {
                                         return;
                                     }
 
@@ -301,15 +301,15 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                         return;
                                     }
 
-                                    player.performCommand(iconCommand.getCommand()
+                                    player.performCommand(iconCommand.command()
                                             .replace("%region%", configuredRegion.getId())
                                             .replace("%player%", player.getName()));
 
-                                    if (iconCommand.getCooldown() != 0) {
+                                    if (iconCommand.cooldown() != 0) {
                                         account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);
                                         plugin.getScheduler().executeDelayed(() -> {
                                             account.getCooldowns().remove(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);
-                                        }, iconCommand.getCooldown());
+                                        }, iconCommand.cooldown());
                                     }
                                 });
                             }

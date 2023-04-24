@@ -49,7 +49,7 @@ public class DiscoveriesCommand {
             if (target.getPlayer() != null) {
                 Player player = target.getPlayer();
                 player.sendMessage(ChatColor.GREEN + "An administrator added a discovery to your account.");
-                Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, configuredRegion.getId(), worldDiscovery));
+                Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, configuredRegion, worldDiscovery));
             }
             plugin.getManagers().getStorageManager().removeCachedAccount(target.getUniqueId());
 

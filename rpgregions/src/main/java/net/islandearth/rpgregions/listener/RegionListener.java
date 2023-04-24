@@ -3,7 +3,6 @@ package net.islandearth.rpgregions.listener;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.RegionDiscoverEvent;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
-import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
@@ -50,24 +49,25 @@ public class RegionListener implements Listener {
             final Optional<ConfiguredRegion> prioritised = plugin.getManagers().getRegionsCache().getConfiguredRegion(event.getPriority());
             if (prioritised.isPresent() && prioritised.get().disablesPassthrough()) {
                 plugin.debug("Checking prioritised region only: " + event.getPriority());
-                runRegionCheck(player, event.getPriority(), prioritised.get(), event, account);
+                runRegionCheck(player, prioritised.get(), event, account);
                 return;
             }
 
             for (String region : event.getRegions()) {
                 plugin.debug("Checking region: " + region);
                 plugin.getManagers().getRegionsCache().getConfiguredRegion(region).ifPresent(configuredRegion -> {
-                    runRegionCheck(player, region, configuredRegion, event, account);
+                    runRegionCheck(player, configuredRegion, event, account);
                 });
             }
         });
     }
 
-    private void runRegionCheck(Player player, String region, ConfiguredRegion configuredRegion, RegionsEnterEvent event, RPGRegionsAccount account) {
+    private void runRegionCheck(Player player, ConfiguredRegion configuredRegion, RegionsEnterEvent event, RPGRegionsAccount account) {
+        final String regionId = configuredRegion.getId();
         boolean has = false;
-        boolean prioritised = event.getPriority().equals(region);
+        boolean prioritised = event.getPriority().equals(regionId);
         for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
-            if (discoveredRegion.getRegion().equals(region)) {
+            if (discoveredRegion.getRegion().equals(regionId)) {
                 has = true;
                 break;
             }
@@ -88,11 +88,11 @@ public class RegionListener implements Listener {
         if (!has && configuredRegion.isDiscoverable() && prioritised) {
             if (configuredRegion.isTimedRegion()) {
                 final long currentTimeMillis = System.currentTimeMillis();
-                if (account.getTimeEntryInRegion(region).isEmpty()) {
-                    account.addTimeEntryInRegion(region, currentTimeMillis);
+                if (account.getTimeEntryInRegion(regionId).isEmpty()) {
+                    account.addTimeEntryInRegion(regionId, currentTimeMillis);
                 }
 
-                final TimeEntry entry = account.getTimeEntryInRegion(region).get();
+                final TimeEntry entry = account.getTimeEntryInRegion(regionId).get();
                 long lostTime = System.currentTimeMillis() - entry.getLatestEntry();
                 if (lostTime >= 1000) {
                     entry.setStart(entry.getStart() + lostTime);
@@ -111,14 +111,14 @@ public class RegionListener implements Listener {
             }
 
             // Remove as we are now discovering it.
-            account.removeStartTimeInRegion(region);
+            account.removeStartTimeInRegion(regionId);
 
             plugin.debug("Discovering region.");
             LocalDateTime date = LocalDateTime.now();
             String formattedDate = date.format(format);
-            Discovery discovery = new WorldDiscovery(formattedDate, region);
+            Discovery discovery = new WorldDiscovery(formattedDate, regionId);
             account.addDiscovery(discovery);
-            Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region, discovery));
+            Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, configuredRegion, discovery));
         } else if (prioritised && configuredRegion.isDiscoverable() && has) {
             if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> {
                 if (reward.isAlwaysAward() && reward.canAward()) {
@@ -131,34 +131,31 @@ public class RegionListener implements Listener {
     @EventHandler
     public void onDiscover(RegionDiscoverEvent rde) {
         Player player = rde.getPlayer();
-        String region = rde.getRegion();
-        IRPGRegionsCache regionsCache = plugin.getManagers().getRegionsCache();
-        regionsCache.getConfiguredRegion(region).ifPresent(configuredRegion -> {
-            this.sendTitles(player, configuredRegion, true);
+        ConfiguredRegion region = rde.getRegion();
+        this.sendTitles(player, region, true);
 
-            if (configuredRegion.getSound() == null) {
-                player.playSound(
-                        player.getLocation(),
-                        XSound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")).parseSound(),
-                        1,
-                        plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
-                );
-            } else {
-                player.playSound(
-                        player.getLocation(),
-                        configuredRegion.getSound(),
-                        1,
-                        plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
-                );
-            }
+        if (region.getSound() == null) {
+            player.playSound(
+                    player.getLocation(),
+                    XSound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")).parseSound(),
+                    1,
+                    plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
+            );
+        } else {
+            player.playSound(
+                    player.getLocation(),
+                    region.getSound(),
+                    1,
+                    plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
+            );
+        }
 
-            if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> reward.award(player));
+        if (region.getRewards() != null) region.getRewards().forEach(reward -> reward.award(player));
 
-            if (configuredRegion.getRegenerate() != null
-                    && configuredRegion.getRegenerate().isOnDiscover()) {
-                RegenUtils.regenerate(configuredRegion);
-            }
-        });
+        if (region.getRegenerate() != null
+                && region.getRegenerate().isOnDiscover()) {
+            RegenUtils.regenerate(region);
+        }
     }
 
     private void sendTitles(Player player, ConfiguredRegion configuredRegion, boolean discovered) {

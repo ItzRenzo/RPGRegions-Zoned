@@ -1,20 +1,25 @@
 package net.islandearth.rpgregions.api.events;
 
+import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
 import java.util.List;
 
-public class RegionsEffectEvent extends Event {
+/**
+ * @deprecated This event is currently not implemented and is under consideration
+ */
+@Deprecated
+public class RegionEffectEvent extends Event {
 
 	private static final HandlerList HANDLER_LIST = new HandlerList();
 	private final Player player;
-	private final List<String> regions;
+	private final ConfiguredRegion region;
 
-	public RegionsEffectEvent(Player player, List<String> regions) {
+	public RegionEffectEvent(Player player, ConfiguredRegion region) {
 		this.player = player;
-		this.regions = regions;
+		this.region = region;
 	}
 
 	/**
@@ -26,11 +31,11 @@ public class RegionsEffectEvent extends Event {
 	}
 
 	/**
-	 * Gets a list of all regions that will give effects to the player.
+	 * Gets the region that will give effects to the player.
 	 * @return {@link List} of regions
 	 */
-	public List<String> getRegions() {
-		return regions;
+	public ConfiguredRegion getRegion() {
+		return region;
 	}
 
 	@Override

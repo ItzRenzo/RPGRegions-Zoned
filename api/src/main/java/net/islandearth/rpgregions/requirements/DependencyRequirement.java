@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 
 public class DependencyRequirement extends RegionRequirement {
@@ -32,7 +33,7 @@ public class DependencyRequirement extends RegionRequirement {
     }
     
     public boolean meetsRequirements(List<String> discoveries) {
-        return discoveries.containsAll(requiredRegions);
+        return new HashSet<>(discoveries).containsAll(requiredRegions);
     }
     
     @Override
