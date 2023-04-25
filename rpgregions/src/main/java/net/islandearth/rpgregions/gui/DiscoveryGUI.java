@@ -250,13 +250,13 @@ public class DiscoveryGUI extends RPGRegionsGUI {
 
                 boolean finalRequirements = requirements;
                 double teleportCost = configuredRegion.getTeleportCost(player);
-                List<Component> ecoLore = getEcoOrNull() == null ? List.of(Component.empty()) : Translations.TELEPORT_COST.get(player, teleportCost, getEcoOrNull().currencyNamePlural());
+                List<Component> ecoLore = getEcoOrNull() == null ? List.of() : Translations.TELEPORT_COST.get(player, teleportCost, getEcoOrNull().currencyNamePlural());
                 items.add(new GuiItem(new ItemStackBuilder(item)
                         .withName(colour + configuredRegion.getCustomName())
                         .lore(lore)
                         .withLore(lore2)
                         .lore(hint)
-                        .withLore(" ")
+                        .withLore(!requirementLore.isEmpty() || teleport != null || !ecoLore.isEmpty() ? " " : null)
                         .lore(requirementLore)
                         .lore(teleport)
                         .lore(ecoLore)
