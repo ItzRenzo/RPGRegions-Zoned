@@ -350,7 +350,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 
     @Override
     public void debug(String debug) {
-        if (debug()) this.debug(debug, Level.INFO);
+        this.debug(debug, Level.INFO);
     }
 
     public void debug(String debug, Level level) {
