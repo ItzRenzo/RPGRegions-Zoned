@@ -18,6 +18,8 @@ import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.rewards.ItemReward;
 import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.StringUtils;
+import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -61,16 +63,23 @@ public class RPGRegionsCommand {
     public void onDefault(CommandSender sender) {
         if (sender.hasPermission("rpgregions.noview") && !sender.isOp()) return;
 
-        sender.sendMessage(ChatColor.YELLOW + "Wiki > " + plugin.getDescription().getWebsite());
-        sender.sendMessage(ChatColor.YELLOW + "Bugs > https://gitlab.com/SamB440/rpgregions-2");
-        sender.sendMessage(ChatColor.YELLOW + "Discord > https://discord.gg/fh62mxU");
+        final Audience audience = plugin.adventure().sender(sender);
+        final MiniMessage mm = plugin.miniMessage();
+
+        final String urlOpen = "<hover:show_text:\"<white>Click to open!\">";
+        final String wiki = plugin.getDescription().getWebsite();
+        final String bugs = "https://gitlab.com/SamB440/rpgregions-2";
+        final String discord = "https://discord.gg/fh62mxU";
+        audience.sendMessage(mm.deserialize("<gradient:yellow:gold>Wiki > " + urlOpen + "<click:open_url:" + wiki + ">" + wiki));
+        audience.sendMessage(mm.deserialize("<gradient:red:gold>Bugs > " + urlOpen + "<click:open_url:" + bugs + ">" + bugs));
+        audience.sendMessage(mm.deserialize("<gradient:#7289da:light_purple>Discord > " + urlOpen + "<click:open_url:" + discord + ">" + discord));
         int rewards = 0;
         for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
             rewards += configuredRegion.getRewards().size();
         }
-        sender.sendMessage(ChatColor.LIGHT_PURPLE + "" +
-                plugin.getManagers().getRegionsCache().getConfiguredRegions().size()
-                + " regions are loaded with " + rewards + " rewards.");
+        audience.sendMessage(mm.deserialize("<light_purple>"
+                + plugin.getManagers().getRegionsCache().getConfiguredRegions().size()
+                + " <dark_purple>regions are loaded with <light_purple>" + rewards + " <dark_purple>rewards."));
     }
 
     @CommandMethod("rpgregions|rpgr help [query]")
