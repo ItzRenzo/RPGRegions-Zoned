@@ -148,9 +148,9 @@ public class RPGRegionsCommand {
     @CommandMethod("rpgregions|rpgr setname <region> <name>")
     public void onSetName(CommandSender sender,
                           @Argument("region") ConfiguredRegion region,
-                          @Argument("name") String name) {
+                          @Argument("name") @Greedy String name) {
         region.setCustomName(name);
-        sender.sendMessage(StringUtils.colour("&aSet name of region '" + region + "' to: " + name));
+        sender.sendMessage(StringUtils.colour("&aSet name of region '" + region.getId() + "' to: " + name));
     }
 
     @CommandDescription("Removes a configured region. Does not delete it from your integration.")
