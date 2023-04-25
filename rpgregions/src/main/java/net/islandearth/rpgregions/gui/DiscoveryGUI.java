@@ -226,9 +226,9 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         }
                         if (!meets) {
                             requirements = false;
-                            requirementLore = Translations.REQUIREMENT_NOT_MET.get(player, requirement.getText(player));
+                            requirementLore.addAll(Translations.REQUIREMENT_NOT_MET.get(player, requirement.getText(player)));
                         } else {
-                            requirementLore = Translations.REQUIREMENT_MET.get(player, requirement.getText(player));
+                            requirementLore.addAll(Translations.REQUIREMENT_MET.get(player, requirement.getText(player)));
                         }
                     }
                 }
