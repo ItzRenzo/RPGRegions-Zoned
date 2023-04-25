@@ -44,7 +44,8 @@ public enum Translations {
     REGION_ENTER_ACTIONBAR(TranslationKey.of("region_enter_actionbar")),
     DISCOVERING_AREA_PLACEHOLDER(TranslationKey.of("discovering_area_placeholder")),
     REQUIREMENT_MET(TranslationKey.of("requirement_met")),
-    REQUIREMENT_NOT_MET(TranslationKey.of("requirement_not_met"));
+    REQUIREMENT_NOT_MET(TranslationKey.of("requirement_not_met")),
+    COORDINATES(TranslationKey.of("coordinates"));
 
     private final TranslationKey key;
     private final boolean isList;

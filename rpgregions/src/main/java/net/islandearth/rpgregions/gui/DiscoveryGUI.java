@@ -196,9 +196,9 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                         ? Translations.DISCOVERED_ON.get(player,
                         account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
                         : null;
-                String lore2 = configuredRegion.showCoords()
+                List<Component> coordsLore = configuredRegion.showCoords()
                         && player.hasPermission("rpgregions.showloc")
-                        ? ChatColor.GRAY + "" + configuredRegion.getLocation().getBlockX() + ", " + configuredRegion.getLocation().getBlockZ()
+                        ? Translations.COORDINATES.get(player, configuredRegion.getLocation().getBlockX(), configuredRegion.getLocation().getBlockZ())
                         : null;
                 List<Component> translatedHint = new ArrayList<>();
                 if (configuredRegion.getHints() != null) {
@@ -254,7 +254,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                 items.add(new GuiItem(new ItemStackBuilder(item)
                         .withName(colour + configuredRegion.getCustomName())
                         .lore(lore)
-                        .withLore(lore2)
+                        .lore(coordsLore)
                         .lore(hint)
                         .withLore(!requirementLore.isEmpty() || teleport != null || !ecoLore.isEmpty() ? " " : null)
                         .lore(requirementLore)
