@@ -320,7 +320,7 @@ public class RegionCreateGUI extends RPGRegionsGUI {
 
         StaticPane coords = new StaticPane(8, 3, 1, 1, Pane.Priority.HIGH);
         ItemStack coordsItem = new ItemStackBuilder(Material.MAP)
-                .withName("&6Toggle coords &7- &6" + region.showActionbar())
+                .withName("&6Toggle coords &7- &6" + region.showCoords())
                 .withLore("&7Whether the coordinates of this region are shown.", "&c&lShift-Click &7to toggle coords.")
                 .build();
         coords.addItem(new GuiItem(coordsItem, event -> {
