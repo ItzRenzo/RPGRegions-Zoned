@@ -98,7 +98,7 @@ public class UltraRegionsIntegration implements IntegrationManager {
 
         for (Region ultraRegion : managedWorld.get().getRegions()) {
             if (!ultraRegion.getName().equals(region.getId())) continue;
-            for (XYZ point : ultraRegion.getSelection().getTracePoints()) {
+            for (XYZ point : ultraRegion.getSelectionList().getTracePoints()) {
                 points.add(new Location(region.getWorld(), point.getX(), point.getY(), point.getZ()));
             }
         }
