@@ -331,7 +331,7 @@ public class RPGRegionsCommand {
     @CommandMethod("rpgregions|rpgr setschematic <region> <schematicName>")
     public void onAddSchematic(Player player,
                                @Argument("region") ConfiguredRegion region,
-                               @Argument("schematicName") String schematicName) {
+                               @Argument("schematicName") @Greedy String schematicName) {
         IntegrationType integrationType = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase());
         if (integrationType != IntegrationType.WORLDGUARD) {
             player.sendMessage(ChatColor.RED + "Regeneration only supports WorldGuard integrations.");
