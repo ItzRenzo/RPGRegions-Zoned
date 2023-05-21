@@ -75,6 +75,7 @@ public class ConfiguredRegion {
     @EditableField(material = Material.NETHER_STAR, name = "Set teleport cost", description = "Set the cost for teleportation")
     private double teleportCost;
     private boolean showActionbar;
+    private double opacity, lineOpacity;
     @EditableField(material = Material.RED_DYE, name = "Hex display colour", description = "Set the colour of the region. It is a hex colour (e.g 0x42f4f1 for red) and is used in dynmap.")
     private final String colour;
     private final String lineColour;
@@ -107,6 +108,7 @@ public class ConfiguredRegion {
         this.teleportCooldown = 0;
         this.teleportCost = 0.00;
         this.showActionbar = true;
+        this.opacity = this.lineOpacity = 0.5;
         this.colour = String.valueOf(13369344);
         this.lineColour = String.valueOf(13369344);
         this.dynmap = true;
@@ -384,9 +386,17 @@ public class ConfiguredRegion {
         return RPGRegionsAPI.getAPI().getManagers().getIntegrationManager().getBoundingBoxPoints(this);
     }
 
+    public double getOpacity() {
+        return opacity;
+    }
+
     public String getColour() {
         if (colour == null) return "0";
         return colour;
+    }
+
+    public double getLineOpacity() {
+        return lineOpacity;
     }
 
     public String getLineColour() {

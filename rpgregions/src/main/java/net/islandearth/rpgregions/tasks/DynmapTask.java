@@ -50,8 +50,8 @@ public class DynmapTask implements Runnable {
 
             am.setCornerLocations(x, z);
             am.setLabel(region.getCustomName(), true);
-            if (!region.getColour().equals("0")) am.setFillStyle(0.5, Integer.parseInt(region.getColour()));
-            if (!region.getLineColour().equals("0")) am.setLineStyle(1, 0.5, Integer.parseInt(region.getLineColour()));
+            if (!region.getColour().equals("0")) am.setFillStyle(region.getOpacity(), Integer.parseInt(region.getColour()));
+            if (!region.getLineColour().equals("0")) am.setLineStyle(1, region.getLineOpacity(), Integer.parseInt(region.getLineColour()));
             am.setDescription("<b>" + region.getCustomName() + "</b>");
         });
     }
