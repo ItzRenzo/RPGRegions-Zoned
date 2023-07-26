@@ -143,7 +143,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
 
     @Override
     public void onDisable() {
-        translator.close();
+        if (translator != null) translator.close();
 
         if (managers == null || managers.getRegionsCache() == null || managers.getStorageManager() == null) {
             getLogger().warning("Unable to save data as managers were null");
@@ -185,16 +185,12 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     private void createConfig() {
         saveDefaultConfig(); // Moved to config.yml
 
-        final File setupFile = firstTimeSetupFile();
-        firstTimeSetup = !setupFile.exists();
-        try {
-            setupFile.createNewFile();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
         saveResource("integrations/lands.yml", false);
         saveResource("integrations/custom-structures.yml", false);
+
+        final File setupFile = firstTimeSetupFile();
+        firstTimeSetup = !setupFile.exists();
+        setupFile.mkdirs();
     }
 
     public File firstTimeSetupFile() {

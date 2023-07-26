@@ -32,7 +32,7 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
             return;
         }
 
-        if (plugin.isFirstTimeSetup() || plugin.getConfig().getBoolean("dev.always", true)) {
+        if (plugin.isFirstTimeSetup() /*|| plugin.getConfig().getBoolean("settings.dev.always", true)*/) {
             final MiniMessage miniMessage = plugin.miniMessage();
             final Audience audience = plugin.adventure().player(player);
             // Don't know if this works with the programs used to remove this stuff
@@ -62,10 +62,10 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
 
             audience.sendMessage(Component.text("Welcome to RPGRegions v" + plugin.getDescription().getVersion() + "!", NamedTextColor.GOLD));
             audience.sendMessage(Component.text("The plugin is running in a development environment.", NamedTextColor.RED));
-            if (!plugin.debug()) {
-                plugin.getConfig().set("settings.dev.debug", true);
-                plugin.markDebugDirty();
-            }
+//            if (!plugin.debug()) {
+//                plugin.getConfig().set("settings.dev.debug", true);
+//                plugin.markDebugDirty();
+//            }
         }
     }
 
