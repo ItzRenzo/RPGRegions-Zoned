@@ -14,6 +14,7 @@ import net.islandearth.rpgregions.thread.Blocking;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 
 import java.sql.Connection;
@@ -91,5 +92,10 @@ public class RPGRegionsDebugCommand {
         storageManager.removeCachedAccount(player.getUniqueId()).thenAccept((a) -> {
             sender.sendMessage(ChatColor.GREEN + "Successfully removed and saved " + player.getName() + "'s account from the cache.");
         });
+    }
+
+    @CommandMethod("rpgregionsdebug|rpgrd worldid <world>")
+    public void onGetWorldId(CommandSender sender, @Argument("world") World world) {
+        sender.sendMessage(ChatColor.GREEN + String.valueOf(world.getUID()));
     }
 }
