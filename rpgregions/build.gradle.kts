@@ -8,7 +8,7 @@ dependencies {
     implementation(project(":folia"))
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("com.github.seeseemelk:MockBukkit-v1.17:1.13.0")
+    testImplementation("com.github.seeseemelk:MockBukkit-v1.19:2.141.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
     implementation("cloud.commandframework:cloud-paper:${properties["cloud_version"]}") {
@@ -22,14 +22,14 @@ dependencies {
         exclude("net.kyori")
     }
 
-    implementation("net.wesjd:anvilgui:1.6.3-SNAPSHOT") // anvilgui
-    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.9") // inventory framework
+    implementation("net.wesjd:anvilgui:1.7.0-SNAPSHOT") // anvilgui
+    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.11") // inventory framework
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
-    implementation("org.bstats:bstats-bukkit:3.0.1") // plugin stats
+    implementation("org.bstats:bstats-bukkit:3.0.2") // plugin stats
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
 
-    compileOnly("org.spigotmc:spigot-api:1.19.4-R0.1-SNAPSHOT")
-    compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.5") { // IMPLEMENTED VIA LIBRARIES
+    compileOnly("org.spigotmc:spigot-api:1.20.1-R0.1-SNAPSHOT")
+    compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.7") { // IMPLEMENTED VIA LIBRARIES
         exclude("org.checkerframework")
     }
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
@@ -51,7 +51,7 @@ dependencies {
     compileOnly("com.alonsoaliaga.alonsolevels:api:2.2.4") // alonsolevels
     compileOnly("me.blackvein.quests:quests-api:4.8.2") // quests
     compileOnly("me.blackvein.quests:quests-core:4.8.2") // quests
-    compileOnly("pl.betoncraft:betonquest:1.12.10") {
+    compileOnly("pl.betoncraft:betonquest:1.12.11-SNAPSHOT") {
         exclude("org.bstats")
         exclude("org.apache.commons")
     }
