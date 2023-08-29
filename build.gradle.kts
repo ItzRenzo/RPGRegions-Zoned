@@ -68,6 +68,7 @@ allprojects {
 
     dependencies {
         implementation("com.convallyria.languagy:api:3.0.3-SNAPSHOT")
+        implementation("com.google.code.gson:gson:2.10.1")
 
         compileOnly("net.kyori:adventure-api:4.14.0")
         compileOnly("net.kyori:adventure-platform-bukkit:4.3.0") // IMPLEMENTED VIA LIBRARIES
@@ -86,6 +87,7 @@ allprojects {
         shadowJar {
             archiveClassifier.set("")
 
+            relocate("com.google.gson", "net.islandearth.rpgregions.libs.gson")
             relocate("cloud.commandframework", "net.islandearth.rpgregions.libs.commandframework")
             relocate("io.leangen.geantyref", "net.islandearth.rpgregions.libs.typetoken")
             relocate("com.convallyria.languagy", "net.islandearth.rpgregions.libs.languagy")
