@@ -43,18 +43,26 @@ public class UltraRegionsIntegration implements IntegrationManager {
         double oldX = pme.getFrom().getX();
         double oldY = pme.getFrom().getY();
         double oldZ = pme.getFrom().getZ();
+        if (pme.getTo() == null) return;
         double x = pme.getTo().getX();
         double y = pme.getTo().getY();
         double z = pme.getTo().getZ();
         List<Region> oldRegions = this.getProtectedRegions(new Location(player.getWorld(), oldX, oldY, oldZ));
         List<Region> regions = this.getProtectedRegions(new Location(player.getWorld(), x, y, z));
 
-        List<String> stringRegions = new ArrayList<>();
-        regions.forEach(region -> {
-            if (checkRequirements(pme, getPrioritisedRegion(pme.getTo()).get(), region.getName())) stringRegions.add(region.getName());
-        });
+        getPrioritisedRegion(pme.getTo()).ifPresent(prioritisedRegion -> {
+            List<String> stringRegions = new ArrayList<>();
+            regions.forEach(region -> {
+                if (!prioritisedRegion.getId().equals(region.getName())
+                        && checkRequirements(pme, prioritisedRegion, region.getName())) stringRegions.add(region.getName());
+            });
 
-        Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
+            if (checkRequirements(pme, prioritisedRegion, prioritisedRegion.getId())) {
+                plugin.debug("Requirements passed, calling");
+                stringRegions.add(0, prioritisedRegion.getId());
+                Bukkit.getPluginManager().callEvent(new RegionsEnterEvent(player, stringRegions, !oldRegions.equals(regions)));
+            }
+        });
     }
 
     @Override
