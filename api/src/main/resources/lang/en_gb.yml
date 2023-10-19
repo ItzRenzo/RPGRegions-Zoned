@@ -12,7 +12,7 @@ already_discovered_subtitle:
   - "<white>Already discovered!"
 teleport: "<green>Click to teleport"
 teleport_cooldown: "<red>Teleport is on cooldown."
-teleport_cost: "<yellow>Teleport will cost %d%s"
+teleport_cost: "<yellow>Teleport will cost %f%s"
 teleport_no_money: "<red>You do not have enough money to teleport."
 cannot_teleport: "<red>We can't teleport you because you don't meet the requirements for that area!"
 unknown_region: "Unknown Realm"
