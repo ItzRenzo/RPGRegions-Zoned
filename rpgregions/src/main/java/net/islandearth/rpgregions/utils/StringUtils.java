@@ -11,7 +11,7 @@ public class StringUtils {
      * @param msg the message
      * @return the coloured message
      */
-    @Deprecated
+    @Deprecated(forRemoval = true)
     public static String colour(String msg) {
         return ChatColor.translateAlternateColorCodes('&', msg);
     }

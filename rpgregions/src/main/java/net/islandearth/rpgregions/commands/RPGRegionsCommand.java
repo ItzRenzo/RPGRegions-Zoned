@@ -16,9 +16,11 @@ import net.islandearth.rpgregions.gui.RegionCreateGUI;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.regenerate.Regenerate;
 import net.islandearth.rpgregions.rewards.ItemReward;
+import net.islandearth.rpgregions.utils.ChatUtils;
+import net.islandearth.rpgregions.utils.Colors;
 import net.islandearth.rpgregions.utils.RegenUtils;
-import net.islandearth.rpgregions.utils.StringUtils;
 import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -90,10 +92,10 @@ public class RPGRegionsCommand {
     @CommandDescription("Debug information about the plugin")
     @CommandMethod("rpgregions|rpgr about")
     public void onAbout(CommandSender sender) {
-        sender.sendMessage(StringUtils.colour("&eRPGRegions v" + plugin.getDescription().getVersion() + "."));
-        sender.sendMessage(StringUtils.colour("&eOwner: https://www.spigotmc.org/members/%%__USER__%%/"));
-        sender.sendMessage(StringUtils.colour("&eStorage: " + plugin.getManagers().getStorageManager().getClass().getName()));
-        sender.sendMessage(StringUtils.colour("&eIntegration: " + plugin.getManagers().getIntegrationManager().getClass().getName()));
+        sender.sendMessage(Colors.colour("&eRPGRegions v" + plugin.getDescription().getVersion() + "."));
+        sender.sendMessage(Colors.colour("&eOwner: https://www.spigotmc.org/members/%%__USER__%%/"));
+        sender.sendMessage(Colors.colour("&eStorage: " + plugin.getManagers().getStorageManager().getClass().getName()));
+        sender.sendMessage(Colors.colour("&eIntegration: " + plugin.getManagers().getIntegrationManager().getClass().getName()));
     }
 
     @CommandDescription("Creates a configured region from a region created in your integration")
@@ -102,9 +104,8 @@ public class RPGRegionsCommand {
     public void onAdd(CommandSender sender,
                       @Argument(value = "region", suggestions = "integration-regions") String region,
                       @Argument("world") @Nullable World world) {
-
         if (plugin.getManagers().getRegionsCache().getConfiguredRegion(region).isPresent()) {
-            sender.sendMessage(StringUtils.colour("&cThat region is already configured."));
+            Colors.sendColourful(sender, Component.text("That region is already configured.", Colors.BRIGHT_RED));
             return;
         }
 
@@ -124,16 +125,16 @@ public class RPGRegionsCommand {
         }
 
         if (!plugin.getManagers().getIntegrationManager().exists(location.getWorld(), region)) {
-            sender.sendMessage(StringUtils.colour("&cThat region does not exist in your protection plugin."));
+            Colors.sendColourful(sender, Component.text("That region does not exist in your protection plugin.", Colors.BRIGHT_RED));
             return;
         }
 
         add(location, region);
-        sender.sendMessage(StringUtils.colour("&aAdded configured region " + region + "!"));
-        sender.sendMessage(StringUtils.colour("&e&oNow use /rpgregions edit "
+        ChatUtils.eventOk(sender, "Added configured region " + region + "!");
+        sender.sendMessage(Colors.colour("&e&oNow use /rpgregions edit "
                 + region
                 + " to edit it!"));
-        sender.sendMessage(StringUtils.colour("&e&oUse /rpgregions save to save this to file for editing."));
+        sender.sendMessage(Colors.colour("&e&oUse /rpgregions save to save this to file for editing."));
     }
 
     private void add(@NotNull final Location location, final String region) {
@@ -150,20 +151,16 @@ public class RPGRegionsCommand {
                           @Argument("region") ConfiguredRegion region,
                           @Argument("name") @Greedy String name) {
         region.setCustomName(name);
-        sender.sendMessage(StringUtils.colour("&aSet name of region '" + region.getId() + "' to: " + name));
+        Colors.sendColourful(sender, Component.text("Set name of region '" + region.getId() + "' to: " + name, Colors.EREBOR_GREEN));
     }
 
     @CommandDescription("Removes a configured region. Does not delete it from your integration.")
     @CommandPermission("rpgregions.remove")
     @CommandMethod("rpgregions|rpgr remove <region>")
     public void onRemove(CommandSender sender, @Argument("region") ConfiguredRegion region) {
-        if (region != null) {
-            region.delete(plugin);
-            plugin.getManagers().getRegionsCache().removeConfiguredRegion(region.getId());
-            sender.sendMessage(StringUtils.colour("&cRemoved configured region " + region.getId() + "!"));
-        } else {
-            sender.sendMessage(StringUtils.colour("&cA region by that name is not yet configured."));
-        }
+        region.delete(plugin);
+        plugin.getManagers().getRegionsCache().removeConfiguredRegion(region.getId());
+        Colors.sendColourful(sender, Component.text("Removed configured region " + region.getId() + "!", Colors.BRIGHT_RED));
     }
 
     @CommandDescription("Opens the editor GUI for a region")
@@ -184,12 +181,8 @@ public class RPGRegionsCommand {
     @CommandPermission("rpgregions.additem")
     @CommandMethod("rpgregions|rpgr additem <region>")
     public void onAddItem(Player player, @Argument("region") ConfiguredRegion region) {
-        if (region != null) {
-            region.getRewards().add(new ItemReward(plugin, player.getInventory().getItemInMainHand()));
-            player.sendMessage(ChatColor.GREEN + "Item added to configuration!");
-        } else {
-            player.sendMessage(ChatColor.RED + "No region exists by that name.");
-        }
+        region.getRewards().add(new ItemReward(plugin, player.getInventory().getItemInMainHand()));
+        Colors.sendColourful(player, Component.text("Item added to configuration!", Colors.EREBOR_GREEN));
     }
 
     @CommandDescription("Reloads configured regions from the `/plugins/RPGRegions/regions` folder.")
@@ -221,7 +214,7 @@ public class RPGRegionsCommand {
         Bukkit.getPluginManager().callEvent(new RPGRegionsReloadEvent());
         long endTime = System.currentTimeMillis();
         long totalTime = endTime - startTime;
-        sender.sendMessage(ChatColor.GREEN + "Done! (" + totalTime + "ms)");
+        Colors.sendColourful(sender, Component.text("Done! (" + totalTime + "ms)", Colors.EREBOR_GREEN));
     }
 
     @CommandDescription("Saves configured regions to the `/plugins/RPGRegions/regions` folder. Also saves user data.")
@@ -269,9 +262,9 @@ public class RPGRegionsCommand {
                 plugin.getManagers().getStorageManager().clearDiscovery(player.getUniqueId(), region.getId());
                 if (!player.isOnline())
                     plugin.getManagers().getStorageManager().removeCachedAccount(player.getUniqueId());
-                sender.sendMessage(ChatColor.GREEN + "Discovery cleared.");
+                Colors.sendColourful(sender, Component.text("Discovery cleared.", Colors.EREBOR_GREEN));
             } else {
-                sender.sendMessage(ChatColor.RED + "Region does not exist or is not configured.");
+                Colors.sendColourful(sender, Component.text("Region does not exist or is not configured.", Colors.BRIGHT_RED));
             }
         }
     }
@@ -283,7 +276,7 @@ public class RPGRegionsCommand {
     public void onDelete(CommandSender sender,
                          @Argument("player") @NotNull OfflinePlayer player) {
         plugin.getManagers().getStorageManager().deleteAccount(player.getUniqueId());
-        sender.sendMessage(ChatColor.GREEN + "Deleted account of player.");
+        Colors.sendColourful(sender, Component.text("Deleted account of player.", Colors.EREBOR_GREEN));
     }
 
     @CommandDescription("Sets the teleport location of a region")
@@ -293,7 +286,7 @@ public class RPGRegionsCommand {
                               @Argument("region") ConfiguredRegion region) {
         Location location = player.getLocation();
         region.setLocation(location);
-        player.sendMessage(ChatColor.GREEN + "Location has been updated.");
+        Colors.sendColourful(player, Component.text("Location has been updated.", Colors.EREBOR_GREEN));
     }
 
     //TODO: use confirmation api

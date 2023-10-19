@@ -8,7 +8,7 @@ dependencies {
     implementation(project(":folia"))
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("com.github.seeseemelk:MockBukkit-v1.19:2.141.0")
+    testImplementation("com.github.seeseemelk:MockBukkit-v1.20:3.9.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
     implementation("cloud.commandframework:cloud-paper:${properties["cloud_version"]}") {
@@ -29,7 +29,7 @@ dependencies {
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
 
     compileOnly("org.spigotmc:spigot-api:1.20.1-R0.1-SNAPSHOT")
-    compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.7") { // IMPLEMENTED VIA LIBRARIES
+    compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.8") { // IMPLEMENTED VIA LIBRARIES
         exclude("org.checkerframework")
     }
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
@@ -62,7 +62,9 @@ dependencies {
         exclude("org.apache.commons")
     }
     compileOnly(":Dynmap-3.5-beta-3-spigot") // Dynmap
-    compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT")
+    compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT") {
+        exclude("net.kyori")
+    }
     compileOnly("com.ryandw11:CustomStructures:1.8.2")
 }
 
@@ -78,6 +80,10 @@ tasks {
         exclude("net/islandearth/rpgregions/gson/**")
         exclude("net/islandearth/rpgregions/commands/**")
         exclude("net/islandearth/rpgregions/utils/**")
+    }
+
+    compileJava {
+        options.encoding = Charsets.UTF_8.name() // We want UTF-8 for everything
     }
 
     shadowJar {

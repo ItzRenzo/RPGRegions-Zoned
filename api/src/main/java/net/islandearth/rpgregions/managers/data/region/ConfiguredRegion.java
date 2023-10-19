@@ -38,7 +38,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class ConfiguredRegion {
@@ -138,7 +137,6 @@ public class ConfiguredRegion {
         this.customName = customName;
     }
 
-    @Nullable
     public List<DiscoveryReward> getRewards() {
         return rewards;
     }
@@ -479,8 +477,7 @@ public class ConfiguredRegion {
     private File findFile(IRPGRegionsAPI plugin) throws IOException {
         File folder = new File(plugin.getDataFolder() + "/regions/");
         Stream<Path> files = Files.walk(Paths.get(folder.getPath()));
-        List<Path> valid = files.filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json"))
-                .collect(Collectors.toList());
+        List<Path> valid = files.filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json")).toList();
         files.close();
         if (valid.isEmpty()) return null;
         if (valid.size() > 1) {

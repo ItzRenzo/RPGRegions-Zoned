@@ -17,8 +17,8 @@ import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.requirements.DependencyRequirement;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.translation.Translations;
+import net.islandearth.rpgregions.utils.Colors;
 import net.islandearth.rpgregions.utils.ItemStackBuilder;
-import net.islandearth.rpgregions.utils.StringUtils;
 import net.kyori.adventure.text.Component;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -234,14 +234,14 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                     }
                 }
 
-                List<String> translatedDiscoveredLore = new ArrayList<>();
+                List<Component> translatedDiscoveredLore = new ArrayList<>();
                 if (configuredRegion.getDiscoveredLore() != null) {
-                    configuredRegion.getDiscoveredLore().forEach(discoveredLore -> translatedDiscoveredLore.add(StringUtils.colour(discoveredLore)));
+                    configuredRegion.getDiscoveredLore().forEach(discoveredLore -> translatedDiscoveredLore.add(Colors.colourModern(discoveredLore)));
                 }
                 ItemStack item = hasDiscovered
                         ?
                         new ItemStackBuilder(configuredRegion.getIcon())
-                                .withLore(translatedDiscoveredLore)
+                                .lore(translatedDiscoveredLore)
                                 .withModel(configuredRegion.getIconModel())
                                 .build()
                         :
