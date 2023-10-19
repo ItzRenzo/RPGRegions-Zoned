@@ -64,6 +64,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
             return "";
         }
 
+        final int totalRegionsConfigured = plugin.getManagers().getRegionsCache().getConfiguredRegions().size();
         switch (identifier.toLowerCase()) {
             case "region":
                 if (plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation()).isPresent())
@@ -82,13 +83,13 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                 // We have to do a blocking operation :(
                 try {
                     RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
-                    int percent = (account.getDiscoveredRegions().size() / plugin.getManagers().getRegionsCache().getConfiguredRegions().size()) * 100;
+                    int percent = totalRegionsConfigured == 0 ? 0 : (account.getDiscoveredRegions().size() / totalRegionsConfigured) * 100;
                     return String.valueOf(percent);
                 } catch (InterruptedException | ExecutionException e) {
                     e.printStackTrace();
                 }
             case "region_total":
-                return String.valueOf(plugin.getManagers().getRegionsCache().getConfiguredRegions().size());
+                return String.valueOf(totalRegionsConfigured);
             case "region_timed": {
                 final Optional<ConfiguredRegion> region = plugin.getManagers().getIntegrationManager().getPrioritisedRegion(player.getLocation());
                 if (region.isEmpty()) {
