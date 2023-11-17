@@ -12,7 +12,7 @@ import net.islandearth.rpgregions.api.integrations.rpgregions.RPGRegionsIntegrat
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsRegion;
 import net.islandearth.rpgregions.api.schedule.PlatformScheduler;
 import net.islandearth.rpgregions.commands.Commands;
-import net.islandearth.rpgregions.effects.FogEffect;
+import net.islandearth.rpgregions.effects.fog.FogEffect;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;

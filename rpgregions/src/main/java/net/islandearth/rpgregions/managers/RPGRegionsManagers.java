@@ -5,7 +5,7 @@ import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.api.integrations.IntegrationType;
 import net.islandearth.rpgregions.api.integrations.hooks.PlaceholderRegionHook;
 import net.islandearth.rpgregions.command.IconCommand;
-import net.islandearth.rpgregions.effects.FogEffect;
+import net.islandearth.rpgregions.effects.fog.FogEffect;
 import net.islandearth.rpgregions.effects.PotionRegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
@@ -178,9 +178,13 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         guiFieldElementRegistry.register(new CompareTypeGuiFieldElement());
         guiFieldElementRegistry.register(new ListGuiFieldElement());
 
-        if (Bukkit.getPluginManager().getPlugin("ProtocolLib") != null && Bukkit.getBukkitVersion().contains("1.17")) {
-            plugin.getLogger().info("Detected ProtcolLib, enabling fog support!");
-            new ProtocolCreator(plugin, this);
+        if (Bukkit.getPluginManager().getPlugin("ProtocolLib") != null) {
+            if (Bukkit.getBukkitVersion().contains("1.19")) {
+                plugin.getLogger().info("Detected ProtcolLib, enabling fog support!");
+                new ProtocolCreator(plugin, this);
+            } else {
+                plugin.getLogger().info("ProtocolLib was detected, but your server version does not support fog effects at this time.");
+            }
         }
     }
 
