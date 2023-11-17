@@ -1,3 +1,5 @@
+import org.gradle.internal.impldep.org.junit.experimental.categories.Categories.CategoryFilter.exclude
+
 plugins {
     id("maven-publish")
 }
@@ -9,7 +11,7 @@ dependencies {
     testImplementation("com.github.seeseemelk:MockBukkit-v1.20:3.9.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
-    compileOnly("org.spigotmc:spigot-api:1.20.1-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:${properties["spigot_version"]}")
     compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.8") { // IMPLEMENTED VIA LIBRARIES
         exclude("org.checkerframework")
     }
@@ -17,11 +19,11 @@ dependencies {
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") // vault
     compileOnly("me.clip:placeholderapi:2.11.3") // PAPI
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
-    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.4-SNAPSHOT") {
+    compileOnly("com.sk89q.worldguard:worldguard-bukkit:${properties["worldguard_version"]}") {
         exclude("com.destroystokyo.paper")
         exclude("org.spigotmc")
     }
-    compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.2.0-SNAPSHOT") {
+    compileOnly("com.sk89q.worldedit:worldedit-bukkit:${properties["worldedit_version"]}") {
         exclude("com.google")
         exclude("org.bukkit")
         exclude("org.spigotmc")

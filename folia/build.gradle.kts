@@ -12,5 +12,5 @@ repositories {
 dependencies {
     compileOnly(project(":api"))
 
-    compileOnly("dev.folia:folia-api:1.20.1-R0.1-SNAPSHOT")
+    compileOnly("dev.folia:folia-api:${properties["folia_version"]}")
 }
