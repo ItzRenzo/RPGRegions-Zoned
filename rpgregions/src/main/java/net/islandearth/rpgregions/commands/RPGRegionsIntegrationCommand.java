@@ -129,8 +129,38 @@ public class RPGRegionsIntegrationCommand {
                 return;
             }
 
-            region.addPoint(location);
+            if (!region.addPoint(location)) {
+                sender.sendMessage(ChatColor.RED + "Could not add a point to that region because it exceeds the size for its type.");
+                return;
+            }
             sender.sendMessage(ChatColor.GREEN + "Added point to " + region.getName() + ".");
+        }
+    }
+
+    @CommandDescription("Removes a position from a region.")
+    @CommandMethod("rpgri|rpgrintegration removepos <region> [location]")
+    public void onRemovePos(final CommandSender sender,
+                         @Argument("region") final RPGRegionsRegion region,
+                         @Argument("location") @Nullable Location location) {
+        if (sender instanceof Player player && location == null) {
+            for (Location point : region.getPoints()) {
+                if (point.distanceSquared(player.getLocation()) <= 2) {
+                    player.sendMessage(ChatColor.GREEN + "Removed point from " + region.getName() + ".");
+                    return;
+                }
+            }
+            player.sendMessage(ChatColor.RED + "Could not remove that point from the region because it does not exist.");
+        } else {
+            if (location == null) {
+                sender.sendMessage(ChatColor.RED + "You need to specify the world, x, y, z of the point.");
+                return;
+            }
+
+            if (!region.removePoint(location)) {
+                sender.sendMessage(ChatColor.RED + "Could not remove a point from the region because it does not exist.");
+                return;
+            }
+            sender.sendMessage(ChatColor.GREEN + "Removed point from " + region.getName() + ".");
         }
     }
 

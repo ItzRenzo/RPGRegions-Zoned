@@ -50,8 +50,8 @@ public abstract class RPGRegionsRegion {
         return this.points.add(location);
     }
 
-    public void removePoint(final Location location) {
-        this.points.remove(location);
+    public boolean removePoint(final Location location) {
+        return this.points.remove(location);
     }
 
     public boolean isWithinBounds(final Player player) {
