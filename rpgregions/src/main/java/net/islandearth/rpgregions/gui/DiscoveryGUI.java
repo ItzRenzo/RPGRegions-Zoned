@@ -190,9 +190,9 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                 if ((!hasDiscovered && !player.hasPermission("rpgregions.show"))
                         || configuredRegion.isHidden()) continue;
 
-                ChatColor colour = hasDiscovered
-                        ? ChatColor.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.name-colour"))
-                        : ChatColor.valueOf(plugin.getConfig().getString("settings.server.discoveries.undiscovered.name-colour"));
+                final String colour = hasDiscovered
+                        ? plugin.getConfig().getString("settings.server.discoveries.discovered.name-colour")
+                        : plugin.getConfig().getString("settings.server.discoveries.undiscovered.name-colour");
                 List<Component> lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
                         ? Translations.DISCOVERED_ON.get(player,
                         account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
@@ -253,7 +253,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                 double teleportCost = configuredRegion.getTeleportCost(player);
                 List<Component> ecoLore = getEcoOrNull() == null ? List.of() : Translations.TELEPORT_COST.get(player, teleportCost, getEcoOrNull().currencyNamePlural());
                 items.add(new GuiItem(new ItemStackBuilder(item)
-                        .withName(colour + configuredRegion.getCustomName())
+                        .withName(plugin.miniMessage().deserialize(colour + configuredRegion.getCustomName()))
                         .lore(lore)
                         .lore(coordsLore)
                         .lore(hint)
