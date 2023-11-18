@@ -11,9 +11,9 @@ import net.islandearth.rpgregions.translation.Translations;
 import net.islandearth.rpgregions.utils.RegenUtils;
 import net.islandearth.rpgregions.utils.TimeEntry;
 import net.islandearth.rpgregions.utils.TitleAnimator;
-import net.islandearth.rpgregions.utils.XSound;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -137,7 +137,7 @@ public class RegionListener implements Listener {
         if (region.getSound() == null) {
             player.playSound(
                     player.getLocation(),
-                    XSound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")).parseSound(),
+                    Sound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")),
                     1,
                     plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
             );

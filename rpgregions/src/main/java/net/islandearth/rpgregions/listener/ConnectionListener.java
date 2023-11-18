@@ -28,7 +28,7 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         final Player player = event.getPlayer();
         if (!plugin.getManagers().getStorageManager().getCachedAccounts().synchronous().asMap().containsKey(player.getUniqueId())) {
-            player.kickPlayer(ChatColor.RED + "Player user data not present! Please contact an administrator.");
+            player.kickPlayer(ChatColor.RED + "[RPGRegions] Player user data not present! Please contact an administrator.");
             return;
         }
 
@@ -48,6 +48,7 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
                         "<gradient:gold:yellow>As the plugin has been newly installed, you will need to:"));
                 audience.sendMessage(miniMessage.deserialize("" +
                         "<gradient:gold:yellow> - Set the correct region implementation you wish to use in the config.yml."));
+                audience.sendMessage(miniMessage.deserialize("<gradient:gold:yellow> - Make sure you set the correct permissions. If you are OP or have all perms, you will bypass region requirements etc."));
                 audience.sendMessage(miniMessage.deserialize(
                         "<gradient:gold:yellow> - Setup a database if you will be dealing with high player counts." +
                               " <red><bold>Note: Migration is currently not possible."));
