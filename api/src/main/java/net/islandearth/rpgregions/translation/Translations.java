@@ -45,7 +45,10 @@ public enum Translations {
     DISCOVERING_AREA_PLACEHOLDER(TranslationKey.of("discovering_area_placeholder")),
     REQUIREMENT_MET(TranslationKey.of("requirement_met")),
     REQUIREMENT_NOT_MET(TranslationKey.of("requirement_not_met")),
-    COORDINATES(TranslationKey.of("coordinates"));
+    COORDINATES(TranslationKey.of("coordinates")),
+    // Fauna
+    FAUNA_DISCOVER_TITLE(TranslationKey.of("fauna_discover_title")),
+    FAUNA_DISCOVER_SUBTITLE(TranslationKey.of("fauna_discover_subtitle"));
 
     private final TranslationKey key;
     private final boolean isList;

@@ -11,6 +11,7 @@ import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.effects.protocol.ProtocolCreator;
 import net.islandearth.rpgregions.exception.CouldNotStartException;
+import net.islandearth.rpgregions.fauna.FaunaCache;
 import net.islandearth.rpgregions.gui.element.BooleanGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.CompareTypeGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.GuiFieldElementRegistry;
@@ -24,6 +25,7 @@ import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.StorageType;
+import net.islandearth.rpgregions.managers.data.fauna.IFaunaCache;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.regeneration.RegenerationManager;
 import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
@@ -74,6 +76,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
 
     private IStorageManager storageManager;
     private final IntegrationManager integrationManager;
+    private final IFaunaCache faunaCache;
     private final IRPGRegionsCache regionsCache;
     private final IRegenerationManager regenerationManager;
     private final Map<Class<? extends RPGRegionsRegistry<?>>, RPGRegionsRegistry<?>> registry;
@@ -93,6 +96,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
             throw new CouldNotStartException("Unable to load IntegrationManager. The requested plugin is not enabled.");
         }
 
+        this.faunaCache = new FaunaCache(plugin);
         this.regionsCache = new RPGRegionsCache(plugin);
         this.registry = new ConcurrentHashMap<>();
         registry.put(RegionRequirementRegistry.class, new RegionRequirementRegistry());
@@ -214,6 +218,11 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     @Override
     public IntegrationManager getIntegrationManager() {
         return integrationManager;
+    }
+
+    @Override
+    public IFaunaCache getFaunaCache() {
+        return faunaCache;
     }
 
     @Override

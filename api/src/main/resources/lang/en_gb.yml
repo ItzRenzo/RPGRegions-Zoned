@@ -30,3 +30,6 @@ discovering_area_placeholder: "<gold>Discovering a new area (%d%)..."
 requirement_met: "<gradient:dark_green:green>✔ %s"
 requirement_not_met: "<gradient:dark_red:red>✘ %s"
 coordinates: "<gray>Coordinates: %d, %d"
+# Fauna related settings
+fauna_discover_title: "<#F5AF2F>Bestiary Updated"
+fauna_discover_subtitle: "<white>%s <#04DB64>indexed"

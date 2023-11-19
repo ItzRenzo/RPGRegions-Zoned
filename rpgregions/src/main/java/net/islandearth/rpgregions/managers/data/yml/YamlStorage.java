@@ -17,6 +17,8 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -74,7 +76,7 @@ public class YamlStorage implements IStorageManager {
             String[] data = results.split(";");
             String time = data[0];
             String region = data[1];
-            regions.put(region, new WorldDiscovery(time, region));
+            regions.put(region, new WorldDiscovery(LocalDateTime.parse(time), region));
         }
 
         plugin.debug("Created user account: " + uuid);
@@ -92,7 +94,7 @@ public class YamlStorage implements IStorageManager {
     @Override
     public void clearDiscoveries(UUID uuid) {
         getAccount(uuid).thenAccept(account -> {
-            account.getDiscoveredRegions().clear();
+            account.getDiscoveries().clear();
         }).exceptionally(t -> {
             t.printStackTrace();
             return null;
@@ -111,7 +113,7 @@ public class YamlStorage implements IStorageManager {
     @Override
     public void clearDiscovery(UUID uuid, String regionId) {
         getAccount(uuid).thenAccept(account -> {
-            account.getDiscoveredRegions().remove(regionId);
+            account.getDiscoveries().remove(regionId);
         }).exceptionally(t -> {
             t.printStackTrace();
             return null;
@@ -124,7 +126,7 @@ public class YamlStorage implements IStorageManager {
             String[] data = results.split(";");
             String time = data[0];
             String region = data[1];
-            regions.put(region, new WorldDiscovery(time, region));
+            regions.put(region, new WorldDiscovery(LocalDateTime.parse(time), region));
         }
 
         regions.remove(regionId);
@@ -132,7 +134,7 @@ public class YamlStorage implements IStorageManager {
         List<String> newData = config.getStringList("Discoveries");
         newData.clear();
         for (Discovery region : regions.values()) {
-            newData.add(region.getDate() + ";" + region.getRegion());
+            newData.add(region.getDate() + ";" + region.getDiscoveredName());
         }
 
         config.set("Discoveries", newData);
@@ -171,8 +173,8 @@ public class YamlStorage implements IStorageManager {
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
 
         List<String> newData = new ArrayList<>();
-        for (Discovery region : account.getDiscoveredRegions().values()) {
-            newData.add(region.getDate() + ";" + region.getRegion());
+        for (Discovery region : account.getDiscoveries().values()) {
+            newData.add(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(region.getDate()) + ";" + region.getDiscoveredName());
         }
 
         config.set("Discoveries", newData);

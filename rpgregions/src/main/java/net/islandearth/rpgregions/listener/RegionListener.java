@@ -20,7 +20,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -31,12 +30,10 @@ public class RegionListener implements Listener {
 
     private final RPGRegions plugin;
     private final List<UUID> titleCooldown;
-    private final DateTimeFormatter format;
 
     public RegionListener(RPGRegions plugin) {
         this.plugin = plugin;
         this.titleCooldown = new ArrayList<>();
-        this.format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
     }
 
     /**
@@ -66,8 +63,8 @@ public class RegionListener implements Listener {
         final String regionId = configuredRegion.getId();
         boolean has = false;
         boolean prioritised = event.getPriority().equals(regionId);
-        for (Discovery discoveredRegion : account.getDiscoveredRegions().values()) {
-            if (discoveredRegion.getRegion().equals(regionId)) {
+        for (Discovery discoveredRegion : account.getDiscoveries().values()) {
+            if (discoveredRegion.getDiscoveredName().equals(regionId)) {
                 has = true;
                 break;
             }
@@ -115,8 +112,7 @@ public class RegionListener implements Listener {
 
             plugin.debug("Discovering region.");
             LocalDateTime date = LocalDateTime.now();
-            String formattedDate = date.format(format);
-            Discovery discovery = new WorldDiscovery(formattedDate, regionId);
+            Discovery discovery = new WorldDiscovery(date, regionId);
             account.addDiscovery(discovery);
             Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, configuredRegion, discovery));
         } else if (prioritised && configuredRegion.isDiscoverable() && has) {

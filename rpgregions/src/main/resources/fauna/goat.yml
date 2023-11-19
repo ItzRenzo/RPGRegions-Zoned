@@ -1,0 +1,19 @@
+# The type can either be of a vanilla entity type, or a MythicMob
+type: GOAT
+# A unique identifier for this fauna. Must not be the same name as a region, either.
+identifier: goat
+# Name shown in placeholder
+display_name: "Goat"
+
+# Description shown in bestiary book
+description:
+  - "The Goat is a fluffy, cute mob found in cold mountainous areas."
+  - "Goats are well-known for their milk that they produce."
+  - " "
+  - "But beware! Turn your back, and out of spite you shall find yourself rammed into the air."
+
+# Triggers that define when this entity is discovered
+triggers:
+  # Will be discovered when nearby to a goat in a radius of 5.
+  nearby:
+    radius: 5.0

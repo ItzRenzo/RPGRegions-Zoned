@@ -75,7 +75,7 @@ public interface IntegrationManager {
                     List<String> discoveries = new ArrayList<>();
                     try {
                         RPGRegionsAccount account = RPGRegionsAPI.getAPI().getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
-                        discoveries.addAll(account.getDiscoveredRegions().keySet());
+                        discoveries.addAll(account.getDiscoveries().keySet());
                     } catch (InterruptedException | ExecutionException e) {
                         e.printStackTrace();
                     }

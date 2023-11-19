@@ -15,9 +15,10 @@ import org.bukkit.Bukkit;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.output.ValidateOutput;
 import org.flywaydb.core.api.output.ValidateResult;
-import org.intellij.lang.annotations.Language;
 
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -128,7 +129,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
             Map<String, Discovery> regions = new HashMap<>();
             for (DbRow row : results) {
                 String region = row.getString("region");
-                regions.put(region, new WorldDiscovery(row.getString("time"), region));
+                regions.put(region, new WorldDiscovery(LocalDateTime.parse(row.getString("time")), region));
             }
 
             plugin.debug("Created user account: " + uuid);
@@ -149,7 +150,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
 
     @Override
     public void clearDiscoveries(UUID uuid) {
-        getAccount(uuid).thenAccept(account -> account.getDiscoveredRegions().clear()).exceptionally(t -> {
+        getAccount(uuid).thenAccept(account -> account.getDiscoveries().clear()).exceptionally(t -> {
             t.printStackTrace();
             return null;
         });
@@ -159,7 +160,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
 
     @Override
     public void clearDiscovery(UUID uuid, String regionId) {
-        getAccount(uuid).thenAccept(account -> account.getDiscoveredRegions().remove(regionId)).exceptionally(t -> {
+        getAccount(uuid).thenAccept(account -> account.getDiscoveries().remove(regionId)).exceptionally(t -> {
             t.printStackTrace();
             return null;
         });
@@ -198,9 +199,9 @@ public abstract class SQLCommonStorage implements IStorageManager {
                 current.add(row.getString("region"));
             }
 
-            for (Discovery region : account.getDiscoveredRegions().values()) {
-                if (!current.contains(region.getRegion())) {
-                    executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), region.getRegion(), region.getDate());
+            for (Discovery region : account.getDiscoveries().values()) {
+                if (!current.contains(region.getDiscoveredName())) {
+                    executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), region.getDiscoveredName(), DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(region.getDate()));
                 }
             }
         }).exceptionally(t -> {
@@ -209,7 +210,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
         });
     }
 
-    protected void executeInsert(@Language("SQL") String query, Object... params) {
+    protected void executeInsert(String query, Object... params) {
         try {
             DB.executeInsert(query, params);
         } catch (SQLException e) {

@@ -16,7 +16,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 public class DiscoveriesCommand {
 
@@ -41,10 +40,7 @@ public class DiscoveriesCommand {
                            @Argument("player") OfflinePlayer target) {
         plugin.getManagers().getStorageManager().getAccount(target.getUniqueId()).thenAccept(account -> {
             LocalDateTime date = LocalDateTime.now();
-            DateTimeFormatter format = DateTimeFormatter.ofPattern(plugin.getConfig().getString("settings.server.discoveries.date.format"));
-
-            String formattedDate = date.format(format);
-            final WorldDiscovery worldDiscovery = new WorldDiscovery(formattedDate, configuredRegion.getId());
+            final WorldDiscovery worldDiscovery = new WorldDiscovery(date, configuredRegion.getId());
             account.addDiscovery(worldDiscovery);
             if (target.getPlayer() != null) {
                 Player player = target.getPlayer();
