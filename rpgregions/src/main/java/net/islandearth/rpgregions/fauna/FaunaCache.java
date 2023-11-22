@@ -1,6 +1,8 @@
 package net.islandearth.rpgregions.fauna;
 
 import com.google.common.base.Enums;
+import io.lumine.mythic.api.mobs.MythicMob;
+import io.lumine.mythic.bukkit.MythicBukkit;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.fauna.trigger.FaunaTrigger;
 import net.islandearth.rpgregions.fauna.trigger.KillFaunaTrigger;
@@ -37,6 +39,7 @@ public class FaunaCache implements IFaunaCache {
             final String typeName = config.getString("type", "");
             final String identifier = config.getString("identifier", "");
             final String name = config.getString("display_name", "");
+            final List<String> description = config.getStringList("description");
 
             List<FaunaTrigger> triggers = new ArrayList<>();
             final ConfigurationSection triggersSection = config.getConfigurationSection("triggers");
@@ -52,7 +55,10 @@ public class FaunaCache implements IFaunaCache {
 
             final EntityType entityType = Enums.getIfPresent(EntityType.class, typeName).orNull();
             if (entityType != null) {
-                this.addFauna(new VanillaMobFaunaInstance(identifier, name, config.getStringList("description"), entityType, triggers));
+                this.addFauna(new VanillaMobFaunaInstance(identifier, name, description, entityType, triggers));
+            } else {
+                final Optional<MythicMob> mythicMob = MythicBukkit.inst().getMobManager().getMythicMob(typeName);
+                mythicMob.ifPresent(mob -> this.addFauna(new MythicMobFaunaInstance(identifier, name, description, mob, triggers)));
             }
         }
     }

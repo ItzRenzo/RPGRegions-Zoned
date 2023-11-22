@@ -1,5 +1,7 @@
 package net.islandearth.rpgregions.fauna;
 
+import io.lumine.mythic.bukkit.events.MythicMobDeathEvent;
+import io.lumine.mythic.core.mobs.ActiveMob;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.FaunaDiscoverEvent;
 import net.islandearth.rpgregions.fauna.trigger.FaunaTrigger;
@@ -53,6 +55,23 @@ public class FaunaDiscoverer implements Runnable, Listener {
             for (FaunaInstance<?> fauna : plugin.getManagers().getFaunaCache().getFauna()) {
                 if (fauna instanceof VanillaMobFaunaInstance vanillaInstance) {
                     if (vanillaInstance.getType() != entity.getType()) continue;
+                    if (account.hasDiscovered(fauna.getIdentifier())) continue;
+                    if (!fauna.hasTrigger(KillFaunaTrigger.class)) continue;
+                    discover(killer, account, fauna);
+                    return;
+                }
+            }
+        });
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onKill(MythicMobDeathEvent event) {
+        final ActiveMob mob = event.getMob();
+        if (!(event.getKiller() instanceof Player killer) || !killer.hasPermission("rpgregions.bestiary")) return;
+        plugin.getManagers().getStorageManager().getAccount(killer.getUniqueId()).thenAccept(account -> {
+            for (FaunaInstance<?> fauna : plugin.getManagers().getFaunaCache().getFauna()) {
+                if (fauna instanceof MythicMobFaunaInstance mythicInstance) {
+                    if (!mythicInstance.getType().equals(mob.getType())) continue;
                     if (account.hasDiscovered(fauna.getIdentifier())) continue;
                     if (!fauna.hasTrigger(KillFaunaTrigger.class)) continue;
                     discover(killer, account, fauna);
