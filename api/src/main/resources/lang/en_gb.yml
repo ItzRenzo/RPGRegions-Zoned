@@ -30,6 +30,13 @@ discovering_area_placeholder: "<gold>Discovering a new area (%d%)..."
 requirement_met: "<gradient:dark_green:green>✔ %s"
 requirement_not_met: "<gradient:dark_red:red>✘ %s"
 coordinates: "<gray>Coordinates: %d, %d"
-# Fauna related settings
+# Fauna/flora related settings
 fauna_discover_title: "<#F5AF2F>Bestiary Updated"
-fauna_discover_subtitle: "<white>%s <#04DB64>indexed"
+fauna_discover_subtitle: "<#04DB64>%s indexed"
+bestiary_default_hover:
+  - "<gradient:gold:yellow>Click to find out more!"
+bestiary_page_header:
+  - "    <gradient:gold:yellow>A compendium of         fauna and flora"
+  - " ------------------"
+  - " <#04DB64>Explore the world to     discover entries."
+  - " "

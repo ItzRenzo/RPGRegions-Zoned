@@ -48,7 +48,9 @@ public enum Translations {
     COORDINATES(TranslationKey.of("coordinates")),
     // Fauna
     FAUNA_DISCOVER_TITLE(TranslationKey.of("fauna_discover_title")),
-    FAUNA_DISCOVER_SUBTITLE(TranslationKey.of("fauna_discover_subtitle"));
+    FAUNA_DISCOVER_SUBTITLE(TranslationKey.of("fauna_discover_subtitle")),
+    BESTIARY_DEFAULT_HOVER(TranslationKey.of("bestiary_default_hover")),
+    BESTIARY_PAGE_HEADER(TranslationKey.of("bestiary_page_header"));
 
     private final TranslationKey key;
     private final boolean isList;

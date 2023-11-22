@@ -1,6 +1,7 @@
-package net.islandearth.rpgregions.fauna;
+package net.islandearth.rpgregions.fauna.trigger;
 
-import net.islandearth.rpgregions.fauna.trigger.FaunaTrigger;
+import net.islandearth.rpgregions.fauna.FaunaInstance;
+import net.islandearth.rpgregions.fauna.VanillaMobFaunaInstance;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 

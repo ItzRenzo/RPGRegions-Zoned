@@ -25,6 +25,7 @@ import net.islandearth.rpgregions.gson.ItemStackAdapter;
 import net.islandearth.rpgregions.gson.LocationAdapter;
 import net.islandearth.rpgregions.gson.PotionEffectAdapter;
 import net.islandearth.rpgregions.listener.ConnectionListener;
+import net.islandearth.rpgregions.listener.FaunaListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.listener.ServerReloadListener;
@@ -208,6 +209,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         pm.registerEvents(new ServerReloadListener(this), this);
         pm.registerEvents(new ConnectionListener(this), this);
         pm.registerEvents(new RegionListener(this), this);
+        pm.registerEvents(new FaunaListener(this), this);
         pm.registerEvents(new MoveListener(this), this);
         if (Bukkit.getPluginManager().getPlugin("CustomStructures") != null) {
             pm.registerEvents(new CustomStructuresListener(this), this);
