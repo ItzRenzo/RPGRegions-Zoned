@@ -4,6 +4,7 @@ import cloud.commandframework.annotations.Argument;
 import cloud.commandframework.annotations.CommandDescription;
 import cloud.commandframework.annotations.CommandMethod;
 import cloud.commandframework.annotations.CommandPermission;
+import cloud.commandframework.annotations.Hidden;
 import cloud.commandframework.annotations.specifier.Greedy;
 import cloud.commandframework.minecraft.extras.MinecraftHelp;
 import cloud.commandframework.paper.PaperCommandManager;
@@ -81,7 +82,8 @@ public class RPGRegionsCommand {
         }
         audience.sendMessage(mm.deserialize("<light_purple>"
                 + plugin.getManagers().getRegionsCache().getConfiguredRegions().size()
-                + " <dark_purple>regions are loaded with <light_purple>" + rewards + " <dark_purple>rewards."));
+                + " <dark_purple>regions are loaded with <light_purple>" + rewards + " <dark_purple>rewards, " +
+                "<light_purple>" + plugin.getManagers().getFaunaCache().getFauna().size() + " <dark_purple>fauna is loaded."));
     }
 
     @CommandMethod("rpgregions|rpgr help [query]")
@@ -91,6 +93,7 @@ public class RPGRegionsCommand {
 
     @CommandDescription("Debug information about the plugin")
     @CommandMethod("rpgregions|rpgr about")
+    @Hidden
     public void onAbout(CommandSender sender) {
         sender.sendMessage(Colors.colour("&eRPGRegions v" + plugin.getDescription().getVersion() + "."));
         sender.sendMessage(Colors.colour("&eOwner: https://www.spigotmc.org/members/%%__USER__%%/"));
