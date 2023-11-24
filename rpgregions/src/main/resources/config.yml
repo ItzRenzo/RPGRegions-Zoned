@@ -43,7 +43,7 @@ settings:
       search-offline-players: true # Show offline players in tab completion results.
     discoveries:
       discovered:
-        name-colour: "#04DB64" # The colour of item titles in the discovery GUI
+        name-colour: "<#04DB64>" # The colour of item titles in the discovery GUI
         title:
           fadein: 20
           stay: 60
@@ -56,7 +56,7 @@ settings:
           name: UI_TOAST_CHALLENGE_COMPLETE
           pitch: 1
       undiscovered:
-        name-colour: "#F43D3D" # The colour of undiscovered item titles in the discovery GUI
+        name-colour: "<#F43D3D>" # The colour of undiscovered item titles in the discovery GUI
       date:
         format: dd-MM-yyyy HH:mm:ss # https://docs.oracle.com/en/java/javase/16/docs/api/java.base/java/text/SimpleDateFormat.html
     gui:
