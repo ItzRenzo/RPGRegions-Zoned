@@ -35,6 +35,7 @@ dependencies {
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:${properties["worldguard_version"]}") {
         exclude("com.destroystokyo.paper")
         exclude("org.spigotmc")
+        exclude("com.google")
     }
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:${properties["worldedit_version"]}") {
         exclude("com.google")
@@ -58,8 +59,9 @@ dependencies {
     compileOnly("net.Indyuce:MMOCore-API:1.11.0-SNAPSHOT")
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
     compileOnly("com.github.plan-player-analytics:Plan:5.5.2307") // plan
-    compileOnly("io.lumine:Mythic-Dist:5.2.1") {
+    compileOnly("io.lumine:Mythic-Dist:5.3.5") {
         exclude("org.apache.commons")
+        exclude("com.google")
     }
     compileOnly(":Dynmap-3.5-beta-3-spigot") // Dynmap
     compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT") {

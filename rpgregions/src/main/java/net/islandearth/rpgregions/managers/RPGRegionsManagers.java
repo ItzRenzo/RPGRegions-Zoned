@@ -50,6 +50,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
@@ -69,7 +70,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class RPGRegionsManagers implements IRPGRegionsManagers {
@@ -122,21 +122,13 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                 true,
                 Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
 
-        ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
-                Sound.AMBIENT_UNDERWATER_EXIT,
-                Material.WOODEN_AXE);
-        configuredRegion.setRegenerate(new Regenerate(50000,
-                false,
-                Collections.singletonList(
-                        new RegeneratingEntity(EntityType.SHULKER, Arrays.asList(
-                                Material.PURPUR_BLOCK,
-                                Material.PURPUR_PILLAR), 5, 30))));
+        final ConfiguredRegion configuredRegion = createExampleRegion(rewards, effects);
         configuredRegion.getIconCommand().add(new IconCommand("say", IconCommand.CommandClickType.DISCOVERED, 0));
         configuredRegion.save(plugin);
 
         Stream<Path> files = Files.walk(Paths.get(folder.getPath()));
         files.filter(Files::isRegularFile)
-            .collect(Collectors.toList())
+            .toList()
             .forEach(path -> {
                 File file = path.toFile();
                 plugin.debug("Walking file tree: " + file);
@@ -186,6 +178,20 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
             plugin.getLogger().info("Detected ProtcolLib, enabling fog support!");
             new ProtocolCreator(plugin, this);
         }
+    }
+
+    @NotNull
+    private static ConfiguredRegion createExampleRegion(List<DiscoveryReward> rewards, List<RegionEffect> effects) {
+        ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
+                Sound.AMBIENT_UNDERWATER_EXIT,
+                Material.WOODEN_AXE);
+        configuredRegion.setRegenerate(new Regenerate(50000,
+                false,
+                Collections.singletonList(
+                        new RegeneratingEntity(EntityType.SHULKER, Arrays.asList(
+                                Material.PURPUR_BLOCK,
+                                Material.PURPUR_PILLAR), 5, 30))));
+        return configuredRegion;
     }
 
     private void warnBlocking(RPGRegions plugin, ConfiguredRegion region) {

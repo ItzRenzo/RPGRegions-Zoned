@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.listener;
 
+import com.google.common.base.Enums;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.events.RegionDiscoverEvent;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
@@ -130,21 +131,21 @@ public class RegionListener implements Listener {
         ConfiguredRegion region = rde.getRegion();
         this.sendTitles(player, region, true);
 
-        if (region.getSound() == null) {
+        final String soundName = region.getSoundName();
+        final String configSound = soundName != null ? soundName : plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name", "");
+        Enums.getIfPresent(Sound.class, configSound).toJavaUtil().ifPresentOrElse(sound -> {
             player.playSound(
                     player.getLocation(),
-                    Sound.valueOf(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name")),
+                    sound,
                     1,
                     plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
             );
-        } else {
-            player.playSound(
-                    player.getLocation(),
-                    region.getSound(),
-                    1,
-                    plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
-            );
-        }
+        }, () -> player.playSound(
+                player.getLocation(),
+                configSound,
+                1,
+                plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
+        ));
 
         if (region.getRewards() != null) region.getRewards().forEach(reward -> reward.award(player));
 

@@ -1,5 +1,3 @@
-import org.gradle.internal.impldep.org.junit.experimental.categories.Categories.CategoryFilter.exclude
-
 plugins {
     id("maven-publish")
 }
@@ -22,14 +20,16 @@ dependencies {
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:${properties["worldguard_version"]}") {
         exclude("com.destroystokyo.paper")
         exclude("org.spigotmc")
+        exclude("com.google")
     }
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:${properties["worldedit_version"]}") {
         exclude("com.google")
         exclude("org.bukkit")
         exclude("org.spigotmc")
     }
-    compileOnly("io.lumine:Mythic-Dist:5.2.1") {
+    compileOnly("io.lumine:Mythic-Dist:5.3.5") {
         exclude("org.apache.commons")
+        exclude("com.google")
     }
 }
 
