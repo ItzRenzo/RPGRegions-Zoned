@@ -302,9 +302,13 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                         return;
                                     }
 
-                                    player.performCommand(iconCommand.command()
-                                            .replace("%region%", configuredRegion.getId())
-                                            .replace("%player%", player.getName()));
+                                    final String command = iconCommand.command().replace("%region%", configuredRegion.getId())
+                                            .replace("%player%", player.getName());
+                                    if (iconCommand.console()) {
+                                        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+                                    } else {
+                                        player.performCommand(command);
+                                    }
 
                                     if (iconCommand.cooldown() != 0) {
                                         account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);

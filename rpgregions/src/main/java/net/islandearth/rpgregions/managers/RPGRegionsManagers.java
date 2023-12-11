@@ -123,7 +123,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                 Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
 
         final ConfiguredRegion configuredRegion = createExampleRegion(rewards, effects);
-        configuredRegion.getIconCommand().add(new IconCommand("say", IconCommand.CommandClickType.DISCOVERED, 0));
+        configuredRegion.getIconCommand().add(new IconCommand("say", IconCommand.CommandClickType.DISCOVERED, false, 0));
         configuredRegion.save(plugin);
 
         Stream<Path> files = Files.walk(Paths.get(folder.getPath()));
