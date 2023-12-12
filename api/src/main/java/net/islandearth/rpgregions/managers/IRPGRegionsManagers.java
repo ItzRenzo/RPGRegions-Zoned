@@ -4,6 +4,7 @@ import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.gui.element.IGuiFieldElementRegistry;
 import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.IStorageManager;
+import net.islandearth.rpgregions.managers.data.fauna.IFaunaCache;
 import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
 
 public interface IRPGRegionsManagers {
@@ -11,6 +12,8 @@ public interface IRPGRegionsManagers {
     IStorageManager getStorageManager();
 
     IntegrationManager getIntegrationManager();
+
+    IFaunaCache getFaunaCache();
 
     IRPGRegionsCache getRegionsCache();
 

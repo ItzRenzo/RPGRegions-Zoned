@@ -15,9 +15,10 @@ import org.bukkit.Bukkit;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.output.ValidateOutput;
 import org.flywaydb.core.api.output.ValidateResult;
-import org.intellij.lang.annotations.Language;
 
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -29,9 +30,9 @@ import java.util.concurrent.TimeUnit;
 public abstract class SQLCommonStorage implements IStorageManager {
 
     protected static final String SELECT_REGION = "SELECT * FROM rpgregions_discoveries WHERE uuid = ?";
-    protected static final String INSERT_DISCOVERY = "INSERT INTO rpgregions_discoveries (uuid, region, time) VALUES (?, ?, ?)";
+    protected static final String INSERT_DISCOVERY = "INSERT INTO rpgregions_discoveries (uuid, discovery_id, time) VALUES (?, ?, ?)";
     protected static final String DELETE_DISCOVERIES = "DELETE * FROM rpgregions_discoveries WHERE uuid = ?";
-    protected static final String DELETE_DISCOVERY = "DELETE * FROM rpgregions_discoveries WHERE uuid = ? AND region = ?";
+    protected static final String DELETE_DISCOVERY = "DELETE * FROM rpgregions_discoveries WHERE uuid = ? AND discovery_id = ?";
 
     private final AsyncCache<UUID, RPGRegionsAccount> cachedAccounts;
 
@@ -127,8 +128,8 @@ public abstract class SQLCommonStorage implements IStorageManager {
             final List<DbRow> results = DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).join();
             Map<String, Discovery> regions = new HashMap<>();
             for (DbRow row : results) {
-                String region = row.getString("region");
-                regions.put(region, new WorldDiscovery(row.getString("time"), region));
+                String discoveryId = row.getString("discovery_id");
+                regions.put(discoveryId, new WorldDiscovery(LocalDateTime.parse(row.getString("time")), discoveryId));
             }
 
             plugin.debug("Created user account: " + uuid);
@@ -149,7 +150,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
 
     @Override
     public void clearDiscoveries(UUID uuid) {
-        getAccount(uuid).thenAccept(account -> account.getDiscoveredRegions().clear()).exceptionally(t -> {
+        getAccount(uuid).thenAccept(account -> account.getDiscoveries().clear()).exceptionally(t -> {
             t.printStackTrace();
             return null;
         });
@@ -159,7 +160,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
 
     @Override
     public void clearDiscovery(UUID uuid, String regionId) {
-        getAccount(uuid).thenAccept(account -> account.getDiscoveredRegions().remove(regionId)).exceptionally(t -> {
+        getAccount(uuid).thenAccept(account -> account.getDiscoveries().remove(regionId)).exceptionally(t -> {
             t.printStackTrace();
             return null;
         });
@@ -195,12 +196,12 @@ public abstract class SQLCommonStorage implements IStorageManager {
         return DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).thenAccept(results -> {
             List<String> current = new ArrayList<>();
             for (DbRow row : results) {
-                current.add(row.getString("region"));
+                current.add(row.getString("discovery_id"));
             }
 
-            for (Discovery region : account.getDiscoveredRegions().values()) {
-                if (!current.contains(region.getRegion())) {
-                    executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), region.getRegion(), region.getDate());
+            for (Discovery discovery : account.getDiscoveries().values()) {
+                if (!current.contains(discovery.getDiscoveredName())) {
+                    executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), discovery.getDiscoveredName(), DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(discovery.getDate()));
                 }
             }
         }).exceptionally(t -> {
@@ -209,7 +210,7 @@ public abstract class SQLCommonStorage implements IStorageManager {
         });
     }
 
-    protected void executeInsert(@Language("SQL") String query, Object... params) {
+    protected void executeInsert(String query, Object... params) {
         try {
             DB.executeInsert(query, params);
         } catch (SQLException e) {

@@ -11,6 +11,7 @@ import cloud.commandframework.meta.CommandMeta;
 import cloud.commandframework.minecraft.extras.MinecraftExceptionHandler;
 import cloud.commandframework.paper.PaperCommandManager;
 import com.google.common.collect.ImmutableList;
+import io.leangen.geantyref.TypeFactory;
 import io.leangen.geantyref.TypeToken;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.integrations.rpgregions.RPGRegionsIntegration;
@@ -18,7 +19,9 @@ import net.islandearth.rpgregions.api.integrations.rpgregions.region.RPGRegionsR
 import net.islandearth.rpgregions.commands.caption.RPGRegionsCaptionRegistry;
 import net.islandearth.rpgregions.commands.caption.RPGRegionsCaptionRegistryFactory;
 import net.islandearth.rpgregions.commands.parser.ConfiguredRegionArgument;
+import net.islandearth.rpgregions.commands.parser.FaunaArgument;
 import net.islandearth.rpgregions.commands.parser.IntegrationRegionArgument;
+import net.islandearth.rpgregions.fauna.FaunaInstance;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -102,6 +105,8 @@ public class Commands {
         final ParserRegistry<CommandSender> parserRegistry = manager.parserRegistry();
         parserRegistry.registerParserSupplier(TypeToken.get(ConfiguredRegion.class), parserParameters ->
                 new ConfiguredRegionArgument.ConfiguredRegionParser<>());
+        parserRegistry.registerParserSupplier(TypeToken.get(TypeFactory.parameterizedClass(FaunaInstance.class, TypeFactory.unboundWildcard())), parserParameters ->
+                new FaunaArgument.FaunaParser<>());
         parserRegistry.registerParserSupplier(TypeToken.get(RPGRegionsRegion.class), parserParameters ->
                 new IntegrationRegionArgument.IntegrationRegionParser<>());
 

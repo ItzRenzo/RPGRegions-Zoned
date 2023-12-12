@@ -56,7 +56,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
             try {
                 RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
                 String region = identifier.replace("discovered_region_", "");
-                boolean discovered = account.getDiscoveredRegions().containsKey(region);
+                boolean discovered = account.getDiscoveries().containsKey(region);
                 return String.valueOf(discovered);
             } catch (InterruptedException | ExecutionException e) {
                 e.printStackTrace();
@@ -75,7 +75,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                 // We have to do a blocking operation :(
                 try {
                     RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
-                    return String.valueOf(account.getDiscoveredRegions().size());
+                    return String.valueOf(account.getDiscoveries().size());
                 } catch (InterruptedException | ExecutionException e) {
                     e.printStackTrace();
                 }
@@ -83,7 +83,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                 // We have to do a blocking operation :(
                 try {
                     RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
-                    int percent = totalRegionsConfigured == 0 ? 0 : (account.getDiscoveredRegions().size() / totalRegionsConfigured) * 100;
+                    int percent = totalRegionsConfigured == 0 ? 0 : (account.getDiscoveries().size() / totalRegionsConfigured) * 100;
                     return String.valueOf(percent);
                 } catch (InterruptedException | ExecutionException e) {
                     e.printStackTrace();
@@ -102,7 +102,7 @@ public class PlaceholderRegionHook extends PlaceholderExpansion implements Block
                 // We have to do a blocking operation :(
                 try {
                     RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).get();
-                    if (account.getDiscoveredRegions().containsKey(region.get().getId())) {
+                    if (account.getDiscoveries().containsKey(region.get().getId())) {
                         return region.get().getCustomName();
                     }
 

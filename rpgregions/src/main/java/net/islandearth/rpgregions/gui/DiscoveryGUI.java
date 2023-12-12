@@ -186,16 +186,16 @@ public class DiscoveryGUI extends RPGRegionsGUI {
         plugin.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAcceptAsync(account -> {
             List<GuiItem> items = new ArrayList<>();
             for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
-                boolean hasDiscovered = account.getDiscoveredRegions().containsKey(configuredRegion.getId());
+                boolean hasDiscovered = account.getDiscoveries().containsKey(configuredRegion.getId());
                 if ((!hasDiscovered && !player.hasPermission("rpgregions.show"))
                         || configuredRegion.isHidden()) continue;
 
                 final String colour = hasDiscovered
                         ? plugin.getConfig().getString("settings.server.discoveries.discovered.name-colour")
                         : plugin.getConfig().getString("settings.server.discoveries.undiscovered.name-colour");
-                List<Component> lore = account.getDiscoveredRegions().containsKey(configuredRegion.getId())
+                List<Component> lore = account.getDiscoveries().containsKey(configuredRegion.getId())
                         ? Translations.DISCOVERED_ON.get(player,
-                        account.getDiscoveredRegions().get(configuredRegion.getId()).getDate())
+                        plugin.getDateFormatter().format(account.getDiscoveries().get(configuredRegion.getId()).getDate()))
                         : null;
                 List<Component> coordsLore = configuredRegion.showCoords()
                         && player.hasPermission("rpgregions.showloc")
@@ -222,7 +222,7 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                     for (RegionRequirement requirement : configuredRegion.getRequirements()) {
                         boolean meets = requirement.meetsRequirements(player);
                         if (requirement instanceof DependencyRequirement dependencyRequirement) {
-                            List<String> discoveries = new ArrayList<>(account.getDiscoveredRegions().keySet());
+                            List<String> discoveries = new ArrayList<>(account.getDiscoveries().keySet());
                             meets = dependencyRequirement.meetsRequirements(discoveries);
                         }
                         if (!meets) {
@@ -302,9 +302,13 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                         return;
                                     }
 
-                                    player.performCommand(iconCommand.command()
-                                            .replace("%region%", configuredRegion.getId())
-                                            .replace("%player%", player.getName()));
+                                    final String command = iconCommand.command().replace("%region%", configuredRegion.getId())
+                                            .replace("%player%", player.getName());
+                                    if (iconCommand.console()) {
+                                        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+                                    } else {
+                                        player.performCommand(command);
+                                    }
 
                                     if (iconCommand.cooldown() != 0) {
                                         account.getCooldowns().add(RPGRegionsAccount.AccountCooldown.ICON_COMMAND);

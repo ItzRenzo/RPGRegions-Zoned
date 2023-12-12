@@ -1,16 +1,18 @@
 package net.islandearth.rpgregions.managers.data.region;
 
+import java.time.LocalDateTime;
+
 public interface Discovery {
 
     /**
      * Gets the date this discovery was made.
      * @return date of discovery
      */
-    String getDate();
+    LocalDateTime getDate();
 
     /**
-     * Gets the name of the region that was discovered.
-     * @return name of region discovered
+     * Gets the name of what was discovered.
+     * @return name of discovered
      */
-    String getRegion();
+    String getDiscoveredName();
 }

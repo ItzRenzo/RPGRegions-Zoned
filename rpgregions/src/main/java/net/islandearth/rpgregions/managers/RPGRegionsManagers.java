@@ -11,6 +11,7 @@ import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.effects.protocol.ProtocolCreator;
 import net.islandearth.rpgregions.exception.CouldNotStartException;
+import net.islandearth.rpgregions.fauna.FaunaCache;
 import net.islandearth.rpgregions.gui.element.BooleanGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.CompareTypeGuiFieldElement;
 import net.islandearth.rpgregions.gui.element.GuiFieldElementRegistry;
@@ -24,6 +25,7 @@ import net.islandearth.rpgregions.managers.data.IRPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.RPGRegionsCache;
 import net.islandearth.rpgregions.managers.data.StorageType;
+import net.islandearth.rpgregions.managers.data.fauna.IFaunaCache;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.regeneration.RegenerationManager;
 import net.islandearth.rpgregions.managers.registry.IRPGRegionsRegistry;
@@ -48,6 +50,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
@@ -67,13 +70,13 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class RPGRegionsManagers implements IRPGRegionsManagers {
 
     private IStorageManager storageManager;
     private final IntegrationManager integrationManager;
+    private final IFaunaCache faunaCache;
     private final IRPGRegionsCache regionsCache;
     private final IRegenerationManager regenerationManager;
     private final Map<Class<? extends RPGRegionsRegistry<?>>, RPGRegionsRegistry<?>> registry;
@@ -93,6 +96,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
             throw new CouldNotStartException("Unable to load IntegrationManager. The requested plugin is not enabled.");
         }
 
+        this.faunaCache = new FaunaCache(plugin);
         this.regionsCache = new RPGRegionsCache(plugin);
         this.registry = new ConcurrentHashMap<>();
         registry.put(RegionRequirementRegistry.class, new RegionRequirementRegistry());
@@ -118,21 +122,13 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
                 true,
                 Collections.singletonList(new ItemStackBuilder(Material.IRON_CHESTPLATE).build())));
 
-        ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
-                Sound.AMBIENT_UNDERWATER_EXIT,
-                Material.WOODEN_AXE);
-        configuredRegion.setRegenerate(new Regenerate(50000,
-                false,
-                Collections.singletonList(
-                        new RegeneratingEntity(EntityType.SHULKER, Arrays.asList(
-                                Material.PURPUR_BLOCK,
-                                Material.PURPUR_PILLAR), 5, 30))));
-        configuredRegion.getIconCommand().add(new IconCommand("say", IconCommand.CommandClickType.DISCOVERED, 0));
+        final ConfiguredRegion configuredRegion = createExampleRegion(rewards, effects);
+        configuredRegion.getIconCommand().add(new IconCommand("say", IconCommand.CommandClickType.DISCOVERED, false, 0));
         configuredRegion.save(plugin);
 
         Stream<Path> files = Files.walk(Paths.get(folder.getPath()));
         files.filter(Files::isRegularFile)
-            .collect(Collectors.toList())
+            .toList()
             .forEach(path -> {
                 File file = path.toFile();
                 plugin.debug("Walking file tree: " + file);
@@ -184,6 +180,20 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         }
     }
 
+    @NotNull
+    private static ConfiguredRegion createExampleRegion(List<DiscoveryReward> rewards, List<RegionEffect> effects) {
+        ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
+                Sound.AMBIENT_UNDERWATER_EXIT,
+                Material.WOODEN_AXE);
+        configuredRegion.setRegenerate(new Regenerate(50000,
+                false,
+                Collections.singletonList(
+                        new RegeneratingEntity(EntityType.SHULKER, Arrays.asList(
+                                Material.PURPUR_BLOCK,
+                                Material.PURPUR_PILLAR), 5, 30))));
+        return configuredRegion;
+    }
+
     private void warnBlocking(RPGRegions plugin, ConfiguredRegion region) {
         List<Blocking> blocking = new ArrayList<>();
         for (DiscoveryReward reward : region.getRewards()) {
@@ -214,6 +224,11 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
     @Override
     public IntegrationManager getIntegrationManager() {
         return integrationManager;
+    }
+
+    @Override
+    public IFaunaCache getFaunaCache() {
+        return faunaCache;
     }
 
     @Override

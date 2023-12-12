@@ -33,7 +33,7 @@ public class PlanRegionHook implements DataExtension {
     public long regionCount(UUID playerUUID) throws InterruptedException, ExecutionException {
         // Have to do blocking operation :(
         RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(playerUUID).get();
-        return account.getDiscoveredRegions().size();
+        return account.getDiscoveries().size();
     }
 
     @Override

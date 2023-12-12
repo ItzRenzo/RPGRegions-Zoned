@@ -13,13 +13,13 @@ import java.util.UUID;
 public class RPGRegionsAccount {
 
     private final UUID uuid;
-    private final Map<String, Discovery> discoveredRegions;
+    private final Map<String, Discovery> discoveries;
     private final List<AccountCooldown> cooldowns;
     private final Map<String, TimeEntry> secondsInRegion;
 
-    public RPGRegionsAccount(UUID uuid, Map<String, Discovery> discoveredRegions) {
+    public RPGRegionsAccount(UUID uuid, Map<String, Discovery> discoveries) {
         this.uuid = uuid;
-        this.discoveredRegions = discoveredRegions;
+        this.discoveries = discoveries;
         this.cooldowns = new ArrayList<>();
         this.secondsInRegion = new HashMap<>();
     }
@@ -28,12 +28,16 @@ public class RPGRegionsAccount {
         return uuid;
     }
 
-    public Map<String, Discovery> getDiscoveredRegions() {
-        return discoveredRegions;
+    public Map<String, Discovery> getDiscoveries() {
+        return discoveries;
+    }
+
+    public boolean hasDiscovered(String discoveryName) {
+        return discoveries.containsKey(discoveryName);
     }
 
     public void addDiscovery(Discovery discovery) {
-        discoveredRegions.put(discovery.getRegion(), discovery);
+        discoveries.put(discovery.getDiscoveredName(), discovery);
     }
 
     public List<AccountCooldown> getCooldowns() {

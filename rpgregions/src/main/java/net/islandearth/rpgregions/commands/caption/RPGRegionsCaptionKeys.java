@@ -12,6 +12,7 @@ public class RPGRegionsCaptionKeys {
     private static final Collection<Caption> RECOGNIZED_CAPTIONS = new LinkedList<>();
 
     public static final Caption ARGUMENT_PARSE_FAILURE_REGION_NOT_FOUND = of("argument.parse.failure.region_not_found");
+    public static final Caption ARGUMENT_PARSE_FAILURE_FAUNA_NOT_FOUND = of("argument.parse.failure.fauna_not_found");
 
     private RPGRegionsCaptionKeys() { }
 

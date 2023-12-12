@@ -18,12 +18,14 @@ import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.effects.VanishEffect;
 import net.islandearth.rpgregions.exception.CouldNotStartException;
+import net.islandearth.rpgregions.fauna.FaunaDiscoverer;
 import net.islandearth.rpgregions.folia.schedule.FoliaScheduler;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
 import net.islandearth.rpgregions.gson.LocationAdapter;
 import net.islandearth.rpgregions.gson.PotionEffectAdapter;
 import net.islandearth.rpgregions.listener.ConnectionListener;
+import net.islandearth.rpgregions.listener.FaunaListener;
 import net.islandearth.rpgregions.listener.MoveListener;
 import net.islandearth.rpgregions.listener.RegionListener;
 import net.islandearth.rpgregions.listener.ServerReloadListener;
@@ -77,6 +79,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 
@@ -206,6 +209,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         pm.registerEvents(new ServerReloadListener(this), this);
         pm.registerEvents(new ConnectionListener(this), this);
         pm.registerEvents(new RegionListener(this), this);
+        pm.registerEvents(new FaunaListener(this), this);
         pm.registerEvents(new MoveListener(this), this);
         if (Bukkit.getPluginManager().getPlugin("CustomStructures") != null) {
             pm.registerEvents(new CustomStructuresListener(this), this);
@@ -310,6 +314,7 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
             getScheduler().executeRepeating(new DynmapTask(this), 0L, 20L);
             getLogger().info("Registered support for Dynmap.");
         }
+        getScheduler().executeRepeating(new FaunaDiscoverer(this), 0L, 10L);
     }
 
     private void registerMetrics() {
@@ -334,11 +339,19 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         metrics.addCustomChart(new SimplePie("integration_type", () -> getConfig().getString("settings.integration.name")));
     }
 
+    private DateTimeFormatter formatter;
+
+    public DateTimeFormatter getDateFormatter() {
+        if (formatter != null) return formatter;
+        return formatter = DateTimeFormatter.ofPattern(getConfig().getString("settings.server.discoveries.date.format"));
+    }
+
     private Boolean debugEnabled;
 
     // Called when the config is reloaded or the debug value was changed
     public void markDebugDirty() {
         this.debugEnabled = null;
+        this.formatter = null;
     }
 
     @Override
