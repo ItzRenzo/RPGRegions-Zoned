@@ -19,6 +19,7 @@ import net.islandearth.rpgregions.effects.RegionEffectRegistry;
 import net.islandearth.rpgregions.effects.VanishEffect;
 import net.islandearth.rpgregions.exception.CouldNotStartException;
 import net.islandearth.rpgregions.fauna.FaunaDiscoverer;
+import net.islandearth.rpgregions.fauna.MythicFaunaDiscoverer;
 import net.islandearth.rpgregions.folia.schedule.FoliaScheduler;
 import net.islandearth.rpgregions.gson.AbstractAdapter;
 import net.islandearth.rpgregions.gson.ItemStackAdapter;
@@ -211,8 +212,12 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
         pm.registerEvents(new RegionListener(this), this);
         pm.registerEvents(new FaunaListener(this), this);
         pm.registerEvents(new MoveListener(this), this);
-        if (Bukkit.getPluginManager().getPlugin("CustomStructures") != null) {
+        if (pm.getPlugin("CustomStructures") != null) {
             pm.registerEvents(new CustomStructuresListener(this), this);
+        }
+
+        if (pm.getPlugin("MythicMobs") != null) {
+            pm.registerEvents(new MythicFaunaDiscoverer(this), this);
         }
     }
 
