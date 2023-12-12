@@ -131,8 +131,7 @@ public class RegionListener implements Listener {
         ConfiguredRegion region = rde.getRegion();
         this.sendTitles(player, region, true);
 
-        final String soundName = region.getSoundName();
-        final String configSound = soundName != null ? soundName : plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name", "");
+        final String configSound = region.getSoundName().orElse(plugin.getConfig().getString("settings.server.discoveries.discovered.sound.name", ""));
         Enums.getIfPresent(Sound.class, configSound).toJavaUtil().ifPresentOrElse(sound -> {
             player.playSound(
                     player.getLocation(),

@@ -6,6 +6,8 @@ import cloud.commandframework.annotations.CommandMethod;
 import cloud.commandframework.annotations.CommandPermission;
 import cloud.commandframework.annotations.Hidden;
 import cloud.commandframework.annotations.specifier.Greedy;
+import cloud.commandframework.annotations.suggestions.Suggestions;
+import cloud.commandframework.context.CommandContext;
 import cloud.commandframework.minecraft.extras.MinecraftHelp;
 import cloud.commandframework.paper.PaperCommandManager;
 import net.islandearth.rpgregions.RPGRegions;
@@ -28,6 +30,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -39,10 +42,12 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 public class RPGRegionsCommand {
 
@@ -290,6 +295,21 @@ public class RPGRegionsCommand {
         Location location = player.getLocation();
         region.setLocation(location);
         Colors.sendColourful(player, Component.text("Location has been updated.", Colors.EREBOR_GREEN));
+    }
+
+    @CommandDescription("Sets or removes the sound of a region when it is discovered")
+    @CommandPermission("rpgregions.edit")
+    @CommandMethod("rpgregions|rpgr setsound <region> [sound]")
+    public void onSetSound(CommandSender sender,
+                           @Argument("region") ConfiguredRegion region,
+                           @Argument(value = "sound", suggestions = "sound_names") @Nullable String soundName) {
+        region.setSoundName(soundName);
+        Colors.sendColourful(sender, Component.text("Set the sound name to " + soundName + ".", Colors.EREBOR_GREEN));
+    }
+
+    @Suggestions("sound_names")
+    public List<String> soundNameSuggestions(CommandContext<CommandSender> context, String input) {
+        return Arrays.stream(Sound.values()).map(Enum::name).collect(Collectors.toList());
     }
 
     //TODO: use confirmation api
