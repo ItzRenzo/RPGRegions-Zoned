@@ -449,7 +449,6 @@ public class ConfiguredRegion {
             try (Writer writer = new FileWriter(file)) {
                 Gson gson = plugin.getGson();
                 gson.toJson(this, writer);
-                writer.flush();
             }
         } catch (IOException e) {
             e.printStackTrace();
