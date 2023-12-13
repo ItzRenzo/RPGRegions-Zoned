@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
@@ -21,9 +22,9 @@ public class ExperienceReward extends DiscoveryReward {
 	}
 	
 	@Override
-	public void award(Player player) {
+	public void award(Player player, RPGRegionsAccount account) {
 		player.giveExp(xp);
-		this.updateAwardTime();
+		this.updateAwardTime(account);
 	}
 
 	@Override

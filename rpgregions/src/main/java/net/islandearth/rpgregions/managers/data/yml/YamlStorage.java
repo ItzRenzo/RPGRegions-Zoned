@@ -10,6 +10,7 @@ import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
+import net.islandearth.rpgregions.utils.TimeEntry;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -19,6 +20,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -71,19 +73,50 @@ public class YamlStorage implements IStorageManager {
 
         File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
+        Map<String, Discovery> regions = getDiscoveries(uuid, config);
+        final Map<String, TimeEntry> timeEntries = getTimeEntries(config);
+
+        plugin.debug("Created user account: " + uuid);
+        RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
+        timeEntries.forEach((region, e) -> {
+            final TimeEntry entry = account.addTimeEntryInRegion(region, e.getStart());
+            entry.setLatestEntry(e.getLatestEntry());
+        });
+        cachedAccounts.put(uuid, CompletableFuture.completedFuture(account));
+        future.complete(account);
+        return future;
+    }
+
+    private Map<String, Discovery> getDiscoveries(UUID uuid, FileConfiguration config) {
         Map<String, Discovery> regions = new HashMap<>();
         for (String results : config.getStringList("Discoveries")) {
             String[] data = results.split(";");
             String time = data[0];
             String region = data[1];
-            regions.put(region, new WorldDiscovery(LocalDateTime.parse(time), region));
+            LocalDateTime localDateTime;
+            try {
+                localDateTime = LocalDateTime.parse(time);
+            } catch (DateTimeParseException e) {
+                plugin.getLogger().info("Migrating legacy stored date for " + uuid + ": " + e.getMessage());
+                localDateTime = plugin.getDateFormatter().parse(time, LocalDateTime::from);
+            }
+            regions.put(region, new WorldDiscovery(localDateTime, region));
         }
+        return regions;
+    }
 
-        plugin.debug("Created user account: " + uuid);
-        RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
-        cachedAccounts.put(uuid, CompletableFuture.completedFuture(account));
-        future.complete(account);
-        return future;
+    private Map<String, TimeEntry> getTimeEntries(FileConfiguration config) {
+        Map<String, TimeEntry> timeEntries = new HashMap<>();
+        for (String timedDiscovery : config.getStringList("timed_discoveries")) {
+            final String[] data = timedDiscovery.split(";");
+            String region = data[0];
+            long start = Long.parseLong(data[1]);
+            long latest = Long.parseLong(data[2]);
+            TimeEntry entry = new TimeEntry(start);
+            entry.setLatestEntry(latest);
+            timeEntries.put(region, entry);
+        }
+        return timeEntries;
     }
 
     @Override
@@ -93,9 +126,7 @@ public class YamlStorage implements IStorageManager {
 
     @Override
     public void clearDiscoveries(UUID uuid) {
-        getAccount(uuid).thenAccept(account -> {
-            account.getDiscoveries().clear();
-        }).exceptionally(t -> {
+        getAccount(uuid).thenAccept(account -> account.getDiscoveries().clear()).exceptionally(t -> {
             t.printStackTrace();
             return null;
         });
@@ -121,20 +152,12 @@ public class YamlStorage implements IStorageManager {
 
         File file = new File(plugin.getDataFolder() + "/accounts/" + uuid.toString() + ".yml");
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-        Map<String, Discovery> regions = new HashMap<>();
-        for (String results : config.getStringList("Discoveries")) {
-            String[] data = results.split(";");
-            String time = data[0];
-            String region = data[1];
-            regions.put(region, new WorldDiscovery(LocalDateTime.parse(time), region));
-        }
-
+        Map<String, Discovery> regions = getDiscoveries(uuid, config);
         regions.remove(regionId);
 
-        List<String> newData = config.getStringList("Discoveries");
-        newData.clear();
+        List<String> newData = new ArrayList<>();
         for (Discovery region : regions.values()) {
-            newData.add(region.getDate() + ";" + region.getDiscoveredName());
+            newData.add(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(region.getDate()) + ";" + region.getDiscoveredName());
         }
 
         config.set("Discoveries", newData);
@@ -178,6 +201,14 @@ public class YamlStorage implements IStorageManager {
         }
 
         config.set("Discoveries", newData);
+
+        List<String> timedEntryData = new ArrayList<>();
+        account.getTimedEntries().forEach((region, entry) -> {
+            if (account.getDiscoveries().containsKey(region)) return; // Ignore if this somehow happened
+            timedEntryData.add(region + ";" + entry.getStart() + ";" + entry.getLatestEntry());
+        });
+        config.set("timed_discoveries", timedEntryData);
+
         try {
             config.save(file);
         } catch (IOException e) {

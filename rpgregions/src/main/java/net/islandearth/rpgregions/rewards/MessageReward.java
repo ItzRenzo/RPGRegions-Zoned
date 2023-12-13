@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -28,9 +29,9 @@ public class MessageReward extends DiscoveryReward {
     }
 
     @Override
-    public void award(Player player) {
+    public void award(Player player, RPGRegionsAccount account) {
         messages.forEach(message -> player.sendMessage(ChatColor.translateAlternateColorCodes('&', message)));
-        this.updateAwardTime();
+        this.updateAwardTime(account);
     }
 
     @Override

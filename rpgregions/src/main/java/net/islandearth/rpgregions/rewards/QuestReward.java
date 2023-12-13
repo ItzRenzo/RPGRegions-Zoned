@@ -5,6 +5,7 @@ import me.blackvein.quests.Quests;
 import me.blackvein.quests.player.IQuester;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.thread.Blocking;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -42,7 +43,7 @@ public class QuestReward extends DiscoveryReward implements Blocking {
     }
 
     @Override
-    public void award(Player player) {
+    public void award(Player player, RPGRegionsAccount account) {
         Quests quests = JavaPlugin.getPlugin(Quests.class);
         try { // Have to perform blocking operation.
             IQuester quester = quests.getStorage().loadQuester(player.getUniqueId()).get();
@@ -50,7 +51,7 @@ public class QuestReward extends DiscoveryReward implements Blocking {
             if (quest == null) return;
             if (start) quester.takeQuest(quest, ignoreRequirements);
             else quest.completeQuest(quester);
-            this.updateAwardTime();
+            this.updateAwardTime(account);
         } catch (InterruptedException | ExecutionException e) {
             e.printStackTrace();
         }

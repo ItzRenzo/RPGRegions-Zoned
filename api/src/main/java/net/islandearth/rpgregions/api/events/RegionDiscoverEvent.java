@@ -1,5 +1,6 @@
 package net.islandearth.rpgregions.api.events;
 
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import org.bukkit.entity.Player;
@@ -10,11 +11,13 @@ public class RegionDiscoverEvent extends Event {
 
 	private static final HandlerList HANDLER_LIST = new HandlerList();
 	private final Player player;
+	private final RPGRegionsAccount account;
 	private final ConfiguredRegion region;
 	private final Discovery discovery;
 	
-	public RegionDiscoverEvent(Player player, ConfiguredRegion region, Discovery discovery) {
+	public RegionDiscoverEvent(Player player, RPGRegionsAccount account, ConfiguredRegion region, Discovery discovery) {
 		this.player = player;
+		this.account = account;
 		this.region = region;
 		this.discovery = discovery;
 	}
@@ -25,6 +28,14 @@ public class RegionDiscoverEvent extends Event {
 	 */
 	public Player getPlayer() {
 		return player;
+	}
+
+	/**
+	 * Gets the account of the player involved in this event.
+	 * @return the account of the player involved
+	 */
+	public RPGRegionsAccount getAccount() {
+		return account;
 	}
 
 	/**

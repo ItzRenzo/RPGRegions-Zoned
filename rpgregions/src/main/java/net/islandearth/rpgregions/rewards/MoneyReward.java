@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.rewards;
 
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -23,7 +24,7 @@ public class MoneyReward extends DiscoveryReward {
     }
 
     @Override
-    public void award(Player player) {
+    public void award(Player player, RPGRegionsAccount account) {
         if (Bukkit.getServer().getPluginManager().getPlugin("Vault") == null) {
             return;
         }
@@ -34,7 +35,7 @@ public class MoneyReward extends DiscoveryReward {
         }
 
         economy.getProvider().depositPlayer(player, amount);
-        this.updateAwardTime();
+        this.updateAwardTime(account);
     }
 
     @Override

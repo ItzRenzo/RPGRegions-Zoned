@@ -3,6 +3,7 @@ package net.islandearth.rpgregions.rewards;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.utils.PlaceholderCompareType;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -35,10 +36,10 @@ public class PlaceholderConsoleCommandReward extends DiscoveryReward {
     }
 
     @Override
-    public void award(Player player) {
+    public void award(Player player, RPGRegionsAccount account) {
         if (hasPlaceholder(player)) {
             Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), PlaceholderAPI.setPlaceholders(player, command.replace("%player%", player.getName())));
-            this.updateAwardTime();
+            this.updateAwardTime(account);
         }
     }
 

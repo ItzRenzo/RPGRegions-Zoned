@@ -371,7 +371,7 @@ public class ConfiguredRegion {
         this.teleportCooldown = teleportCooldown;
     }
 
-    public void setTeleportCost(int teleportCost)  { this.teleportCost = teleportCost; }
+    public void setTeleportCost(int teleportCost) { this.teleportCost = teleportCost; }
 
     public boolean showActionbar() {
         return showActionbar;

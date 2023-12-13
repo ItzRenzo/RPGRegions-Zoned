@@ -115,11 +115,11 @@ public class RegionListener implements Listener {
             LocalDateTime date = LocalDateTime.now();
             Discovery discovery = new WorldDiscovery(date, regionId);
             account.addDiscovery(discovery);
-            Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, configuredRegion, discovery));
+            Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, account, configuredRegion, discovery));
         } else if (prioritised && configuredRegion.isDiscoverable() && has) {
             if (configuredRegion.getRewards() != null) configuredRegion.getRewards().forEach(reward -> {
-                if (reward.isAlwaysAward() && reward.canAward()) {
-                    reward.award(player);
+                if (reward.isAlwaysAward() && reward.canAward(account)) {
+                    reward.award(player, account);
                 }
             });
         }
@@ -146,7 +146,7 @@ public class RegionListener implements Listener {
                 plugin.getConfig().getInt("settings.server.discoveries.discovered.sound.pitch")
         ));
 
-        if (region.getRewards() != null) region.getRewards().forEach(reward -> reward.award(player));
+        if (region.getRewards() != null) region.getRewards().forEach(reward -> reward.award(player, rde.getAccount()));
 
         if (region.getRegenerate() != null
                 && region.getRegenerate().isOnDiscover()) {

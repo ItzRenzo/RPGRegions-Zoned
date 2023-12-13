@@ -11,6 +11,7 @@ import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.Discovery;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
+import net.islandearth.rpgregions.utils.TimeEntry;
 import org.bukkit.Bukkit;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.output.ValidateOutput;
@@ -19,7 +20,7 @@ import org.flywaydb.core.api.output.ValidateResult;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
+import java.time.format.DateTimeParseException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,8 +32,14 @@ public abstract class SQLCommonStorage implements IStorageManager {
 
     protected static final String SELECT_REGION = "SELECT * FROM rpgregions_discoveries WHERE uuid = ?";
     protected static final String INSERT_DISCOVERY = "INSERT INTO rpgregions_discoveries (uuid, discovery_id, time) VALUES (?, ?, ?)";
-    protected static final String DELETE_DISCOVERIES = "DELETE * FROM rpgregions_discoveries WHERE uuid = ?";
-    protected static final String DELETE_DISCOVERY = "DELETE * FROM rpgregions_discoveries WHERE uuid = ? AND discovery_id = ?";
+    protected static final String DELETE_DISCOVERIES = "DELETE FROM rpgregions_discoveries WHERE uuid = ?";
+    protected static final String DELETE_DISCOVERY = "DELETE FROM rpgregions_discoveries WHERE uuid = ? AND discovery_id = ?";
+
+    // Timed region discoveries
+    protected static final String SELECT_TIMED_REGION = "SELECT * FROM rpgregions_timed_discoveries WHERE uuid = ?";
+    protected static final String INSERT_TIMED_REGION = "INSERT INTO rpgregions_timed_discoveries (uuid, region, start, latest) VALUES (?, ?, ?)";
+    protected static final String DELETE_TIMED_REGIONS = "DELETE FROM rpgregions_timed_discoveries WHERE uuid = ?";
+    protected static final String DELETE_TIMED_REGION = "DELETE FROM rpgregions_timed_discoveries WHERE uuid = ? AND region = ?";
 
     private final AsyncCache<UUID, RPGRegionsAccount> cachedAccounts;
 
@@ -129,11 +136,28 @@ public abstract class SQLCommonStorage implements IStorageManager {
             Map<String, Discovery> regions = new HashMap<>();
             for (DbRow row : results) {
                 String discoveryId = row.getString("discovery_id");
-                regions.put(discoveryId, new WorldDiscovery(LocalDateTime.parse(row.getString("time")), discoveryId));
+                LocalDateTime time;
+                try {
+                    time = LocalDateTime.parse(row.getString("time"));
+                } catch (DateTimeParseException e) {
+                    plugin.getLogger().info("Migrating legacy stored date for " + uuid + ": " + e.getMessage());
+                    time = plugin.getDateFormatter().parse(row.getString("time"), LocalDateTime::from);
+                }
+                regions.put(discoveryId, new WorldDiscovery(time, discoveryId));
+            }
+
+            final RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
+
+            final List<DbRow> timedResults = DB.getResultsAsync(SELECT_TIMED_REGION, getDatabaseUuid(uuid)).join();
+            for (DbRow row : timedResults) {
+                final String regionId = row.getString("region");
+                final Long start = row.getLong("start");
+                final Long latest = row.getLong("latest");
+                final TimeEntry timeEntry = account.addTimeEntryInRegion(regionId, start);
+                timeEntry.setLatestEntry(latest);
             }
 
             plugin.debug("Created user account: " + uuid);
-            final RPGRegionsAccount account = new RPGRegionsAccount(uuid, regions);
             future.complete(account);
             return account;
         }).exceptionally(t -> {
@@ -193,19 +217,22 @@ public abstract class SQLCommonStorage implements IStorageManager {
     @Override
     public CompletableFuture<Void> saveAccount(RPGRegionsAccount account) {
         final UUID uuid = account.getUuid();
-        return DB.getResultsAsync(SELECT_REGION, getDatabaseUuid(uuid)).thenAccept(results -> {
-            List<String> current = new ArrayList<>();
-            for (DbRow row : results) {
-                current.add(row.getString("discovery_id"));
-            }
-
-            for (Discovery discovery : account.getDiscoveries().values()) {
-                if (!current.contains(discovery.getDiscoveredName())) {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                DB.executeUpdate(DELETE_DISCOVERIES, getDatabaseUuid(uuid));
+                for (Discovery discovery : account.getDiscoveries().values()) {
                     executeInsert(INSERT_DISCOVERY, getDatabaseUuid(uuid), discovery.getDiscoveredName(), DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(discovery.getDate()));
                 }
+
+                // Remove all existing timed regions first
+                DB.executeUpdate(DELETE_TIMED_REGIONS, getDatabaseUuid(uuid));
+                account.getTimedEntries().forEach((regionId, entry) -> {
+                    if (account.getDiscoveries().containsKey(regionId)) return; // Ignore if this somehow happened
+                    executeInsert(INSERT_TIMED_REGION, getDatabaseUuid(uuid), regionId, entry.getStart(), entry.getLatestEntry());
+                });
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
-        }).exceptionally(t -> {
-            t.printStackTrace();
             return null;
         });
     }

@@ -4,6 +4,7 @@ import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionDiscoverEvent;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
 import net.islandearth.rpgregions.managers.data.region.WorldDiscovery;
 import org.bukkit.Bukkit;
@@ -27,7 +28,7 @@ public class RegionDiscoverReward extends DiscoveryReward {
     }
 
     @Override
-    public void award(Player player) {
+    public void award(Player player, RPGRegionsAccount account) {
         IRPGRegionsAPI api = RPGRegionsAPI.getAPI();
         final Optional<ConfiguredRegion> region = api.getManagers().getRegionsCache().getConfiguredRegion(this.region);
         if (region.isEmpty()) {
@@ -35,12 +36,10 @@ public class RegionDiscoverReward extends DiscoveryReward {
             return;
         }
 
-        api.getManagers().getStorageManager().getAccount(player.getUniqueId()).thenAccept(account -> {
-            LocalDateTime date = LocalDateTime.now();
-            final WorldDiscovery worldDiscovery = new WorldDiscovery(date, this.region);
-            account.addDiscovery(worldDiscovery);
-            Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, region.get(), worldDiscovery));
-            this.updateAwardTime();
-        });
+        LocalDateTime date = LocalDateTime.now();
+        final WorldDiscovery worldDiscovery = new WorldDiscovery(date, this.region);
+        account.addDiscovery(worldDiscovery);
+        Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, account, region.get(), worldDiscovery));
+        this.updateAwardTime(account);
     }
 }

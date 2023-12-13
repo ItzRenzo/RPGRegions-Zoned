@@ -19,12 +19,12 @@ public class CuboidRegion extends RPGRegionsRegion {
 
     @Nullable
     public Location getFirstCorner() {
-        return getPoints().get(0);
+        return getPoints().isEmpty() ? null : getPoints().get(0);
     }
 
     @Nullable
     public Location getSecondCorner() {
-        return getPoints().get(1);
+        return getPoints().size() < 2 ? null : getPoints().get(1);
     }
 
     @Override

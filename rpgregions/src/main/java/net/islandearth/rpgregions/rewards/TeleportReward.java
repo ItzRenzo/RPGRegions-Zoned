@@ -3,6 +3,7 @@ package net.islandearth.rpgregions.rewards;
 import io.papermc.lib.PaperLib;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.gui.GuiEditable;
+import net.islandearth.rpgregions.managers.data.account.RPGRegionsAccount;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -32,8 +33,8 @@ public class TeleportReward extends DiscoveryReward {
     }
 
     @Override
-    public void award(Player player) {
+    public void award(Player player, RPGRegionsAccount account) {
         PaperLib.teleportAsync(player, location);
-        this.updateAwardTime();
+        this.updateAwardTime(account);
     }
 }

@@ -1,6 +1,7 @@
 package net.islandearth.rpgregions.managers.data.account;
 
 import net.islandearth.rpgregions.managers.data.region.Discovery;
+import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.utils.TimeEntry;
 
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ public class RPGRegionsAccount {
     private final Map<String, Discovery> discoveries;
     private final List<AccountCooldown> cooldowns;
     private final Map<String, TimeEntry> secondsInRegion;
+    private final Map<DiscoveryReward, Long> lastAwards = new HashMap<>();
 
     public RPGRegionsAccount(UUID uuid, Map<String, Discovery> discoveries) {
         this.uuid = uuid;
@@ -44,16 +46,31 @@ public class RPGRegionsAccount {
         return cooldowns;
     }
 
+    public Map<String, TimeEntry> getTimedEntries() {
+        return Map.copyOf(secondsInRegion);
+    }
+
     public Optional<TimeEntry> getTimeEntryInRegion(String region) {
         return Optional.ofNullable(secondsInRegion.getOrDefault(region, null));
     }
 
-    public void addTimeEntryInRegion(String region, long time) {
-        secondsInRegion.put(region, new TimeEntry(time));
+    public TimeEntry addTimeEntryInRegion(String region, long time) {
+        System.out.println("added time entry: " + region + ", " + time);
+        final TimeEntry timeEntry = new TimeEntry(time);
+        secondsInRegion.put(region, timeEntry);
+        return timeEntry;
     }
 
     public void removeStartTimeInRegion(String region) {
         secondsInRegion.remove(region);
+    }
+
+    public void updateAwardTime(DiscoveryReward reward) {
+        this.lastAwards.put(reward, System.currentTimeMillis());
+    }
+
+    public Optional<Long> getLastAwardTime(DiscoveryReward reward) {
+        return Optional.ofNullable(this.lastAwards.get(reward));
     }
 
     public enum AccountCooldown {
