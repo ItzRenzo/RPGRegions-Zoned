@@ -50,10 +50,10 @@ settings:
           fadeout: 20
           animation_speed: 20 # Controls how fast the animation moves to the next frame
           cooldown: 0
-          animation_sound: BLOCK_TRIPWIRE_CLICK_ON # Sound to play during animation
+          animation_sound: "BLOCK_TRIPWIRE_CLICK_ON" # Sound to play during animation
           animation_sound_pitch: 1
         sound:
-          name: UI_TOAST_CHALLENGE_COMPLETE
+          name: "UI_TOAST_CHALLENGE_COMPLETE" # You can use custom resource pack sounds as well.
           pitch: 1
       undiscovered:
         name-colour: "<#F43D3D>" # The colour of undiscovered item titles in the discovery GUI
