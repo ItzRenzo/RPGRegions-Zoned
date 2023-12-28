@@ -72,7 +72,7 @@ allprojects {
         implementation("com.google.code.gson:gson:2.10.1")
 
         compileOnly("net.kyori:adventure-api:4.14.0")
-        compileOnly("net.kyori:adventure-platform-bukkit:4.3.1") // IMPLEMENTED VIA LIBRARIES
+        compileOnly("net.kyori:adventure-platform-bukkit:4.3.2") // IMPLEMENTED VIA LIBRARIES
         compileOnly("net.kyori:adventure-text-minimessage:4.14.0") // IMPLEMENTED VIA LIBRARIES
     }
 
