@@ -1,6 +1,7 @@
 repositories {
-    maven("https://betonquest.org/nexus/repository/betonquest/")
+    maven("https://nexus.betonquest.org/repository/betonquest/")
     maven("https://repo.codemc.io/repository/maven-public/")
+    maven("https://jitpack.io")
 }
 
 dependencies {
@@ -52,13 +53,13 @@ dependencies {
     compileOnly("com.alonsoaliaga.alonsolevels:api:2.2.4") // alonsolevels
     compileOnly("me.blackvein.quests:quests-api:4.8.2") // quests
     compileOnly("me.blackvein.quests:quests-core:4.8.2") // quests
-    compileOnly("pl.betoncraft:betonquest:1.12.11-SNAPSHOT") {
+    compileOnly("org.betonquest:betonquest:2.0.0") {
         exclude("org.bstats")
         exclude("org.apache.commons")
     }
     compileOnly("net.Indyuce:MMOCore-API:1.11.0-SNAPSHOT")
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
-    compileOnly("com.github.plan-player-analytics:Plan:5.5.2307") // plan
+    compileOnly("com.github.plan-player-analytics:Plan:5.6.2614") // plan
     compileOnly("io.lumine:Mythic-Dist:5.3.5") {
         exclude("org.apache.commons")
         exclude("com.google")
