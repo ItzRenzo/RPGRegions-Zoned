@@ -23,8 +23,8 @@ dependencies {
         exclude("net.kyori")
     }
 
-    implementation("net.wesjd:anvilgui:1.9.0-SNAPSHOT") // anvilgui
-    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.12") // inventory framework
+    implementation("net.wesjd:anvilgui:1.9.3-SNAPSHOT") // anvilgui
+    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.13") // inventory framework
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
     implementation("org.bstats:bstats-bukkit:3.0.2") // plugin stats
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
