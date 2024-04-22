@@ -64,11 +64,11 @@ dependencies {
         exclude("org.apache.commons")
         exclude("com.google")
     }
-    compileOnly(":Dynmap-3.5-beta-3-spigot") // Dynmap
+    compileOnly("us.dynmap:DynmapCoreAPI:3.7-SNAPSHOT") // Dynmap
     compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT") {
         exclude("net.kyori")
     }
-    compileOnly("com.ryandw11:CustomStructures:1.8.2")
+    compileOnly("com.ryandw11:CustomStructures:1.9.0")
 }
 
 configurations.all {

@@ -14,7 +14,8 @@ public enum IntegrationType {
     GRIEFDEFENDER("GriefDefender", "griefdefender.GriefDefenderIntegration"),
     LANDS("Lands", "lands.LandsIntegration"),
     ULTRAREGIONS("UltraRegions", "ultraregions.UltraRegionsIntegration"),
-    RPGREGIONS("RPGRegions", "rpgregions.RPGRegionsIntegration");
+    RPGREGIONS("RPGRegions", "rpgregions.RPGRegionsIntegration"),
+    ORBIS("Orbis", "orbis.OrbisIntegration");
 
     private final String plugin;
     private final String path;
