@@ -107,8 +107,7 @@ public class WorldGuardIntegration implements IntegrationManager {
     }
 
     @Override
-    @NonNull
-    public List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
+    @NonNull public List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
         List<Location> points = new ArrayList<>();
         final Map<String, ProtectedRegion> regions = WorldGuard.getInstance()
                 .getPlatform()

@@ -1,12 +1,5 @@
 package net.islandearth.rpgregions.commands;
 
-import cloud.commandframework.annotations.Argument;
-import cloud.commandframework.annotations.CommandDescription;
-import cloud.commandframework.annotations.CommandMethod;
-import cloud.commandframework.annotations.CommandPermission;
-import cloud.commandframework.annotations.specifier.Greedy;
-import cloud.commandframework.minecraft.extras.MinecraftHelp;
-import cloud.commandframework.paper.PaperCommandManager;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.integrations.rpgregions.RPGRegionsIntegration;
 import net.islandearth.rpgregions.api.integrations.rpgregions.region.CuboidRegion;
@@ -18,13 +11,20 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.incendo.cloud.annotation.specifier.Greedy;
+import org.incendo.cloud.annotations.Argument;
+import org.incendo.cloud.annotations.Command;
+import org.incendo.cloud.annotations.CommandDescription;
+import org.incendo.cloud.annotations.Permission;
+import org.incendo.cloud.minecraft.extras.MinecraftHelp;
+import org.incendo.cloud.paper.PaperCommandManager;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-@CommandPermission("rpgregions.integration")
+@Permission("rpgregions.integration")
 public class RPGRegionsIntegrationCommand {
 
     private final RPGRegions plugin;
@@ -32,33 +32,29 @@ public class RPGRegionsIntegrationCommand {
 
     public RPGRegionsIntegrationCommand(final RPGRegions plugin, PaperCommandManager<CommandSender> manager) {
         this.plugin = plugin;
-        this.help = new MinecraftHelp<>(
-                "/rpgri help",
-                player -> plugin.adventure().sender(player),
-                manager
-        );
+        this.help = MinecraftHelp.create("/rpgri help", manager, sender -> plugin.adventure().sender(sender));
     }
 
     @CommandDescription("The default RPGRegions integration command.")
-    @CommandMethod("rpgri|rpgrintegration")
+    @Command("rpgri|rpgrintegration")
     public void onDefault(CommandSender sender) {
         sender.sendMessage(ChatColor.GREEN + "RPGRegions region integration is enabled. Type /rpgri help for help.");
     }
 
-    @CommandMethod("rpgri|rpgrintegration help [query]")
+    @Command("rpgri|rpgrintegration help [query]")
     public void onHelp(final CommandSender sender, @Argument("query") @Greedy @Nullable String query) {
         help.queryCommands(query == null ? "" : query, sender);
     }
 
     @CommandDescription("Lists all existing regions in the integration")
-    @CommandMethod("rpgri|rpgrintegration list")
+    @Command("rpgri|rpgrintegration list")
     public void onList(final CommandSender sender) {
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
         integration.getAllRegionNames(null).forEach(name -> sender.sendMessage(ChatColor.GREEN + "- " + name));
     }
 
     @CommandDescription("Shows information about a region")
-    @CommandMethod("rpgri|rpgrintegration info <region>")
+    @Command("rpgri|rpgrintegration info <region>")
     public void onInfo(final CommandSender sender,
                        @Argument(value = "region") final RPGRegionsRegion region) {
         sender.sendMessage(ChatColor.GREEN + "Name: " + ChatColor.WHITE + region.getName());
@@ -68,7 +64,7 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Saves all regions")
-    @CommandMethod("rpgri|rpgrintegration save")
+    @Command("rpgri|rpgrintegration save")
     public void onSave(final CommandSender sender) {
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
         integration.save();
@@ -76,7 +72,7 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Creates a region of the specified name, type, and optionally the world it is in.")
-    @CommandMethod("rpgri|rpgrintegration create <name> <type> <world>")
+    @Command("rpgri|rpgrintegration create <name> <type> <world>")
     public void onCreate(final CommandSender sender,
                          @Argument("name") final String name,
                          @Argument(value = "type", suggestions = "region-types") final String regionType,
@@ -104,7 +100,7 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Deletes a region.")
-    @CommandMethod("rpgri|rpgrintegration delete <region>")
+    @Command("rpgri|rpgrintegration delete <region>")
     public void onDelete(final CommandSender sender,
                          @Argument("region") final RPGRegionsRegion region) {
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
@@ -113,7 +109,7 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Adds a position to a region. Cuboid regions require 2 points to form a cuboid. Poly regions may have any number.")
-    @CommandMethod("rpgri|rpgrintegration addpos <region> [location]")
+    @Command("rpgri|rpgrintegration addpos <region> [location]")
     public void onAddPos(final CommandSender sender,
                          @Argument("region") final RPGRegionsRegion region,
                          @Argument("location") @Nullable Location location) {
@@ -138,7 +134,7 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Removes a position from a region.")
-    @CommandMethod("rpgri|rpgrintegration removepos <region> [location]")
+    @Command("rpgri|rpgrintegration removepos <region> [location]")
     public void onRemovePos(final CommandSender sender,
                          @Argument("region") final RPGRegionsRegion region,
                          @Argument("location") @Nullable Location location) {
@@ -165,7 +161,7 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Sets the priority of a region. Higher priority regions override lower priority ones in the same location.")
-    @CommandMethod("rpgri|rpgrintegration setpriority <region> <priority>")
+    @Command("rpgri|rpgrintegration setpriority <region> <priority>")
     public void onSetPriority(final Player player,
                               @Argument("region") final RPGRegionsRegion region,
                               @Argument("priority") final int priority) {
@@ -174,7 +170,7 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Sets the world a region is in.")
-    @CommandMethod("rpgri|rpgrintegration setworld <region> <world>")
+    @Command("rpgri|rpgrintegration setworld <region> <world>")
     public void onSetWorld(final CommandSender sender,
                            @Argument("region") final RPGRegionsRegion region,
                            @Argument("world") final World world) {
@@ -183,13 +179,13 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Visualises the boundaries of a region.")
-    @CommandMethod("rpgri|rpgrintegration visualise <region>")
+    @Command("rpgri|rpgrintegration visualise <region>")
     public void onVisualise(final Player sender, @Argument("region") final RPGRegionsRegion region) {
         region.visualise(sender);
     }
 
     @CommandDescription("Tells you what region you are in.")
-    @CommandMethod("rpgri|rpgrintegration whereami")
+    @Command("rpgri|rpgrintegration whereami")
     public void onWhereAmI(final Player sender) {
         final RPGRegionsIntegration manager = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();
         List<RPGRegionsRegion> regions = new ArrayList<>();
@@ -210,7 +206,7 @@ public class RPGRegionsIntegrationCommand {
     }
 
     @CommandDescription("Migrates all regions to a world.")
-    @CommandMethod("rpgri|rpgrintegration migrate <world>")
+    @Command("rpgri|rpgrintegration migrate <world>")
     public void onMigrate(final CommandSender sender,
                           @Argument("world") final World world) {
         RPGRegionsIntegration integration = (RPGRegionsIntegration) plugin.getManagers().getIntegrationManager();

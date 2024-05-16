@@ -14,14 +14,12 @@ public class RPGRegionsStringPrompt extends StringPrompt {
         this.promptText = promptText;
     }
 
-    @NotNull
-    @Override
+    @NotNull @Override
     public String getPromptText(@NotNull ConversationContext context) {
         return promptText;
     }
 
-    @Nullable
-    @Override
+    @Nullable @Override
     public Prompt acceptInput(@NotNull ConversationContext context, @Nullable String input) {
         context.setSessionData("input", input);
         return Prompt.END_OF_CONVERSATION;

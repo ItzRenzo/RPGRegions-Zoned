@@ -1,9 +1,9 @@
 package net.islandearth.rpgregions.tasks;
 
 import net.islandearth.rpgregions.RPGRegions;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.dynmap.DynmapAPI;
-import org.dynmap.bukkit.DynmapPlugin;
+import org.dynmap.DynmapCommonAPI;
 import org.dynmap.markers.AreaMarker;
 import org.dynmap.markers.MarkerSet;
 
@@ -14,13 +14,13 @@ import java.util.Map;
 public class DynmapTask implements Runnable {
 
     private final RPGRegions plugin;
-    private final DynmapAPI dynmapAPI;
+    private final DynmapCommonAPI dynmapAPI;
     private final Map<String, AreaMarker> markers;
     private final MarkerSet markerSet;
 
     public DynmapTask(final RPGRegions plugin) {
         this.plugin = plugin;
-        this.dynmapAPI = DynmapPlugin.plugin;
+        this.dynmapAPI = (DynmapCommonAPI) Bukkit.getPluginManager().getPlugin("Dynmap");
         this.markers = new HashMap<>();
         this.markerSet = dynmapAPI.getMarkerAPI().createMarkerSet("rpgregions.regions", "Regions", dynmapAPI.getMarkerAPI().getMarkerIcons(), false);
     }

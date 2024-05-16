@@ -24,7 +24,7 @@ public class DependencyRequirement extends RegionRequirement {
         super(api);
         this.requiredRegions = requiredRegions;
     }
-    
+
     /**
      * Returns an immutable list of required regions by their ID.
      * @return immutable list of required regions
@@ -32,22 +32,22 @@ public class DependencyRequirement extends RegionRequirement {
     public ImmutableList<String> getRequiredRegions() {
         return ImmutableList.copyOf(requiredRegions);
     }
-    
+
     public boolean meetsRequirements(List<String> discoveries) {
         return new HashSet<>(discoveries).containsAll(requiredRegions);
     }
-    
+
     @Override
     @Deprecated
     public boolean meetsRequirements(Player player) {
         return meetsRequirements(Collections.emptyList());
     }
-    
+
     @Override
     public String getName() {
         return "Dependency";
     }
-    
+
     @Override
     public String getText(Player player) {
         List<String> convertedIds = new ArrayList<>();

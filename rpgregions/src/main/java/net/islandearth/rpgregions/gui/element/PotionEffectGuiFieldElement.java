@@ -2,7 +2,6 @@ package net.islandearth.rpgregions.gui.element;
 
 import net.islandearth.rpgregions.chat.preset.ReturnValueConversationPreset;
 import net.islandearth.rpgregions.gui.IGuiEditable;
-import org.apache.commons.lang3.reflect.FieldUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
@@ -35,7 +34,8 @@ public class PotionEffectGuiFieldElement implements IGuiFieldElement {
             } else {
                 try {
                     if (field.getType().isAssignableFrom(PotionEffectType.class)) {
-                        FieldUtils.writeField(field, guiEditable, validType);
+                        field.setAccessible(true);
+                        field.set(guiEditable, validType);
                     } else {
                         PotionEffect potionEffect = (PotionEffect) field.get(guiEditable);
                         int duration = potionEffect.getDuration();
@@ -48,7 +48,8 @@ public class PotionEffectGuiFieldElement implements IGuiFieldElement {
                         }
                         PotionEffect newPotionEffect = new PotionEffect(validType, duration, amplifier,
                                 potionEffect.isAmbient(), potionEffect.hasParticles(), potionEffect.hasIcon());
-                        FieldUtils.writeField(field, guiEditable, newPotionEffect);
+                        field.setAccessible(true);
+                        field.set(guiEditable, newPotionEffect);
                     }
                 } catch (ReflectiveOperationException e) {
                     e.printStackTrace();

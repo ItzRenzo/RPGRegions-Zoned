@@ -77,9 +77,11 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
@@ -357,6 +359,23 @@ public final class RPGRegions extends JavaPlugin implements IRPGRegionsAPI {
     public void markDebugDirty() {
         this.debugEnabled = null;
         this.formatter = null;
+    }
+
+    @Override
+    public void saveResource(@NotNull String resourcePath, boolean replace) {
+        // Override to avoid "could not save resource" warning if already exists.
+        if (!resourcePath.isEmpty()) {
+            resourcePath = resourcePath.replace('\\', '/');
+            InputStream in = this.getResource(resourcePath);
+            if (in == null) {
+                // Let super error this
+                super.saveResource(resourcePath, replace);
+                return;
+            }
+            File outFile = new File(this.getDataFolder(), resourcePath);
+            if (outFile.exists()) return;
+        }
+        super.saveResource(resourcePath, replace);
     }
 
     @Override

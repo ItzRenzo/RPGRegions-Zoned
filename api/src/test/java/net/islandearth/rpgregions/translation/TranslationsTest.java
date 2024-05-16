@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 public class TranslationsTest {
-    
+
     @Test
     public void translationTest() {
         Reflections reflections = new Reflections("lang/", new ResourcesScanner());

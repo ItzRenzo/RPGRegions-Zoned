@@ -1,3 +1,7 @@
+plugins {
+    id("buildlogic.java-common-conventions")
+}
+
 repositories {
     maven("https://nexus.betonquest.org/repository/betonquest/")
     maven("https://repo.codemc.io/repository/maven-public/")
@@ -7,23 +11,28 @@ repositories {
 dependencies {
     implementation(project(":api"))
     implementation(project(":folia"))
+    implementation(project(":modern"))
 
-    testImplementation("junit:junit:4.13.2")
     testImplementation("com.github.seeseemelk:MockBukkit-v1.20:3.9.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
-    implementation("cloud.commandframework:cloud-paper:${properties["cloud_version"]}") {
+    implementation("org.incendo:cloud-paper:${properties["cloud_version"]}") {
+        exclude("org.checkerframework")
+        exclude("net.kyori")
+    }
+    implementation("org.incendo:cloud-annotations:2.0.0-rc.1") {
         exclude("org.checkerframework")
     }
-    implementation("cloud.commandframework:cloud-annotations:${properties["cloud_version"]}") {
+    implementation("org.incendo:cloud-minecraft-extras:${properties["cloud_version"]}") {
         exclude("org.checkerframework")
+        exclude("net.kyori")
     }
-    implementation("cloud.commandframework:cloud-minecraft-extras:${properties["cloud_version"]}") {
+    implementation("org.incendo:cloud-processors-confirmation:1.0.0-SNAPSHOT") {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
 
-    implementation("net.wesjd:anvilgui:1.9.3-SNAPSHOT") // anvilgui
+    implementation("net.wesjd:anvilgui:1.9.4-SNAPSHOT") // anvilgui
     implementation("com.github.stefvanschie.inventoryframework:IF:0.10.13") // inventory framework
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
     implementation("org.bstats:bstats-bukkit:3.0.2") // plugin stats
@@ -43,8 +52,8 @@ dependencies {
         exclude("org.bukkit")
         exclude("org.spigotmc")
     }
-    compileOnly("org.flywaydb:flyway-core:9.16.2") // IMPLEMENTED VIA LIBRARIES - db migration
-    compileOnly("org.flywaydb:flyway-mysql:9.16.3") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("org.flywaydb:flyway-core:10.12.0") // IMPLEMENTED VIA LIBRARIES - db migration
+    compileOnly("org.flywaydb:flyway-mysql:10.12.0") // IMPLEMENTED VIA LIBRARIES
     //compileOnly 'com.zaxxer:HikariCP:2.4.1' // IMPLEMENTED VIA LIBRARIES - database
     compileOnly("me.clip:placeholderapi:2.11.3") // PAPI
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") { // vault
@@ -90,6 +99,9 @@ tasks {
     }
 
     shadowJar {
-        minimize()
+        archiveBaseName.set("rpgregions-2")
+        minimize {
+            exclude(project(":modern"))
+        }
     }
 }

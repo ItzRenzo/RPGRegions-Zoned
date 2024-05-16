@@ -1,3 +1,7 @@
+plugins {
+    id("buildlogic.java-common-conventions")
+}
+
 val ultraRegionsSupport = (properties.getValue("ultraRegionsSupport") as String).toBoolean()
 
 tasks.compileJava {
@@ -8,9 +12,6 @@ tasks.compileJava {
 
 dependencies {
     implementation(project(":api"))
-    implementation(project(":rpgregions"))
-
-    testImplementation("junit:junit:4.13.2")
 
     compileOnly("org.spigotmc:spigot-api:${properties["spigot_version"]}")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:${properties["worldguard_version"]}") {

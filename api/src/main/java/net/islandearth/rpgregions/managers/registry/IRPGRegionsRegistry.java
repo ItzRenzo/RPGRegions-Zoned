@@ -10,8 +10,7 @@ import java.util.List;
 
 public interface IRPGRegionsRegistry<T> {
 
-    @NotNull
-    ImmutableMap<String, Class<? extends T>> get();
+    @NotNull ImmutableMap<String, Class<? extends T>> get();
 
     /**
      * Attempts to register a class.
@@ -20,11 +19,9 @@ public interface IRPGRegionsRegistry<T> {
      */
     void register(Class<? extends T> clazz);
 
-    @Nullable
-    T getNew(String name, IRPGRegionsAPI plugin, Object... data);
+    @Nullable T getNew(String name, IRPGRegionsAPI plugin, Object... data);
 
-    @Nullable
-    T getNew(Class<? extends T> clazz, IRPGRegionsAPI plugin, Object... data);
+    @Nullable T getNew(Class<? extends T> clazz, IRPGRegionsAPI plugin, Object... data);
 
     String getRegistryName();
 

@@ -1,15 +1,5 @@
 package net.islandearth.rpgregions.commands;
 
-import cloud.commandframework.annotations.Argument;
-import cloud.commandframework.annotations.CommandDescription;
-import cloud.commandframework.annotations.CommandMethod;
-import cloud.commandframework.annotations.CommandPermission;
-import cloud.commandframework.annotations.Hidden;
-import cloud.commandframework.annotations.specifier.Greedy;
-import cloud.commandframework.annotations.suggestions.Suggestions;
-import cloud.commandframework.context.CommandContext;
-import cloud.commandframework.minecraft.extras.MinecraftHelp;
-import cloud.commandframework.paper.PaperCommandManager;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RPGRegionsReloadEvent;
@@ -35,6 +25,15 @@ import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.incendo.cloud.annotation.specifier.Greedy;
+import org.incendo.cloud.annotations.Argument;
+import org.incendo.cloud.annotations.Command;
+import org.incendo.cloud.annotations.CommandDescription;
+import org.incendo.cloud.annotations.Permission;
+import org.incendo.cloud.annotations.suggestion.Suggestions;
+import org.incendo.cloud.context.CommandContext;
+import org.incendo.cloud.minecraft.extras.MinecraftHelp;
+import org.incendo.cloud.paper.PaperCommandManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -59,15 +58,11 @@ public class RPGRegionsCommand {
 
     public RPGRegionsCommand(RPGRegions plugin, PaperCommandManager<CommandSender> manager) {
         this.plugin = plugin;
-        this.help = new MinecraftHelp<>(
-                "/rpgregions help",
-                player -> plugin.adventure().sender(player),
-                manager
-        );
+        this.help = MinecraftHelp.create("/rpgregions help", manager, sender -> plugin.adventure().sender(sender));
     }
 
     @CommandDescription("The default RPGRegions command")
-    @CommandMethod("rpgregions|rpgr")
+    @Command("rpgregions|rpgr")
     public void onDefault(CommandSender sender) {
         if (sender.hasPermission("rpgregions.noview") && !sender.isOp()) return;
 
@@ -91,14 +86,13 @@ public class RPGRegionsCommand {
                 "<light_purple>" + plugin.getManagers().getFaunaCache().getFauna().size() + " <dark_purple>fauna is loaded."));
     }
 
-    @CommandMethod("rpgregions|rpgr help [query]")
+    @Command("rpgregions|rpgr help [query]")
     public void onHelp(final CommandSender sender, @Argument("query") @Greedy @Nullable String query) {
         help.queryCommands(query == null ? "" : query, sender);
     }
 
     @CommandDescription("Debug information about the plugin")
-    @CommandMethod("rpgregions|rpgr about")
-    @Hidden
+    @Command("rpgregions|rpgr about")
     public void onAbout(CommandSender sender) {
         sender.sendMessage(Colors.colour("&eRPGRegions v" + plugin.getDescription().getVersion() + "."));
         sender.sendMessage(Colors.colour("&eOwner: https://www.spigotmc.org/members/%%__USER__%%/"));
@@ -107,8 +101,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Creates a configured region from a region created in your integration")
-    @CommandPermission("rpgregions.add")
-    @CommandMethod("rpgregions|rpgr add <region> [world]")
+    @Permission("rpgregions.add")
+    @Command("rpgregions|rpgr add <region> [world]")
     public void onAdd(CommandSender sender,
                       @Argument(value = "region", suggestions = "integration-regions") String region,
                       @Argument("world") @Nullable World world) {
@@ -153,8 +147,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Sets the display name of a region")
-    @CommandPermission("rpgregions.setname")
-    @CommandMethod("rpgregions|rpgr setname <region> <name>")
+    @Permission("rpgregions.setname")
+    @Command("rpgregions|rpgr setname <region> <name>")
     public void onSetName(CommandSender sender,
                           @Argument("region") ConfiguredRegion region,
                           @Argument("name") @Greedy String name) {
@@ -163,8 +157,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Removes a configured region. Does not delete it from your integration.")
-    @CommandPermission("rpgregions.remove")
-    @CommandMethod("rpgregions|rpgr remove <region>")
+    @Permission("rpgregions.remove")
+    @Command("rpgregions|rpgr remove <region>")
     public void onRemove(CommandSender sender, @Argument("region") ConfiguredRegion region) {
         region.delete(plugin);
         plugin.getManagers().getRegionsCache().removeConfiguredRegion(region.getId());
@@ -172,30 +166,30 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Opens the editor GUI for a region")
-    @CommandPermission("rpgregions.edit")
-    @CommandMethod("rpgregions|rpgr edit <region>")
+    @Permission("rpgregions.edit")
+    @Command("rpgregions|rpgr edit <region>")
     public void onEdit(Player player, @Argument("region") ConfiguredRegion region) {
-        new RegionCreateGUI(plugin, player, region).open();
+        plugin.getScheduler().executeOnMain(() -> new RegionCreateGUI(plugin, player, region).open());
     }
 
     @CommandDescription("Opens the /discovery GUI")
-    @CommandPermission("rpgregions.list")
-    @CommandMethod("rpgregions|rpgr list|discoveries")
+    @Permission("rpgregions.list")
+    @Command("rpgregions|rpgr list|discoveries")
     public void onList(Player player) {
-        new DiscoveryGUI(plugin, player).open();
+        plugin.getScheduler().executeOnMain(() -> new DiscoveryGUI(plugin, player).open());
     }
 
     @CommandDescription("Adds an item reward to a region (util command)")
-    @CommandPermission("rpgregions.additem")
-    @CommandMethod("rpgregions|rpgr additem <region>")
+    @Permission("rpgregions.additem")
+    @Command("rpgregions|rpgr additem <region>")
     public void onAddItem(Player player, @Argument("region") ConfiguredRegion region) {
         region.getRewards().add(new ItemReward(plugin, player.getInventory().getItemInMainHand()));
         Colors.sendColourful(player, Component.text("Item added to configuration!", Colors.EREBOR_GREEN));
     }
 
     @CommandDescription("Reloads configured regions from the `/plugins/RPGRegions/regions` folder.")
-    @CommandPermission("rpgregions.reload")
-    @CommandMethod("rpgregions|rpgr reload")
+    @Permission("rpgregions.reload")
+    @Command("rpgregions|rpgr reload")
     public void onReload(CommandSender sender) {
         sender.sendMessage(ChatColor.GREEN + "Reloading region files...");
         long startTime = System.currentTimeMillis();
@@ -226,8 +220,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Saves configured regions to the `/plugins/RPGRegions/regions` folder. Also saves user data.")
-    @CommandPermission("rpgregions.save")
-    @CommandMethod("rpgregions|rpgr save [async]")
+    @Permission("rpgregions.save")
+    @Command("rpgregions|rpgr save [async]")
     public void onSave(CommandSender sender,
                        @Argument(value = "async", suggestions = "async") @Nullable String asyncArg) {
         boolean async = asyncArg != null && asyncArg.equals("--async");
@@ -255,8 +249,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Resets the data of a player")
-    @CommandPermission("rpgregions.reset")
-    @CommandMethod("rpgregions|rpgr reset <player> [region]")
+    @Permission("rpgregions.reset")
+    @Command("rpgregions|rpgr reset <player> [region]")
     public void onReset(CommandSender sender,
                         @Argument("player") @NonNull OfflinePlayer player,
                         @Argument("region") @Nullable ConfiguredRegion region) {
@@ -279,8 +273,8 @@ public class RPGRegionsCommand {
 
 
     @CommandDescription("Deletes user accounts from the database")
-    @CommandPermission("rpgregions.delete")
-    @CommandMethod("rpgregions|rpgr delete <player>")
+    @Permission("rpgregions.delete")
+    @Command("rpgregions|rpgr delete <player>")
     public void onDelete(CommandSender sender,
                          @Argument("player") @NotNull OfflinePlayer player) {
         plugin.getManagers().getStorageManager().deleteAccount(player.getUniqueId());
@@ -288,8 +282,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Sets the teleport location of a region")
-    @CommandPermission("rpgregions.setlocation")
-    @CommandMethod("rpgregions|rpgr setlocation <region>")
+    @Permission("rpgregions.setlocation")
+    @Command("rpgregions|rpgr setlocation <region>")
     public void onSetLocation(Player player,
                               @Argument("region") ConfiguredRegion region) {
         Location location = player.getLocation();
@@ -298,8 +292,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Sets or removes the sound of a region when it is discovered")
-    @CommandPermission("rpgregions.edit")
-    @CommandMethod("rpgregions|rpgr setsound <region> [sound]")
+    @Permission("rpgregions.edit")
+    @Command("rpgregions|rpgr setsound <region> [sound]")
     public void onSetSound(CommandSender sender,
                            @Argument("region") ConfiguredRegion region,
                            @Argument(value = "sound", suggestions = "sound_names") @Nullable String soundName) {
@@ -314,8 +308,8 @@ public class RPGRegionsCommand {
 
     //TODO: use confirmation api
     @CommandDescription("If configured, regenerates a region to the set schematic")
-    @CommandPermission("rpgregions.regenerate")
-    @CommandMethod("rpgregions|rpgr regenerate <region>")
+    @Permission("rpgregions.regenerate")
+    @Command("rpgregions|rpgr regenerate <region>")
     public void onRegenerate(Player player,
                              @Argument("region") ConfiguredRegion region) {
         IntegrationType integrationType = IntegrationType.valueOf(plugin.getConfig().getString("settings.integration.name").toUpperCase());
@@ -343,8 +337,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Sets the regeneration schematic for a region")
-    @CommandPermission("rpgregions.setschematic")
-    @CommandMethod("rpgregions|rpgr setschematic <region> <schematicName>")
+    @Permission("rpgregions.setschematic")
+    @Command("rpgregions|rpgr setschematic <region> <schematicName>")
     public void onAddSchematic(Player player,
                                @Argument("region") ConfiguredRegion region,
                                @Argument("schematicName") @Greedy String schematicName) {
@@ -374,8 +368,8 @@ public class RPGRegionsCommand {
     }
 
     @CommandDescription("Resets the icons of all configured regions to the config default")
-    @CommandPermission("rpgregions.forceupdate")
-    @CommandMethod("rpgregions|rpgr forceupdateicons")
+    @Permission("rpgregions.forceupdate")
+    @Command("rpgregions|rpgr forceupdateicons")
     public void onForceUpdateIcons(Player player) {
         Optional<Material> defaultIcon = Optional.of(Material.valueOf(RPGRegionsAPI.getAPI().getConfig().getString("settings.server.gui.default_region_icon")));
         defaultIcon.ifPresent(xMaterial -> {

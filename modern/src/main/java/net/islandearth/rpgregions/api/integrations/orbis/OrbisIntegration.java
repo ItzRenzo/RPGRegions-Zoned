@@ -4,6 +4,7 @@ import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.events.RegionsEnterEvent;
 import net.islandearth.rpgregions.api.integrations.IntegrationManager;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import net.kyori.adventure.key.Key;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -15,7 +16,7 @@ import org.empirewar.orbis.query.RegionQuery;
 import org.empirewar.orbis.region.Region;
 import org.empirewar.orbis.world.RegionisedWorld;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3i;
+import org.joml.Vector3ic;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -91,32 +92,35 @@ public class OrbisIntegration implements IntegrationManager {
 
     @Override
     public boolean exists(World world, String region) {
-        final RegionisedWorld regionisedWorld = OrbisAPI.get().getRegionisedWorld(world.getUID());
+        final RegionisedWorld regionisedWorld = OrbisAPI.get().getRegionisedWorld(worldToKey(world));
         return regionisedWorld.getByName(region).isPresent();
     }
 
     @Override
     public Set<String> getAllRegionNames(World world) {
-        final RegionisedWorld regionisedWorld = OrbisAPI.get().getRegionisedWorld(world.getUID());
+        final RegionisedWorld regionisedWorld = OrbisAPI.get().getRegionisedWorld(worldToKey(world));
         return regionisedWorld.regions().stream().map(Region::name).collect(Collectors.toSet());
     }
 
     @Override
-    @NonNull
-    public List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
+    @NonNull public List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
         List<Location> points = new ArrayList<>();
-        final RegionisedWorld world = OrbisAPI.get().getRegionisedWorld(region.getWorld().getUID());
+        final RegionisedWorld world = OrbisAPI.get().getRegionisedWorld(worldToKey(region.getWorld()));
         final Region protectedRegion = world.getByName(region.getId()).orElseThrow();
-        for (Vector3i point : protectedRegion.area().points()) {
+        for (Vector3ic point : protectedRegion.area().points()) {
             points.add(new Location(region.getWorld(), point.x(), region.getLocation().getY(), point.z()));
         }
         return points;
     }
 
     private Set<Region> getRegions(Location location) {
-        final RegionisedWorld world = OrbisAPI.get().getRegionisedWorld(location.getWorld().getUID());
+        final RegionisedWorld world = OrbisAPI.get().getRegionisedWorld(worldToKey(location.getWorld()));
         return world.query(RegionQuery.Position.builder()
                 .position(location.getX(), location.getY(), location.getZ()).build())
                 .result();
+    }
+
+    private Key worldToKey(World world) {
+        return Key.key(world.getKey().toString());
     }
 }

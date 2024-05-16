@@ -148,8 +148,7 @@ public class ConfiguredRegion {
         this.sound = sound;
     }
 
-    @Nullable
-    public ItemStack getIcon() {
+    @Nullable public ItemStack getIcon() {
         if (icon == null) return new ItemStack(Material.TOTEM_OF_UNDYING);
         if (icon.startsWith("hdb-") && RPGRegionsAPI.getAPI().hasHeadDatabase()) return new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(icon.replace("hdb-", ""))).withModel(iconModel).build();
         return new ItemStackBuilder(Material.valueOf(icon)).withModel(iconModel).build();
@@ -167,8 +166,7 @@ public class ConfiguredRegion {
         this.iconModel = iconModel;
     }
 
-    @Nullable
-    public ItemStack getUndiscoveredIcon() {
+    @Nullable public ItemStack getUndiscoveredIcon() {
         if (undiscoveredIcon == null) return new ItemStack(Material.TOTEM_OF_UNDYING);
         if (undiscoveredIcon.startsWith("hdb-") && RPGRegionsAPI.getAPI().hasHeadDatabase()) return new ItemStackBuilder(new HeadDatabaseAPI().getItemHead(undiscoveredIcon.replace("hdb-", ""))).withModel(undiscoveredIconModel).build();
         return new ItemStackBuilder(Material.valueOf(undiscoveredIcon)).withModel(undiscoveredIconModel).build();
@@ -186,8 +184,7 @@ public class ConfiguredRegion {
         this.undiscoveredIconModel = undiscoveredIconModel;
     }
 
-    @NotNull
-    public List<IconCommand> getIconCommand() {
+    @NotNull public List<IconCommand> getIconCommand() {
         return iconCommand == null ? new ArrayList<>() : iconCommand;
     }
 
@@ -207,8 +204,7 @@ public class ConfiguredRegion {
         this.showCoords = showCoords;
     }
 
-    @Nullable
-    public List<String> getHints() {
+    @Nullable public List<String> getHints() {
         return hints;
     }
 
@@ -228,8 +224,7 @@ public class ConfiguredRegion {
         this.teleportable = teleportable;
     }
 
-    @Nullable
-    public World getWorld() {
+    @Nullable public World getWorld() {
         return Bukkit.getWorld(world);
     }
 
@@ -254,18 +249,15 @@ public class ConfiguredRegion {
         this.hidden = hidden;
     }
 
-    @Nullable
-    public List<RegionEffect> getEffects() {
+    @Nullable public List<RegionEffect> getEffects() {
         return effects;
     }
 
-    @Nullable
-    public List<RegionRequirement> getRequirements() {
+    @Nullable public List<RegionRequirement> getRequirements() {
         return requirements;
     }
 
-    @Nullable
-    public List<String> getDiscoveredLore() {
+    @Nullable public List<String> getDiscoveredLore() {
         return discoveredLore;
     }
 
@@ -278,8 +270,7 @@ public class ConfiguredRegion {
      * @param player the player
      * @return A string list of title
      */
-    @NotNull
-    public List<Component> getTitle(Player player) {
+    @NotNull public List<Component> getTitle(Player player) {
         if (title == null) {
             return Translations.DISCOVERED_TITLE.get(player, customName);
         }
@@ -294,8 +285,7 @@ public class ConfiguredRegion {
      * @param player the player
      * @return A string list of subtitles
      */
-    @NotNull
-    public List<Component> getSubtitle(Player player) {
+    @NotNull public List<Component> getSubtitle(Player player) {
         if (subtitle == null) {
             return Translations.DISCOVERED_SUBTITLE.get(player, customName);
         }
@@ -310,8 +300,7 @@ public class ConfiguredRegion {
      * @param player the player
      * @return A string list of title
      */
-    @NotNull
-    public List<Component> getDiscoveredTitle(Player player) {
+    @NotNull public List<Component> getDiscoveredTitle(Player player) {
         if (discoveredTitle == null) {
             return Translations.ALREADY_DISCOVERED_TITLE.get(player, customName);
         }
@@ -326,8 +315,7 @@ public class ConfiguredRegion {
      * @param player the player
      * @return A string list of subtitles
      */
-    @NotNull
-    public List<Component> getDiscoveredSubtitle(Player player) {
+    @NotNull public List<Component> getDiscoveredSubtitle(Player player) {
         if (discoveredSubtitle == null) {
             return Translations.ALREADY_DISCOVERED_SUBTITLE.get(player, customName);
         }
@@ -337,8 +325,7 @@ public class ConfiguredRegion {
         return translatedSubtitle;
     }
 
-    @Nullable
-    public Regenerate getRegenerate() {
+    @Nullable public Regenerate getRegenerate() {
         return regenerate;
     }
 
@@ -381,8 +368,7 @@ public class ConfiguredRegion {
         this.showActionbar = showActionbar;
     }
 
-    @Nullable
-    public List<Location> getBoundingBox() {
+    @Nullable public List<Location> getBoundingBox() {
         return RPGRegionsAPI.getAPI().getManagers().getIntegrationManager().getBoundingBoxPoints(this);
     }
 
@@ -474,8 +460,7 @@ public class ConfiguredRegion {
         return false;
     }
 
-    @Nullable
-    private File findFile(IRPGRegionsAPI plugin) throws IOException {
+    @Nullable private File findFile(IRPGRegionsAPI plugin) throws IOException {
         File folder = new File(plugin.getDataFolder() + "/regions/");
         Stream<Path> files = Files.walk(Paths.get(folder.getPath()));
         List<Path> valid = files.filter(path -> Files.isRegularFile(path) && path.toFile().getName().equals(this.id + ".json")).toList();

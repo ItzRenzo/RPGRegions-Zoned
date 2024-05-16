@@ -14,7 +14,7 @@ public class RegionDiscoverEvent extends Event {
 	private final RPGRegionsAccount account;
 	private final ConfiguredRegion region;
 	private final Discovery discovery;
-	
+
 	public RegionDiscoverEvent(Player player, RPGRegionsAccount account, ConfiguredRegion region, Discovery discovery) {
 		this.player = player;
 		this.account = account;

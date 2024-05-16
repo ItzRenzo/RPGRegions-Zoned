@@ -57,8 +57,7 @@ public abstract class RegionRequirement implements IGuiEditable, ICustomGuiFeedb
         return null;
     }
 
-    @Nullable
-    public String getPreventMessage() {
+    @Nullable public String getPreventMessage() {
         return preventMessage;
     }
 

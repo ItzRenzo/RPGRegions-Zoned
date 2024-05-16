@@ -20,7 +20,7 @@ public class ExperienceReward extends DiscoveryReward {
 		super(api);
 		this.xp = xp;
 	}
-	
+
 	@Override
 	public void award(Player player, RPGRegionsAccount account) {
 		player.giveExp(xp);

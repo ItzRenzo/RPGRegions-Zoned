@@ -13,7 +13,7 @@ import java.util.List;
  */
 @Deprecated
 public class ClassEditor {
-    
+
     private final List<EditField> editable = new ArrayList<>();
 
     public ClassEditor(ConfiguredRegion clazz) {

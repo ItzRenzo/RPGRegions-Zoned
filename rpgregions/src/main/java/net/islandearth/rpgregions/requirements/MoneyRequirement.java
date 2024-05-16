@@ -21,26 +21,26 @@ public class MoneyRequirement extends RegionRequirement {
         super(api);
         this.money = money;
     }
-    
+
     @Override
     public boolean meetsRequirements(Player player) {
         if (Bukkit.getServer().getPluginManager().getPlugin("Vault") == null) {
             return false;
         }
-    
+
         RegisteredServiceProvider<Economy> economy = Bukkit.getServer().getServicesManager().getRegistration(Economy.class);
         if (economy == null) {
             return false;
         }
-        
+
         return economy.getProvider().getBalance(player) >= money;
     }
-    
+
     @Override
     public String getName() {
         return "Money";
     }
-    
+
     @Override
     public String getText(Player player) {
         return "Money " + money;

@@ -1,11 +1,5 @@
 package net.islandearth.rpgregions.commands;
 
-import cloud.commandframework.annotations.Argument;
-import cloud.commandframework.annotations.CommandDescription;
-import cloud.commandframework.annotations.CommandMethod;
-import cloud.commandframework.annotations.specifier.Greedy;
-import cloud.commandframework.minecraft.extras.MinecraftHelp;
-import cloud.commandframework.paper.PaperCommandManager;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.effects.RegionEffect;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
@@ -13,6 +7,12 @@ import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
+import org.incendo.cloud.annotation.specifier.Greedy;
+import org.incendo.cloud.annotations.Argument;
+import org.incendo.cloud.annotations.Command;
+import org.incendo.cloud.annotations.CommandDescription;
+import org.incendo.cloud.minecraft.extras.MinecraftHelp;
+import org.incendo.cloud.paper.PaperCommandManager;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
@@ -27,26 +27,22 @@ public class RPGRegionsExportCommand {
 
     public RPGRegionsExportCommand(RPGRegions plugin, PaperCommandManager<CommandSender> manager) {
         this.plugin = plugin;
-        this.help = new MinecraftHelp<>(
-                "/rpgre help",
-                player -> plugin.adventure().sender(player),
-                manager
-        );
+        this.help = MinecraftHelp.create("/rpgre help", manager, sender -> plugin.adventure().sender(sender));
     }
 
     @CommandDescription("The default RPGRegions export command.")
-    @CommandMethod("rpgre")
+    @Command("rpgre")
     public void onDefault(CommandSender sender) {
         sender.sendMessage(ChatColor.GREEN + "Use this command to export/import a region template.");
     }
 
-    @CommandMethod("rpgre help [query]")
+    @Command("rpgre help [query]")
     public void onHelp(final CommandSender sender, @Argument("query") @Greedy @Nullable String query) {
         help.queryCommands(query == null ? "" : query, sender);
     }
 
     @CommandDescription("Exports a region to a template file (`plugins/RPGRegions/templates`).")
-    @CommandMethod("rpgre export <region>")
+    @Command("rpgre export <region>")
     public void onExport(CommandSender sender,
                          @Argument("region") ConfiguredRegion region) {
         File templates = new File(plugin.getDataFolder() + File.separator + "templates");
@@ -58,7 +54,7 @@ public class RPGRegionsExportCommand {
     }
 
     @CommandDescription("Imports a template region into an existing configured region")
-    @CommandMethod("rpgre import <template> <region>")
+    @Command("rpgre import <template> <region>")
     public void onImport(CommandSender sender,
                          @Argument(value = "template",
                                  suggestions = "templates",

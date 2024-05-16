@@ -29,7 +29,7 @@ public class PlaceholderRequirement extends RegionRequirement {
         this.placeholderName = placeholder;
         this.equal = equal;
     }
-    
+
     @Override
     public boolean meetsRequirements(Player player) {
         try {
@@ -83,16 +83,16 @@ public class PlaceholderRequirement extends RegionRequirement {
     public String getName() {
         return "Placeholder";
     }
-    
+
     @Override
     public String getText(Player player) {
         return placeholderName == null ? "(null)" : placeholderName;
     }
-    
+
     public String getPlaceholder() {
         return placeholder;
     }
-    
+
     public String getEqual() {
         return equal;
     }

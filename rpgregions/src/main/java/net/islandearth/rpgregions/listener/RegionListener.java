@@ -159,7 +159,7 @@ public class RegionListener implements Listener {
             plugin.debug("Player is on title cooldown");
             return;
         }
-        
+
         plugin.debug("Added to title cooldown");
         titleCooldown.add(player.getUniqueId());
         plugin.getScheduler().executeDelayed(() -> {

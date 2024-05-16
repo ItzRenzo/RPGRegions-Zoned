@@ -17,13 +17,11 @@ public class CuboidRegion extends RPGRegionsRegion {
         super(name, world);
     }
 
-    @Nullable
-    public Location getFirstCorner() {
+    @Nullable public Location getFirstCorner() {
         return getPoints().isEmpty() ? null : getPoints().get(0);
     }
 
-    @Nullable
-    public Location getSecondCorner() {
+    @Nullable public Location getSecondCorner() {
         return getPoints().size() < 2 ? null : getPoints().get(1);
     }
 

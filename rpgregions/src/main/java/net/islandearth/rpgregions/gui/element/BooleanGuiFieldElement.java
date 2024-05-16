@@ -1,7 +1,6 @@
 package net.islandearth.rpgregions.gui.element;
 
 import net.islandearth.rpgregions.gui.IGuiEditable;
-import org.apache.commons.lang3.reflect.FieldUtils;
 import org.bukkit.entity.Player;
 
 import java.lang.reflect.Field;
@@ -15,7 +14,8 @@ public class BooleanGuiFieldElement implements IGuiFieldElement {
     public CompletableFuture<Void> set(Player player, IGuiEditable guiEditable, Field field, Object value) {
         try {
             Object currentValue = field.get(guiEditable);
-            FieldUtils.writeField(field, guiEditable, !(Boolean) currentValue);
+            field.setAccessible(true);
+            field.set(guiEditable, !(Boolean) currentValue);
         } catch (IllegalAccessException e) {
             e.printStackTrace();
         }

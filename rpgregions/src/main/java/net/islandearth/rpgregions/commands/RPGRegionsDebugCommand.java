@@ -1,8 +1,5 @@
 package net.islandearth.rpgregions.commands;
 
-import cloud.commandframework.annotations.Argument;
-import cloud.commandframework.annotations.CommandMethod;
-import cloud.commandframework.annotations.CommandPermission;
 import co.aikar.idb.DB;
 import co.aikar.idb.Database;
 import net.islandearth.rpgregions.RPGRegions;
@@ -11,16 +8,19 @@ import net.islandearth.rpgregions.managers.data.IStorageManager;
 import net.islandearth.rpgregions.requirements.RegionRequirement;
 import net.islandearth.rpgregions.rewards.DiscoveryReward;
 import net.islandearth.rpgregions.thread.Blocking;
-import org.apache.commons.lang3.StringUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
+import org.incendo.cloud.annotations.Argument;
+import org.incendo.cloud.annotations.Command;
+import org.incendo.cloud.annotations.Permission;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 
-@CommandPermission("rpgregions.debug")
+@Permission("rpgregions.debug")
 public class RPGRegionsDebugCommand {
 
     private final RPGRegions plugin;
@@ -29,15 +29,16 @@ public class RPGRegionsDebugCommand {
         this.plugin = plugin;
     }
 
-    @CommandMethod("rpgregionsdebug|rpgrd")
+    @Command("rpgregionsdebug|rpgrd")
     public void onDefault(CommandSender sender) throws SQLException {
         IStorageManager storageManager = plugin.getManagers().getStorageManager();
         sender.sendMessage(ChatColor.GOLD + "Database status:");
         sender.sendMessage(ChatColor.GRAY + "Storage implementation " + storageManager.getClass().getSimpleName() + ".");
         sender.sendMessage(ChatColor.GRAY + "" + storageManager.getCachedAccounts().synchronous().asMap().size()
                 + " cached players.");
+        final List<Long> timings = storageManager.getTimings();
         sender.sendMessage(ChatColor.GRAY + "Performance (" + storageManager.getTimingsAverage() + " avg. ms)" +
-                " (last 3 retrievals): " + StringUtils.join(storageManager.getTimings(), "ms, ") + "ms");
+                " (last 3 retrievals): " + timings.get(0) + " ms, " + timings.get(1) + " ms, " + timings.get(2) + " ms");
         Database database = DB.getGlobalDatabase();
         if (database != null) {
             Connection connection = database.getConnection();
@@ -67,7 +68,7 @@ public class RPGRegionsDebugCommand {
         });
     }
 
-    @CommandMethod("rpgregionsdebug|rpgrd enable|disable|toggle")
+    @Command("rpgregionsdebug|rpgrd enable|disable|toggle")
     public void onEnable(CommandSender sender) {
         final boolean newValue = !plugin.debug();
         plugin.getConfig().set("settings.dev.debug", newValue);
@@ -76,7 +77,7 @@ public class RPGRegionsDebugCommand {
         else sender.sendMessage(ChatColor.RED + "Debug disabled.");
     }
 
-    @CommandMethod("rpgregionsdebug|rpgrd cache")
+    @Command("rpgregionsdebug|rpgrd cache")
     public void onCache(CommandSender sender) {
         IStorageManager storageManager = plugin.getManagers().getStorageManager();
         sender.sendMessage(ChatColor.GOLD + "Database cache:");
@@ -85,7 +86,7 @@ public class RPGRegionsDebugCommand {
         });
     }
 
-    @CommandMethod("rpgregionsdebug|rpgrd removecached <player>")
+    @Command("rpgregionsdebug|rpgrd removecached <player>")
     public void onRemoveCached(CommandSender sender, @Argument("player") OfflinePlayer player) {
         IStorageManager storageManager = plugin.getManagers().getStorageManager();
         sender.sendMessage(ChatColor.GREEN + "Removing from cache...");
@@ -94,7 +95,7 @@ public class RPGRegionsDebugCommand {
         });
     }
 
-    @CommandMethod("rpgregionsdebug|rpgrd worldid <world>")
+    @Command("rpgregionsdebug|rpgrd worldid <world>")
     public void onGetWorldId(CommandSender sender, @Argument("world") World world) {
         sender.sendMessage(ChatColor.GREEN + String.valueOf(world.getUID()));
     }

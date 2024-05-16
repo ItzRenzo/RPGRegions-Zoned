@@ -1,7 +1,7 @@
 package net.islandearth.rpgregions.utils;
 
+import net.kyori.adventure.platform.bukkit.BukkitComponentSerializer;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
@@ -48,7 +48,7 @@ public class ItemStackBuilder {
     }
 
     public ItemStackBuilder withName(Component name) {
-        return withName(LegacyComponentSerializer.legacyAmpersand().serialize(name));
+        return withName(BukkitComponentSerializer.legacy().serialize(name));
     }
 
     public ItemStackBuilder withLore(String name) {
@@ -65,7 +65,7 @@ public class ItemStackBuilder {
     }
 
     public ItemStackBuilder withLore(Component name) {
-        return withLore(LegacyComponentSerializer.legacyAmpersand().serialize(name));
+        return withLore(BukkitComponentSerializer.legacy().serialize(name));
     }
 
     public ItemStackBuilder withLore(@Nullable List<String> name) {
@@ -86,7 +86,7 @@ public class ItemStackBuilder {
         if (name == null) return this;
         List<String> legacy = new ArrayList<>();
         for (Component component : name) {
-            legacy.add(ChatColor.translateAlternateColorCodes('&', LegacyComponentSerializer.legacyAmpersand().serialize(component)));
+            legacy.add(BukkitComponentSerializer.legacy().serialize(component));
         }
         return withLore(legacy);
     }

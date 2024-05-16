@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class RegionEffect implements IGuiEditable {
-	
+
 	private final boolean wearingRequired;
 	private final List<ItemStack> ignoreItems;
 	private final boolean ignorePerm;
@@ -41,8 +41,7 @@ public abstract class RegionEffect implements IGuiEditable {
 	 * Gets the required Minecraft version for this effect to function.
 	 * @return minecraft version
 	 */
-	@Nullable
-	public String getRequiredVersion() {
+	@Nullable public String getRequiredVersion() {
 		return null;
 	}
 
@@ -70,7 +69,7 @@ public abstract class RegionEffect implements IGuiEditable {
 	public boolean shouldIgnore(ItemStack item) {
 		return ignoreItems.contains(item);
 	}
-	
+
 	/**
 	 * Gets the permission for this effect to apply.
 	 * @return permission the player requires
@@ -78,7 +77,7 @@ public abstract class RegionEffect implements IGuiEditable {
 	public String getPermission() {
 		return "rpgregions.effect." + getName();
 	}
-	
+
 	/**
 	 * Whether the permission should be ignored or not.
 	 * @return true if permission is ignored

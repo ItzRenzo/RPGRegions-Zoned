@@ -180,8 +180,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         }
     }
 
-    @NotNull
-    private static ConfiguredRegion createExampleRegion(List<DiscoveryReward> rewards, List<RegionEffect> effects) {
+    @NotNull private static ConfiguredRegion createExampleRegion(List<DiscoveryReward> rewards, List<RegionEffect> effects) {
         ConfiguredRegion configuredRegion = new ConfiguredRegion(null, "exampleconfig", "ExampleConfig", rewards, effects,
                 Sound.AMBIENT_UNDERWATER_EXIT,
                 Material.WOODEN_AXE);
@@ -250,8 +249,7 @@ public class RPGRegionsManagers implements IRPGRegionsManagers {
         return registry;
     }
 
-    @Nullable
-    @Override
+    @Nullable @Override
     public <T> IRPGRegionsRegistry<T> getRegistry(Class<? extends IRPGRegionsRegistry<T>> clazz) {
         return (IRPGRegionsRegistry<T>) registry.get(clazz);
     }

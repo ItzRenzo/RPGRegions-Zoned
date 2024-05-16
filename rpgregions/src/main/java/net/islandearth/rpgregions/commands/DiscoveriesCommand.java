@@ -1,9 +1,5 @@
 package net.islandearth.rpgregions.commands;
 
-import cloud.commandframework.annotations.Argument;
-import cloud.commandframework.annotations.CommandDescription;
-import cloud.commandframework.annotations.CommandMethod;
-import cloud.commandframework.annotations.CommandPermission;
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.islandearth.rpgregions.api.RPGRegionsAPI;
@@ -30,6 +26,10 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.incendo.cloud.annotations.Argument;
+import org.incendo.cloud.annotations.Command;
+import org.incendo.cloud.annotations.CommandDescription;
+import org.incendo.cloud.annotations.Permission;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -44,24 +44,24 @@ public class DiscoveriesCommand {
     }
 
     @CommandDescription("Opens the discovery GUI")
-    @CommandPermission("rpgregions.list")
-    @CommandMethod("discoveries|discovery")
+    @Permission("rpgregions.list")
+    @Command("discoveries|discovery")
     public void onDefault(Player player) {
-        new DiscoveryGUI(plugin, player).open();
+        plugin.getScheduler().executeOnMain(() -> new DiscoveryGUI(plugin, player).open());
     }
 
     @CommandDescription("Opens the bestiary book")
-    @CommandPermission("rpgregions.bestiary")
-    @CommandMethod("bestiary|flora|fauna")
+    @Permission("rpgregions.bestiary")
+    @Command("bestiary|flora|fauna")
     public void onBestiary(Player player) {
         openBestiary(player);
     }
 
     @CommandDescription("Shows a specific bestiary entry")
-    @CommandPermission("rpgregions.bestiary")
-    @CommandMethod("bestiary|flora|fauna show <fauna>")
+    @Permission("rpgregions.bestiary")
+    @Command("bestiary|flora|fauna show <fauna>")
     public void onBestiaryShow(Player player,
-                           @Argument(value = "fauna") FaunaInstance<?> fauna) {
+                               @Argument(value = "fauna") FaunaInstance<?> fauna) {
         fauna.openDescription(player);
     }
 
@@ -109,8 +109,8 @@ public class DiscoveriesCommand {
     }
 
     @CommandDescription("Discovers a region for a player")
-    @CommandPermission("rpgregions.discover")
-    @CommandMethod("discoveries|discovery discover region <region> <player>")
+    @Permission("rpgregions.discover")
+    @Command("discoveries|discovery discover region <region> <player>")
     public void onDiscover(CommandSender sender,
                            @Argument("region") ConfiguredRegion configuredRegion,
                            @Argument("player") OfflinePlayer target) {
@@ -130,8 +130,8 @@ public class DiscoveriesCommand {
     }
 
     @CommandDescription("Discovers fauna for a player")
-    @CommandPermission("rpgregions.discover")
-    @CommandMethod("discoveries|discovery discover fauna <fauna> <player>")
+    @Permission("rpgregions.discover")
+    @Command("discoveries|discovery discover fauna <fauna> <player>")
     public void onDiscover(CommandSender sender,
                            @Argument("fauna") FaunaInstance<?> fauna,
                            @Argument("player") OfflinePlayer target) {

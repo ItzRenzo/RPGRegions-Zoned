@@ -85,8 +85,7 @@ public interface GsonSerializable {
      * @param clazz the class
      * @return the deserialization method, if the class has one
      */
-    @Nullable
-    static Method getDeserializeMethod(@Nonnull Class<?> clazz) {
+    @Nullable static Method getDeserializeMethod(@Nonnull Class<?> clazz) {
         if (!GsonSerializable.class.isAssignableFrom(clazz)) {
             return null;
         }

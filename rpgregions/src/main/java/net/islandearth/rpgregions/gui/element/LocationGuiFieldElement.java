@@ -1,7 +1,6 @@
 package net.islandearth.rpgregions.gui.element;
 
 import net.islandearth.rpgregions.gui.IGuiEditable;
-import org.apache.commons.lang3.reflect.FieldUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -15,7 +14,8 @@ public class LocationGuiFieldElement implements IGuiFieldElement {
     @Override
     public CompletableFuture<Void> set(Player player, IGuiEditable guiEditable, Field field, Object value) {
         try {
-            FieldUtils.writeField(field, guiEditable, player.getLocation());
+            field.setAccessible(true);
+            field.set(guiEditable, player.getLocation());
         } catch (IllegalAccessException e) {
             e.printStackTrace();
         }

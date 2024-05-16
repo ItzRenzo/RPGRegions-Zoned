@@ -7,8 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class RPGRegionsConversationPrefix implements ConversationPrefix {
 
-    @NotNull
-    @Override
+    @NotNull @Override
     public String getPrefix(@NotNull ConversationContext context) {
         return ChatColor.GOLD + "RPGRegions > " + ChatColor.AQUA;
     }

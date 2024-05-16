@@ -1,7 +1,6 @@
 package net.islandearth.rpgregions.gui.element;
 
 import net.islandearth.rpgregions.gui.IGuiEditable;
-import org.apache.commons.lang3.reflect.FieldUtils;
 import org.bukkit.entity.Player;
 
 import java.lang.reflect.Field;
@@ -14,7 +13,8 @@ public class IntegerGuiFieldElement implements IGuiFieldElement {
     @Override
     public CompletableFuture<Void> set(Player player, IGuiEditable guiEditable, Field field, Object value) {
         try {
-            FieldUtils.writeField(field, guiEditable, Integer.parseInt(String.valueOf(value)));
+            field.setAccessible(true);
+            field.set(guiEditable, Integer.parseInt(String.valueOf(value)));
         } catch (IllegalAccessException e) {
             e.printStackTrace();
         }

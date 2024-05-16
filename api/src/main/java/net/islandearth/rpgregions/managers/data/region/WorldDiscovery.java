@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.managers.data.region;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public record WorldDiscovery(LocalDateTime date, String region) implements Discovery {

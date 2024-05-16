@@ -1,5 +1,5 @@
 plugins {
-    id("maven-publish")
+    id("buildlogic.java-publish-conventions")
 }
 
 dependencies {
@@ -30,33 +30,5 @@ dependencies {
     compileOnly("io.lumine:Mythic-Dist:5.3.5") {
         exclude("org.apache.commons")
         exclude("com.google")
-    }
-}
-
-java {
-    withSourcesJar()
-    withJavadocJar()
-}
-
-publishing {
-    repositories {
-        // See Gradle docs for how to provide credentials to PasswordCredentials
-        // https://docs.gradle.org/current/samples/sample_publishing_credentials.html
-        maven {
-            name = "convallyriaSnapshots"
-            url = uri("https://repo.convallyria.com/snapshots/")
-            credentials(PasswordCredentials::class)
-        }
-        maven {
-            name = "convallyriaReleases"
-            url = uri("https://repo.convallyria.com/releases/")
-            credentials(PasswordCredentials::class)
-        }
-    }
-}
-
-configure<PublishingExtension> {
-    publications.create<MavenPublication>("maven") {
-        from(components["java"])
     }
 }

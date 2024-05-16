@@ -101,6 +101,5 @@ public interface IntegrationManager {
         return true;
     }
 
-    @NotNull
-    List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region);
+    @NotNull List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region);
 }

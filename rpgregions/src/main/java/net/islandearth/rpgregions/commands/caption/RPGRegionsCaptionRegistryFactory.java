@@ -9,8 +9,8 @@ public final class RPGRegionsCaptionRegistryFactory<C> {
      *
      * @return Created instance
      */
-    public @NonNull RPGRegionsCaptionRegistry<C> create() {
-        return new RPGRegionsCaptionRegistry<>();
+    public @NonNull RPGRegionsCaptionProvider<C> create() {
+        return new RPGRegionsCaptionProvider<>();
     }
 
 }

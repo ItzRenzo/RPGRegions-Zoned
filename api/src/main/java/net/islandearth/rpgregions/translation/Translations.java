@@ -93,11 +93,14 @@ public enum Translations {
         File lang = new File(plugin.getDataFolder() + "/lang/");
         lang.mkdirs();
 
+        int validLanguages = 0;
         for (Language language : Language.values()) {
             final LanguageKey languageKey = language.getKey();
+
             try {
                 plugin.saveResource("lang/" + languageKey.getCode() + ".yml", false);
-                plugin.getLogger().info("Generated " + languageKey.getCode() + ".yml");
+                validLanguages++;
+
             } catch (IllegalArgumentException ignored) { }
 
             File file = new File(plugin.getDataFolder() + "/lang/" + languageKey.getCode() + ".yml");
@@ -106,15 +109,17 @@ public enum Translations {
                 for (Translations key : values()) {
                     if (config.get(key.toString().toLowerCase()) == null) {
                         plugin.getLogger().warning("No value in translation file for key "
-                                + key + " was found. Please regenerate or edit your language files with new values!");
+                                + key + " was found. Please regenerate or edit your language files with new values!"
+                        + " Check https://fortitude.islandearth.net/rpgregions/configuration/#default-language-file-en_gb for defaults.");
                     }
                 }
             }
         }
+
+        plugin.getLogger().info("Generated " + validLanguages + " valid language(s).");
     }
 
-    @NotNull
-    private String setPapi(Player player, String message) {
+    @NotNull private String setPapi(Player player, String message) {
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
             return PlaceholderAPI.setPlaceholders(player, message);
         }

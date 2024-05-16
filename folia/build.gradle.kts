@@ -1,12 +1,9 @@
-java {
-    disableAutoTargetJvm()
+plugins {
+    id("buildlogic.java-common-conventions")
 }
 
-repositories {
-    maven {
-        name = "papermc"
-        url = uri("https://repo.papermc.io/repository/maven-public/")
-    }
+java {
+    disableAutoTargetJvm()
 }
 
 dependencies {

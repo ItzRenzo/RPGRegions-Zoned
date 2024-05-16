@@ -20,7 +20,7 @@ public class ItemReward extends DiscoveryReward {
 		super(api);
 		this.item = item;
 	}
-	
+
 	@Override
 	public void award(Player player, RPGRegionsAccount account) {
 		player.getInventory().addItem(item).forEach((pos, item) -> {

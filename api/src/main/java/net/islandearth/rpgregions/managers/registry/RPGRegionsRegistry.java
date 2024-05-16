@@ -18,13 +18,11 @@ public abstract class RPGRegionsRegistry<T> implements IRPGRegionsRegistry<T> {
         this.registeredClasses = new ConcurrentHashMap<>();
     }
 
-    @NotNull
-    protected Map<String, Class<? extends T>> getRegisteredClasses() {
+    @NotNull protected Map<String, Class<? extends T>> getRegisteredClasses() {
         return registeredClasses;
     }
 
-    @NotNull
-    @Override
+    @NotNull @Override
     public ImmutableMap<String, Class<? extends T>> get() {
         return ImmutableMap.copyOf(registeredClasses);
     }
@@ -36,14 +34,12 @@ public abstract class RPGRegionsRegistry<T> implements IRPGRegionsRegistry<T> {
         registeredClasses.put(clazz.getSimpleName(), clazz);
     }
 
-    @Nullable
-    @Override
+    @Nullable @Override
     public T getNew(String name, IRPGRegionsAPI plugin, Object... data) {
         return getNew(registeredClasses.get(name), plugin, data);
     }
 
-    @Nullable
-    @Override
+    @Nullable @Override
     public abstract T getNew(Class<? extends T> clazz, IRPGRegionsAPI plugin, Object... data);
 
     @Override
