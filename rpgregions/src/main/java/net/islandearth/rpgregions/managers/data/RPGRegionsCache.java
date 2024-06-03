@@ -2,6 +2,7 @@ package net.islandearth.rpgregions.managers.data;
 
 import net.islandearth.rpgregions.RPGRegions;
 import net.islandearth.rpgregions.managers.data.region.ConfiguredRegion;
+import org.bukkit.Bukkit;
 
 import java.util.Map;
 import java.util.Optional;
@@ -45,7 +46,7 @@ public class RPGRegionsCache implements IRPGRegionsCache {
     @Override
     public CompletableFuture<Boolean> saveAll(boolean async) {
         CompletableFuture<Boolean> future = new CompletableFuture<>();
-        if (async) {
+        if (async && !Bukkit.isPrimaryThread()) {
             plugin.getScheduler().executeAsync(() -> {
                 configuredRegions.forEach((id, region) -> region.save(plugin));
                 future.complete(true);

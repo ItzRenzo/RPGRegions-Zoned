@@ -58,7 +58,7 @@ public class RPGRegionsCommand {
 
     public RPGRegionsCommand(RPGRegions plugin, PaperCommandManager<CommandSender> manager) {
         this.plugin = plugin;
-        this.help = MinecraftHelp.create("/rpgregions help", manager, sender -> plugin.adventure().sender(sender));
+        this.help = MinecraftHelp.create("/rpgregions|rpgr help", manager, sender -> plugin.adventure().sender(sender));
     }
 
     @CommandDescription("The default RPGRegions command")
@@ -169,14 +169,14 @@ public class RPGRegionsCommand {
     @Permission("rpgregions.edit")
     @Command("rpgregions|rpgr edit <region>")
     public void onEdit(Player player, @Argument("region") ConfiguredRegion region) {
-        plugin.getScheduler().executeOnMain(() -> new RegionCreateGUI(plugin, player, region).open());
+        new RegionCreateGUI(plugin, player, region).open();
     }
 
     @CommandDescription("Opens the /discovery GUI")
     @Permission("rpgregions.list")
     @Command("rpgregions|rpgr list|discoveries")
     public void onList(Player player) {
-        plugin.getScheduler().executeOnMain(() -> new DiscoveryGUI(plugin, player).open());
+        new DiscoveryGUI(plugin, player).open();
     }
 
     @CommandDescription("Adds an item reward to a region (util command)")
@@ -221,11 +221,9 @@ public class RPGRegionsCommand {
 
     @CommandDescription("Saves configured regions to the `/plugins/RPGRegions/regions` folder. Also saves user data.")
     @Permission("rpgregions.save")
-    @Command("rpgregions|rpgr save [async]")
-    public void onSave(CommandSender sender,
-                       @Argument(value = "async", suggestions = "async") @Nullable String asyncArg) {
-        boolean async = asyncArg != null && asyncArg.equals("--async");
-        sender.sendMessage(ChatColor.GREEN + "Saving data..." + (async ? ChatColor.GOLD + " (async)" : ""));
+    @Command("rpgregions|rpgr save")
+    public void onSave(CommandSender sender) {
+        sender.sendMessage(ChatColor.GREEN + "Saving data...");
         long startTime = System.currentTimeMillis();
 
         // Save all player data (quit event not called for shutdown)
@@ -235,16 +233,10 @@ public class RPGRegionsCommand {
         });
 
         // Save all region configs
-        long asyncStartTime = System.currentTimeMillis();
-        CompletableFuture<Boolean> saveFuture = plugin.getManagers().getRegionsCache().saveAll(async);
-        long mainEndTime = System.currentTimeMillis();
-        long mainTotalTime = mainEndTime - startTime;
+        CompletableFuture<Boolean> saveFuture = plugin.getManagers().getRegionsCache().saveAll(true);
         saveFuture.thenAccept(saved -> {
-           long asyncTotalTime = System.currentTimeMillis() - asyncStartTime;
-           StringBuilder sb = new StringBuilder();
-           sb.append(ChatColor.GREEN).append("Done! (%sms)".formatted(mainTotalTime));
-           if (async) sb.append(' ').append(ChatColor.GOLD).append("(async execution took %sms)".formatted(asyncTotalTime));
-           sender.sendMessage(sb.toString());
+           long asyncTotalTime = System.currentTimeMillis() - startTime;
+           sender.sendMessage(ChatColor.GREEN + "Done! (%sms)".formatted(asyncTotalTime));
         });
     }
 

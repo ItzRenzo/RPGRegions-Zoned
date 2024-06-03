@@ -47,7 +47,7 @@ public class DiscoveriesCommand {
     @Permission("rpgregions.list")
     @Command("discoveries|discovery")
     public void onDefault(Player player) {
-        plugin.getScheduler().executeOnMain(() -> new DiscoveryGUI(plugin, player).open());
+        new DiscoveryGUI(plugin, player).open();
     }
 
     @CommandDescription("Opens the bestiary book")
@@ -114,7 +114,7 @@ public class DiscoveriesCommand {
     public void onDiscover(CommandSender sender,
                            @Argument("region") ConfiguredRegion configuredRegion,
                            @Argument("player") OfflinePlayer target) {
-        plugin.getManagers().getStorageManager().getAccount(target.getUniqueId()).thenAccept(account -> {
+        plugin.getManagers().getStorageManager().getAccount(target.getUniqueId()).thenAcceptAsync(account -> {
             LocalDateTime date = LocalDateTime.now();
             final WorldDiscovery worldDiscovery = new WorldDiscovery(date, configuredRegion.getId());
             account.addDiscovery(worldDiscovery);
@@ -126,6 +126,10 @@ public class DiscoveriesCommand {
             plugin.getManagers().getStorageManager().removeCachedAccount(target.getUniqueId());
 
             sender.sendMessage(ChatColor.GREEN + "The player " + target.getName() + " has had the discovery added.");
+        }).exceptionally((err) -> {
+            err.printStackTrace();
+            sender.sendMessage(ChatColor.RED + "An error occurred, please check console and report this to the developer.");
+            return null;
         });
     }
 
@@ -148,6 +152,10 @@ public class DiscoveriesCommand {
             plugin.getManagers().getStorageManager().removeCachedAccount(target.getUniqueId());
 
             sender.sendMessage(ChatColor.GREEN + "The player " + target.getName() + " has had the discovery added.");
+        }).exceptionally((err) -> {
+            err.printStackTrace();
+            sender.sendMessage(ChatColor.RED + "An error occurred, please check console and report this to the developer.");
+            return null;
         });
     }
 }

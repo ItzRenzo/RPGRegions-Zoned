@@ -47,7 +47,7 @@ public class Commands {
         try {
             manager = new PaperCommandManager<>(
                     plugin,
-                    ExecutionCoordinator.asyncCoordinator(),
+                    ExecutionCoordinator.simpleCoordinator(),
                     SenderMapper.identity()
             );
         } catch (Exception e) {
