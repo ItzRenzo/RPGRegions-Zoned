@@ -21,7 +21,7 @@ import org.incendo.cloud.annotations.AnnotationParser;
 import org.incendo.cloud.bukkit.CloudBukkitCapabilities;
 import org.incendo.cloud.execution.ExecutionCoordinator;
 import org.incendo.cloud.minecraft.extras.MinecraftExceptionHandler;
-import org.incendo.cloud.paper.PaperCommandManager;
+import org.incendo.cloud.paper.LegacyPaperCommandManager;
 import org.incendo.cloud.parser.ParserRegistry;
 import org.incendo.cloud.processors.cache.CaffeineCache;
 import org.incendo.cloud.processors.confirmation.ConfirmationConfiguration;
@@ -43,9 +43,9 @@ public class Commands {
 
     public Commands(RPGRegions plugin) {
 
-        final PaperCommandManager<CommandSender> manager;
+        final LegacyPaperCommandManager<CommandSender> manager;
         try {
-            manager = new PaperCommandManager<>(
+            manager = new LegacyPaperCommandManager<>(
                     plugin,
                     ExecutionCoordinator.simpleCoordinator(),
                     SenderMapper.identity()

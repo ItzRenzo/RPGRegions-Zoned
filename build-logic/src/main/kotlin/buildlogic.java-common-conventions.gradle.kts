@@ -75,11 +75,11 @@ dependencies {
     implementation("com.convallyria.languagy:api:3.0.3-SNAPSHOT")
     implementation("com.google.code.gson:gson:2.10.1")
 
-    implementation("net.kyori:adventure-api:4.17.0")
-    implementation("net.kyori:adventure-text-serializer-plain:4.17.0")
-    implementation("net.kyori:adventure-platform-bukkit:4.3.3-SNAPSHOT") // IMPLEMENTED VIA LIBRARIES
+//    compileOnly("net.kyori:adventure-api:4.17.0")
+//    compileOnly("net.kyori:adventure-text-serializer-plain:4.17.0")
+    compileOnly("net.kyori:adventure-platform-bukkit:4.3.3") // IMPLEMENTED VIA LIBRARIES
 //    implementation("net.kyori:adventure-platform-api:4.3.3-SNAPSHOT")
-    implementation("net.kyori:adventure-text-minimessage:4.17.0") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("net.kyori:adventure-text-minimessage:4.14.0") // IMPLEMENTED VIA LIBRARIES
 }
 
 testing {
@@ -119,7 +119,7 @@ tasks {
     shadowJar {
         archiveBaseName.set("rpgregions-2-${project.name}")
         archiveClassifier.set("")
-        relocate("net.kyori", "rpgregions-libs.adventure")
+//        relocate("net.kyori", "rpgregions-libs.adventure")
         relocate("com.google.gson", "rpgregions-libs.gson")
         relocate("org.incendo.cloud", "rpgregions-libs.commandframework")
         relocate("io.leangen.geantyref", "rpgregions-libs.typetoken")

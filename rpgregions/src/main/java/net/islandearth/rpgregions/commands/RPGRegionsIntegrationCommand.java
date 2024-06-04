@@ -17,7 +17,7 @@ import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
 import org.incendo.cloud.annotations.Permission;
 import org.incendo.cloud.minecraft.extras.MinecraftHelp;
-import org.incendo.cloud.paper.PaperCommandManager;
+import org.incendo.cloud.paper.LegacyPaperCommandManager;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -30,7 +30,7 @@ public class RPGRegionsIntegrationCommand {
     private final RPGRegions plugin;
     private final MinecraftHelp<CommandSender> help;
 
-    public RPGRegionsIntegrationCommand(final RPGRegions plugin, PaperCommandManager<CommandSender> manager) {
+    public RPGRegionsIntegrationCommand(final RPGRegions plugin, LegacyPaperCommandManager<CommandSender> manager) {
         this.plugin = plugin;
         this.help = MinecraftHelp.create("/rpgri help", manager, sender -> plugin.adventure().sender(sender));
     }
