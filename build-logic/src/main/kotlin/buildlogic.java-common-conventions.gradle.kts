@@ -33,7 +33,7 @@ repositories {
     maven("https://jitpack.io")
     maven("https://repo.convallyria.com/releases")
     maven("https://repo.convallyria.com/snapshots")
-    maven("https://papermc.io/repo/repository/maven-public/")
+    maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://oss.sonatype.org/content/groups/public/")
     maven("https://repo.aikar.co/content/groups/aikar/")
 
@@ -77,7 +77,7 @@ dependencies {
 
 //    compileOnly("net.kyori:adventure-api:4.17.0")
 //    compileOnly("net.kyori:adventure-text-serializer-plain:4.17.0")
-    compileOnly("net.kyori:adventure-platform-bukkit:4.3.3") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("net.kyori:adventure-platform-bukkit:4.3.4") // IMPLEMENTED VIA LIBRARIES
 //    implementation("net.kyori:adventure-platform-api:4.3.3-SNAPSHOT")
     compileOnly("net.kyori:adventure-text-minimessage:4.14.0") // IMPLEMENTED VIA LIBRARIES
 }

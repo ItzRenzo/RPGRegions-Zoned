@@ -1,6 +1,5 @@
 package net.islandearth.rpgregions.utils;
 
-import com.google.common.base.Enums;
 import net.islandearth.rpgregions.api.IRPGRegionsAPI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
@@ -36,19 +35,21 @@ public class TitleAnimator {
                     final String animationSound = plugin.getConfig().getString("settings.server.discoveries.discovered.title.animation_sound", Sound.BLOCK_TRIPWIRE_CLICK_ON.name());
                     final int animationSoundPitch = plugin.getConfig().getInt("settings.server.discoveries.discovered.title.animation_sound_pitch", 1);
                     if (current >= 1) {
-                        Enums.getIfPresent(Sound.class, animationSound).toJavaUtil().ifPresentOrElse(sound -> {
+                        try {
+                            final Sound sound = Sound.valueOf(animationSound);
                             player.playSound(
                                     player.getLocation(),
                                     sound,
                                     1,
                                     animationSoundPitch
                             );
-                        }, () -> player.playSound(
-                                player.getLocation(),
-                                animationSound,
-                                1,
-                                animationSoundPitch
-                        ));
+                        } catch (Exception ignored) {
+                            player.playSound(
+                                    player.getLocation(),
+                                    animationSound,
+                                    1,
+                                    animationSoundPitch);
+                        }
                     }
                 }
 

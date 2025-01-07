@@ -41,12 +41,10 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.Reader;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
 
 public class RPGRegionsCommand {
 
@@ -295,7 +293,11 @@ public class RPGRegionsCommand {
 
     @Suggestions("sound_names")
     public List<String> soundNameSuggestions(CommandContext<CommandSender> context, String input) {
-        return Arrays.stream(Sound.values()).map(Enum::name).collect(Collectors.toList());
+        List<String> names = new ArrayList<>();
+        for (Sound sound : Sound.values()) {
+            names.add(sound.name());
+        }
+        return names;
     }
 
     //TODO: use confirmation api

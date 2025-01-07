@@ -6,6 +6,7 @@ repositories {
     maven("https://nexus.betonquest.org/repository/betonquest/")
     maven("https://repo.codemc.io/repository/maven-public/")
     maven("https://jitpack.io")
+    maven("https://repo.dmulloy2.net/repository/public/")
 }
 
 dependencies {
@@ -13,27 +14,27 @@ dependencies {
     implementation(project(":folia"))
     implementation(project(":modern"))
 
-    testImplementation("com.github.seeseemelk:MockBukkit-v1.20:3.9.0")
+    testImplementation("com.github.seeseemelk:MockBukkit-v1.21:3.133.2")
     testImplementation("org.reflections:reflections:0.10.2")
 
-    implementation("org.incendo:cloud-paper:2.0.0-beta.9") {
+    implementation("org.incendo:cloud-paper:2.0.0-beta.10") {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
-    implementation("org.incendo:cloud-annotations:2.0.0-rc.2") {
+    implementation("org.incendo:cloud-annotations:2.0.0") {
         exclude("org.checkerframework")
     }
-    implementation("org.incendo:cloud-minecraft-extras:2.0.0-beta.9") {
+    implementation("org.incendo:cloud-minecraft-extras:2.0.0-beta.10") {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
-    implementation("org.incendo:cloud-processors-confirmation:1.0.0-beta.3") {
+    implementation("org.incendo:cloud-processors-confirmation:1.0.0-rc.1") {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
 
     implementation("net.wesjd:anvilgui:1.10.0-SNAPSHOT") // anvilgui
-    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.15") // inventory framework
+    implementation("com.github.stefvanschie.inventoryframework:IF:0.10.19") // inventory framework
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
     implementation("org.bstats:bstats-bukkit:3.0.2") // plugin stats
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
@@ -52,10 +53,10 @@ dependencies {
         exclude("org.bukkit")
         exclude("org.spigotmc")
     }
-    compileOnly("org.flywaydb:flyway-core:10.12.0") // IMPLEMENTED VIA LIBRARIES - db migration
-    compileOnly("org.flywaydb:flyway-mysql:10.12.0") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("org.flywaydb:flyway-core:11.1.0") // IMPLEMENTED VIA LIBRARIES - db migration
+    compileOnly("org.flywaydb:flyway-mysql:11.1.0") // IMPLEMENTED VIA LIBRARIES
     //compileOnly 'com.zaxxer:HikariCP:2.4.1' // IMPLEMENTED VIA LIBRARIES - database
-    compileOnly("me.clip:placeholderapi:2.11.3") // PAPI
+    compileOnly("me.clip:placeholderapi:2.11.6") // PAPI
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") { // vault
         exclude("org.bukkit")
     }
@@ -68,13 +69,13 @@ dependencies {
     }
     compileOnly("net.Indyuce:MMOCore-API:1.11.0-SNAPSHOT")
     compileOnly("com.github.shynixn.headdatabase:hdb-api:1.0") // head database
-    compileOnly("com.github.plan-player-analytics:Plan:5.6.2614") // plan
+    compileOnly("com.github.plan-player-analytics:Plan:5.6.2883") // plan
     compileOnly("io.lumine:Mythic-Dist:5.3.5") {
         exclude("org.apache.commons")
         exclude("com.google")
     }
     compileOnly("us.dynmap:DynmapCoreAPI:3.7-SNAPSHOT") // Dynmap
-    compileOnly("com.comphenix.protocol:ProtocolLib:5.0.0-SNAPSHOT") {
+    compileOnly("com.comphenix.protocol:ProtocolLib:5.1.0") {
         exclude("net.kyori")
     }
     compileOnly("com.ryandw11:CustomStructures:1.9.0")
