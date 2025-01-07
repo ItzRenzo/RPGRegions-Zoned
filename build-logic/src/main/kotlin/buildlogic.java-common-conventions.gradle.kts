@@ -59,7 +59,7 @@ repositories {
 }
 
 project.group = "net.islandearth.rpgregions"
-project.version = "1.4.8"
+project.version = "1.4.9"
 
 group = project.group
 version = project.version
