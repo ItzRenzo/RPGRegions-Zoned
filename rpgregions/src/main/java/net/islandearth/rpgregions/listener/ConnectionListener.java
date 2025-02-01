@@ -79,6 +79,7 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
             // If they are a new user that was prevented from joining due to whitelist
             // Then when they join after whitelist is disabled, they will not be considered new
             // Also saves performance
+            plugin.debug("Login result is: " + event.getResult());
             plugin.getManagers().getStorageManager().removeCachedAccount(event.getPlayer().getUniqueId(), false);
         }
     }
@@ -87,11 +88,15 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
     public void onJoin(AsyncPlayerPreLoginEvent event) {
         // If something else has prevented the player from joining, we don't want to load the user.
         // Otherwise, we will get memory leaks.
-        if (event.getLoginResult() != AsyncPlayerPreLoginEvent.Result.ALLOWED) return;
+        if (event.getLoginResult() != AsyncPlayerPreLoginEvent.Result.ALLOWED) {
+            plugin.debug("Async Pre Login result is: " + event.getLoginResult());
+            return;
+        }
 
         final UUID uuid = event.getUniqueId();
 
         try {
+            plugin.debug("Trying to add user");
             RPGRegionsAccount account = plugin.getManagers().getStorageManager().getAccount(uuid).get();
             if (account != null) {
                 plugin.debug("Added user: " + account.getUuid());
@@ -100,9 +105,12 @@ public record ConnectionListener(RPGRegions plugin) implements Listener {
         } catch (Exception e) {
             // If there was an error, don't allow entry!
             event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, ChatColor.RED + "An error occurred whilst loading player user data! Please contact an administrator.");
+            plugin.debug("An error occurred loading user: " + e.getMessage());
             e.printStackTrace();
+            return;
         }
 
+        plugin.debug("Account did not load");
         event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, ChatColor.RED + "RPGRegions account could not be loaded.");
     }
 
