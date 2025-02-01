@@ -31,7 +31,7 @@ settings:
     permission-based-cost: true
   storage:
     cache-expiry-time: 180 # Time in seconds after a cached account is considered invalid and must be saved
-    mode: file # Storage mode to use: sqlite, file, mysql. If you are dealing with lots of players, please use a mysql database.
+    mode: file # Storage mode to use: sqlite, file, sql. If you are dealing with lots of players, please use a mysql database.
   sql: # SQL settings
     host: localhost # If you are in a docker container, please use the docker IP. Should be something like 172.18.0.1 for pterodactyl users.
     port: 3306
