@@ -69,10 +69,10 @@ public class RPGRegionsCommand {
 
         final String urlOpen = "<hover:show_text:\"<white>Click to open!\">";
         final String wiki = plugin.getDescription().getWebsite();
-        final String bugs = "https://gitlab.com/SamB440/rpgregions-2";
+        final String source = "https://gitlab.com/SamB440/rpgregions-2";
         final String discord = "https://discord.gg/fh62mxU";
         audience.sendMessage(mm.deserialize("<gradient:yellow:gold>Wiki > " + urlOpen + "<click:open_url:" + wiki + ">" + wiki));
-        audience.sendMessage(mm.deserialize("<gradient:red:gold>Bugs > " + urlOpen + "<click:open_url:" + bugs + ">" + bugs));
+        audience.sendMessage(mm.deserialize("<gradient:red:gold>Source > " + urlOpen + "<click:open_url:" + source + ">" + source));
         audience.sendMessage(mm.deserialize("<gradient:#7289da:light_purple>Discord > " + urlOpen + "<click:open_url:" + discord + ">" + discord));
         int rewards = 0;
         for (ConfiguredRegion configuredRegion : plugin.getManagers().getRegionsCache().getConfiguredRegions().values()) {
@@ -93,6 +93,7 @@ public class RPGRegionsCommand {
     @Command("rpgregions|rpgr about")
     public void onAbout(CommandSender sender) {
         sender.sendMessage(Colors.colour("&eRPGRegions v" + plugin.getDescription().getVersion() + "."));
+
         sender.sendMessage(Colors.colour("&eOwner: https://www.spigotmc.org/members/%%__USER__%%/"));
         sender.sendMessage(Colors.colour("&eStorage: " + plugin.getManagers().getStorageManager().getClass().getName()));
         sender.sendMessage(Colors.colour("&eIntegration: " + plugin.getManagers().getIntegrationManager().getClass().getName()));
