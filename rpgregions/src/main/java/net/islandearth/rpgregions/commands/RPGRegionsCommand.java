@@ -56,7 +56,7 @@ public class RPGRegionsCommand {
 
     public RPGRegionsCommand(RPGRegions plugin, LegacyPaperCommandManager<CommandSender> manager) {
         this.plugin = plugin;
-        this.help = MinecraftHelp.create("/rpgregions|rpgr help", manager, sender -> plugin.adventure().sender(sender));
+        this.help = MinecraftHelp.create("/rpgregions help", manager, sender -> plugin.adventure().sender(sender));
     }
 
     @CommandDescription("The default RPGRegions command")
