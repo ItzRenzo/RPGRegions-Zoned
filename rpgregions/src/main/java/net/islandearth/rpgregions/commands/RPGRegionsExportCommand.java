@@ -11,6 +11,7 @@ import org.incendo.cloud.annotation.specifier.Greedy;
 import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
+import org.incendo.cloud.annotations.Permission;
 import org.incendo.cloud.minecraft.extras.MinecraftHelp;
 import org.incendo.cloud.paper.LegacyPaperCommandManager;
 import org.jetbrains.annotations.Nullable;
@@ -20,6 +21,7 @@ import java.io.FileReader;
 import java.io.Reader;
 import java.util.logging.Level;
 
+@Permission("rpgregions.export")
 public class RPGRegionsExportCommand {
 
     private final RPGRegions plugin;
