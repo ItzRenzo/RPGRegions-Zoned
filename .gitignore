@@ -1,8 +1,8 @@
-/bin/
-/.gradle/
-/.settings/
+bin/
+.gradle/
+.settings/
 /doc/
-/target/
-/.idea/
-build
+target/
+.idea/
+build/
 RPGRegions.iml
