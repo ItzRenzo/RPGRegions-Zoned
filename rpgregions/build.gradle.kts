@@ -17,14 +17,14 @@ dependencies {
     testImplementation("com.github.seeseemelk:MockBukkit-v1.21:3.133.2")
     testImplementation("org.reflections:reflections:0.10.2")
 
-    implementation("org.incendo:cloud-paper:2.0.0-beta.10") {
+    implementation("org.incendo:cloud-paper:2.0.0-beta.11") {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
     implementation("org.incendo:cloud-annotations:2.0.0") {
         exclude("org.checkerframework")
     }
-    implementation("org.incendo:cloud-minecraft-extras:2.0.0-beta.10") {
+    implementation("org.incendo:cloud-minecraft-extras:2.0.0-beta.11") {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
@@ -33,8 +33,8 @@ dependencies {
         exclude("net.kyori")
     }
 
-    implementation("net.wesjd:anvilgui:1.10.5-SNAPSHOT") // anvilgui
-    implementation("com.github.stefvanschie.inventoryframework:IF:0.11.0") // inventory framework
+    implementation("net.wesjd:anvilgui:1.10.7-SNAPSHOT") // anvilgui
+    implementation("com.github.stefvanschie.inventoryframework:IF:0.11.2") // inventory framework
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
     implementation("org.bstats:bstats-bukkit:3.0.2") // plugin stats
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
@@ -103,7 +103,7 @@ tasks {
         archiveBaseName.set("rpgregions-2")
         minimize {
             exclude(project(":modern"))
-            exclude(dependency("net.wesjd:anvilgui:1.10.5-SNAPSHOT"))
+            exclude(dependency("net.wesjd:anvilgui:1.10.7-SNAPSHOT"))
         }
     }
 }
