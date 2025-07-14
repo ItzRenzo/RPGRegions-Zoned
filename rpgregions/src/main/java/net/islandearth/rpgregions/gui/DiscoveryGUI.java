@@ -24,6 +24,7 @@ import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
@@ -270,6 +271,12 @@ public class DiscoveryGUI extends RPGRegionsGUI {
                                     && hasDiscovered) {
                                 if (!account.getCooldowns().contains(RPGRegionsAccount.AccountCooldown.TELEPORT)) {
                                     if (configuredRegion.getWorld() == null || !finalRequirements) {
+                                        if (configuredRegion.getWorld() == null) {
+                                            plugin.getLogger().warning("Can't find world for region " + configuredRegion.getId());
+                                            for (World world : Bukkit.getWorlds()) {
+                                                plugin.getLogger().info("valid worlds are: " + world.getName() + ":" + world.getUID());
+                                            }
+                                        }
                                         Translations.CANNOT_TELEPORT.send(player);
                                     } else if (getEcoOrNull() != null && getEcoOrNull().getBalance(player) < teleportCost) {
                                         Translations.TELEPORT_NO_MONEY.send(player);

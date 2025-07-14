@@ -10,7 +10,7 @@ libraries:
   - "org.xerial:sqlite-jdbc:3.47.2.0"
   - "org.flywaydb:flyway-core:11.3.0" # db migration
   - "org.flywaydb:flyway-mysql:11.3.0"
-softdepend: [Hyperverse, Multiverse-Core, UltraRegions, WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention, GriefDefender, Vault, MythicMobs, AlonsoLevels, dynmap, ProtocolLib, Quests, BetonQuest, Lands, MMOCore, CustomStructures]
+softdepend: [Hyperverse, Multiverse-Core, ASPaperPlugin, UltraRegions, WorldGuard, PlaceholderAPI, HeadDatabase, Residence, Plan, GriefPrevention, GriefDefender, Vault, MythicMobs, AlonsoLevels, dynmap, ProtocolLib, Quests, BetonQuest, Lands, MMOCore, CustomStructures]
 authors: [SamB440]
 description: Utilise your protection plugin to create discoverable regions
 website: https://fortitude.islandearth.net
