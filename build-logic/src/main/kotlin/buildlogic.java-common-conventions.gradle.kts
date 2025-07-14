@@ -76,11 +76,8 @@ dependencies {
     implementation("com.convallyria.languagy:api:3.0.3-SNAPSHOT")
     implementation("com.google.code.gson:gson:2.10.1")
 
-//    compileOnly("net.kyori:adventure-api:4.17.0")
-//    compileOnly("net.kyori:adventure-text-serializer-plain:4.17.0")
-    compileOnly("net.kyori:adventure-platform-bukkit:4.3.4") // IMPLEMENTED VIA LIBRARIES
-//    implementation("net.kyori:adventure-platform-api:4.3.3-SNAPSHOT")
-    compileOnly("net.kyori:adventure-text-minimessage:4.14.0") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("net.kyori:adventure-platform-bukkit:4.4.0") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("net.kyori:adventure-text-minimessage:4.23.0") // IMPLEMENTED VIA LIBRARIES
 }
 
 testing {
