@@ -64,7 +64,8 @@ dependencies {
     compileOnly("com.alonsoaliaga.alonsolevels:api:2.2.4") // alonsolevels
     compileOnly("me.blackvein.quests:quests-api:4.8.2") // quests
     compileOnly("me.blackvein.quests:quests-core:4.8.2") // quests
-    compileOnly("org.betonquest:betonquest:2.0.0") {
+    compileOnly("org.betonquest:betonquest:2.1.3") {
+        isTransitive = false // temp-fix for a transitive dependency not being findable
         exclude("org.bstats")
         exclude("org.apache.commons")
     }
