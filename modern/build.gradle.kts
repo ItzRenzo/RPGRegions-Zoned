@@ -23,5 +23,5 @@ dependencies {
     compileOnly("com.github.angeschossen:LandsAPI:6.37.0") // lands
     compileOnly("com.griefdefender:api:2.1.0-SNAPSHOT") // GriefDefender
     if (ultraRegionsSupport) compileOnly(":UltraRegions") // ultraregions
-    compileOnly("org.empirewar.orbis:paper-api:1.0.0-SNAPSHOT")
+    compileOnly("org.empirewar.orbis:paper-api:1.0.0")
 }

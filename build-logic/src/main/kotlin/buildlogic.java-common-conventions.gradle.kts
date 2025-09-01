@@ -30,6 +30,7 @@ repositories {
     maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
     maven("https://repo.codemc.io/repository/maven-snapshots/")
     maven("https://jitpack.io")
+    maven("https://repo.empirewar.org/releases")
     maven("https://repo.empirewar.org/snapshots")
     maven("https://repo.convallyria.com/releases")
     maven("https://repo.convallyria.com/snapshots")
