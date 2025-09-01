@@ -93,8 +93,7 @@ public class OrbisIntegration implements IntegrationManager {
     }
 
     @Override
-    @NonNull
-    public List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
+    @NonNull public List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
         List<Location> points = new ArrayList<>();
         final RegionisedWorld world = OrbisAPI.get().getRegionisedWorld(worldToKey(region.getWorld()));
         final Region protectedRegion = world.getByName(region.getId()).orElseThrow();
