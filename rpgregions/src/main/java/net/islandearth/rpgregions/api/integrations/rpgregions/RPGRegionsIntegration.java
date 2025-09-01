@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+@Deprecated
 public class RPGRegionsIntegration implements IntegrationManager {
 
     private final IRPGRegionsAPI plugin;

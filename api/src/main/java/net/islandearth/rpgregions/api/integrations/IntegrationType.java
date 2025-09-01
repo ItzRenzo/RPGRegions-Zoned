@@ -28,8 +28,16 @@ public enum IntegrationType {
     public Optional<IntegrationManager> get(IRPGRegionsAPI plugin) throws ClassNotFoundException {
         if (plugin.getManagers() != null && plugin.getManagers().getIntegrationManager() != null) throw new UnsupportedOperationException("IntegrationManager already loaded");
         plugin.getLogger().info("Loading IntegrationManager implementation...");
-        if (!this.plugin.equals("RPGRegions") && Bukkit.getPluginManager().getPlugin(this.plugin) == null) {
+        if (this != RPGREGIONS && Bukkit.getPluginManager().getPlugin(this.plugin) == null) {
             return Optional.empty();
+        }
+
+        if (this == RPGREGIONS) {
+            plugin.getLogger().warning("The RPGRegions integration has been deprecated and will not receive updates.");
+            plugin.getLogger().warning("You are instead recommended to use the Orbis integration.");
+            plugin.getLogger().warning("Find download options for Orbis at: https://github.com/EmpireWar/Orbis?tab=readme-ov-file#-downloads.");
+            plugin.getLogger().warning("Migration tutorial can be found at: https://github.com/EmpireWar/Orbis/wiki/Migration-from-another-plugin.");
+            plugin.getLogger().warning("Orbis has better performance and more features and is maintained by me directly.");
         }
 
         Class<? extends IntegrationManager> clazz = (Class<? extends IntegrationManager>) Class
