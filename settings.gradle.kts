@@ -9,4 +9,4 @@ plugins {
 }
 
 rootProject.name = "rpgregions-2"
-include("rpgregions", "modern", "api", "folia")
+include("rpgregions", "integrations", "api", "folia")
