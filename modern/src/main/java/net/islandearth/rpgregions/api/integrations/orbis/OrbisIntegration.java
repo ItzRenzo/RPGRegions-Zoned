@@ -74,18 +74,8 @@ public class OrbisIntegration implements IntegrationManager {
     @Override
     public Optional<ConfiguredRegion> getPrioritisedRegion(Location location) {
         Set<Region> regions = this.getRegions(location);
-        Region highest = null;
-        for (Region region : regions) {
-            if (highest == null) {
-                highest = region;
-                continue;
-            }
-
-            if (region.priority() >= highest.priority()) {
-                highest = region;
-            }
-        }
-
+        // Orbis sorts this for us.
+        Region highest = regions.stream().findFirst().orElse(null);
         if (highest == null) return Optional.empty();
         return plugin.getManagers().getRegionsCache().getConfiguredRegion(highest.name());
     }
@@ -108,7 +98,7 @@ public class OrbisIntegration implements IntegrationManager {
         List<Location> points = new ArrayList<>();
         final RegionisedWorld world = OrbisAPI.get().getRegionisedWorld(worldToKey(region.getWorld()));
         final Region protectedRegion = world.getByName(region.getId()).orElseThrow();
-        for (Vector3ic point : protectedRegion.area().points()) {
+        for (Vector3ic point : protectedRegion.area().getBoundaryPoints()) {
             points.add(new Location(region.getWorld(), point.x(), region.getLocation().getY(), point.z()));
         }
         return points;
