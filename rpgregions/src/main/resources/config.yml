@@ -25,6 +25,7 @@ settings:
     name: RPGRegions # Name of the integration: WorldGuard, Residence, GriefPrevention, GriefDefender, UltraRegions, Lands, RPGRegions
   external:
     dynmap: true # Enable dynmap support
+    acknowledge-orbis: false # Enable to silence the RPGRegions integration deprecation warning.
   teleport:
     # Enable a permission for costing money on teleport.
     # Example: rpgregions.teleport.10*n+100 means It costs $100 per teleport and 10 more per block away from the target location.
