@@ -18,14 +18,14 @@ dependencies {
     testImplementation("com.github.seeseemelk:MockBukkit-v1.21:3.133.2")
     testImplementation("org.reflections:reflections:0.10.2")
 
-    implementation("org.incendo:cloud-paper:2.0.0-beta.11") {
+    implementation("org.incendo:cloud-paper:2.0.0-beta.13") {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
     implementation("org.incendo:cloud-annotations:2.0.0") {
         exclude("org.checkerframework")
     }
-    implementation("org.incendo:cloud-minecraft-extras:2.0.0-beta.11") {
+    implementation("org.incendo:cloud-minecraft-extras:2.0.0-beta.13") {
         exclude("org.checkerframework")
         exclude("net.kyori")
     }
