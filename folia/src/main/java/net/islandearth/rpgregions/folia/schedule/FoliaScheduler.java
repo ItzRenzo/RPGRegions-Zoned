@@ -20,7 +20,7 @@ public class FoliaScheduler extends PlatformScheduler<IRPGRegionsAPI> implements
     static {
         boolean found;
         try {
-            Class.forName("io.papermc.paper.threadedregions.RegionizedServerInitEvent");
+            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
             found = true;
         } catch (final ReflectiveOperationException e) {
             found = false;
@@ -66,7 +66,11 @@ public class FoliaScheduler extends PlatformScheduler<IRPGRegionsAPI> implements
 
     @Override
     public void executeDelayed(Runnable runnable, long delay) {
-        Bukkit.getGlobalRegionScheduler().runDelayed((Plugin) api, (s) -> runnable.run(), delay);
+        if (delay == 0) {
+            Bukkit.getGlobalRegionScheduler().run((Plugin) api, (s) -> runnable.run());
+        } else {
+            Bukkit.getGlobalRegionScheduler().runDelayed((Plugin) api, (s) -> runnable.run(), delay);
+        }
     }
 
     @Override

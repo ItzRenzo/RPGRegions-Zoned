@@ -10,7 +10,6 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.checkerframework.checker.nullness.qual.NonNull;
 import org.empirewar.orbis.OrbisAPI;
 import org.empirewar.orbis.query.RegionQuery;
 import org.empirewar.orbis.region.Region;
@@ -93,7 +92,7 @@ public class OrbisIntegration implements IntegrationManager {
     }
 
     @Override
-    @NonNull public List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
+    public @NotNull List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
         List<Location> points = new ArrayList<>();
         final RegionisedWorld world = OrbisAPI.get().getRegionisedWorld(worldToKey(region.getWorld()));
         final Region protectedRegion = world.getByName(region.getId()).orElseThrow();

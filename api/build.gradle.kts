@@ -5,12 +5,12 @@ plugins {
 dependencies {
     implementation("com.github.Redempt:Crunch:2.0.3") // used to evaluating mathematical expressions
 
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("com.github.seeseemelk:MockBukkit-v1.21:3.133.2")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.0.0")
     testImplementation("org.reflections:reflections:0.10.2")
 
     compileOnly("org.spigotmc:spigot-api:${properties["spigot_version"]}")
-    compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.8") { // IMPLEMENTED VIA LIBRARIES
+    compileOnly("com.github.ben-manes.caffeine:caffeine:3.2.3") { // IMPLEMENTED VIA LIBRARIES
         exclude("org.checkerframework")
     }
     compileOnly("io.papermc:paperlib:1.0.7") // we include paperlib and relocate elsewhere

@@ -34,14 +34,14 @@ dependencies {
         exclude("net.kyori")
     }
 
-    implementation("net.wesjd:anvilgui:1.10.8-SNAPSHOT") // anvilgui
-    implementation("com.github.stefvanschie.inventoryframework:IF:0.11.3") // inventory framework
+    implementation("net.wesjd:anvilgui:1.10.10-SNAPSHOT") // anvilgui
+    implementation("com.github.stefvanschie.inventoryframework:IF:0.11.5") // inventory framework
     implementation("co.aikar:idb-core:1.0.0-SNAPSHOT") // database
     implementation("org.bstats:bstats-bukkit:3.0.2") // plugin stats
     implementation("io.papermc:paperlib:1.0.7") // paperlib - async teleport on Paper
 
     compileOnly("org.spigotmc:spigot-api:${properties["spigot_version"]}")
-    compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.8") { // IMPLEMENTED VIA LIBRARIES
+    compileOnly("com.github.ben-manes.caffeine:caffeine:3.2.3") { // IMPLEMENTED VIA LIBRARIES
         exclude("org.checkerframework")
     }
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:${properties["worldguard_version"]}") {

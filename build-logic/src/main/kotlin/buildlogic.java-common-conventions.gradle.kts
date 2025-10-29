@@ -60,7 +60,7 @@ repositories {
 }
 
 project.group = "net.islandearth.rpgregions"
-project.version = "1.4.93"
+project.version = "1.4.94"
 
 group = project.group
 version = project.version
@@ -68,17 +68,17 @@ version = project.version
 dependencies {
     constraints {
         // Define dependency versions as constraints
-        compileOnly("net.kyori:adventure-api:4.24.0")
-        implementation("net.kyori:adventure-api:4.24.0")
-        testImplementation("net.kyori:adventure-api:4.24.0")
+        compileOnly("net.kyori:adventure-api:4.25.0")
+        implementation("net.kyori:adventure-api:4.25.0")
+        testImplementation("net.kyori:adventure-api:4.25.0")
     }
 
     implementation("com.convallyria.languagy:api:3.0.3-SNAPSHOT")
     implementation("com.google.code.gson:gson:2.10.1")
 
     compileOnly("net.kyori:adventure-platform-bukkit:4.4.1") // IMPLEMENTED VIA LIBRARIES
-    compileOnly("net.kyori:adventure-text-minimessage:4.24.0") // IMPLEMENTED VIA LIBRARIES
-    compileOnly("net.kyori:adventure-text-serializer-plain:4.24.0") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("net.kyori:adventure-text-minimessage:4.25.0") // IMPLEMENTED VIA LIBRARIES
+    compileOnly("net.kyori:adventure-text-serializer-plain:4.25.0") // IMPLEMENTED VIA LIBRARIES
 }
 
 testing {
@@ -100,6 +100,10 @@ java {
 }
 
 tasks {
+    test {
+        useJUnitPlatform()
+    }
+
     processResources {
         filesMatching("plugin.yml") {
             expand("version" to project.version)

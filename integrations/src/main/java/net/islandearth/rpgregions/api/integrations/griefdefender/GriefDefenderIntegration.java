@@ -12,7 +12,6 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.checkerframework.checker.nullness.qual.NonNull;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -77,7 +76,7 @@ public class GriefDefenderIntegration implements IntegrationManager {
     }
 
     @Override
-    public @NonNull List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
+    public @NotNull List<Location> getBoundingBoxPoints(@NotNull ConfiguredRegion region) {
         List<Location> points = new ArrayList<>();
         for (Claim claim : GriefDefender.getCore().getAllClaims()) {
             if (!claim.getUniqueId().toString().equals(region.getId())) continue;

@@ -5,9 +5,9 @@ api-version: '1.16'
 libraries:
   - "com.zaxxer:HikariCP:7.0.2" # database
   - "net.kyori:adventure-platform-bukkit:4.4.1"
-  - "net.kyori:adventure-text-minimessage:4.24.0"
-  - "net.kyori:adventure-text-serializer-plain:4.24.0"
-  - "com.github.ben-manes.caffeine:caffeine:3.1.8"
+  - "net.kyori:adventure-text-minimessage:4.25.0"
+  - "net.kyori:adventure-text-serializer-plain:4.25.0"
+  - "com.github.ben-manes.caffeine:caffeine:3.2.3"
   - "org.xerial:sqlite-jdbc:3.47.2.0"
   - "org.flywaydb:flyway-core:11.3.0" # db migration
   - "org.flywaydb:flyway-mysql:11.3.0"

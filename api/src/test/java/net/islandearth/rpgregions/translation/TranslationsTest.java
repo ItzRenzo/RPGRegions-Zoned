@@ -1,8 +1,8 @@
 package net.islandearth.rpgregions.translation;
 
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.reflections.Reflections;
 import org.reflections.scanners.ResourcesScanner;
 
@@ -23,9 +23,7 @@ public class TranslationsTest {
             BufferedReader reader = new BufferedReader(new InputStreamReader(in));
             YamlConfiguration config = YamlConfiguration.loadConfiguration(reader);
             for (Translations translation : Translations.values()) {
-                if (config.get(translation.toString().toLowerCase()) == null) {
-                    Assert.fail(translation.toString() + " not found");
-                }
+                Assertions.assertNotNull(config.get(translation.toString().toLowerCase()));
             }
         });
     }
