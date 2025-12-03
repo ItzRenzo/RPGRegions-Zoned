@@ -115,17 +115,19 @@ public class DiscoveriesCommand {
                            @Argument("region") ConfiguredRegion configuredRegion,
                            @Argument("player") OfflinePlayer target) {
         plugin.getManagers().getStorageManager().getAccount(target.getUniqueId()).thenAcceptAsync(account -> {
-            LocalDateTime date = LocalDateTime.now();
-            final WorldDiscovery worldDiscovery = new WorldDiscovery(date, configuredRegion.getId());
-            account.addDiscovery(worldDiscovery);
-            if (target.getPlayer() != null) {
-                Player player = target.getPlayer();
-                player.sendMessage(ChatColor.GREEN + "An administrator added a discovery to your account.");
-                Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, account, configuredRegion, worldDiscovery));
-            }
-            plugin.getManagers().getStorageManager().removeCachedAccount(target.getUniqueId());
+            plugin.getScheduler().executeOnMain(() -> {
+                LocalDateTime date = LocalDateTime.now();
+                final WorldDiscovery worldDiscovery = new WorldDiscovery(date, configuredRegion.getId());
+                account.addDiscovery(worldDiscovery);
+                if (target.getPlayer() != null) {
+                    Player player = target.getPlayer();
+                    player.sendMessage(ChatColor.GREEN + "An administrator added a discovery to your account.");
+                    Bukkit.getPluginManager().callEvent(new RegionDiscoverEvent(player, account, configuredRegion, worldDiscovery));
+                }
+                plugin.getManagers().getStorageManager().removeCachedAccount(target.getUniqueId());
 
-            sender.sendMessage(ChatColor.GREEN + "The player " + target.getName() + " has had the discovery added.");
+                sender.sendMessage(ChatColor.GREEN + "The player " + target.getName() + " has had the discovery added.");
+            });
         }).exceptionally((err) -> {
             err.printStackTrace();
             sender.sendMessage(ChatColor.RED + "An error occurred, please check console and report this to the developer.");
@@ -140,18 +142,20 @@ public class DiscoveriesCommand {
                            @Argument("fauna") FaunaInstance<?> fauna,
                            @Argument("player") OfflinePlayer target) {
         plugin.getManagers().getStorageManager().getAccount(target.getUniqueId()).thenAccept(account -> {
-            LocalDateTime date = LocalDateTime.now();
-            final WorldDiscovery worldDiscovery = new WorldDiscovery(date, fauna.getIdentifier());
-            account.addDiscovery(worldDiscovery);
-            if (target.getPlayer() != null) {
-                Player player = target.getPlayer();
-                final FaunaDiscoverEvent event = new FaunaDiscoverEvent(player, fauna, worldDiscovery);
-                Bukkit.getPluginManager().callEvent(event);
-                player.sendMessage(ChatColor.GREEN + "An administrator added a discovery to your account.");
-            }
-            plugin.getManagers().getStorageManager().removeCachedAccount(target.getUniqueId());
+            plugin.getScheduler().executeOnMain(() -> {
+                LocalDateTime date = LocalDateTime.now();
+                final WorldDiscovery worldDiscovery = new WorldDiscovery(date, fauna.getIdentifier());
+                account.addDiscovery(worldDiscovery);
+                if (target.getPlayer() != null) {
+                    Player player = target.getPlayer();
+                    final FaunaDiscoverEvent event = new FaunaDiscoverEvent(player, fauna, worldDiscovery);
+                    Bukkit.getPluginManager().callEvent(event);
+                    player.sendMessage(ChatColor.GREEN + "An administrator added a discovery to your account.");
+                }
+                plugin.getManagers().getStorageManager().removeCachedAccount(target.getUniqueId());
 
-            sender.sendMessage(ChatColor.GREEN + "The player " + target.getName() + " has had the discovery added.");
+                sender.sendMessage(ChatColor.GREEN + "The player " + target.getName() + " has had the discovery added.");
+            });
         }).exceptionally((err) -> {
             err.printStackTrace();
             sender.sendMessage(ChatColor.RED + "An error occurred, please check console and report this to the developer.");

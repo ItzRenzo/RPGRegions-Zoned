@@ -55,7 +55,6 @@ public class RPGRegionsAccount {
     }
 
     public TimeEntry addTimeEntryInRegion(String region, long time) {
-        System.out.println("added time entry: " + region + ", " + time);
         final TimeEntry timeEntry = new TimeEntry(time);
         secondsInRegion.put(region, timeEntry);
         return timeEntry;
